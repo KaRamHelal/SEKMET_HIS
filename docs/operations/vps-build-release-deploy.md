@@ -485,15 +485,12 @@ All releases are stored in canonical `/opt/srx-his-state/releases`.
 Rollback means selecting one compatible retained completed release with
 `deploy-release <release-id>`, which activates, converges and proves it through
 the complete lifecycle before it can return `ready`. Retained database
-migrations may make an older application release incompatible. After a release
-whose `sourceRevision` descends from clinical-request boundary commit
-`4dcd32bf9117e749998bc4363631af10915d2e8c` becomes active, both the outer
-scheduler and activation owner reject selection of any target that does not
-descend from that commit. Recovery is the identical release, a compatible
-descendant or a forward correction. The paired doctor-expense fence uses
-canonical main commit `da4782316409694851234dd433f5888ca279494c` once its
-first retained completion exists. Never simulate rollback by retagging mutable images,
-editing the active receipt or reconstructing convergence manually.
+migrations may make an older application release incompatible; when a schema
+boundary commit is present in repository history, both the outer scheduler and
+activation owner reject rolling back across that boundary. Recovery is the
+identical release, a compatible descendant or a forward correction. Never
+simulate rollback by retagging mutable images, editing the active receipt or
+reconstructing convergence manually.
 
 ## Cleanup
 
@@ -588,16 +585,18 @@ The reset also removes OpenBao (HIS-0020 D216): it disables and removes
 `srx-his-openbao.service`, brings the `srx-his-secrets` project down with its
 Raft and audit volumes, deletes the `/opt/srx-his-secrets-state` custody files
 and the `/run` materialization, and fails its post-check if any of them remain.
-It keeps the OpenBao source image. The next `build --cold` restores the tracked
-setup state first, so the reset leaves nothing to do by hand. Secret rotation is
-retired; `secrets rotate` is refused as historical.
+It keeps the OpenBao source image. The next `build --cold` bootstraps fresh
+local OpenBao custody first (or restores an optional offline capture), so the
+reset leaves nothing to do by hand. Secret rotation is retired; `secrets rotate`
+is refused as historical.
 
-Then form one inert candidate from accepted `main` in a detached build:
+Then run the cold rebuild and convergence from the clean checkout in a detached
+systemd unit:
 
 ```bash
 systemd-run --unit=srx-his-build-<run-id> --collect \
-  --property=WorkingDirectory=/opt/srx-his \
-  /usr/bin/bash deploy/srx-compose.sh build
+  --property=WorkingDirectory=/opt/sekmet-his \
+  /usr/bin/bash deploy/srx-compose.sh build --cold
 ```
 
 The wrapper defaults `SRX_FRONTEND_SKIP_TESTS=true`; do not add it to ordinary

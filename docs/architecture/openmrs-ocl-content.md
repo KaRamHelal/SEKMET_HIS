@@ -64,8 +64,8 @@ The Ozone distro's own input lives in Initializer's native OCL domain,
 It references CIEL `v2026-08-24` concepts that no Reference Application
 collection provides: laboratory tests, lab panels, radiology/imaging and
 procedures with their answer and set-member closure, and the CIEL drugs and
-dosage forms that the national drug catalogue
-(`docs/operations/native-drug-seeding-pipeline.md`) points to. A later refresh
+dosage forms that the packaged national drug catalogue
+(`ozone/ozone/distro/configs/openmrs/initializer_config/drugs/`) points to. A later refresh
 releases a new collection version and replaces this archive.
 
 ## Canonical bundle

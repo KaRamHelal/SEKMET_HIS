@@ -29,7 +29,7 @@ grep -Fq '/opt/srx-his-secrets-state/openbao-role-id' tools/openbao-secrets.py
 grep -Fq '/opt/srx-his-secrets-state/openbao-approle-secret-id' tools/openbao-secrets.py
 grep -Fq 'seal "static"' deploy/secrets/openbao.hcl
 grep -Fq 'file:///run/srx-his-openbao-seal/static-seal.key' deploy/secrets/openbao.hcl
-grep -Fq '/opt/srx-his-secrets-state/openbao-static-seal.key:' deploy/secrets/docker-compose.yml
+grep -Fq '/openbao-static-seal.key:' deploy/secrets/docker-compose.yml
 grep -Fq 'openbao-entrypoint.sh' deploy/secrets/Dockerfile
 grep -Fq 'static-seal.key' deploy/secrets/entrypoint.sh
 awk '

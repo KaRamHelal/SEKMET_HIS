@@ -27,13 +27,9 @@ keeps PACS DNS, nginx routing and application containers absent for bounded
 diagnosis; it is not RC3 or Golden acceptance evidence and does not create a
 second activation input.
 
-The recorded certificate covers sixteen approved names, including the seven
-optional `sekmet-his*` names. Verify the actual certificate SANs and expiry
-before enabling any hostname; SAN presence does not authorize another stack.
-traffic.
-Unknown TLS names and the
-unapproved `sekmet-lis.example.org` name are rejected by the default virtual
-host.
+Verify your actual certificate SANs and expiry before enabling any hostname;
+SAN presence does not authorize another stack. Unknown TLS names and unapproved
+aliases are rejected by the default virtual host.
 
 Internal-only examples include `keycloak:8080` token/user-info/cert calls,
 `openmrs:8080`, `fhir-odoo:8080`, every EIP route, MySQL, PostgreSQL, Redis and
@@ -54,9 +50,8 @@ configured Clinical origin.
 
 Golden is acceptance of an exact release in the sole canonical live
 `ozone-docker-compose` project. Historical isolated-proxy/18443 relay instructions
-are superseded by the baseline register
-and [release runbook](../docs/operations/vps-build-release-deploy.md). Retained
-historical templates/branches are provenance, not permission to recreate them.
+are superseded by the [release runbook](../docs/operations/vps-build-release-deploy.md).
+Retained historical templates are provenance, not permission to recreate them.
 
 The normal D28 browser journey may contact only the portal, identity, Clinical,
 ERP, LIMS and Analytics hostnames in the table. Application-to-application and
@@ -66,4 +61,4 @@ license/source links remain consolidated at the portal's `/legal_sources` page.
 
 ## TLS and edge provisioning
 
-Place your origin TLS certificate and private key at `deploy/tls/sekmet-origin.crt` and `deploy/tls/sekmet-origin.key` (mode `0600`, gitignored — never committed). For local evaluation, you may generate a self-signed SAN certificate covering your configured `BASE_DOMAIN` hostnames; for production, use Let's Encrypt or your DNS/TLS provider's origin certificate.
+Place your origin TLS certificate and private key at `deploy/tls/sekmet-origin.crt` and `deploy/tls/sekmet-origin.key` (mode `0600`, gitignored — never committed). For local evaluation, you may generate a self-signed SAN certificate covering the hostnames configured in `deploy/site.env` (`*_HOSTNAME`); for production, use Let's Encrypt or your DNS/TLS provider's origin certificate.

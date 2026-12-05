@@ -9,8 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 wrapper = (ROOT / "deploy/srx-compose.sh").read_text(encoding="utf-8")
 release_state = (ROOT / "tools/release-state.py").read_text(encoding="utf-8")
 
-lock_path = "/opt/srx-his-state/source-sync.lock"
-assert f"SOURCE_SYNC_LOCK={lock_path}" in wrapper
+assert (
+    'SOURCE_SYNC_LOCK="${SRX_SOURCE_SYNC_LOCK:-$STATE_ROOT/source-sync.lock}"' in wrapper
+    or 'SOURCE_SYNC_LOCK=/opt/srx-his-state/source-sync.lock' in wrapper
+)
 
 outer = wrapper.split(
     'if [ "$build_command" = true ] && [ "${SRX_BUILD_SNAPSHOT:-0}" != 1 ]; then',

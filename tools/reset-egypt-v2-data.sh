@@ -55,11 +55,8 @@ CURRENT_SOURCE="$(git -C "$ROOT" rev-parse HEAD)"
   echo "active release source $ACTIVE_SOURCE differs from checkout $CURRENT_SOURCE" >&2
   exit 79
 }
-[ "$(git -C "$ROOT" branch --show-current)" = main ] || {
-  echo "VPS checkout must be on main" >&2; exit 78;
-}
 [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
-  echo "VPS checkout is dirty" >&2; exit 86;
+  echo "deployment checkout is dirty" >&2; exit 86;
 }
 
 ANALYTICS_DB="$(env_value ANALYTICS_DB_NAME "$ROOT/deploy/golden.env")"

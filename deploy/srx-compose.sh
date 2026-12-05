@@ -501,6 +501,7 @@ run_release_odoo_shell() {
   for file in \
       "$release_root/ozone/ozone-docker-compose/.env" \
       "$release_root/deploy/golden.env" \
+      "${SRX_HOST_CONFIG_ROOT:-$REPO_ROOT}/deploy/site.env" \
       "${SRX_LOCAL_ENV_FILE:-$DEFAULT_LOCAL_ENV_FILE}"; do
     value="$(active_value ODOO_DATABASE "$file")"
     [ -z "$value" ] || database="$value"
@@ -1374,7 +1375,7 @@ PY
     echo "ERROR: another SRX HIS build or deployment owns $STATE_ROOT/build.lock" >&2
     exit 75
   fi
-  SOURCE_SYNC_LOCK=/opt/srx-his-state/source-sync.lock
+  SOURCE_SYNC_LOCK="${SRX_SOURCE_SYNC_LOCK:-$STATE_ROOT/source-sync.lock}"
   mkdir -p "$(dirname "$SOURCE_SYNC_LOCK")"
   exec 6>"$SOURCE_SYNC_LOCK"
   flock 6

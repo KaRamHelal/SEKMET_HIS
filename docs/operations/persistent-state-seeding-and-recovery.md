@@ -59,19 +59,22 @@ On a fresh host, `ensure` generates a 32-byte static seal key (`0400`),
 initializes OpenBao, creates all declared KV v2 secrets and AppRole custody
 under `/opt/srx-his-secrets-state` (respecting `DEMO=true|false`), materializes
 `/run/srx-his/secrets/application.env` (`0600`), and installs
-`srx-his-openbao.service` to auto-unseal and materialize on every boot. External
-AWS, SMTP, and SMS values stay empty by default until configured.
-setup state. The golden reset removes OpenBao entirely and the next cold build
-restores it. `init`, `import-legacy`, `enable-auto-boot` and `rotate` are
-retired and refused. Retained-state credential mutation is not supported.
+`srx-his-openbao.service` to auto-unseal and materialize on every boot. External AWS, SMTP, and SMS values stay empty by default until configured. The
+guarded live reset removes OpenBao entirely and the next `build --cold`
+bootstraps fresh local OpenBao state (or restores an optional offline capture).
+`import-legacy`, `enable-auto-boot`, and `rotate` are retired historical
+commands refused by the wrapper; `init` remains available for explicit
+fresh-host bootstrap, and `extend-generated` adds any newly declared contract
+keys. Retained-state credential mutation is not supported.
 
-The two development credentials are contract invariants, not a rotation:
-`SEKMET_TEST_PASSWORD=sekmettest` and
-`SEKMET_HOSPITAL_ADMIN_PASSWORD=sekmet-50`. The OpenBao owner derives them from
-the canonical managed-profile usernames during generation, and they are part
-of the tracked setup state that every build and boot verifies. There is no setter or operator-supplied password. The complete
-`build` or `deploy-release` lifecycle reconciles both profiles through existing
-owners in each affected deployment scope.
+When `DEMO=true` (quick-evaluation default), OpenBao sets the two managed
+development profiles (`SEKMET_TEST_PASSWORD` for `sekmettest` and
+`SEKMET_HOSPITAL_ADMIN_PASSWORD` for `sekmet-50`) to their convenience
+evaluation logins. When `DEMO=false` (production hardening in
+`deploy/site.env`), OpenBao generates and preserves 40-character random
+passwords for both accounts across rebuilds and disables sign-in autofill. The
+complete `build` or `deploy-release` lifecycle reconciles both profiles through
+existing owners.
 
 Never place credentials in Git, command arguments, checkpoint prose, browser
 traces or logs. Demo-data generation and patient seeding are not secret

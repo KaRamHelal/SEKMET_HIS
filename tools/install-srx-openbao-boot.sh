@@ -3,7 +3,7 @@
 set -euo pipefail
 
 repo_root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
-state_root=/opt/srx-his-secrets-state
+state_root="${SRX_SECRETS_STATE_ROOT:-/opt/srx-his-secrets-state}"
 [ "$(id -u)" -eq 0 ] || { echo "ERROR: run as root on the deployment host" >&2; exit 1; }
 [ -f "$repo_root/deploy/srx-compose.sh" ] || { echo "ERROR: invalid repository root: $repo_root" >&2; exit 1; }
 

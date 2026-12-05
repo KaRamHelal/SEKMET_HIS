@@ -59,7 +59,7 @@ For every row retain visible URLs and rendered state, persisted state after
 reload, browser failure observations and correlation identifiers. Screenshots
 and traces stay outside the repository and contain no patient information.
 
-`tools/verify-sekmet-customer-demo.sh` and
+`tools/verify-d20-transactions.sh` and
 `e2e/tests/odoo-openmrs-flows.spec.ts` automate the stable subset. Direct
 Chrome remains required for rendered and navigation observations not expressed
 by those owners.

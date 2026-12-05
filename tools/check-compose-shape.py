@@ -99,7 +99,8 @@ def check_orthanc_shape(config: dict, pacs_host: str, quota: str, failures: list
         fail("orthanc-auth-public-port")
 
     auth_env = auth.get("environment") or {}
-    expected_root = f"https://{pacs_host}/ohif/"
+    scheme = substitution.get("SERVER_SCHEME") or "https"
+    expected_root = f"{scheme}://{pacs_host}/ohif/"
     if auth_env.get("PUBLIC_OHIF_ROOT") != expected_root:
         failures.append("ohif-publication")
         fail("ohif-publication", str(auth_env.get("PUBLIC_OHIF_ROOT")))
@@ -107,7 +108,7 @@ def check_orthanc_shape(config: dict, pacs_host: str, quota: str, failures: list
         failures.append("ohif-data-source")
         fail("ohif-data-source")
 
-    for key in ("ORTHANC_HOSTNAME", "ORTHANC_ACCEPTED_HOSTNAME", "ORTHANC_AUTH_SERVICE_PASSWORD"):
+    for key in ("ORTHANC_HOSTNAME", "ORTHANC_AUTH_SERVICE_PASSWORD"):
         value = substitution.get(key)
         if not value:
             failures.append("substitution-missing")
@@ -115,6 +116,10 @@ def check_orthanc_shape(config: dict, pacs_host: str, quota: str, failures: list
         elif value == "${" + key + "}":
             failures.append("substitution-unresolved")
             fail("substitution-unresolved", key)
+    accepted_val = substitution.get("ORTHANC_ACCEPTED_HOSTNAME")
+    if accepted_val == "${ORTHANC_ACCEPTED_HOSTNAME}":
+        failures.append("substitution-unresolved")
+        fail("substitution-unresolved", "ORTHANC_ACCEPTED_HOSTNAME")
 
 
 def main() -> int:

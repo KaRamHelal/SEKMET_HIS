@@ -108,9 +108,11 @@ install_custody() {
   install -m "$mode" -o root -g root "$source" "$target"
 }
 
-# HIS-0020 D216: OpenBao precedes every build and deploy-release. Restore the
-# tracked setup state when OpenBao is absent, verify it when present, and
-# materialize only an exact match. Nothing is generated here.
+# OpenBao precedes every build and deploy-release. On a fresh host without an
+# offline setup-state capture, secrets ensure bootstraps fresh local custody
+# and secrets; when an optional offline capture manifest is present, it
+# restores/verifies that exact match.
+export SRX_SECRETS_STATE_ROOT="$SECRETS_STATE"
 
 resolve_demo_mode() {
   local demo_mode="${DEMO:-}" env_file val
@@ -186,7 +188,7 @@ ensure_setup_state() {
   echo "OPENBAO_SETUP_STATE=$mode"
 }
 
-# HIS-0020 D216: capture the running OpenBao as the tracked setup state. The
+# Capture the running OpenBao state to an offline directory outside Git. The
 # service stops only for the cold volume copies and is restarted on any exit.
 capture_setup_state() {
   local output="$1"
@@ -228,7 +230,7 @@ shift || true
 
 case "$command" in
   import-legacy|enable-auto-boot|rotate)
-    echo "ERROR: secrets $command is historical; OpenBao is restored from the tracked setup state by secrets ensure (HIS-0020 D216)" >&2
+    echo "ERROR: secrets $command is historical; OpenBao is managed automatically by secrets ensure" >&2
     exit 2
     ;;
 esac

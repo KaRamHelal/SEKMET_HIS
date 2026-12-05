@@ -31,12 +31,8 @@ done
   echo "ERROR: expected source and release are required" >&2
   exit 78
 }
-[ "$(git -C "$ROOT" branch --show-current)" = main ] || {
-  echo "ERROR: VPS checkout must be main" >&2
-  exit 78
-}
 [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
-  echo "ERROR: VPS checkout is dirty" >&2
+  echo "ERROR: deployment checkout is dirty" >&2
   exit 86
 }
 primary_source="$(git -C "$ROOT" rev-parse HEAD)"

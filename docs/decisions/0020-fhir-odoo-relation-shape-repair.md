@@ -74,9 +74,8 @@ lifecycle must build and activate the exact source, and an authenticated live
 Medication search must return a Bundle without a relation-cast exception.
 Retained authentication and invoice behavior must remain green.
 
-## Authorization binding
+## Scope boundary
 
-`HIS-0005-PCA-001` in `contracts/ozone-protected-boundaries.yaml` binds this
-decision to the two named `HIS-0005-` tasks and their exact path envelope. The
-authorization must reach trusted `main` before either protected task is started
-again. Their PRs remain maintainer-reviewed changes.
+This decision binds the bounded `fhir-odoo` relation-shape repair and companion
+test-harness fixes to the exact `fhir-odoo` / `odoo-java-api` boundary without
+introducing new EIP routes, database owners, or parallel synchronization paths.

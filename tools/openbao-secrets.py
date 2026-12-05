@@ -26,8 +26,16 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTRACT_PATH = ROOT / "contracts/deployment-secrets.yaml"
 DEFAULT_ADDR = "http://127.0.0.1:8200"
 DEFAULT_ENV = Path("/run/srx-his/secrets/application.env")
-DEFAULT_ROLE_ID = Path("/opt/srx-his-secrets-state/openbao-role-id")
-DEFAULT_SECRET_ID = Path("/opt/srx-his-secrets-state/openbao-approle-secret-id")
+DEFAULT_ROLE_ID = Path(
+    os.environ["SRX_SECRETS_STATE_ROOT"] + "/openbao-role-id"
+    if os.environ.get("SRX_SECRETS_STATE_ROOT")
+    else "/opt/srx-his-secrets-state/openbao-role-id"
+)
+DEFAULT_SECRET_ID = Path(
+    os.environ["SRX_SECRETS_STATE_ROOT"] + "/openbao-approle-secret-id"
+    if os.environ.get("SRX_SECRETS_STATE_ROOT")
+    else "/opt/srx-his-secrets-state/openbao-approle-secret-id"
+)
 
 
 def strict_posix_custody() -> bool:
@@ -475,8 +483,8 @@ def cmd_verify_setup_state(args: argparse.Namespace) -> None:
     bao = authenticate(args.address, Path(args.role_id_file), Path(args.secret_id_file))
     values, version = read_kv_raw(bao, spec, spec["currentPath"])
     drift = (
-        "OpenBao setup state drift: {}; change it only through extend-generated "
-        "and capture-setup-state, committed to deploy/secrets/setup-state"
+        "OpenBao setup state drift: {}; update only through extend-generated "
+        "and capture-setup-state to an offline directory outside the repository"
     )
     try:
         validate_document(spec, values)

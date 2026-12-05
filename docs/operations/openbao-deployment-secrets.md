@@ -42,9 +42,10 @@ deployments, set `DEMO=false` in `deploy/site.env` and rotate all credentials
 before admitting clinical data.
 
 If an organization optionally maintains a private offline setup-state capture
-bundle under `deploy/secrets/setup-state/` (containing `manifest.json`, cold
-volume archives, and custody files), `secrets ensure` detects `manifest.json`
-and restores/verifies that exact capture instead of bootstrapping fresh values.
+bundle outside Git (and stages it into gitignored `deploy/secrets/setup-state/`
+only during an offline host restore—never leaving files there during static CI
+or committing them), `secrets ensure` detects `manifest.json` and
+restores/verifies that exact capture instead of bootstrapping fresh values.
 
 ## Build order: `secrets ensure` first
 
@@ -70,27 +71,30 @@ separate `srx-his-secrets` Compose project and publishes only
 
 | State | Location | Source |
 |---|---|---|
-| Raft data | `srx-his-secrets_openbao-data` volume | restored from `openbao-data.tar.gz` |
-| Audit data | `srx-his-secrets_openbao-audit` volume | restored from `openbao-audit.tar.gz` |
-| AppRole role ID | `/opt/srx-his-secrets-state/openbao-role-id`, 0644 | `openbao-role-id` |
-| Static seal key | `/opt/srx-his-secrets-state/openbao-static-seal.key`, root 0400, 32 bytes | `openbao-static-seal.key` |
-| AppRole secret ID | `/opt/srx-his-secrets-state/openbao-approle-secret-id`, root 0400 | `openbao-approle-secret-id` |
+| Raft data | `srx-his-secrets_openbao-data` volume | initialized locally by `secrets ensure` (or restored from offline capture) |
+| Audit data | `srx-his-secrets_openbao-audit` volume | initialized locally by `secrets ensure` (or restored from offline capture) |
+| AppRole role ID | `/opt/srx-his-secrets-state/openbao-role-id`, 0644 | generated locally during fresh bootstrap |
+| Static seal key | `/opt/srx-his-secrets-state/openbao-static-seal.key`, root 0400, 32 bytes | generated from `/dev/urandom` during fresh bootstrap |
+| AppRole secret ID | `/opt/srx-his-secrets-state/openbao-approle-secret-id`, root 0400 | generated locally during fresh bootstrap |
 | Boot owner | `/etc/systemd/system/srx-his-openbao.service` | `deploy/systemd/srx-his-openbao.service` |
 | Lifecycle lock | `/opt/srx-his-secrets-state/lifecycle.lock` | excludes concurrent reset, deploy and capture |
 | Materialization | `/run/srx-his/secrets/application.env` | transient, atomic, mode 0600 |
 
 The golden reset removes the project, both volumes, the custody files, the
 boot unit and the materialization after the application teardown, and proves
-they are gone; the next build restores them. The OpenBao image is preserved
-like every other build output; `ensure` rebuilds it when absent.
+they are gone; the next `build --cold` bootstraps fresh local custody (or
+restores an optional offline capture). The OpenBao image is preserved like every
+other build output; `ensure` rebuilds it when absent.
 
 ## Boot
 
 `srx-his-openbao.service` runs `bash deploy/srx-compose.sh secrets boot` on
 every host start: it validates both custody files, starts OpenBao, waits for
-static auto-unseal and runs `verify-setup-state`, which materializes only an
-exact match. The container copies the seal key into private tmpfs before
-dropping privileges. Invalid or absent custody, or drift, fails boot closed.
+static auto-unseal, and materializes `/run/srx-his/secrets/application.env`
+(running `verify-setup-state` when an optional offline `setup-state/manifest.json`
+is present, or `wait-unsealed` + `materialize` on standard fresh-bootstrapped
+hosts). The container copies the seal key into private tmpfs before dropping
+privileges. Invalid or absent custody, or manifest drift, fails boot closed.
 
 The application wrapper loads imported Ozone public/bootstrap configuration,
 then `deploy/golden.env`, then the OpenBao materialization. The last file is

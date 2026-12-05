@@ -22,7 +22,7 @@ if [ "$containers" -ne 0 ] || [ "$volumes" -ne 0 ] || [ "$networks" -ne 0 ]; the
   exit 79
 fi
 
-if [ -e /opt/srx-his-state/active-release.env ]; then
+if [ -e "${SRX_STATE_ROOT:-/opt/srx-his-state}/active-release.env" ]; then
   echo "SECRET_BOOTSTRAP_BOUNDARY=FAIL reason=active-release-state-exists" >&2
   exit 79
 fi

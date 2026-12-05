@@ -11298,7 +11298,7 @@
     "odooManifestSemantics": "erp/odoo-core/odoo/modules/module.py",
     "odooManifestSemanticsSha256": "e1026b86cac5d324dd384c31ccd710d632cb0541c29f3ae0e4eb6728aac3bed1",
     "odooReconciliation": "deploy/srx-compose.sh",
-    "odooReconciliationSha256": "33e0d8cd7186ee04076d774ef8d75d05557b0f0a391965c00d9fcd949fb96d70",
+    "odooReconciliationSha256": "99ee93fd0bec2d1de3c12e82e00d001c298c5ef43b89dfba7dd853dcbfb17d28",
     "odooRuntimeConfiguration": "ozone/ozone/distro/configs/odoo/config/odoo.conf",
     "odooRuntimeConfigurationSha256": "a6f70eb4e40920050c075629499509e633864507fca7c304cc1e78b0b026efac",
     "openmrsDistro": "platform/openmrs-distro-referenceapplication/distro/distro.properties",

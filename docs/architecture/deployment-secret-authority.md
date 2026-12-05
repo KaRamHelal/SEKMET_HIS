@@ -56,23 +56,25 @@ AppRole login or the document digest differs from the manifest. The container
 entrypoint copies the seal key into container-private tmpfs before it drops
 privileges, and AppRole tokens remain short lived and are never persisted.
 
-Tracking the setup state means every repository reader can unseal it and read
-every setup value. That is accepted for development and Golden because the
-values are setup values, not hospital secrets. A production hospital must
-replace them deliberately at first production start and migrate the static
-seal to an external KMS or HSM; that replacement is outside this lifecycle.
+On a fresh host with `DEMO=true` (the default quick-evaluation mode), the two
+managed test identities (`sekmet-50` and `sekmettest`) keep their convenience
+evaluation logins. A production hospital must set `DEMO=false` in
+`deploy/site.env` before first bootstrap (generating 40-character random
+passwords and disabling login autofill), rotate all operational credentials,
+and migrate the static seal to an external KMS or HSM when institutional policy
+requires it.
 
-The guarded golden reset removes OpenBao together with the application state,
-and the next cold build restores the same setup state, so fresh native owners
-receive the same setup values as install-time configuration. Initialization,
-legacy import, seal migration and generated-value rotation are retired
-historical commands that the control plane refuses. Changing the setup state is
-a deliberate change: `secrets extend-generated` for a new contract key, then
-`secrets capture-setup-state` under the exclusive lifecycle lock, committed with
-its cause. Retained-state rotation is deliberately not implemented until its
-native-owner rollback can be independently proved. Neither ensure nor capture
-builds an application, changes a database schema, alters Hibernate behavior or
-invokes demo/patient seeding.
+The guarded live reset removes OpenBao together with the application state, and
+the next `build --cold` bootstraps fresh local OpenBao custody (or restores an
+optional offline capture if an organization supplies one). Legacy import,
+manual seal migration, and in-place secret rotation (`import-legacy`,
+`enable-auto-boot`, `rotate`) are retired historical commands that the wrapper
+refuses. Adding a new contract key uses `secrets extend-generated`, and offline
+backup captures use `secrets capture-setup-state --output <abs-dir-outside-repo>`
+under the exclusive lifecycle lock. Retained-state rotation is deliberately not
+implemented until its native-owner rollback can be independently proved. Neither
+`ensure` nor `capture-setup-state` builds an application, changes a database
+schema, alters Hibernate behavior, or invokes demo/patient seeding.
 
 Odoo is not an exception or a post-deployment mutation. The transient document
 passes canonical `ODOO_MASTER_PASSWORD` into the existing env-substitution

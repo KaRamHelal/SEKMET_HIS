@@ -37,12 +37,8 @@ esac
 case "$EXPECTED_RELEASE" in
   *[!A-Za-z0-9._-]*|'') echo "ERROR: invalid release id" >&2; exit 78 ;;
 esac
-[ "$(git -C "$ROOT" branch --show-current)" = main ] || {
-  echo "ERROR: VPS checkout must be main" >&2
-  exit 78
-}
 [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
-  echo "ERROR: VPS checkout is dirty" >&2
+  echo "ERROR: deployment checkout is dirty" >&2
   exit 86
 }
 

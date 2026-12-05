@@ -18,7 +18,7 @@ endpoints and route descriptors, the finance model/field inventory and target
 extension list, and the claims model inventory. It holds no ownership,
 prohibition or transport semantics, and it is deliberately outside the protected
 classification so ordinary slices can extend it. Safety comes from invariants in
-`tools/check-hospital-finance-contract.py` rather than from promotion review:
+`tools/check-hospital-finance-contract.py`:
 every route descriptor must name Odoo as the financial writer, must not call Odoo
 from the browser, must resolve through an ERP OMOD route and must declare its
 Odoo model and method. An unforeseen route cannot enter the inventory without
@@ -37,10 +37,8 @@ boundaries are defined by
 
 [`ozone-protected-boundaries.yaml`](ozone-protected-boundaries.yaml) inventories
 the assembled databases and persistent stores, their writers, readers and
-migrators (including Liquibase), classifies protected EIP/data paths, and records explicit maintainer
-authorizations required for any intentional change.
-Authorization records may bind one exact task or a bounded task prefix, and
-plan decision references resolve across lifecycle-bucket moves. IAM's
+migrators (including Liquibase), and classifies protected EIP/data paths that
+require careful maintainer review when modified. IAM's
 [`sekmet-iam/manifest.json`](sekmet-iam/manifest.json) is a semantic path index;
 it stores no duplicate file, source, documentation or catalogue hashes because
 the Git commit is the single content-integrity identity.
@@ -53,5 +51,4 @@ or acts as a second catalog. `tools/check-arabic-localization.py` enforces that
 ownership and becomes strict-complete when the contract status is `complete`.
 
 Current exact topology, build/source closure, network policy and test lane
-metadata remain under `deploy/` and `testing/`; the golden receipt references
-and hashes those owners instead of duplicating their contracts.
+metadata remain under `deploy/` and `testing/`.

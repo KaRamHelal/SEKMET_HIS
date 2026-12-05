@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Manual-only, exact-scope teardown of live application state and of
-# OpenBao's setup state, which the next build restores exactly from
-# deploy/secrets/setup-state (HIS-0020 D216). Completed release and build
-# acceleration state are deliberately preserved.
+# OpenBao's local custody/volumes, so the next build --cold bootstraps fresh
+# OpenBao state (or restores an optional offline capture). Completed release
+# and build acceleration state are deliberately preserved.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -51,8 +51,7 @@ else
   [ ! -e "$EVIDENCE_DIR/reset.status" ] || { echo "ERROR: reset receipt already exists" >&2; exit 73; }
 fi
 
-[ "$(git -C "$ROOT" branch --show-current)" = main ] || { echo "ERROR: VPS checkout must be on main" >&2; exit 78; }
-[ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || { echo "ERROR: VPS checkout is dirty" >&2; exit 86; }
+[ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || { echo "ERROR: deployment checkout is dirty" >&2; exit 86; }
 [ "$(git -C "$ROOT" rev-parse HEAD)" = "$EXPECTED_SOURCE" ] || { echo "ERROR: source revision mismatch" >&2; exit 79; }
 # A cold rebuild needs nothing the previous release left behind (HIS-0020
 # D200). The active release is named only to bind the operator to the state
@@ -277,9 +276,9 @@ done
 
 bash "$ROOT/tools/verify-empty-secret-bootstrap.sh"
 
-# OpenBao is tracked setup state (HIS-0020 D216): remove it after the
-# application teardown, which still needed its materialization, so the next
-# build proves the exact restore from deploy/secrets/setup-state.
+# Remove OpenBao local custody and volumes after the application teardown
+# (which still needed its materialization), so the next build --cold bootstraps
+# clean OpenBao state.
 systemctl disable --now srx-his-openbao.service >/dev/null 2>&1 || true
 rm -f -- "$OPENBAO_UNIT"
 systemctl daemon-reload

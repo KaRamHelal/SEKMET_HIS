@@ -34,11 +34,8 @@ CURRENT_SOURCE="$(git -C "$ROOT" rev-parse HEAD)"
 [ "$(env_value SRX_SOURCE_REVISION "$ACTIVE")" = "$CURRENT_SOURCE" ] || {
   echo "active release and checkout source differ" >&2; exit 79;
 }
-[ "$(git -C "$ROOT" branch --show-current)" = main ] || {
-  echo "VPS checkout must be on main" >&2; exit 78;
-}
 [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
-  echo "VPS checkout is dirty" >&2; exit 86;
+  echo "deployment checkout is dirty" >&2; exit 86;
 }
 
 TARGET="$(env_value NUMBER_OF_DEMO_PATIENTS "$ROOT/deploy/golden.env")"

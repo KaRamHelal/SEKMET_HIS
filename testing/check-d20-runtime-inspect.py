@@ -84,8 +84,8 @@ for assertion in orthanc_shape_assertions:
     if assertion not in shape:
         raise SystemExit(f"compose-shape checker omits Orthanc wiring assertion: {assertion}")
 
-if 'f"https://{pacs_host}/ohif/"' not in shape:
-    failures.append("compose-shape checker does not derive the canonical HTTPS PACS OHIF root")
+if 'f"{scheme}://{pacs_host}/ohif/"' not in shape and 'f"https://{pacs_host}/ohif/"' not in shape:
+    failures.append("compose-shape checker does not derive the canonical PACS OHIF root")
 if r'expected="$(awk "{print \$2}" "$manifest" | LC_ALL=C sort)"' not in verifier:
     failures.append("D20 Orthanc plugin verifier does not read the manifest filename field")
 if r'expected="$(awk "{print \\$2}" "$manifest" | LC_ALL=C sort)"' in verifier:

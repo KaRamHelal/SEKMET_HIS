@@ -82,7 +82,6 @@ stock movement or accounting mutation.
 
 ## Verification boundary
 
-This implementation is intentionally committed without tests at the Director's
-request. Before candidate acceptance, the protected-boundary contract check,
-focused EIP unit tests, seed-boundary tests, VPS build, empty-state cold flow,
-retry/idempotency flow and propagated browser/runtime evidence remain required.
+Before release acceptance, the protected-boundary contract check, focused EIP
+unit tests, seed-boundary tests, source build, empty-state cold flow,
+retry/idempotency flow, and propagated browser/runtime evidence are required.

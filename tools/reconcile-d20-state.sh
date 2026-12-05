@@ -42,6 +42,13 @@ tracked = subprocess.check_output(
     ["git", "ls-files", "-s", "--", *paths], cwd=root
 )
 payload = bytearray(tracked)
+for cfg_root in (os.environ.get("SRX_HOST_CONFIG_ROOT"), os.environ.get("SRX_PRIMARY_ROOT"), str(root)):
+    if not cfg_root:
+        continue
+    site_env = pathlib.Path(cfg_root) / "deploy/site.env"
+    if site_env.is_file():
+        payload.extend(b"\0deploy/site.env\0" + site_env.read_bytes())
+        break
 for name, value in (("ENABLE_ORTHANC", enable_orthanc),):
     payload.extend(b"\0" + name.encode() + b"\0" + value.encode())
 environment = pathlib.Path(os.environ.get("SRX_LOCAL_ENV_FILE", "/run/srx-his/secrets/application.env"))
