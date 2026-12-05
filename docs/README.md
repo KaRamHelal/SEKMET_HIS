@@ -4,7 +4,7 @@
 - [Repository Structure Map](REPOSITORY_MAP.md) — 3-tier breakdown separating original SEKMET engineering from modernized upstream foundations
 - [Build & Deployment Flags Reference](BUILD_AND_DEPLOY_FLAGS.md) — source-verified CLI flags, environment variables, secrets lifecycle, GC thresholds, and build targets
 - [`architecture/`](architecture/README.md) — durable system design
-- [Searchable architecture explorer](architecture/system-graph.html) — generated first-party source, assembly, build, service, and storage relationships
+- [Searchable architecture explorer](architecture/system-graph.html) *(clone &amp; open locally in a browser)* — generated first-party source, assembly, build, service, and storage relationships
 - [Architecture graph](architecture/system-overview.md#architecture-graph) — logical owners, public entry, EIP boundaries, and analytics flow
 - [`decisions/`](decisions/README.md) — accepted architectural decisions
 - [`knownbugs/`](knownbugs/README.md) — accepted, unresolved product and runtime defects

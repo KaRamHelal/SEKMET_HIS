@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/KaRamHelal/SEKMET_HIS/actions/workflows/static-ci.yml"><img src="https://github.com/KaRamHelal/SEKMET_HIS/actions/workflows/static-ci.yml/badge.svg" alt="Static CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-C99018?style=flat-square" alt="License: AGPL-3.0-or-later" /></a>
-  <img src="https://img.shields.io/badge/Core-OpenMRS%203%20(Java%2017)%20%2B%20Odoo%2017-071F45?style=flat-square" alt="OpenMRS 3 (Java 17) + Odoo 17" />
-  <img src="https://img.shields.io/badge/Diagnostics-SENAITE%20%2B%20Orthanc%201.13-071F45?style=flat-square" alt="SENAITE + Orthanc 1.13" />
+  <a href="https://github.com/KaRamHelal/SEKMET_HIS/actions/workflows/static-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/KaRamHelal/SEKMET_HIS/static-ci.yml?branch=main&style=flat-square&label=Static%20CI" alt="Static CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-C99018?style=flat-square" alt="License: AGPL-3.0-or-later" /></a>
+  <img src="https://img.shields.io/badge/Core-OpenMRS%203%20%2B%20Odoo%2017-071F45?style=flat-square" alt="OpenMRS 3 (Java 17) + Odoo 17" />
+  <img src="https://img.shields.io/badge/Diagnostics-SENAITE%20%2B%20Orthanc-071F45?style=flat-square" alt="SENAITE + Orthanc 1.13" />
   <img src="https://img.shields.io/badge/Bilingual-EN%20%2F%20AR%20RTL-1D4ED8?style=flat-square" alt="Bilingual EN / AR RTL" />
 </p>
 
@@ -68,22 +68,19 @@ SEKMET HIS solves those operational and engineering challenges directly in sourc
 - **40 Hospital Job Roles Across 24 Bilingual Departments (`contracts/sekmet-iam/`):** Stateless server-rendered bilingual Authority Portal (`platform/sekmet-authority-portal/`) + **Keycloak 26 Java 17 JPA Delegated-Audit SPI** (`platform/sekmet-keycloak-audit/`) signing `X-Sekmet-Delegation` actor attribution on every admin mutation + OpenBao 2.6.1 static auto-unseal secret custody.
 - **Honest Arabic / RTL Attribution:** Combines **SEKMET-authored Arabic localization** (**1,939** new O3 MSA translations, **1,772** Odoo refinements incl. 432 ETA codes, **175 fail-closed localized OpenMRS Locations**, bilingual portal pages, SENAITE/LegacyUI/Superset RTL wiring, and single cross-surface `sekmet-language=en|ar` cookie + RP logout) with **inherited upstream Arabic catalogs** from Odoo S.A./OCA (~32k `ar.po` strings), OpenMRS, SENAITE/Plone, Apache Superset, and Keycloak.
 
-*Full architectural mechanisms and benchmark evidence: [**`docs/ENGINEERING_HIGHLIGHTS.md`**](docs/ENGINEERING_HIGHLIGHTS.md) · Interactive architecture map: [**`docs/architecture/system-graph.html`**](docs/architecture/system-graph.html) · Complete CLI & env flag reference: [**`docs/BUILD_AND_DEPLOY_FLAGS.md`**](docs/BUILD_AND_DEPLOY_FLAGS.md).*
+*Full architectural mechanisms and benchmark evidence: [**`docs/ENGINEERING_HIGHLIGHTS.md`**](docs/ENGINEERING_HIGHLIGHTS.md) · Interactive architecture map *(clone &amp; open locally in a browser)*: [**`docs/architecture/system-graph.html`**](docs/architecture/system-graph.html) · Complete CLI &amp; env flag reference: [**`docs/BUILD_AND_DEPLOY_FLAGS.md`**](docs/BUILD_AND_DEPLOY_FLAGS.md).*
 
 ---
 
 ## System Architecture
 
 ```mermaid
-flowchart LR
-  subgraph Secrets["Secrets Authority"]
-    Bao["OpenBao 2.6.1<br/>KV v2 · Static Auto-Unseal"]
-  end
-
-  subgraph Edge["Edge & Unified Identity — Bilingual EN / العربية RTL"]
+flowchart TB
+  subgraph Edge["Edge, Unified Identity & Secrets — Bilingual EN / العربية RTL"]
     Proxy["Nginx TLS Proxy<br/>Origin Gzip · Single Language Cookie"]
     Portal["SEKMET Authority Portal<br/>40 Hospital Roles · 24 Depts"]
     KC["Keycloak 26 + Delegated Audit SPI<br/>OIDC SSO · X-Sekmet-Delegation"]
+    Bao["OpenBao 2.6.1<br/>KV v2 · Static Auto-Unseal"]
   end
 
   subgraph Clinical["Clinical Care & Walk-In Cash Desk"]
@@ -91,22 +88,22 @@ flowchart LR
   end
 
   subgraph EIP["Ozone EIP / Debezium CDC Backbone"]
-    EipOdoo["eip-odoo-openmrs<br/>Orders · FEFO Dispense · Beds · Fees"]
-    EipLab["eip-openmrs-senaite<br/>STAT Orders · Send-Out PDFs"]
-    EipPacs["eip-openmrs-orthanc<br/>Worklists STAT · /changes Cursor"]
-    FhirOdoo["fhir-odoo Bridge<br/>Rate-Limited POST _search Facade"]
+    FhirOdoo["fhir-odoo Bridge<br/>POST _search Facade"]
+    EipOdoo["eip-odoo-openmrs<br/>Orders · FEFO · Beds · Fees"]
+    EipLab["eip-openmrs-senaite<br/>STAT · Send-Out PDFs"]
+    EipPacs["eip-openmrs-orthanc<br/>Worklists STAT · /changes"]
   end
 
-  subgraph CoreApps["Operational Backends"]
+  subgraph CoreApps["Operational Backends & Analytics"]
     Odoo["Odoo 17 + 7 OCA + SRX Finance/Claims/eReceipt<br/>3 POS Desks · Live Tariff · Maker-Checker · FEFO"]
     Senaite["SENAITE LIMS<br/>Send-Out Custody · PDF Guard"]
-    Orthanc["Orthanc 1.13 PACS + 11 Plugins<br/>OHIF · VolView · Stone · WSI · Worklists"]
+    Orthanc["Orthanc 1.13 PACS + 11 Plugins<br/>OHIF · VolView · Stone · WSI"]
     Analytics["Debezium → Kafka → Flink → Superset 4<br/>PHI-Minimized Hospital Dashboards"]
   end
 
-  Bao -.->|"0600 transient env"| Edge
+  Bao -.->|"0600 transient env"| Proxy & KC
   Bao -.->|"0600 transient env"| CoreApps
-  Proxy --> Portal & KC & O3 & Odoo & Senaite & Orthanc & Analytics
+  Proxy --> Portal & KC & O3 & CoreApps
   Portal --> KC
   O3 <-->|"FHIR R4 / REST"| FhirOdoo --> Odoo
   O3 <--> EipOdoo <--> Odoo
@@ -243,7 +240,7 @@ No. OHIF Viewer, VolView, and Stone Web Viewer are open-source viewers intended 
 - **مختبر (SENAITE LIMS) وأشعة (Orthanc 1.13 PACS):** إدارة التحاليل المرسلة لمختبرات خارجية بضمان رفع ملف PDF قبل الاستلام، ومنظومة PACS متكاملة بـ **11 إضافة** (OHIF وVolView وStone وWSI وWorklists) دون أي رسوم ترخيص لكل دراسة *(ملاحظة: العارضات للاستخدام الاستقصائي والمراجعة وليست أجهزة طبية معتمدة للتشخيص الأولي)*.
 - **حوكمة وصلاحيات المستشفى:** **40 دوراً وظيفياً** موزعة على **24 قسماً ثنائي اللغة**، بوابة صلاحيات مستقلة، تدقيق تشفيري عبر **Keycloak 26**، وإدارة أسرار تلقائية عبر **OpenBao 2.6**.
 
-للتفاصيل الهندسية الكاملة راجع [**`docs/ENGINEERING_HIGHLIGHTS.md`**](docs/ENGINEERING_HIGHLIGHTS.md) وخريطة المستودع [**`docs/REPOSITORY_MAP.md`**](docs/REPOSITORY_MAP.md).
+للتفاصيل الهندسية الكاملة راجع [ملخص الهندسة والأداء](docs/ENGINEERING_HIGHLIGHTS.md) و[خريطة المستودع](docs/REPOSITORY_MAP.md) و[دليل أوامر البناء والنشر](docs/BUILD_AND_DEPLOY_FLAGS.md).
 
 ---
 
