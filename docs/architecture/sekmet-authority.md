@@ -38,7 +38,7 @@ below. Those layers are deliberately not interchangeable.
 ### Delegated IAM audit in Keycloak
 
 Keycloak Admin Events remain the sole durable audit record. The Keycloak
-26.4.5 image builds the SRX `sekmet-audit-jpa` provider from
+26.4.5 image builds the SEKMET `sekmet-audit-jpa` provider from
 `platform/sekmet-keycloak-audit/` and selects it as the default native JPA
 event-store provider. It enriches the original Admin Event row in Keycloak's
 existing `DETAILS_JSON`; no portal database, listener copy, second event or
@@ -78,10 +78,14 @@ neither frontend owns authentication or authorization.
 For an unauthenticated browser request Authentication redirects to OAuth's
 `/oauth2login` challenge. For configured REST/non-redirect paths it returns
 `401` with the same challenge in `Location`. The OAuth module owns callback,
-claim parsing, user/provider projection, service-account JWT handling and
-Keycloak logout. Authentication owns request filtering, session regeneration,
-success/failure tracking and the single Core scheme. This boundary is recorded
-in decision 0018 and is intentionally named rather than hidden as fallback.
+claim parsing, user/provider projection, service-account JWT handling, and
+Keycloak logout through its `WebAuthenticationScheme` implementation
+(`KeycloakOAuth2WebAuthenticationScheme`). Authentication owns request
+filtering, session regeneration, success/failure tracking, and the single Core
+scheme (decision 0018). On the laboratory side, SENAITE pairs `ftw.oidcauth`
+role projection with Plone's native `ILanguageSchema.use_request_negotiation`
+adapter hook so both identity roles and session language arrive through native
+Plone mechanisms without introducing custom cookie or session layers.
 
 ## Application projection matrix
 
@@ -112,7 +116,7 @@ boundary but are not staff collections. Their exact non-assignable records
 live in the existing `internal-services` inventory, are reconciled only by the
 release identity owner and are never listed or mutable in the Authority portal.
 
-For RC3, the existing `eip` client and `service-account-eip` remain the shared
+The existing `eip` client and `service-account-eip` remain the shared
 upstream EIP trust domain. When Orthanc is enabled, that principal receives
 only the existing `sekmet-pacs` client role `Radiology Technician`. The
 identity reconciler installs the existing PACS client-role mapper on the `eip`
@@ -178,14 +182,14 @@ assignment is retained for correction or later restoration.
 
 ## Current IAM inventory
 
-The locks capture source through 2026-09-04. They deliberately distinguish
+The inventory locks under `contracts/sekmet-iam/inventory/` distinguish
 existing native models from active projections and dormant catalogues.
 
 ### Keycloak
 
-The realm has active `clinical`, `erp`, `lab`, `analytics`, `pacs` and
-`sekmet-authority` clients. The Orthanc composition boundary enables the
-existing `pacs` client in the default RC3 graph. Source declares the
+The realm has active `clinical`, `erp`, `lab`, `analytics`, `pacs`, and
+`sekmet-authority` clients. Orthanc's composition boundary enables the
+existing `pacs` client by default. Source declares the
 `/sekmet/system-collections`, `/sekmet/local-access-models` and
 `/sekmet/protected-profiles` branches. The complete client-role and group lists,
 including all 25 Odoo roles, are in `inventory/keycloak.lock.json`.
@@ -226,14 +230,13 @@ granting broader authority.
 
 The same catalogue removes the deprecated Stock `Inventory Dispensing`
 inheritance from Pharmacist and gives it the native MedicationDispense read,
-create, substitute and edit task privileges required by the O3 clinical
-workflow. HIS-0025-D-34 decides substitution and correction of a dispense
-record as intended pharmacist authority; deleting a dispense stays denied. The
-same decision makes Pharmacist one job: its collection also grants the Odoo
-`Pharmacist` group for pharmacy stock by location and lot, prices and counter
-sales, and the former Pharmacy Counter job is retired. The Authority
-reconciler folds a retained Pharmacy Counter group into Pharmacist, moving its
-members, their primary desk and saved combinations that named it.
+create, substitute, and edit task privileges required by the O3 clinical
+workflow; deleting a dispense stays denied. Pharmacist is one unified job
+whose collection also grants the Odoo `Pharmacist` group for pharmacy stock by
+location and lot, prices, and counter sales (superseding the retired Pharmacy
+Counter job). The Authority reconciler folds any retained Pharmacy Counter
+group into Pharmacist, moving its members, their primary desk, and saved
+combinations that named it.
 
 The four ordinary containers also hold the queue privileges their work
 requires. The patient queue is a clinical instrument, not an administrative
@@ -253,14 +256,13 @@ objects`, `Get ChargeItemDefinition`, `Get InventoryItem`, `Get Invoice` and
 `View Patient Financial Status`) while finance and inventory mutation
 authority belongs to Odoo.
 
-Doctor holds only `Get ChargeItemDefinition` and `Get InventoryItem`
-(HIS-0025-D-34), and Pharmacist holds the same two for Dispensing
-(HIS-0025-D-35). Upstream Ozone creates both and makes FHIR Proxy require
-them without assigning them to a role; their consumer is the O3 order basket's
-patient-specific price and location-aware available-to-dispense hints. Doctor
-does not receive `Get Invoice` or `Get ERP objects`. Doctor also holds native
-`View OrderTemplates` so drug search can read order templates; it does not
-hold `Manage OrderTemplates` (HIS-0025-D-35).
+Doctor holds only `Get ChargeItemDefinition` and `Get InventoryItem`, and
+Pharmacist holds the same two for Dispensing. Upstream Ozone creates both and
+makes FHIR Proxy require them without assigning them to a role; their consumer
+is the O3 order basket's patient-specific price and location-aware
+available-to-dispense hints. Doctor does not receive `Get Invoice` or `Get ERP
+objects`. Doctor also holds native `View OrderTemplates` so drug search can
+read order templates; it does not hold `Manage OrderTemplates`.
 
 The source-built `sekmet-authority` OMOD is only a read-only startup validator.
 It declares exact package/version dependencies on Initializer and EMR API,
@@ -300,8 +302,8 @@ The prior native lock captures the six-role Superset baseline. Current source
 reconciles separate `Hospital Analytics Viewer` and `Hospital Analytics Author`
 roles with dataset reads versus chart/dashboard writes. Stock Gamma remains an
 inventory role without the datasource closure needed by a staff viewer.
-Technical Admin and SQL Lab remain outside ordinary staff collections. The
-new role closures require exact-release native readback before acceptance.
+Technical Admin and SQL Lab remain outside ordinary staff collections, and the
+runtime verifier reads back native role closures against the deployed instance.
 
 ### Orthanc and excluded retained internal families
 
@@ -381,7 +383,7 @@ When an OpenMRS module or another application adds roles:
    application's model.
 5. Extend or add a supplied collection and all affected touchpoints.
 6. Keep the collection planned until projection and native authorization tests
-   pass on the VPS.
+   pass on the deployment host.
 7. Let the default `build` or `deploy-release` lifecycle derive and apply the
    exact source digest, then require Keycloak and native application readback
    before `ready`; never apply the organization contract as a post-deployment
@@ -400,11 +402,12 @@ new recorded boundary decision.
 
 ## Touchpoint and propagation ledger
 
-`touchpoints.json` names TP01-TP18 from manifest validation through Keycloak,
-each native adapter, OpenMRS catalogue validation, portal operations, OpenBao and
-serialized release deployment. Every row names source, hops, consumer,
-readback, failure and rollback. A repair is incomplete until every affected row
-is updated and proved; container health alone is never propagation evidence.
+`touchpoints.json` names TP01–TP19 from manifest validation through Keycloak,
+each native adapter, OpenMRS catalogue validation, portal operations, OpenBao,
+serialized release deployment, and launcher navigation filtering. Every row
+names source, hops, consumer, readback, failure, and rollback. A repair is
+incomplete until every affected row is updated and verified; container health
+alone is never propagation evidence.
 
 The native OpenMRS catalogue repair follows these named propagation points:
 
@@ -450,14 +453,13 @@ Staff hold collections only through their exact collection groups. The two
 protected profiles (`hospital-admin`/`sekmet-50` and `golden-test`/`sekmettest`)
 receive the union of the active hospital collections as direct roles and join
 no collection group. The launcher therefore treats a protected profile as
-holding each active collection whose complete projected role set it holds
-(HIS-0020 D221).
+holding each active collection whose complete projected role set it holds.
 
 The Cashier Desk collection is a complete cashier on its own. It grants the O3
 cashier role and the Odoo Billing Cashier group that the desk acts through.
 Billing Cashier alone stays the Odoo back-office role. No cashier account is
 created by a release; the first visit to the cashier desk activates the
-person's ERP account through Odoo's SSO (HIS-0020 D222).
+person's ERP account through Odoo's SSO.
 
 O3 deep links preserve their destination through the existing clinical
 location picker. The picker still chooses the shift's native location; the IAM
@@ -508,7 +510,7 @@ cannot delete users, pick raw roles, edit application ACLs or manage clients and
 realms.
 
 
-## HIS-0025 staff selection and onboarding
+## Staff selection and onboarding
 
 The same /authority account forms display application -> admitted staff role
 checkboxes, bilingual brief capabilities and explicit cross-application access.

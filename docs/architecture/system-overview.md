@@ -2,12 +2,13 @@
 
 ## Supported product
 
-SRX HIS is one Ozone/OpenMRS hospital system. OpenMRS owns the clinical record
-and O3 presents it. Odoo owns finance, inventory and human resources. SENAITE owns central
-laboratory execution and results; OpenMRS retains point-of-care entry and
-emergency downtime fallback under HIS-0020-D-190. Orthanc owns DICOM/PACS
-state and worklists; OpenMRS retains the signed Imaging Order and clinical
-report. Ozone Analytics produces projections read by Superset.
+SEKMET HIS is an integrated Ozone/OpenMRS hospital information system. OpenMRS
+owns the clinical record and O3 presents it. Odoo owns finance, inventory, and
+human resources. SENAITE owns central laboratory execution and results, while
+OpenMRS retains point-of-care entry and emergency downtime fallback. Orthanc
+owns DICOM/PACS state and worklists, while OpenMRS retains the signed Imaging
+Order and clinical report. Ozone Analytics produces projections read by
+Superset.
 
 ## Architecture graph
 
@@ -89,21 +90,20 @@ remain with that pair. An EIP arrow is an application boundary, not permission
 for one application to write another application's database. See
 [application boundaries and data flow](application-boundaries-and-data-flow.md).
 
-The dashed ERP edge is the Director-authorized HIS-0020 extension of the
-existing OpenMRS ERP facade. It invokes Odoo native methods as the signed-in
-actor; Odoo remains the financial writer. Its exact source and release status
-belong to the [finance architecture](hospital-finance-interoperability.md).
-HIS-0020-D-190 retains OpenMRS point-of-care and downtime observations and
-discards the proposed laboratory-app removal. Those observations do not become
-a reverse result writer into SENAITE. LegacyUI is packaged administration and
-compatibility functionality, not another clinical frontend.
+The dashed ERP edge represents the OpenMRS ERP facade extension used by the O3
+outpatient cashier desk. It invokes Odoo native methods as the signed-in actor;
+Odoo remains the sole financial writer (see
+[finance architecture](hospital-finance-interoperability.md)). OpenMRS retains
+point-of-care and clinical downtime observations without acting as a reverse
+result writer into SENAITE. LegacyUI is packaged for administration and
+compatibility functionality, not as a second clinical frontend.
 
 ### Public edge, identity and access
 
 ```mermaid
 flowchart LR
-  Browser["Staff browser"] -->|"HTTPS"| Edge["Cloudflare and nginx public edge"]
-  Verifier["Authorized external FHIR verifier"] -->|"bounded FHIR requests"| Edge
+  Browser["Staff browser"] -->|"HTTPS"| Edge["Reverse Proxy / TLS Edge"]
+  Verifier["Authorized external FHIR partner"] -->|"bounded FHIR requests"| Edge
   Edge --> Portal["Portal and launcher"]
   Edge --> Authority["SEKMET Authority"]
   Edge --> Keycloak["Keycloak realm sekmet"]
@@ -123,22 +123,22 @@ flowchart LR
 ```
 
 The [edge contract](../../deploy/EDGE_CONTRACT.md) owns exact public host and
-upstream mappings. nginx publishes the application surfaces; internal database,
-EIP, FHIR facade, Kafka, Connect, Flink, Redis and operational endpoints are not
-independent public services. Radiology's viewer paths remain in the existing
-Orthanc boundary. See [radiology architecture](radiology-pacs.md).
+upstream mappings. nginx publishes the application surfaces behind the TLS
+edge; internal database, EIP, FHIR facade, Kafka, Connect, Flink, Redis, and
+operational endpoints are not independent public services. Radiology viewer
+paths remain inside the Orthanc boundary (see
+[radiology architecture](radiology-pacs.md)).
 
 Keycloak owns authentication and credentials; each application enforces its
 native authorization. The launcher reflects grants and does not grant them.
-SEKMET Authority is the existing managed-access owner. The protected identities
-are one inseparable pair with different purposes: `golden-test` / `sekmettest`
-for technical diagnostics and `hospital-admin` / `sekmet-50` for hospital
-workflow acceptance. See [managed profiles](sekmet-managed-access-profiles.md)
-and [identity and session](identity-edge-and-session.md).
+SEKMET Authority is the managed-access owner. The two managed identities serve
+distinct purposes: `golden-test` (`sekmettest`) for technical diagnostics and
+`hospital-admin` (`sekmet-50`) for hospital operations. See
+[managed profiles](sekmet-managed-access-profiles.md) and
+[identity and session](identity-edge-and-session.md).
 
-The external FHIR verifier is the specifically authorized read-only HIS-0031
-slice. It does not establish the deferred partner programme, a public
-conformance claim or a new system of record. Follow the
+External FHIR partner access uses the dedicated read-only `sekmet-partner`
+client without establishing a new system of record. Follow the
 [FHIR boundary documentation](fhir/README.md) and
 [partner access runbook](../operations/fhir-partner-access.md).
 
@@ -162,13 +162,13 @@ flowchart LR
   Backup["Existing backup owner"] -.->|"declared state mounts"| State["Persistent application state"]
 ```
 
-Analytics is a projection, never the operational writer. The explorer includes
+Analytics is a projection, never an operational writer. The explorer includes
 terminating setup/migration jobs and database reconcilers as service declarations;
 they are not additional long-running applications. Native lifecycle commands own
 their ordering and readbacks. [Analytics architecture](analytics.md) explains
-connector, job and dataset evidence. The backup node denotes its existing
-source owner, not a claim that coherent restore has passed; HIS-0021's unrun
-or failed recovery debt remains explicit.
+connector, job, and dataset verification. The backup node denotes the Restic
+backup service; disaster-recovery verification procedures are documented in
+[Persistent state, seeding and recovery](../operations/persistent-state-seeding-and-recovery.md).
 
 ### Stores and secret authority
 
@@ -202,27 +202,26 @@ and [OpenBao runbook](../operations/openbao-deployment-secrets.md) own boot,
 custody, materialization and rotation. The complete generated secret document
 is never an input to this graph.
 
-### Source to release and acceptance
+### Source to release lifecycle
 
 ```mermaid
 flowchart TB
-  Sources["Pinned imports and SRX source"] -->|"native manifests"| Assemblies["OMOD, O3, addon and other assemblies"]
+  Sources["Pinned imports and SEKMET source"] -->|"native manifests"| Assemblies["OMOD, O3, addon and other assemblies"]
   Assemblies -->|"source and dependency closure"| Build["Stack contract and source build graph"]
-  Main["Exact promoted main revision"] -->|"immutable source selection"| Build
+  Main["Exact source revision"] -->|"immutable source selection"| Build
   Build -->|"image IDs, input digests and distro"| Candidate["Exact release manifest"]
   Candidate -->|"build or deploy-release lifecycle"| Converge["Activation and native convergence"]
   Converge -->|"paired identity and native readbacks"| Ready["Ready exact release"]
-  Ready -->|"full acceptance evidence and Director acceptance"| Golden["Golden status of this exact release"]
+  Ready -->|"live verification and pinning"| Pinned["Verified release receipt"]
   Converge -->|"active receipt"| Live["Canonical live-stack.json"]
 ```
 
 [Build and provenance](build-release-and-provenance.md) and the
 [release runbook](../operations/vps-build-release-deploy.md) own this lifecycle.
 `build --build-only` is the inert diagnostic boundary; `deploy-release` owns
-existing-release selection and complete convergence. A source graph, green
-static check, promoted commit or `ready` status does not independently grant
-Golden acceptance. Golden is a status of one exact accepted release in
-`ozone-docker-compose`, with state at `/opt/srx-his-state`.
+existing-release selection and complete convergence. All releases converge into
+the single canonical Compose project (`ozone-docker-compose`) with state at
+`/opt/srx-his-state`.
 
 ## Coverage and maintenance ownership
 
@@ -235,21 +234,20 @@ Golden acceptance. Golden is a status of one exact accepted release in
 | Python, Go and retained Android | Native setup, Go and Gradle manifests | Static declared dependencies; no package installer or source evaluation |
 | Builds | [Stack contract](../../deploy/stack-contract.json), [Bake file](../../deploy/build/docker-bake.hcl), native Dockerfiles | Source inputs, target contexts, stages and local stage dependencies |
 | Runtime and stores | [Ordered Compose list](../../deploy/compose/docker-compose-files.txt) and separate secrets Compose | Every declared service, dependency, mount, network and referenced database identity; not an effective Compose render |
-| Live deployment | `/opt/srx-his-state/live-stack.json`, exact manifest and native readbacks | Read through the VPS lifecycle; never inferred by the documentation generator |
+| Live deployment | `/opt/srx-his-state/live-stack.json`, exact manifest and native readbacks | Read through the deployment lifecycle; never inferred by the documentation generator |
 
-The historical D20 inventory is a baseline input, not a count of the complete
-current service set. Compose declarations include optional profiles, setup jobs
-and later overlays; `!reset` and `!override` can replace earlier entries. Use
-`bash deploy/srx-compose.sh config` on the authorized VPS for effective topology.
-The explorer deliberately labels these edges **declares** and cites each file.
-Database names are represented by their configuration variables, not values.
+Compose declarations include optional profiles, setup jobs, and deployment
+overlays; `!reset` and `!override` can replace earlier entries. Use
+`bash deploy/srx-compose.sh config` on the deployment host for the effective
+rendered topology. The explorer deliberately labels these edges **declares**
+and cites each file. Database names are represented by their configuration
+variables, not values.
 
 The generator reports unsupported dynamic metadata rather than fabricating a
 resolved edge. It does not parse every function call, JavaScript import or
 shell command, execute CMake, resolve external libraries, or infer network
 traffic. Bake contexts selected dynamically by the release lifecycle remain
-symbolic. Reference-only Bahmni donor code never enters the active graph;
-retained imported modules remain visible with their status.
+symbolic; retained imported modules remain visible with their declared status.
 
 Regenerate and review the view whenever its represented inputs change:
 

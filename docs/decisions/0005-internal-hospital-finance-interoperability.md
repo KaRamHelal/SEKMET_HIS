@@ -1,71 +1,63 @@
 # Internal hospital-finance interoperability
 
-Status: accepted on 2026-08-26; extended for RC3 by HIS-0018 decisions D9-D13
-on 2026-09-02.
+Status: accepted.
 
 ## Decision
 
-The SRX hospital-finance implementation is retained as part of the golden
-configuration. It is one end-to-end extension across Odoo addons, the existing
-OpenMRS/Odoo EIP, the OpenMRS ERP read façade and the owning O3 billing-status
-MFE.
+Odoo is the sole financial and inventory system of record. OpenMRS remains the
+clinical system of record, retaining clinical orders, `MedicationDispense`, and
+`MedicalSupplyDispense` facts while O3 owns their clinical presentation.
 
-Odoo remains the sole financial writer. OpenMRS remains clinical authority.
-Clinical-to-financial writes extend `eip-odoo-openmrs`; O3 receives only a
-read-only projection. No direct database write, per-MFE integration client or
-parallel financial service is introduced.
+The SEKMET hospital-finance subsystem spans one coordinated boundary across the
+custom Odoo addons (`srx_hospital_finance`, `srx_hospital_claims`,
+`srx_l10n_eg_ereceipt`), the `eip-odoo-openmrs` integration pair, the
+authenticated OpenMRS FHIR Proxy to `fhir-odoo` read facade, and the owning O3
+clinical widgets. Clinical-to-financial and clinical-fulfillment writes extend
+`eip-odoo-openmrs` exclusively; O3 receives only bounded read-only projections
+for price, availability, payment status, and invoices. No direct database
+write, browser-held Odoo credential, per-MFE integration client, or parallel
+financial service is permitted.
 
-The supported golden scope is internal:
+Runtime ownership by the deprecated OpenMRS Billing and Stock Management
+modules is retired. The canonical OpenMRS assembly ships 35 OMODs and 46 O3
+micro-frontends without those two modules or their UIs.
 
-- Hospital Finance and Claims workflows are Odoo-native and manually operated.
-- Claims and Appeals finalize to `ready` and store FHIR without transmission.
-- ETA eReceipts are prepared and downloadable but not submitted.
-- Payer and ETA transports are disabled and deferred to HIS-0010.
+The supported financial scope is internal to the hospital:
+
+- Hospital Finance, Inventory, and Claims workflows are Odoo-native and
+  operated through Odoo's standard accounting, POS, and stock models.
+- Claims and Appeals finalize internally to `ready` and store their FHIR R4
+  representation without external network transmission.
+- Egyptian ETA eReceipts are deterministically prepared and downloadable in
+  Odoo without live submission.
+- External payer and ETA network transports remain disabled by default until
+  separately configured and authorized for a specific counterparty environment.
 
 ## Rationale
 
-The imported Ozone route did not retain enough visit, clinical-source,
-fulfilment and event identity for reliable hospital charging across retries,
-revisions and discontinuations. The custom fields and EIP behavior are required
-to preserve one financial outcome for one clinical event.
+The base upstream OpenMRS–Odoo route does not carry sufficient visit,
+clinical-source, fulfillment, and event identity for reliable hospital charging
+and stock consumption across retries, revisions, and discontinuations. Extending
+the shared Odoo models and EIP boundary preserves one auditable financial and
+inventory outcome per clinical event.
 
-Earlier rollback analysis also showed that reverting only the EIP or only the
-addons would leave incompatible contracts: the EIP reads/writes the custom
-fields while addon constraints enforce their invariants. Retaining and
-documenting the subsystem as one boundary is safer than a partial rollback.
-
-The existing Claims outbox had no dispatcher, and ETA credentials were not
-deployed. Calling either electronically operational would be false. Internal
-completion preserves useful hospital workflows without inventing a generic
-payer adapter or making legal external calls during golden acceptance.
+Keeping the addons, EIP routes, and read facade coupled as one versioned
+contract avoids schema and constraint drift. Completing Claims and eReceipt
+workflows internally provides usable hospital operations without fabricating
+external electronic submission when counterparty credentials and legal
+transport endpoints are not provisioned.
 
 ## Consequences
 
-- The custom Odoo model fields are supported contracts, not incidental schema.
-- EIP changes must be evaluated against addon constraints and O3/OpenMRS read
-  consumers in one batch.
-- Module upgrades are required for retained databases; rebuilding an image is
-  insufficient.
-- External transport source may remain retained but cannot execute in golden.
-- A named external counterparty requires the separate recorded boundary and
-  acceptance work in HIS-0010.
-
-## RC3 finance and inventory extension
-
-HIS-0018 makes Odoo the sole financial and inventory authority. OpenMRS keeps
-clinical orders, MedicationDispense and MedicalSupplyDispense facts; O3 keeps
-their clinical presentation. The existing `eip-odoo-openmrs` pair is the only
-automatic writer into Odoo, and the existing FHIR Proxy to `fhir-odoo` path is
-the only O3-to-Odoo synchronous read boundary.
-
-This extension supersedes runtime ownership by OpenMRS Billing and Stock
-Management, but does not authorize premature removal. The complete 32-outcome
-matrix in `contracts/hospital-finance.yaml` must first be active and proven on
-one corrected exact 37-OMOD/48-O3 predecessor while the deprecated components
-have no accessible route, writer or grant. Final assembly then removes exactly
-the two OMODs and their two MFEs to produce exact 35/46.
-
-Legacy source, tests, locks, tables and historical rows remain dormant and
-unchanged. No migration, backfill, reconciliation into Odoo, deletion, reset or
-reseed is authorized. Golden v2 is not a rollback target; only the exact
-compatible corrected 37/48 predecessor may protect this de-assembly.
+- Custom Odoo model fields and service methods defined in
+  `contracts/hospital-finance.yaml` are supported contracts, not incidental
+  schema.
+- EIP changes must be evaluated together with Odoo addon constraints and
+  OpenMRS/O3 read consumers.
+- Retained databases require Odoo module upgrades (`-u`) when addon manifest
+  versions change; rebuilding a container image alone is insufficient.
+- Clinical inventory cutover is forward-only with Odoo as opening stock truth;
+  deprecated OpenMRS Billing and Stock tables are not replayed or backfilled
+  into Odoo.
+- Enabling a live external payer or tax-authority transport requires explicit
+  configuration, credentials, and counterparty acceptance.

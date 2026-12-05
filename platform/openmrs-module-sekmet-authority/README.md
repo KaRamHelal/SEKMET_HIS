@@ -14,9 +14,10 @@ package names (`org.openmrs.module.initializer` and
 the validator only after both dependency activators have completed.
 
 The sole authoritative role definition is the late-ordered Initializer file
-`ozone/ozone/distro/configs/openmrs/initializer_config/roles/roles.csv`. Maven
-packages those exact bytes into the API JAR. At startup the OMOD verifies the
-packaged digest and exact UUID, direct-parent and direct-privilege sets for:
+`ozone/ozone/distro/configs/openmrs/initializer_config/roles/roles.csv`, which
+defines 12 native OpenMRS roles. Maven packages those exact bytes into the API
+JAR. At startup the OMOD verifies the packaged digest and the exact UUID,
+direct-parent, and direct-privilege sets for the 4 core ordinary roles:
 
 - `Organizational: Doctor`
 - `Organizational: Nurse`
@@ -50,8 +51,8 @@ secret, user mutation or privilege mutation.
 
 The repository reactor builds
 `omod/target/sekmet-authority-1.0.0.0.10-SNAPSHOT.omod`; the Ozone distro copies the
-same reactor artifact into its modules directory. Build and deployment are
-VPS-only through `deploy/srx-compose.sh` and an exact release manifest.
+same reactor artifact into its modules directory. Builds and deployments run on
+the deployment host through `deploy/srx-compose.sh` and an exact release manifest.
 
 Upgrade the CSV and validator in the same release. The OMOD is safe to remove
 because it owns no persistent metadata; the Initializer CSV remains the role
@@ -87,5 +88,5 @@ Operational handling follows
 ## SRX downstream revision 1.0.0.0.10-SNAPSHOT
 
 Package the Registration Clerk's native `Manage Appointment Services`,
-`app:appointments:manageServices` and `app:appointments:manageServiceAvailability`,
-so clerks set clinic services and schedules (HIS-0027 D3).
+`app:appointments:manageServices`, and `app:appointments:manageServiceAvailability`
+privileges so clerks can configure clinic services and schedules.

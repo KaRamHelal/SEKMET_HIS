@@ -15,7 +15,8 @@
 - [Hospital finance interoperability](hospital-finance-interoperability.md)
 - [Deployment secret authority](deployment-secret-authority.md)
 - [OpenMRS OCL content](openmrs-ocl-content.md)
-- [FHIR boundary and configuration provenance](fhir/README.md)
+- [OpenMRS patient creation and propagation](patient-creation.md)
+- [FHIR R4 clinical exchange](fhir/README.md)
 
 Architecture documents explain stable behavior and ownership. Executable
 contracts remain authoritative for exact inventories, versions and build

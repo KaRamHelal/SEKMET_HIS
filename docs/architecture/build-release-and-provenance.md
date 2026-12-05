@@ -72,7 +72,8 @@ The curated Maven input boundary also owns every repository file copied by
 `collect-runtime-artifacts.sh`: reconciliation helpers, proxy/branding assets,
 logging configuration and optional-family runtime configuration. Adding a
 collector input without adding it to `maven-input-paths.sh` is a source-closure
-defect; a cold context must fail rather than fall back to the VPS checkout.
+defect; a cold context must fail rather than fall back to the primary repository
+checkout.
 
 ## Frontend build
 
@@ -89,9 +90,9 @@ Dependency metadata and build-tool contexts are content-addressed outside the
 worktree. Ordinary source or branding changes do not invalidate the dependency
 install layer. The final SPA is assembled and packed from local workspace
 outputs; a registry package with the same name is not an acceptable fallback.
-D142 deliberately adds no tarball cache mount: the existing parallel packer
-remains the one assembly owner and the existing Turbo mount is the only cache
-affected by this correction.
+No separate tarball cache mount is used: the existing parallel packer remains
+the sole assembly owner and the Turbo cache mount is the only frontend task
+cache.
 
 ## Maven reactor selection
 
@@ -131,7 +132,7 @@ Use [`tools/srx-gc.sh`](../../tools/srx-gc.sh) only. Broad Docker pruning can
 delete protected caches, active/rollback images or application data. A cache is
 performance evidence, never dependency or provenance authority.
 
-Accepted golden receipts additionally protect their exact local release from
+Pinned release receipts additionally protect their exact local release from
 project GC even after it leaves the active/ordinary rollback window.
 
 ## Candidate, deployment and live truth
@@ -161,8 +162,8 @@ recorded source snapshot, gates PostgreSQL, upgrades the complete effective
 Odoo addon set only when its backed-up state receipt differs, performs the
 selected Compose convergence and required conditional Created-service pass, runs every
 release-owned retained-state owner in its fixed order, restarts the proxy and
-passes the complete release, provenance, OpenMRS, D20 and O3 readiness proof.
-The retained-state owners include D20, Ozone Analytics, the native SENAITE
+passes the complete release, provenance, OpenMRS, runtime-overlay, and O3 readiness proof.
+The retained-state owners include the runtime overlay reconcilers, Ozone Analytics, the native SENAITE
 profile, realm/client identity, the exact-digest Authority organization and
 both protected managed profiles. Operators never reconstruct this sequence
 with module upgrades or reconcilers.
@@ -172,7 +173,7 @@ release path. It gives each selected BuildKit/Compose target and existing
 convergence/readback step a named result. The Orthanc image is one bake
 target, so in this mode every `build-*` stage of its Dockerfile is first solved
 independently as a cache-only result (the shared framework producer first) and
-recorded as its own `build-orthanc-owner-<stage>` gate (HIS-0032 D5). Dependencies remain serial and
+recorded as its own `build-orthanc-owner-<stage>` gate. Dependencies remain serial and
 mutation-safe; an unsafe descendant is blocked by the first failed root while
 unrelated branches continue. The ledger is atomically finalized in the
 existing state history. Candidate completeness, exact-source activation,
@@ -180,8 +181,8 @@ retained-state ownership and the terminal `ready` rule are unchanged: any
 failed or blocked required gate is a failed release. Ledger-only private file
 permissions are scoped to that write and cannot alter later release-artifact
 permissions. An enabled held EIP is started and converged through its existing
-owner before release-status, provenance or D20 may report the topology; O3
-readiness remains an independent proxy-dependent branch.
+owner before release-status, provenance, or runtime verifiers may report the
+topology; O3 readiness remains an independent proxy-dependent branch.
 
 The release lifecycle has no manual secret prerequisite, including on a fresh
 host. Before loading any environment, every `build` and `deploy-release` runs
@@ -193,10 +194,10 @@ under `/opt/srx-his-secrets-state` (respecting `DEMO=true|false`), materializes
 any new contract keys, and materializes automatically.
 
 `build --build-only` is the sole inert opt-out; `build-check` remains
-diagnostic and creates no candidate. An intentionally inert candidate,
-rollback or recreation of an accepted Golden release proceeds only through
+diagnostic and creates no candidate. Activating an inert candidate, rolling
+back, or recreating a pinned release proceeds only through
 `deploy-release <release-id>` in the canonical live scope. Direct `activate`
-is prohibited and cannot constitute a deployment or Golden result.
+is lifecycle-internal and is not an operator interface.
 
 The lifecycle atomically selects one completed manifest and materializes a
 release-scoped runtime copy of its immutable distro. `env-substitution` may
@@ -226,9 +227,9 @@ irrelevant to that immutable invocation: deployment and verification continue
 from the snapshot and successful readiness returns zero. A real release-gate
 failure records the exact failing gate and retains state for diagnosis; no
 automatic application or persistent-data rollback is performed.
-Golden reconstruction therefore requires matching current input digests and
-exact image IDs while preserving, rather than rewriting or rejecting, their
-recorded older origin revisions.
+Deterministic release reconstruction therefore requires matching current input
+digests and exact image IDs while preserving, rather than rewriting or
+rejecting, their recorded older origin revisions.
 
 That active manifest is also the sole classifier for locally built release
 images. It covers Compose and Bake executors equally; absence of a Compose
@@ -241,35 +242,25 @@ baseline stale and requires a complete dependency-correct candidate. Git HEAD,
 mutable tags, mtimes, generated `deploy/distro`, compilation success and
 container health are insufficient individually.
 
-## Golden freeze
+## Release immutability and pinning
 
-Golden is a verified and explicitly accepted state of the one canonical live
-deployment, not a deployment scope. The accepted source commit, manifest,
-distro, immutable image digests, versioned receipt and evidence Git tag make
-the result durable when its containers are stopped. Only the single canonical
-live deployment (`ozone-docker-compose` under `/opt/srx-his-state`) is
-supported; creating a second parallel state/database stack is unsupported.
+SEKMET supports a single canonical live deployment (`ozone-docker-compose` with
+state under `/opt/srx-his-state`) rather than parallel long-lived application
+stacks. A verified release is pinned through its exact Git source revision,
+immutable candidate manifest, materialized distro, local image digests, and
+sanitized verification receipt. Stopping application containers does not alter
+a pinned release, and recreating it uses `deploy-release <release-id>` against
+the canonical live scope.
 
-HIS-0011 direct acceptance targets the live SRX-HIS project. Ordinary live
-volume-destructive `down` commands remain prohibited. The sole exception is
-the exact-confirmation golden orchestrator, which first captures evidence
-outside the state root and validates the expected source/release before it
-removes only SRX-HIS application containers, volumes, networks, active runtime
-selection and reconciliation receipts. Completed releases, source images,
-dependency contexts, build worktrees, the dedicated builder and BuildKit cache
-are protected and compared before/after reset. OpenBao, TLS/edge inputs and
-co-hosted projects are outside the application delete set.
+Ordinary volume-destructive `down` commands are prohibited on live deployments.
+When a full clean-slate reset is deliberately required, the guarded live-reset
+workflow requires explicit confirmation, removes only the application
+containers, volumes, networks, active runtime selection, and reconciliation
+receipts, and preserves completed release manifests, built images, dependency
+contexts, build worktrees, the managed builder, BuildKit cache, OpenBao secret
+state, TLS/edge inputs, and any unrelated host services.
 
-The accepted baseline has two Git revisions: the application source revision
-that produced the candidate and the later evidence-only revision. Capture fails
-if the latter changes any build-unit input digest. It records all immutable
-distro files, sanitized topology/environment-key metadata and explicit test,
-runtime and browser evidence without secret or patient/business values.
-
-Accepted default images are pushed from the VPS to the explicitly selected
-immutable `ghcr.io/sekmet-his/srx-his-<unit>:<golden-id>` identity. Per-unit receipts bind local
-image IDs to verified remote digests and permit safe resume; an unreceipted
-existing tag is a conflict. GHCR is archival evidence, never a source fallback
-for source builds. The final cache-backed candidate is compared with the prior
-completed candidate through the existing golden baseline owner using exact
-build inputs/images/artifacts and sanitized topology including mount ownership.
+If an organization optionally archives built release images to a private OCI
+registry, per-unit digest receipts bind local image IDs to verified remote
+digests; an archival registry serves as audit storage only and never replaces
+source-closed builds from the repository.

@@ -14,10 +14,10 @@ service and its EIP without deleting named persistent volumes. It does not
 create a second deployment shape.
 
 ```text
-browser -> Cloudflare/TLS proxy -> Orthanc :8042 -> SQLite + DICOM objects
-                                  |       |
-                                  |       +-> native plugins and viewers
-                                  +-> internal auth service -> Keycloak
+browser -> Reverse Proxy / TLS Edge -> Orthanc :8042 -> SQLite + DICOM objects
+                                      |       |
+                                      |       +-> native plugins and viewers
+                                      +-> internal auth service -> Keycloak
 
 OpenMRS ServiceRequest -> eip-openmrs-orthanc -> Orthanc Worklist
 Orthanc changes       -> eip-openmrs-orthanc -> OpenMRS Attachment Obs
@@ -40,14 +40,14 @@ shared `libOrthancFramework.so.1.13.0` ABI.
 | Explorer 2 | 1.15.0 | SEKMET Radiology browser and viewer launcher |
 | GDCM | 1.8 | DICOM decoding support |
 | Neuro | 1.1 | NIfTI conversion/download |
-| Stone Web Viewer | 3.0 + `e27c6103f9c0` | Diagnostic web viewer |
+| Stone Web Viewer | 3.0 + `e27c6103f9c0` | Investigational web viewer (not FDA/CE-cleared) |
 | OHIF plugin / viewer | 1.8 / 3.13.10 | DICOM and specialist viewer modes |
 | WSI | 4.0 (annotations and measurements enabled, not saved by default: `PersistentAnnotations` false; no per-user attribution under SEKMET authorization) | Whole-slide imaging routes and viewer |
 | STL / Online3DViewer / three.js | 1.4 / 0.18.0 / r186 (Nexus and 3DHOP not built) | DICOM-to-STL extraction and rendering |
 | VolView plugin / viewer | 1.3 / 4.5.1 | Authenticated volume archive rendering |
 | Worklists | 0.9.2 | REST-managed DICOM modality worklists stored in Orthanc's native database |
 
-### Native library stack (HIS-0032)
+### Native library stack
 
 The runtime and build images use one pinned Debian 13 trixie base. Every
 Orthanc process (server, framework and every plugin) links one system stack:
@@ -63,7 +63,7 @@ base with one CPython (3.13), Debian's `cryptography` and one HTTP client.
 environment-driven configuration generator, and `DatabaseServerIdentifier` is
 stable across recreates. WSI annotation and measurement tools are available;
 they live only for the viewer session unless `WholeSlideImaging.PersistentAnnotations`
-is set (an SRX runtime switch over upstream's compile-time choice). Their
+is set (a SEKMET runtime switch over upstream's compile-time choice). Their
 `/wsi/api/*` calls are allowed to users with `view` through `ExtraPermissions`. The native O3 imaging worklist uses modality `CT`
 (`EIP_IMAGING_MODALITY`, `deploy/golden.env`).
 
@@ -140,7 +140,7 @@ the exact Imaging Order type. An active signed internal request converges one
 native Worklist whose id is the OpenMRS order UUID, `AccessionNumber` is the
 sole PLAC/native order number, `PatientID` is the sole official identifier,
 `RequestedProcedurePriority` is `STAT` for a STAT `ServiceRequest.priority` and
-`ROUTINE` otherwise (HIS-0028 D11), and `StudyInstanceUID` is retained from
+`ROUTINE` otherwise, and `StudyInstanceUID` is retained from
 Worklists readback. External or inactive
 requests converge no local worklist; malformed signed state fails closed
 without guessing. Modality and optional station AET are explicit site inputs;
@@ -193,9 +193,9 @@ Pipes, a dashboard, another database or an Orthanc integration route.
 
 The existing Restic Compose owner backs up `orthanc-db` and
 `eip-home-orthanc` with the application databases. It stops the EIP before
-Orthanc and resumes Orthanc before the EIP. The final D20 overlay schedules it
-once daily at 04:00 `Africa/Cairo`, and the same lifecycle lock prevents a
-backup from overlapping release convergence.
+Orthanc and resumes Orthanc before the EIP. The deployment Compose overlay
+schedules it once daily at 04:00 `Africa/Cairo`, and the same lifecycle lock
+prevents a backup from overlapping release convergence.
 
 This coherent snapshot currently causes a short public PACS outage. It is an
 open defect, not normal availability: see
@@ -219,8 +219,8 @@ and do not alter its persisted retry queue or Debezium/cursor state.
 existing candidate; direct low-level activation is not an operator interface.
 The collective `--deployment-test` form keeps Orthanc enabled, never falls back
 to a different topology, and reports the Orthanc hold, authorization preflight,
-identity refresh, first start and D20 readbacks separately before the one final
-verdict.
+identity refresh, first start and runtime readbacks separately before the one
+final verdict.
 
 The owning verification checks are deliberately consolidated:
 
@@ -238,9 +238,8 @@ The owning verification checks are deliberately consolidated:
 - fresh system Chrome with real SEKMET login proves Explorer and the active
   Stone, OHIF, VolView, WSI and STL journeys.
 
-These imaging lifecycle checks remain `NOT_RUN` until HIS-0020 D99 forms and
-tests the one complete dependency-ordered R2 release. A source/static pass is
-not runtime or EIP evidence.
+Static checks complement, and do not substitute for, live runtime and EIP
+verification.
 
 The same-origin `/legal_sources#radiology-components` page is the browser owner
 for component versions, licences, source links, attribution and intended-use

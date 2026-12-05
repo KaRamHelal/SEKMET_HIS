@@ -14,26 +14,34 @@ only through the mode-0600 transient materialization. Tracked configuration may
 name or interpolate a secret key, but it cannot assign, seed, copy or provide a
 fallback value. The static authority checker rejects undeclared readers,
 alternate generators and direct executable bypasses of the gateway. Its
-contract-declared scan paths contain SRX-owned files and explicit deployment-
+contract-declared scan paths contain SEKMET-owned files and explicit deployment-
 owned configuration overlays; squash-imported application trees and the three
 imported deploy helper repositories are excluded before Git returns filenames
 to the checker.
 
-The two managed development passwords are canonical profile invariants:
-`SEKMET_TEST_PASSWORD=sekmettest` and
-`SEKMET_HOSPITAL_ADMIN_PASSWORD=sekmet-50`. The OpenBao owner derives each from
-the existing profile's canonical username during fresh generation and
-converges it with KV-v2 compare-and-set during retained boot. There is no
-password setter, prompt, fallback or second application authority. The
-complete release lifecycle applies both OpenBao values through the profiles'
-native account owners.
+For the two managed identities (`golden-test` and `hospital-admin`), password
+generation follows the deployment mode configured in `deploy/site.env`:
+
+- **`DEMO=true` (evaluation default):** OpenBao derives the convenience
+  evaluation logins (`SEKMET_TEST_PASSWORD=sekmettest` and
+  `SEKMET_HOSPITAL_ADMIN_PASSWORD=sekmet-50`) from each profile's canonical
+  username during fresh generation and converges them with KV-v2
+  compare-and-set on retained boot.
+- **`DEMO=false` (production mode):** OpenBao generates and preserves unique
+  40-character random passwords for both `SEKMET_TEST_PASSWORD` and
+  `SEKMET_HOSPITAL_ADMIN_PASSWORD`, and login autofill is disabled.
+
+In both modes there is no separate password setter, prompt, fallback or second
+application authority: the complete release lifecycle applies both OpenBao
+values through the profiles' native account owners.
 
 OpenBao v2.6.1 is squash-imported at exact commit
 `ba7ad8861d0578cd4da4f7b9e5a6756d30484f8f` under `security/openbao` and built
 from that source. Its `srx-his-secrets` Compose project is separate from the
-application project, listens only on VPS loopback and persists single-node Raft
-state in a protected volume. Application teardown therefore cannot remove the
-secret owner and the secret owner has no dependency on an application service.
+application project, listens only on host loopback (`127.0.0.1`) and persists
+single-node Raft state in a protected volume. Application teardown therefore
+cannot remove the secret owner and the secret owner has no dependency on an
+application service.
 
 OpenBao uses static auto-unseal on single-host deployments. No private secrets,
 seal keys, or vault archives are committed to Git (`tools/check-deployment-secrets.py`

@@ -1,6 +1,7 @@
 # SEKMET Authority portal
 
-This is the deliberately thin hospital IT surface for HIS-0025, extending the historical HIS-0014 owner. It renders
+This is the deliberately thin hospital IT staff-onboarding and role-assignment
+surface for SEKMET Authority. It renders
 HTML on the server and delegates durable identity, password, session, group,
 role and audit ownership to Keycloak. It has no database, Redis, queue, public
 JSON API, JavaScript authorization or application-domain write path.

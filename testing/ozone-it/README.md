@@ -1,15 +1,17 @@
-<p align="center">
-    <a href="https://docs.ozone-his.com/"><img src="https://raw.githubusercontent.com/ozone-his/.github/refs/heads/main/profile/ozone-logo.png" alt="Ozone" width="30%"/></a>
-</p>
+# Ozone Integration Tests (`testing/ozone-it`)
 
-<h3 align="center">The Instant HIS</h3>
+Maven integration test suite (`com.ozonehis:ozone-it`) retained in SEKMET HIS
+for verifying cross-application Ozone EIP data flows against live or test
+containers.
 
-<p align="center">
-    Welcome to Ozone's open-source repositories!
-    <br/>Engage with the Ozone community and access useful resources below:
-</p>
+## Modules
 
-<h3 align="center">
-    <a href="https://docs.ozone-his.com/">Docs</a>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://talk.openmrs.org/c/software/ozone-his/70">Forum</a>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://openmrs.slack.com/archives/C02PYQD5D0A">Chat Room</a>
-</h3>
+- `commons` — shared test utilities and base harness
+- `fhir-dataset` — synthetic FHIR clinical test datasets
+- `test-infra` — container and environment orchestration helpers
+- `eip-odoo-openmrs-it` — OpenMRS–Odoo integration tests
+- `eip-openmrs-senaite-it` — OpenMRS–SENAITE integration tests
 
+Derived from upstream [Ozone HIS](https://docs.ozone-his.com/) integration tests
+(Mozilla Public License 2.0; see [`PROVENANCE.md`](PROVENANCE.md) and
+[`LICENSE`](LICENSE)).

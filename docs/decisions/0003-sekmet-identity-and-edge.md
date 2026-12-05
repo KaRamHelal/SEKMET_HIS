@@ -1,18 +1,18 @@
-# SEKMET identity, edge and browser session
+# SEKMET identity, edge, and browser session
 
-Status: accepted. Consolidates decisions D27, D30-D35, D39-D40 and D55 after
-applying later superseding decisions.
+Status: accepted.
 
 ## Decision
 
-`sekmet.example.org` owns `/login` and `/apps`.
+`sekmet.example.org` owns `/login`, `/apps`, and `/authority/`.
 `sekmet-clinical.example.org` owns root-mounted O3 Clinical. Credentials are
-collected only by Keycloak at `sekmet-auth.example.org` in realm `sekmet`.
-The launcher contains Clinical, ERP, Laboratory and Analytics.
+collected only by Keycloak at `sekmet-auth.example.org` in realm `sekmet`. The
+launcher exposes Clinical, ERP, Laboratory, Radiology/PACS, Analytics, and
+SEKMET Authority according to the authenticated user's assigned roles.
 
-The facade is an ingress and OAuth routing boundary; it does not replace O3,
-OpenMRS controllers or application subroutes. Cloudflare and nginx publish
-browser ingress only. Internal service traffic uses Docker DNS.
+The edge proxy is an ingress and OAuth routing boundary; it does not replace
+O3, OpenMRS controllers, or application subroutes. Edge TLS and nginx publish
+browser ingress only. Internal service-to-service traffic uses Docker DNS.
 
 The public Clinical boundary has one session-scoped OpenMRS `JSESSIONID` at
 `.example.org` `/`. nginx normalizes new cookies and retires the superseded
@@ -30,14 +30,15 @@ SHA-256-prefixed filename declared through Keycloak's native
 `contentHashPattern`, so changed source receives a new resource URL rather than
 a parallel loader or a global cache disablement.
 
-## Identity profiles
+## Managed identity profiles
 
-- `sekmettest` is the maximum-role golden test identity and may have deployment
-  or implementation authority required by golden testing.
-- `sekmet-50` is the customer/milestone hospital administrator. It may execute
-  and administer hospital workflows across the four products but cannot manage
-  modules, deployments, Keycloak, local identity stores, SQL Lab, databases or
-  technical security roles.
+- `sekmettest` (`golden-test`) is the maximum-role technical diagnostic
+  identity and may hold implementation or deployment authority required for
+  technical diagnostics.
+- `sekmet-50` (`hospital-admin`) is the hospital administrator acceptance
+  persona. It may execute and administer ordinary hospital workflows across the
+  integrated applications, but cannot manage modules, deployments, Keycloak,
+  local identity stores, SQL Lab, databases, or technical security roles.
 
-Neither profile authorizes local application password/role administration as a
-parallel identity owner.
+Neither profile authorizes local application password or role administration as
+a parallel identity owner.

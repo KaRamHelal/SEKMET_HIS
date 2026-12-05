@@ -3,7 +3,7 @@
 - **Status:** Open
 - **Affected surface:** SEKMET Radiology, Orthanc REST/DICOMweb and
   `eip-openmrs-orthanc`
-- **Cadence:** once daily at 04:00 `Africa/Cairo`
+- **Cadence:** once daily at 04:00 in the configured `TIMEZONE` (default `TIMEZONE=Africa/Cairo`)
 - **Owner:** the existing Restic Compose backup path
 
 ## Impact
@@ -17,8 +17,8 @@ for this bounded recovery. No DICOM or database state is intentionally lost.
 
 ## Cause
 
-This is SRX backup behavior, not the behavior of the imported upstream backup
-tool. SRX added ordered service quiescence so the Orthanc SQLite index, DICOM
+This is SEKMET backup behavior, not the behavior of the imported upstream backup
+tool. SEKMET added ordered service quiescence so the Orthanc SQLite index, DICOM
 objects, EIP home and database dumps are captured within one coherent Restic
 snapshot. The owner stops `eip-openmrs-orthanc` before `orthanc` and restarts
 Orthanc before the EIP, but it currently keeps them stopped across the complete
@@ -26,8 +26,9 @@ snapshot operation.
 
 ## Current mitigation
 
-The operation is scheduled for one low-traffic window at 04:00 Cairo instead
-of every five minutes. A shared lifecycle lock prevents it from overlapping a
+The operation is scheduled for one low-traffic window at 04:00 in the
+configured `TIMEZONE` (default `TIMEZONE=Africa/Cairo`) instead of every five
+minutes. A shared lifecycle lock prevents it from overlapping a
 release activation or convergence. Runtime verification tolerates only the
 measured restart interval; persistent unavailability still fails closed.
 

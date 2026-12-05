@@ -9,14 +9,16 @@
 
 ## Profile boundary
 
-`sekmettest` (`golden-test`) is the maximum technical Golden diagnostic
+`sekmettest` (`golden-test`) is the maximum technical diagnostic
 identity. `sekmet-50` (`hospital-admin`) administers hospital operations but
 does not administer deployments, Keycloak/local identities, modules, global
 properties, schedulers, SQL Lab, databases or technical security roles.
 
-Orthanc is an active RC3 application. `sekmettest` receives native PACS
-`Admin`; `sekmet-50` receives native PACS `Hospital Administrator`. The
-ordinary radiology collection projects native `Radiology Technician`.
+Orthanc is enabled by default. `sekmettest` receives native PACS `Admin`
+in addition to the ordinary PACS staff roles; `sekmet-50` receives the union
+of ordinary PACS staff roles (`Clinical Image Viewer`, `PACS Administrator`,
+and `Radiology Technician`). The ordinary radiology collection projects native
+`Radiology Technician`.
 
 ### Keycloak direct client roles: golden-test
 
@@ -103,7 +105,7 @@ ordinary radiology collection projects native `Radiology Technician`.
 
 ## OpenMRS and O3
 
-`sekmettest` receives the same six ordinary clinical role containers as
+`sekmettest` receives the same eight `Organizational:*` role containers as
 `sekmet-50` plus `System Developer`. OpenMRS treats `System Developer` as its
 native superuser role, so its effective privilege set is every installed
 OpenMRS privilege. It is the only managed profile allowed to see
@@ -118,7 +120,7 @@ live `privilege` table must equal that catalogue. Enumerating it against the
 SQL role closure would report permanent drift for every profile holding the
 superuser role.
 
-`sekmet-50` receives the four ordinary clinical role containers, the
+`sekmet-50` receives all eight `Organizational:*` role containers, the
 Prescribing Clinician marker and native Hospital Administrator. The latter
 adds the native `View Administration Functions` privilege required by the
 LegacyUI administration handoff. It does not receive Privilege Level: High,
@@ -522,7 +524,7 @@ group, ACL and rule result for each deployed account.
 - `Storekeeper`
 - `Time Off / Administrator`
 
-The Golden hospital identity deliberately receives no direct `Administration /
+The `hospital-admin` (`sekmet-50`) identity deliberately receives no direct `Administration /
 Settings` or `Technical / ...` group. Odoo's native recursive implied-group
 graph legitimately expands its direct business-administrator groups into
 feature groups including `Extra Rights / Technical Features` and several
@@ -546,7 +548,7 @@ The OIDC boundary accepts exactly `Manager`, `LabManager`, `Analyst` and
 Manager; `sekmet-50` receives the ordinary LabManager, Analyst and LabClerk
 collection union. The native catalogue records
 21 roles, 342 permissions and
-21 workflow consumers. The SRX native
+21 workflow consumers. The SEKMET native
 startup reconciliation removes `Manage users` and `FTP access`
 from `LabManager` while leaving them on `Manager`.
 
@@ -616,9 +618,11 @@ remains required on the exact release.
 ## Orthanc
 
 Orthanc authorization remains owned by the internal authorization service and
-its mounted native policy. `sekmettest` receives `Admin`, whose native
-permission is `all`. `sekmet-50` receives `Hospital Administrator`
-and the exact union of ordinary PACS staff roles:
+its mounted native policy. `sekmettest` receives `Admin` (permission `all`)
+plus the ordinary PACS staff roles; `sekmet-50` receives the union of
+ordinary PACS staff roles (`Clinical Image Viewer`, `PACS Administrator`,
+and `Radiology Technician`). The mounted policy also defines the composite
+`Hospital Administrator` PACS role with:
 
 - `anonymize`
 - `delete`
@@ -657,8 +661,8 @@ two protected users' exact `sekmet-pacs` Keycloak roles.
 
 ## Runtime verification
 
-Run only on the VPS from `/opt/srx-his` after both users have completed a fresh
-login to each enabled application:
+Run from the repository root on the deployment host after both users have
+completed a fresh login to each enabled application:
 
 ```bash
 ENABLE_ORTHANC=true bash tools/verify-sekmet-access-profiles.sh --scope live
@@ -666,6 +670,4 @@ ENABLE_ORTHANC=true bash tools/verify-sekmet-access-profiles.sh --scope live
 
 The verifier is read-only. It emits role and permission names only, never
 credentials, tokens, PHI or application data. A source ledger cannot replace
-this deployed native-projection evidence. Golden acceptance uses this same
-canonical live readback; it must not create or verify a second deployment
-scope.
+this deployed native-projection readback against the canonical live deployment.

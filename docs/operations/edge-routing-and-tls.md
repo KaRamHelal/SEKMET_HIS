@@ -1,81 +1,103 @@
-# Edge routing, Cloudflare and TLS
+# Edge routing and TLS
 
 ## Boundary
 
-Cloudflare and nginx publish browser ingress only. Application-to-application,
-database, cache, FHIR, EIP and identity administration traffic stays on the
-Compose network. No internal service should call a `example.org` hostname to
-reach another service.
+The built-in nginx proxy (and any optional upstream CDN or reverse proxy)
+publishes browser ingress only. Application-to-application, database, cache,
+FHIR, EIP, and identity administration traffic stays on the internal Docker
+Compose network. No internal service should call a configured public hostname
+to reach another service.
 
-[`deploy/EDGE_CONTRACT.md`](../../deploy/EDGE_CONTRACT.md) is the exact public
-host/upstream table. The supported SEKMET surfaces are portal, identity,
-Clinical, ERP, Laboratory, Radiology and Analytics. PACS is part of the default
-RC3 release. No alternative ERP or LIMS surface is retained.
+[`deploy/EDGE_CONTRACT.md`](../../deploy/EDGE_CONTRACT.md) defines the exact
+public host-to-upstream table. The supported SEKMET surfaces are portal
+(including `/authority/`), identity, Clinical, ERP, Laboratory, Radiology
+(PACS), and Analytics. PACS is enabled by default (`ENABLE_ORTHANC=true`) and
+can be disabled in `deploy/site.env` when not needed.
 
-## Cloudflare
+## Hostnames and TLS certificates
 
-- DNS records point the approved public hosts to the origin and remain proxied.
-- SSL mode is Full (strict).
-- The origin certificate SAN set covers every approved host, including optional
-  PACS if activation is expected without reissue.
-- Browser RUM/telemetry is disabled for the SEKMET hosts.
-- Browser Cache TTL should be "Respect existing headers" (CDN value `0`). O3 serves
-  its chunks at the same URL in every release with `no-cache`; any fixed
-  browser TTL makes returning staff run the previous release's frontend until
-  it expires.
-- Cloudflare is not an internal service discovery or authentication channel.
+Configure your deployment hostnames, `SEKMET_COOKIE_DOMAIN`, and `SERVER_SCHEME`
+in gitignored `deploy/site.env` (copied from
+[`deploy/site.env.example`](../../deploy/site.env.example)).
 
-Changing DNS alone does not create a route. The origin certificate and nginx
-`server_name` must agree. Unknown TLS names are rejected by the default server.
+When `SERVER_SCHEME=https` (the default), `deploy/srx-compose.sh build`
+requires a TLS certificate and private key in the primary checkout at:
 
-Golden is acceptance of one exact release in the sole canonical live
-`ozone-docker-compose` deployment. The seven optional `sekmet-his*` names, when
-enabled, must route to that same deployment and corresponding application
-upstreams. Their DNS/certificate entries do not authorize another application
-project, database/network set or isolated proxy. Historical RC1/Golden-v2
-18443 relay instructions are retired provenance and must not be executed.
-See [release lifecycle](vps-build-release-deploy.md) for deployment procedures.
+- `deploy/tls/sekmet-origin.crt` — PEM certificate (and chain) whose SAN set
+  covers every enabled `*_HOSTNAME` configured in `deploy/site.env`
+- `deploy/tls/sekmet-origin.key` — PEM private key, mode `0600` (gitignored;
+  never commit private keys)
 
-## nginx
+You may provision this certificate from Let's Encrypt, an institutional/hospital
+PKI, a commercial CA, a CDN origin CA, or a self-signed SAN certificate for
+local evaluation. Changing DNS alone does not create a route: the TLS
+certificate SANs and nginx `server_name` configuration (rendered from
+`deploy/site.env` / `deploy/golden.env`) must agree. Unknown TLS hostnames are
+rejected by the default nginx server block.
 
-Only `deploy/compose/docker-compose-proxy.yml` publishes project applications.
-The generated template owns:
+## Optional CDN or external reverse proxy (e.g., Cloudflare)
 
-- HTTP-to-HTTPS and unknown-host rejection;
-- `/login`, `/apps`, OAuth callback and logout;
-- root-mounted O3 plus finite redirects from the superseded SPA mount;
-- OpenMRS REST/FHIR boundary and canonical session cookie scope;
-- Keycloak realm/resource allow-list;
-- Odoo HTTP/events, SENAITE VirtualHostBase and Superset routes;
-- language adaptation and external-resource policy.
+SEKMET runs directly behind its own nginx ingress on ports 80/443 without
+requiring any third-party CDN. If your organization places Cloudflare or
+another reverse proxy/CDN in front of the nginx origin:
 
-nginx resolves upstream container addresses at startup. Restart the proxy after
-recreating an upstream. A 502 after an upstream recreation can therefore be a
-stale nginx address even when the new container is healthy.
+- Configure DNS records for every enabled public hostname in `deploy/site.env`.
+- Use **Full (strict)** TLS termination between the proxy/CDN and nginx so the
+  origin certificate is validated end to end.
+- Disable CDN browser RUM/telemetry injection on SEKMET hosts.
+- Set Browser Cache TTL to **Respect existing headers** (`0`): O3 serves chunks
+  at stable URLs with `no-cache`, so forcing a fixed browser TTL causes
+  returning staff to run stale frontend bundles after a release.
+- Never route internal service-to-service, database, EIP, or Analytics traffic
+  through the external proxy or CDN.
 
-The Clinical O3 server compresses eligible text only in its existing frontend
-proxy location. nginx owns that transformation at the origin and emits
-`Vary: Accept-Encoding`; the O3 server deliberately omits
-`Cache-Control: no-transform` because that directive suppresses nginx's own
-gzip filter. The PACS proxy follows the same origin-owned rule for its large
-viewer JavaScript and CSS assets. Cloudflare transformation is not required.
-Clinical REST/FHIR locations remain outside the compression block. Other
-published applications retain their existing `no-transform` policy.
+## Nginx origin proxy
 
-The wrapper and current executable composition own supported overlays and
-ports. Inspect the canonical release render via `bash deploy/srx-compose.sh config`.
+`deploy/compose/docker-compose-proxy.yml` is the sole public ingress owner. Its
+rendered nginx configuration owns:
+
+- HTTP-to-HTTPS redirection and unknown-host rejection;
+- `/login`, `/apps`, `/authority/`, OAuth callback, and coordinated logout;
+- root-mounted O3 plus redirects from legacy `/openmrs/spa` paths;
+- the OpenMRS REST/FHIR boundary and canonical shared session cookie scope;
+- the Keycloak `/realms/sekmet/` and `/resources/` allow-list (blocking
+  `/admin/`, `/realms/master/`, health, and metrics publicly);
+- Odoo HTTP/WebSocket events (`odoo:8072`), SENAITE `VirtualHostBase`,
+  Orthanc PACS, and Superset routes;
+- language adaptation and external-resource CSP policy.
+
+Nginx resolves upstream container addresses at startup. Restart the proxy after
+recreating an upstream container (the release lifecycle does this
+automatically); a `502` after an upstream recreation can indicate a stale nginx
+upstream address even when the new container is healthy.
+
+The Clinical O3 server compresses eligible text assets at nginx and emits
+`Vary: Accept-Encoding`, omitting `Cache-Control: no-transform` on the frontend
+asset location so nginx's gzip filter stays active. The PACS proxy follows the
+same origin-owned compression rule for its viewer JavaScript and CSS assets.
+Clinical REST/FHIR endpoints remain outside the compression block, and other
+published applications keep their `no-transform` policy.
+
+Inspect the active rendered Compose proxy configuration at any time with:
+
+```bash
+bash deploy/srx-compose.sh config
+```
 
 ## Verification order
 
-1. Resolve public DNS and inspect the origin certificate SAN/expiry.
-2. Render Compose through the wrapper and confirm the intended proxy routes.
-3. Verify the public host returns the expected content type, not a generic SPA
-   HTML fallback for JSON, JavaScript, SVG or WebP.
-4. Follow redirects and confirm only approved SEKMET hosts appear.
-5. Verify Keycloak administration/master/health/metrics are rejected publicly.
-6. Use direct Chrome to inspect cookies, popups, network requests and rendered
-   routes.
+1. Resolve public DNS for every enabled hostname and inspect
+   `deploy/tls/sekmet-origin.crt` SANs and expiry.
+2. Render Compose through `bash deploy/srx-compose.sh config` and confirm the
+   intended proxy routes and hostnames.
+3. Verify public assets return their expected `Content-Type`, not a generic SPA
+   HTML fallback for JSON, JavaScript, SVG, or WebP.
+4. Follow login redirects and confirm only configured SEKMET hosts appear.
+5. Verify Keycloak `/admin/`, `/realms/master/`, health, and metrics are
+   rejected on public ingress.
+6. Use Chrome DevTools in a fresh profile to inspect cookies, network requests,
+   and rendered routes across all enabled surfaces.
 
-Browser failures during unstable connectivity should be distinguished from a
-repeatable redirect/cookie defect using recorded redirects, response headers
-and cookie metadata rather than page-load timing alone.
+Distinguish transient connectivity errors from repeatable redirect or cookie
+defects by inspecting recorded redirects, response headers, and cookie metadata
+rather than page-load timing alone.

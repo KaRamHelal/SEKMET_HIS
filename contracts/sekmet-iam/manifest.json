@@ -4,7 +4,6 @@
     "docs/architecture/sekmet-authority.md",
     "docs/operations/sekmet-authority.md",
     "docs/decisions/0017-sekmet-authority-native-organization.md",
-    "docs/decisions/0018-golden-rc2-authentication-and-recovery.md",
     "docs/architecture/srx-openmrs-module-standard.md"
   ],
   "files": [

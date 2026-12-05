@@ -59,17 +59,13 @@ No domain API, MFE or integration service is added.
 
 The proxy portal server block serves `/about/index.html` through its exact
 `/about` location. The existing runtime collector and Maven input boundary
-package/fingerprint both branding and proxy templates into the release distro;
-activation serves that release copy, never the moving checkout. D180 and the
-About sub-scope
-own the page and exact-release browser evidence.
+package and fingerprint both branding and proxy templates into the release
+distro; activation serves that release copy, never the moving checkout.
 
-Golden public hostnames, when enabled, route to the same canonical live
-application deployment. They do not describe a second isolated stack. The
-managed identity contract distinguishes `golden-test` / `sekmettest` technical
-diagnostics from `hospital-admin` / `sekmet-50` hospital workflow acceptance;
-OpenBao remains the password authority for both. Public product copy exposes
-no credentials or operational internals.
+The managed identity contract distinguishes `golden-test` (`sekmettest`)
+technical diagnostics from `hospital-admin` (`sekmet-50`) hospital operations;
+OpenBao remains the password authority for both. Public product copy exposes no
+credentials or operational internals.
 
 ## Clinical route facade
 
@@ -121,7 +117,7 @@ written into tracked configuration.
 
 Every SEKMET browser sign-in client carries Keycloak's `basic` client scope,
 which puts the `sub` claim into its tokens; the SEKMET Authority portal
-identifies its delegated IAM actor by it (HIS-0020 D220). Keycloak applies a
+identifies its delegated IAM actor by it. Keycloak applies a
 client's `defaultClientScopes` only when the client is created, so the realm
 seed owns it for a cold import and `tools/reconcile-sekmet-identity.sh`
 assigns and reads it back on the retained `sekmet-authority` client.
@@ -157,12 +153,10 @@ provider and records the human in the original Admin Event details while the
 API actor remains the Authority service account. Neither the browser cookie
 nor an O3 session carries the service token, client secret or assertion.
 
-Golden hostnames, when enabled, route to the same accepted canonical live
-deployment and preserve this cookie contract. They do not create another
-application stack, realm or credential owner. Use normal fresh browser
-profiles for independent verification sessions.
+For independent verification sessions, use normal fresh browser profiles against
+the canonical deployment hostnames rather than injecting cookies or tokens.
 
-## Return target and language
+## Return target, logout, and language
 
 `returnToUrl` is the sole return-target name. O3 supplies its initial same-origin
 route to `/login/start`; the OAuth controller stores only a normalized relative
@@ -172,13 +166,21 @@ backslash and control-character targets are rejected. Portal login without a
 target ends at `/apps`; a valid direct Clinical deep link returns to its exact
 path.
 
-The portal owns `sekmet-language` (`en` or `ar`) on `.example.org`. The edge
-adapts it to native boundaries: `Accept-Language`, Keycloak `kc_locale`,
-OpenMRS locale, Odoo `en_US`/`ar_001` and SENAITE `I18N_LANGUAGE`. This is an
-adapter at ingress, not a new language service. Because the canonical cookie
-name is hyphenated, nginx reads it from the native `Cookie` header and accepts
-only exact `en` or `ar`; `$cookie_sekmet_language` would address a different,
-prohibited underscore name and must not be used as an alias.
+Coordinated global sign-out uses Keycloak RP-initiated logout with native
+front-channel logout callbacks across OpenMRS, Odoo, SENAITE, and Superset. On
+post-logout redirect, Clinical returns to the shared `/login` selector, while
+ERP, Laboratory, and Analytics return to their native application entry points.
+
+The portal owns `sekmet-language` (`en` or `ar`) on the site root domain. The
+edge adapts it to native boundaries: `Accept-Language`, Keycloak `kc_locale`,
+OpenMRS locale, Odoo `en_US`/`ar_001`, Superset's `FLASK_APP_MUTATOR` session
+locale, and SENAITE request negotiation via Plone's
+`ILanguageSchema.use_request_negotiation` (with independent `I18N_LANGUAGE`
+cookie negotiation disabled). This is an adapter at ingress, not a new language
+service. Because the canonical cookie name is hyphenated, nginx reads it from
+the native `Cookie` header and accepts only exact `en` or `ar`;
+`$cookie_sekmet_language` would address a different, prohibited underscore name
+and must not be used as an alias.
 
 ## Public identity restrictions
 
@@ -222,11 +224,11 @@ the module denials and the Keycloak catch-all — which only a browser reads.
 
 ### Limits
 
-`limit_req` and `limit_conn` key on `$client_ip`, never `$remote_addr`. Behind
-Cloudflare every request arrives from an edge address, so limiting on
-`$remote_addr` would throttle the entire estate as a single client.
-`$client_ip` is mapped from `CF-Connecting-IP` and falls back to
-`$remote_addr`.
+`limit_req` and `limit_conn` key on `$client_ip`, never `$remote_addr`. When
+deployed behind an optional reverse proxy or CDN such as Cloudflare, requests
+arrive from an edge IP, so limiting on `$remote_addr` would throttle the entire
+hospital as a single client. `$client_ip` is mapped from `CF-Connecting-IP`
+when present and falls back to `$remote_addr`.
 
 Current settings are 40r/s with `burst=80 nodelay` and 60 concurrent
 connections per client, returning 429 beyond that. The burst exists to absorb
@@ -245,19 +247,10 @@ shell and every other location keep the browser limits.
 ### Upstream resolution
 
 Upstreams are addressed through variables (`set $openmrs openmrs:8080;`) so
-nginx can start before they exist. A resolver is **already configured**, in
-`nginx.conf` line 29: `resolver 127.0.0.11 valid=30s;`. Do not add another.
-nginx rejects a duplicate `resolver` in the same context with
-`"resolver" directive is duplicate`, and because that is a startup failure the
-proxy crash-loops rather than degrading — every public hostname goes down at
-once.
-
-This happened on 2026-09-21. A second resolver was added to
-`default.conf.template` on the mistaken premise that none existed, and the
-proxy restarted 18 times before it was removed.
-
-The "recreating an upstream requires restarting the proxy" behaviour therefore
-has some other cause, still unidentified. It is not a missing resolver.
+nginx can start before they exist. A resolver is **already configured** in
+`nginx.conf`: `resolver 127.0.0.11 valid=30s;`. Do not add a second `resolver`
+directive in `default.conf.template`, because nginx treats a duplicate resolver
+in the same context as a fatal startup error.
 
 ### Validating an edge change
 
@@ -300,47 +293,16 @@ own filter and its interceptor, and core simply challenges first. FHIR clients
 read the `CapabilityStatement` before obtaining a token, so leaving it
 authenticated makes the server undiscoverable.
 
-**The whitelist is only read if the config cache is off.**
-`AuthenticationConfig.isConfigurationCacheEnabled()` defaults to `true`, and
-`getConfig()` then holds a static `Properties` captured on first access:
-
-```java
-if (config == null) {
-    config = getPropertiesWithPrefix(Context.getRuntimeProperties(), PREFIX, false);
-}
-```
-
-On this deployment that Context copy carries no `authentication.*` keys at
-request time, so the cached configuration is empty and every `whiteList`
-entry is silently ignored — no error, no log. (The first diagnosis, "captured
-before runtime properties were populated", was wrong: Authentication
-`2.3.0.0.1` read `Context.getRuntimeProperties()` late, per request, and was
-measured on 2026-09-22 still ignoring the whitelist.) Measured on 2026-09-21: `authentication.whiteList` was present and
-correct in `openmrs-runtime.properties`, the module was loaded, and no pattern
-matched. `/ws/fhir2/R4/metadata` still returned 401 and `/openmrs/.well-known/`
-still redirected, both of which are exactly what an empty config produces,
-because `getNonRedirectUrls()` appends `/ws/**/*` in code regardless of
-configuration.
-
-**Do not set `authentication.settings.cached=false`.** It makes the
-Authentication filter the single active gate, and `DelegatingAuthenticationScheme`
-then resolves exactly one primary scheme. Measured on 2026-09-21 across three
-releases: with no scheme named, bearer tokens return 401 (the EIP routes
-failed); naming `keycloak` restores bearer but rejects basic, which
-`eip-openmrs-senaite` and `wait-openmrs-initialization.sh` still use. No
-single-primary configuration serves every current caller. The empty cached
-configuration is therefore load-bearing for the scheme.
-
-Authentication `2.3.0.0.3` separates the two: `getWhiteList()` adds
-`authentication.whiteList` from the runtime-properties file (the same source
-`reloadConfigFromRuntimeProperties` uses) to whatever the cached
-configuration holds, caching it once read, while every scheme property stays
-as captured. It must add rather than fall back: the oauth2login activator
-writes `/oauth2login,/oauth2logout` into that configuration at startup. In
-`2.3.0.0.2` the file was read only when the configuration was empty, so it was
-never read. Path
-policy becomes effective; authentication behaviour does not change.
-Expected matrix: bearer 200, basic 200, unauthenticated `/metadata` 200.
+**How the whitelist stays active without changing the authentication scheme.**
+Do not set `authentication.settings.cached=false`: doing so hands the Core
+authentication scheme to `DelegatingAuthenticationScheme`, which resolves a
+single primary scheme and rejects either Bearer callers (EIP routes) or Basic
+callers (`eip-openmrs-senaite` and initialization checks). Instead,
+Authentication `2.3.0.0.3` keeps the cached scheme untouched while
+`getWhiteList()` merges `authentication.whiteList` from
+`openmrs-runtime.properties` with the `/oauth2login,/oauth2logout` entries
+registered by the `oauth2login` activator. Bearer authentication, Basic
+authentication, and unauthenticated `/metadata` discovery all work together.
 
 **Setting a camelCase property.** `OMRS_EXTRA_*` lowercases its key —
 `startup-init.sh` runs `tr [:upper:] [:lower:]` — so no `OMRS_EXTRA_` variable
@@ -365,9 +327,10 @@ can express `authentication.whiteList`. `OMRS_RAW_PROPERTIES` carries verbatim
 ## Managed access profiles
 
 The only managed-account assignment owner is the existing profile seeder.
-`golden-test` provisions `sekmettest` as maximum technical Golden diagnostics;
-`hospital-admin` provisions `sekmet-50` for hospital operations without local
-identity, module, deployment, SQL/database or technical-security authority.
+`golden-test` provisions `sekmettest` as the maximum technical diagnostic
+identity; `hospital-admin` provisions `sekmet-50` for hospital operations
+without local identity, module, deployment, SQL/database, or
+technical-security authority.
 
 The exhaustive source-derived Keycloak and native OpenMRS, Odoo, SENAITE,
 Superset and Orthanc mapping is [SEKMET managed access

@@ -55,8 +55,8 @@ and valuation effects.
   release lifecycle opens or reuses exactly one active session on that desk as
   the human cashier and reads the complete activation back. Payment commands
   never auto-open or borrow a POS session.
-- Two more desks, "Outpatient Cash Desk 2" and "Outpatient Cash Desk 3", let
-  several cashiers hold sessions at once (HIS-0020 D222). Odoo allows one open
+- Two additional desks, "Outpatient Cash Desk 2" and "Outpatient Cash Desk 3",
+  allow multiple cashiers to hold sessions simultaneously. Odoo allows one open
   session per desk and one desk per cash payment method, so
   `pos.config._srx_ensure_cash_desks(main)` gives each its own native cash
   journal and cash payment method, recorded under this addon's external ids.
@@ -82,8 +82,8 @@ and valuation effects.
   active Odoo locations and applies FEFO plus role-owned mutation scopes. Both
   sides of the binding are unique and can change only through that owner.
   An `ordering` row instead binds a clinical ordering location to the `stock`
-  row that serves it; order price and availability read through it, dispense
-  consumption never does (HIS-0025-D-35).
+  row that serves it; order price and availability read through it, while
+  dispense consumption never does.
 - `srx.stock.requisition` separates request, Inventory Manager
   approve/reject/return-for-revision decisions and Storekeeper fulfillment
   through one native internal transfer whose full approved quantity must be
@@ -100,7 +100,7 @@ and valuation effects.
   line takes it. A correctable condition
   (insufficient stock, a unit other than the product's own, an unmapped item,
   a second product on one request, more than prescribed) is recorded as a
-  `blocked` event that stock roles can read and the EIP retries (HIS-0020 D229).
+  `blocked` event that stock roles can read and the EIP retries.
 - Storable drugs and supplies invoice the dispensed (delivered) quantity. A
   MedicationRequest in a unit other than the product's own stays
   `mapping_pending` (`unit_not_product_unit`) instead of converting 1:1.
@@ -121,7 +121,7 @@ and valuation effects.
 - `srx.integration.outbox` is retained infrastructure for future external
   transports. It is not used by the active OpenMRS/Odoo EIP.
 
-The supported golden configuration has no payer or ETA network dispatcher.
+The default deployment configuration has no payer or ETA network dispatcher.
 Events previously queued for such a transport use the explicit `disabled`
 state rather than pretending to be deliverable.
 

@@ -61,10 +61,10 @@ therefore runs *last*, the wrong way round. The correction is for A itself to
 declare awareness of B (not a hard requirement), so that A loads *after* B and
 A's filter is prepended last, running first. The dependency direction for load
 order and the precedence direction for filter execution are opposite, and the
-fix belongs on the module whose filter must run first (`HIS-0018-D-29`: the
+fix belongs on the module whose filter must run first (for example, the
 Authentication module's OAuth bearer filter must run before the FHIR Proxy
 filter, so Authentication declares awareness of FHIR Proxy, and FHIR Proxy's
-own `requires Authentication` edge — the actual bug — is removed).
+own `requires Authentication` edge is removed).
 
 Startup validation should be read-only, deterministic and bounded. Failure
 must state the missing module, metadata or closure without secrets or patient
@@ -115,7 +115,7 @@ any range that rejects them. OpenMRS itself compares every numeric part, so
 `require_module` floors are proven by the runtime module-start readback, not
 by this check.
 
-Use only `deploy/srx-compose.sh` on the VPS. The default `build` completes the
+Use only `deploy/srx-compose.sh` on the deployment host. The default `build` completes the
 whole build-to-ready chain and returns zero only after runtime gates pass.
 `build --build-only` is the sole inert release-forming path. Direct activation
 is prohibited and manual `up -d` cannot establish readiness. Do not use host
@@ -166,7 +166,7 @@ whose response can leak the removed bean's configuration. The durable fix is to
 express the pinned library's beans explicitly in the child context using
 required bean-method injection instead of relying on the library's own mutable
 field injection, and to scope the servlet's registration/filter mapping to
-exactly the endpoints it must own (`HIS-0018-D-31`: `OAuth2BeanFactory` inside
+exactly the endpoints it must own (for example, `OAuth2BeanFactory` inside
 OpenMRS's OAuth servlet child context, wired through Spring Security OAuth
 2.3.5).
 
@@ -180,7 +180,7 @@ Every module change carries, in the same task:
 - a static guard binding `config.xml`, reactor, distro, component lock and
   documentation;
 - `testing/test-catalog.yaml` registration for every SRX-owned guard;
-- VPS Maven/package evidence from the exact proposed source;
+- deployment-host Maven/package evidence from the exact proposed source;
 - exact component-lock module IDs plus final OMOD version/byte proof at the
   consumed distro and `/openmrs/data/modules` runtime paths;
 - OpenMRS module REST/startup-log evidence;
@@ -192,7 +192,7 @@ digest marker and exact native state; it must also prove absence of the behavior
 or metadata it forbids. Never call container health or a loaded OMOD sufficient.
 
 Some imported OpenMRS modules bind a source formatter into the Maven `test`
-lifecycle. A focused VPS test must therefore begin and end with a clean source
+lifecycle. A focused deployment-host test must therefore begin and end with a clean source
 checkout. If the lifecycle formats tracked files, inspect and carry that exact
 formatter output through the normal source route, keep the existing candidate
 inert, and rerun the test at the promoted source. A behaviorally equivalent but

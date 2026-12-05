@@ -77,7 +77,7 @@ the parent resumes with that active visit; retrying then submits only the queue
 entry. Offline queue-origin submission is blocked because the queue entry has no
 supported offline owner.
 
-## Emergency department (HIS-0028)
+## Emergency department
 
 The emergency department reuses the same Service Queues check-in and the same
 `Facility Visit`: a visit is the hospital attendance, so a clinic patient who
@@ -86,21 +86,21 @@ have, and an admitted emergency patient continues on that visit in the ward
 app. The department is one `Emergency Department` Location (a `Login Location`
 and `Queue Location`, not a `Visit Location`) with two queues, `Emergency
 Triage` and `Emergency Treatment`. Their queue-table definition omits the
-outpatient payment column because emergency services never enter the D194
-pre-paid consultation set; the emergency fee is an ordinary Procedure order
-charged after care.
+outpatient payment column because emergency services are never pre-paid before
+triage; the emergency fee is an ordinary Procedure order charged after care.
 
-Acuity is only the native queue-entry priority (`Not Urgent`, `Urgent`,
+Acuity uses only the native queue-entry priorities (`Not Urgent`, `Urgent`,
 `Emergency`). `basicPrioritySortWeightGenerator` ranks by the position in
-`queue.priorityConceptSetName`, which names the SRX `Queue priority order` set
-of those three native concepts, least urgent first. Both keys are owned by the
-deployed SRX `queue-priority-order.xml` (HIS-0028 D15/D16; the OCL priority set
-stores no order and the demo global-property file is not deployed). Re-triage is the native queue transition. Vitals stay
-in the vitals app; the `Emergency Triage` form records presenting complaint and
-mode of arrival. Admission uses the native `Ward Admission` form and the
-clinician then ends the emergency queue entry, because admission keeps the
-visit open. Other outcomes use the `Emergency Disposition` form; discharge home
-is completed by End Visit, which closes the queue entry natively.
+`queue.priorityConceptSetName`, which names the SEKMET `Queue priority order`
+set of those three native concepts, least urgent first. Both keys are owned by
+the deployed `queue-priority-order.xml` (the OCL priority set stores no order
+and the demo global-property file is not deployed). Re-triage is the native
+queue transition. Vitals stay in the vitals app; the `Emergency Triage` form
+records presenting complaint and mode of arrival. Admission uses the native
+`Ward Admission` form and the clinician then ends the emergency queue entry,
+because admission keeps the visit open. Other outcomes use the `Emergency
+Disposition` form; discharge home is completed by End Visit, which closes the
+queue entry natively.
 
 ## Session location order
 
@@ -108,33 +108,31 @@ The login location picker (`/login/location`) is the shared styleguide
 `LocationPicker`. `@openmrs/esm-login-app` `chooseLocation.locationOrder` is an
 ordered list of Location UUIDs shown first; unlisted locations follow with demo
 names last and the rest alphabetical, and a user's saved default still comes
-first (HIS-0028 D14). The SEKMET order is Outpatient Clinic, Emergency
-Department, the six inpatient wards, Hemodialysis Unit, Main Pharmacy, Community
-Outreach. Main Pharmacy is a login location so pharmacists dispense from its
-stock (HIS-0025 D35).
+first. The SEKMET order is Outpatient Clinic, Emergency Department, the six
+inpatient wards, Hemodialysis Unit, Main Pharmacy, Community Outreach. Main
+Pharmacy is a login location so pharmacists dispense from its stock.
 
-The picker also shows the native Location hierarchy (HIS-0027 S6). A listed
-location whose FHIR `partOf` parent is also listed is nested beneath that
-parent, collapsed by default behind a "Show more" toggle; the group holding the
-selected or saved location opens automatically. A location whose parent is not
-listed stays top-level, so the ten specialty clinics sit beneath Outpatient
-Clinic while the wards (whose parent Inpatient Services is not a login location)
-stay top-level. The configured order applies within each level. Search results
-are flat and name the parent. The same shared component serves the order-basket
-and programs-form pickers.
+The picker also shows the native Location hierarchy. A listed location whose
+FHIR `partOf` parent is also listed is nested beneath that parent, collapsed by
+default behind a "Show more" toggle; the group holding the selected or saved
+location opens automatically. A location whose parent is not listed stays
+top-level, so the ten specialty clinics sit beneath Outpatient Clinic while the
+wards (whose parent Inpatient Services is not a login location) stay top-level.
+The configured order applies within each level. Search results are flat and name
+the parent. The same shared component serves the order-basket and programs-form
+pickers.
 
 After the picker, `@openmrs/esm-home-app` opens the first dashboard that
 `defaultDashboardPerRole` maps from the user's roles. The `ward` dashboard is
-chosen only when the session location carries the `Admission Location` tag
-(the tag the ward app uses to recognise a ward); at a bedless clinic, the
-pharmacy or the emergency department the next mapped role's dashboard applies,
-then `service-queues` (HIS-0025 role-aware landing L8). Role conflicts
-themselves remain the assigned-workplace problem of HIS-0025 D20.
+chosen only when the session location carries the `Admission Location` tag (the
+tag the ward app uses to recognise a ward); at a bedless clinic, the pharmacy,
+or the emergency department, the next mapped role's dashboard applies, falling
+back to `service-queues`.
 
 ## Hospital administration in O3
 
 Hospital staff run every administration function below in O3, with the
-privileges the hospital assigns in SEKMET IAM and no developer step (HIS-0034).
+privileges assigned in SEKMET IAM and no developer intervention.
 Each function has exactly one owner; extend it rather than adding a page, and
 never reintroduce the retired surfaces listed after the table. System
 Administration (app menu) lists every page through cards in
@@ -153,7 +151,7 @@ host-relative `//x` link when `SPA_PATH=/`.
 | Switch a flag off or on for one patient | chart flags list, Edit flags workspace | `DELETE patientflags/patientflag/{uuid}`; REST undelete `POST {"deleted":"false"}` | `Manage Patient Flags` |
 | Saved patient queries used as flag rules | `esm-cohortbuilder-app` | reporting `adhocdataset` | as the module declares |
 | Appointment service hours and weekly schedules, for the whole service or one provider | `esm-appointments-app` **Clinics & schedules** workspace (`appointment-service-hours-workspace`, opened from the Appointments dashboard): pick a clinic, then one of its services | Appointments `appointmentService` (whole definition; removed rows are posted back `voided`) | `Manage Appointment Services`, `Get Providers` |
-| A clinic's services: name, Arabic name, specialty, duration, clinic | **Clinics & schedules** Add/Edit service | Appointments `appointmentService`, with the Arabic name as the native "Arabic service name" attribute (HIS-0027 D7) | `Manage Appointment Services` |
+| A clinic's services: name, Arabic name, specialty, duration, clinic | **Clinics & schedules** Add/Edit service | Appointments `appointmentService`, with the Arabic name as the native "Arabic service name" attribute | `Manage Appointment Services` |
 | Specialty clinics: add, rename with English and Arabic names, retire, optional walk-in queue | **Clinics & schedules** Add/Edit clinic | REST `location` (child of Outpatient Clinic, `Login`/`Queue`/`Appointment Location` resolved by name, required Arabic attribute) and `queue` for a billable consultation service | `Manage Locations`, `Manage Queues` |
 | Clinic filter and clinic-first booking | Appointments dashboard **Clinic** selector (sets the existing service filter to the clinic's services); booking form narrows services to the chosen clinic, moves to a chosen service's clinic, lists doctors scheduled that day first and shows the day's service hours without refusing | Appointments and FHIR2 `Location` (Arabic clinic names, decision 0016) | `Manage Appointments` |
 
@@ -172,7 +170,7 @@ Behaviour that owners rely on:
 - Metadata that Initializer seeds is edited here by staff, and staff edits win
   over later seeding; see
   [hospital location metadata onboarding](../operations/hospital-location-metadata-onboarding.md).
-- Appointment scheduling metadata is optional (HIS-0020 D228). Empty service
+- Appointment scheduling metadata is optional. Empty service
   hours and no weekly schedule accept bookings at any time; a provider without
   a schedule of their own works within the service schedule; a physician with
   no specialty assigned can be booked. Only configured data that the booking
@@ -181,14 +179,14 @@ Behaviour that owners rely on:
   language switcher. The wards, beds, metadata mapping and patient flags pages
   and their dialogs are translated into Arabic and verified by the matrix below.
 
-Retired in HIS-0034 S6 and not to be restored: the Bed Management, Open Concept
-Lab and Metadata Mapping OWAs with their packaging, LegacyUI links and reactor
-cache lanes; the Patient Flags LegacyUI pages, portlet, dashboard extensions,
-Reference Application fragment and app definitions, and its properties API.
-Metadata Mapping's LegacyUI `configure.form` (local concept source) remains.
-The release acceptance matrix is
+Retired legacy administration surfaces (not to be restored): the Bed Management,
+Open Concept Lab, and Metadata Mapping OWAs with their packaging, LegacyUI
+links, and reactor cache lanes; the Patient Flags LegacyUI pages, portlet,
+dashboard extensions, Reference Application fragment and app definitions, and
+its properties API. Metadata Mapping's LegacyUI `configure.form` (local concept
+source) remains. The verification matrix is
 `testing/ozone-e2e/matrices/o3-hospital-administration-release-acceptance.md`
-and its Playwright diagnostic is
+and its Playwright suite is
 `testing/ozone-e2e/e2e/tests/openmrs-hospital-administration.spec.ts`.
 
 ## Responsive layout
@@ -198,18 +196,17 @@ hook's `tablet` result, not a distinct `phone` result. The 601–1023 tablet
 result and both desktop results are unchanged. The public `LayoutType` union,
 `isDesktop()` contract, breakpoint constants, body classes and phone-only CSS
 remain present; the `phone` member is retained on the type for source
-compatibility but the hook no longer emits it. This is the smallest native
-correction for phone widths falling through tablet-only compact component
-branches onto desktop-sized panes (`HIS-0018-D-25`). A route-specific phone
-regression after this central change is a new, separately scoped correction,
-not evidence to reintroduce a distinct phone layout result.
+compatibility but the hook no longer emits it. This keeps phone widths from
+falling through tablet-only compact component branches onto desktop-sized panes.
+A route-specific phone regression after this central change is a separately
+scoped correction, not a reason to reintroduce a distinct phone layout result.
 
 ## FHIR type definitions
 
 `@types/fhir` is pinned at `0.0.31` (STU3 ambient ownership) and is not
 migrated to `fhir/r4` imports, deliberately. Upstream `openmrs/openmrs-esm-core`
 pins the same version and shows no migration in progress, so diverging here
-means permanently carrying drift from a fork this repository re-imports.
+means permanently carrying drift from upstream.
 `@types/fhir@0.0.44`+ replaces the global ambient `fhir` namespace with
 per-release modules (`r4.d.ts` exporting `namespace fhir4`, and so on), so
 bumping is not incremental: every consumer of the global namespace breaks at
@@ -218,11 +215,10 @@ TypeScript's auto-inclusion of `node_modules/@types/*` does not extend to it.
 Three known type mismatches between the STU3 dictionary and live R4 server
 behavior (`FhirR4Observation`/`FhirR4DiagnosticReport` in
 `esm-patient-orders-app`, and a hand-rolled `FHIRObservationResource` in
-`esm-patient-tests-app`) are the correct, deliberate local response to the
-pinned dictionary and must not be "cleaned up" as accidental duplication
-(`HIS-0022-D-25`). Revisit the pin only when upstream moves off `0.0.31`, or a
-named external consumer requires a resource whose STU3 and R4 shapes genuinely
-diverge.
+`esm-patient-tests-app`) are deliberate local accommodations for the pinned
+dictionary and must not be removed as duplication. Revisit the pin only when
+upstream moves off `0.0.31`, or a named external consumer requires a resource
+whose STU3 and R4 shapes genuinely diverge.
 
 ## Production and tests
 
@@ -234,7 +230,7 @@ independently.
 The aggregate frontend test lane excludes framework aggregate packages from
 Turbo and runs their applicable suites through their dedicated owners. One
 central CPU budget controls package concurrency and per-package workers so the
-two levels cannot multiply into an unbounded process count. The VPS default is
+two levels cannot multiply into an unbounded process count. The default is
 three packages by two workers; lowering either existing runner input is
 supported when a focused diagnostic needs stricter isolation.
 

@@ -5,8 +5,8 @@
 This is the canonical browser matrix for the default-on PACS surface. Orthanc
 owns DICOM/PACS state, OpenMRS/O3 owns the clinical record and patient
 attachments, and `eip-openmrs-orthanc` remains the only cross-application
-writer. The matrix must evolve with the Orthanc release owner rather than being
-copied into another plan.
+writer. Keep this matrix updated in place whenever the Orthanc release behavior
+changes.
 
 Use a synthetic patient and the repository-owned DICOM fixture. Enter through
 the W1 portal path and continue through independent rows before issuing one
@@ -30,9 +30,9 @@ collective verdict.
 
 `e2e/tests/openmrs-orthanc-flows.spec.ts` automates native O3 imaging
 authoring, worklist readback, exact stable-study correlation, order-linked
-attachment creation, post-readback worklist deletion and viewer handoff. It
-requires a Director-approved nonblank modality configuration; the test must
-not invent one. The W1 specification automates the launcher and shared
+attachment creation, post-readback worklist deletion, and viewer handoff. It
+requires a configured nonblank modality; the test must not invent one. The W1
+specification automates the launcher and shared
 session. Direct Chrome remains required for rendered viewer and role-visible
 behavior not covered by those specifications. PACS acceptance requires PACS-09
 through PACS-13 as continuations of the same native journey; they do not

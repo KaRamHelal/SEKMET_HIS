@@ -1,12 +1,14 @@
 # External FHIR partner access
 
-How an external party is given, rotated off and cut off from read-only access
-to the SEKMET FHIR R4 boundary. The boundary itself, including what it exposes
-and its known defects, is described in
+How an external party is provisioned, rotated off, and revoked from read-only
+access to the SEKMET FHIR R4 boundary. The boundary itself, including what it
+exposes and its known constraints, is described in
 [the clinical exchange profile](../architecture/fhir/clinical-exchange-profile.md).
-The owning plan is HIS-0031, and its decisions D2 to D4 are the authority.
 
 ## What the partner receives
+
+Replace the example hostnames below with the `O3_HOSTNAME` and
+`KEYCLOAK_HOSTNAME` values configured in your `deploy/site.env`.
 
 | Item | Value |
 | --- | --- |
@@ -34,7 +36,7 @@ token. The partner requests a new one when the old one expires.
 The token authenticates as the OpenMRS user `service-account-sekmet-partner`.
 That user holds exactly one role, `FHIR Partner Read`, which contains only
 native `Get …` privileges. It can read and search the resources the server
-advertises. Every `create`, `update`, `patch` and `delete` is refused because
+advertises. Every `create`, `update`, `patch`, and `delete` is refused because
 the role holds no write privilege. It holds no Keycloak client role and no
 group, so it reaches no other SEKMET application.
 
@@ -42,25 +44,25 @@ group, so it reaches no other SEKMET application.
 
 - **The Keycloak client** is created and kept in shape by the release identity
   reconciler, `tools/reconcile-sekmet-identity.sh`. That shape is confidential,
-  `client_credentials` only, with no browser flow, password grant, redirect URI
+  `client_credentials` only, with no browser flow, password grant, redirect URI,
   or refresh token. The reconciler never writes the secret and never changes
   `enabled` once the client exists, so a rotation or revocation below survives
   every later release.
 - **The secret** is generated and held by Keycloak. It is not a deployment
-  secret, and OpenBao does not hold it: nothing in the stack consumes it
-  (HIS-0031 D3).
-- **The OpenMRS user and role** come from the Initializer: the
-  `his0031-create-service-account-sekmet-partner-20260923` Liquibase changeset
-  and the `FHIR Partner Read` row in `roles.csv`.
+  secret, and OpenBao does not hold it because no internal SEKMET service
+  consumes it.
+- **The OpenMRS user and role** come from the OpenMRS Initializer: the
+  service-account Liquibase changeset and the `FHIR Partner Read` row in
+  `roles.csv`.
 
 ## Operator access to the client
 
 Every operation below runs the Keycloak Admin CLI inside the running Keycloak
-container on the VPS, authenticated the same way the identity reconciler is:
+container from the deployment checkout root (for example `/opt/sekmet-his`),
+authenticated the same way the identity reconciler is:
 
 ```bash
-ssh <deployment-host>
-cd /opt/srx-his
+cd /opt/sekmet-his
 bash deploy/srx-compose.sh exec -T keycloak bash -s <<'KC'
 set -euo pipefail
 export HOME="$(mktemp -d)"
@@ -77,15 +79,19 @@ the reconciler.
 
 ## Custody
 
-Every issued secret goes straight into both custody copies and is never
-printed to a terminal, pasted into chat or email, or written to the repository
-or any log. Issue it from the workstation, sending the Admin CLI output directly
-into the custody file:
+Store every issued partner secret in a root-owned `0600` file outside the
+repository (for example under `/etc/sekmet-his/partner-credentials/` and an
+encrypted offline backup). Never print it to a terminal, paste it into chat or
+email, or write it to the repository or any log.
+
+Capture the secret directly from the Keycloak Admin CLI into a restricted
+custody file:
 
 ```bash
-ssh <deployment-host> 'cd /opt/srx-his && bash deploy/srx-compose.sh exec -T keycloak bash -s' \
-  <<'KC' 2>/dev/null | grep '^SEKMET_PARTNER_CLIENT_SECRET=' \
-  > <offline-secret-backup-dir>/sekmet-partner-fhir.env
+sudo install -d -m 0700 -o root -g root /etc/sekmet-his/partner-credentials
+bash deploy/srx-compose.sh exec -T keycloak bash -s <<'KC' 2>/dev/null \
+  | grep '^SEKMET_PARTNER_CLIENT_SECRET=' \
+  | sudo tee /etc/sekmet-his/partner-credentials/sekmet-partner-fhir.env >/dev/null
 set -euo pipefail
 export HOME="$(mktemp -d)"
 kcadm=/opt/keycloak/bin/kcadm.sh
@@ -94,13 +100,13 @@ $kcadm config credentials --server http://localhost:8080 --realm master \
 $kcadm get clients/cfc70890-04ab-4f75-aec3-8b9ef376f1b5/client-secret -r sekmet \
   | sed -n 's/.*"value" *: *"\([^"]*\)".*/SEKMET_PARTNER_CLIENT_SECRET=\1/p'
 KC
-chmod 0600 <offline-secret-backup-dir>/sekmet-partner-fhir.env
-sudo install -m 0600 -o root -g root <offline-secret-backup-dir>/sekmet-partner-fhir.env /secure/
+sudo chmod 0600 /etc/sekmet-his/partner-credentials/sekmet-partner-fhir.env
 ```
 
-Check that the file holds exactly one non-empty line, without displaying the
-value. Hand the secret to the partner through a channel agreed with them for
-secrets, never in the same message as the client ID.
+Verify that the file holds exactly one non-empty line without displaying its
+value (`sudo wc -l /etc/sekmet-his/partner-credentials/sekmet-partner-fhir.env`).
+Deliver the secret to the partner through a dedicated out-of-band channel
+agreed with them for secrets, never in the same message as the client ID.
 
 ## Rotate
 
@@ -134,4 +140,4 @@ With a valid partner token:
 - Unauthenticated `GET /Patient` returns `401`.
 - Unauthenticated `GET /metadata` returns `200`.
 
-Record the results in the HIS-0031 checkpoint, without any token or secret.
+Log verification outcomes without recording any token or client secret.

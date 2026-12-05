@@ -21,11 +21,11 @@ authenticated system-administration and compatibility functions. It is not a
 second clinical UI and must not receive parallel navigation or feature work.
 
 The removed alternative ERP and LIMS families have no activation switches.
-Orthanc is the active PACS
-and DICOM authority and defaults `ENABLE_ORTHANC=true` in RC3. Its only
-cross-application route is the existing `eip-openmrs-orthanc` boundary, and
-OpenMRS remains clinical-record authority. These selections preserve Odoo and
-SENAITE authority unless a separate product decision explicitly changes them.
+Orthanc is the active PACS and DICOM authority and defaults to
+`ENABLE_ORTHANC=true`. Its only cross-application route is the existing
+`eip-openmrs-orthanc` boundary, and OpenMRS remains clinical-record authority.
+These selections preserve Odoo and SENAITE authority unless a separate
+architectural decision explicitly changes them.
 
 ## EIP boundary
 
@@ -65,16 +65,15 @@ and diagnose its table/key/correlation, age, retry/dead-letter state and
 downstream idempotency. A verification command may observe queue state and fail
 its evidence without changing runtime availability.
 
-The OpenMRS/Odoo pair includes the supported SRX hospital-finance extension.
+The OpenMRS/Odoo pair includes the supported SEKMET hospital-finance extension.
 Its custom Odoo lineage fields, route behavior, internal Claims workflow and
 prepared ETA receipts are defined in the
-[hospital-finance architecture](hospital-finance-interoperability.md). Payer
-and ETA network transports are not part of the golden boundary.
+[hospital-finance architecture](hospital-finance-interoperability.md). External
+payer and ETA network transports are intentionally outside the default boundary.
 
 When the pair creates a SENAITE AnalysisRequest it sets SENAITE's native
 `Priority`: `1` (highest) for a `stat` ServiceRequest and SENAITE's default `3`
-otherwise, so emergency STAT samples are visibly prioritised in the laboratory
-(HIS-0028 D11).
+otherwise, so emergency STAT samples are visibly prioritised in the laboratory.
 
 The OpenMRS/SENAITE Task consumer isolates each Task entry in a polled bundle.
 A missing or gone referenced ServiceRequest is represented through the
@@ -102,18 +101,16 @@ Attachments surfaces. The existing patient-common owner records clinician
 acknowledgement as a separate exact-order clinical fact. O3 does not call
 SENAITE directly, and OpenMRS does not become a second central LIMS.
 
-HIS-0020 D190
-accepted the upstream-aligned boundary: retain
-`@openmrs/esm-laboratory-app` and manual OpenMRS result entry for point-of-care
-testing and clinical downtime fallback. Central SENAITE results flow back to
-OpenMRS through the existing EIP; manually entered OpenMRS observations are
-not synchronized in reverse into SENAITE. The proposed D115/LAB-05B removal
-was discarded. The current SPA assembly and component lock, not the discarded
-removal plan, decide the exact packaged modules.
+SEKMET retains `@openmrs/esm-laboratory-app` and manual OpenMRS result entry
+for point-of-care testing and clinical downtime fallback, aligned with upstream
+OpenMRS/Ozone patterns. Central SENAITE results flow back to OpenMRS through
+the existing EIP; manually entered OpenMRS observations are not synchronized in
+reverse into SENAITE. The SPA assembly and component lock define the exact
+packaged modules.
 
-## Milestone propagation contract
+## End-to-end propagation contract
 
-The six accepted workflows cover:
+The six core cross-system workflows cover:
 
 1. portal, identity, session and four application launches;
 2. patient creation and the supported customer projection (canonical UUID and
@@ -128,10 +125,9 @@ The six accepted workflows cover:
 5. complete Clinical activity through Connect, Flink and Superset;
 6. selective cancellation/void behavior and duplicate resistance.
 
-OpenMRS remains authoritative for the source clinical mutation. Acceptance
+OpenMRS remains authoritative for the source clinical mutation. Verification
 requires correlated identifiers and exactly one visible downstream business
 state, not merely healthy containers.
 
-The detailed workflow steps and later slices remain in the active plan,
-while stable ownership and test mapping live in the
+Stable ownership and test mapping live in the
 [testing strategy](../operations/testing-strategy.md).

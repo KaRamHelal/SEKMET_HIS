@@ -9,7 +9,7 @@
 - [`decisions/`](decisions/README.md) — accepted architectural decisions
 - [`knownbugs/`](knownbugs/README.md) — accepted, unresolved product and runtime defects
 - [`operations/`](operations/README.md) — durable build, deployment, and operations runbooks
-- [`MAIN_FUNCTIONALITY/openmrs/patient_creation/`](MAIN_FUNCTIONALITY/openmrs/patient_creation/README.md) — native O3/OpenMRS patient creation and downstream propagation
+- [Patient creation and propagation](architecture/patient-creation.md) — native O3/OpenMRS patient creation and downstream propagation
 
 Architecture and operations pages describe stable ownership and supported procedures. Exact topology, build, and release values remain owned by executable manifests and scripts linked from each document. Live runtime identity belongs in `/opt/srx-his-state/live-stack.json` on the deployment host.
 

@@ -2,10 +2,10 @@
 
 ## Purpose
 
-This is the canonical browser matrix for the HIS-0018 shared O3 compact-layout
-correction. It replaces the executable copy formerly described only inside the
-implementation sub-scope. Direct system Chrome is authoritative because the
-matrix depends on rendered width, visible controls and real interaction.
+This is the canonical browser matrix for shared O3 responsive and compact-layout
+behavior across phone, tablet, and desktop viewports. Direct system Chrome is
+authoritative because the matrix depends on rendered width, visible controls,
+and real interaction.
 
 Start every row through the canonical W1 portal and Keycloak path with a fresh
 profile and real `sekmet-50` login. At each width require both

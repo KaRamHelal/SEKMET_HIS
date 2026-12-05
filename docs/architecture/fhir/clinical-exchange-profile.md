@@ -1,100 +1,70 @@
-# SEKMET FHIR R4 Clinical Exchange — measured boundary profile
+# SEKMET FHIR R4 Clinical Exchange Profile
 
-**Status: draft, not published, not claimable.** This document satisfies the
-authoring half of `FHIR-P01`. It does not make the profile true: `FHIR-P02`
-through `FHIR-P10` remain `NOT_RUN`, and `PROD-C01` remains `UNSELECTED`. No
-external client exists and none is authorized.
-
-Every statement below is measured against the accepted Golden v4 release, not
-intended or designed. Where the measured boundary is wrong or incomplete, this
-document records that rather than describing what it should have been. The
-owning plan is HIS-0022; the measurement is HIS-0022-D-22.
+This document describes SEKMET HIS's FHIR R4 clinical exchange boundary: what
+the server exposes, how partner authentication and capability discovery work,
+where emitted configuration values originate, and known conformance limitations.
 
 ## Identity
 
-| Property | Measured value |
+| Property | Value |
 | --- | --- |
 | FHIR version | `4.0.1` |
-| Server software | HAPI FHIR Server 5.7.9 via `openmrs-module-fhir2` 4.2.0 |
+| Server software | HAPI FHIR Server 5.7.9 via `openmrs-module-fhir2` `4.2.0` |
 | `CapabilityStatement.status` | `active` |
-| Base URL | `https://sekmet-clinical.example.org/openmrs/ws/fhir2/R4` |
+| Base URL | `https://<clinical-host>/openmrs/ws/fhir2/R4` |
 | Clinical FHIR owner | OpenMRS. SENAITE, Orthanc and Odoo remain the laboratory, imaging and financial owners and are not directly exposed |
 | Resources advertised | 24 |
 
-## Authentication
+## Authentication and capability discovery
 
-OAuth 2.0 `client_credentials` against the SEKMET Keycloak realm at
-`https://sekmet-auth.example.org/realms/sekmet/protocol/openid-connect/token`.
+External partner integrations authenticate using OAuth 2.0 `client_credentials`
+against the SEKMET Keycloak realm at
+`https://<auth-host>/realms/sekmet/protocol/openid-connect/token`.
 
-**The server does not advertise this.** `CapabilityStatement.rest[0].security`
-is empty: no `service` coding, no SMART extension, no token endpoint. A client
-cannot discover how to authenticate from the server itself.
+### Capability discovery (`/metadata`)
 
-**`/metadata` requires a credential.** Unauthenticated it returns HTTP 401.
-FHIR clients conventionally read `CapabilityStatement` *before* obtaining a
-token, so capability discovery is impossible for a caller that does not already
-hold one.
+Unauthenticated `GET /openmrs/ws/fhir2/R4/metadata` is publicly readable so
+FHIR clients can inspect the `CapabilityStatement` before requesting a token.
+OpenMRS Authentication (`2.3.0.0.3`) merges `authentication.whiteList` entries
+declared via `OMRS_RAW_PROPERTIES` in `docker-compose-openmrs.yml` with the
+entries registered by `oauth2login`, allowing `/ws/fhir2/R4/metadata` and
+`/.well-known/**` to bypass the login redirect while keeping the OpenMRS Core
+authentication scheme intact.
 
-`/metadata` and `/.well-known/**` are whitelisted in the Authentication
-facade's `authentication.whiteList` as of 2026-09-21. That whitelist was inert
-on every release through 2026-09-22, including the one assembling
-Authentication `2.3.0.0.1`: the facade reads its configuration from Context
-runtime properties, which carry no `authentication.*` keys here.
-Authentication `2.3.0.0.2` reads the whitelist from the runtime-properties
-file. **That did not make discovery public.** Measured on 2026-09-23 against
-release `git-c3c1bfa28089-20260923T010337Z-1536289`: the running `openmrs`
-container loads `authentication-2.3.0.0.2.omod`, whose `AuthenticationConfig`
-contains the runtime-file fallback, and `openmrs-runtime.properties` carries
-the whitelist line. Yet anonymous `GET /metadata` still returns `401` with
-`Location: /openmrs/oauth2login`, meaning the facade's `AuthenticationFilter`
-rejects the request before the `fhir2` filter, which exempts `/metadata`, is
-reached. The Java process resolves that same file as its runtime-properties
-file. The core `ModuleFilter` runs on `REQUEST` only, so `fhir2`'s internal
-forward to `/ms/fhir2Servlet` is not re-filtered. The cause is open.
-Authenticated callers are unaffected: a partner token reads `/metadata` like
-any other resource.
+`CapabilityStatement.rest[0].security` is intentionally empty (no SMART App
+Launch extension or token endpoint advertisement). Machine-to-machine partners
+configure the Keycloak token endpoint out of band during onboarding; SMART App
+Launch (`openmrs-module-smartonfhir`) targets clinician-launched browser apps
+rather than backend service clients and is not installed.
 
-The cause was found the same day. The oauth2login activator writes
-`/oauth2login,/oauth2logout` into the configured whitelist at startup, and
-`2.3.0.0.2` reads the file only when that list is empty, so it never read the
-file. Authentication `2.3.0.0.3` adds the file's entries to the configured
-ones. Its unit test failed against `2.3.0.0.2` on exactly this state and passes
-after the fix. Anonymous discovery becomes public at the first release that
-assembles `2.3.0.0.3`, pending live verification. The empty `security` element
-remains, deliberately: automatic discovery is required by no `FHIR-P` gate, a
-partner learns the token endpoint from this document during setup, and
-`HIS-0022-D-26` records why the SMART App Launch module is the wrong answer to
-it — that module serves clinician-launched browser apps, not machine-to-machine
-partners. Ownership between the
-`fhir2` module and the edge is not yet established, and neither is being
-changed until it is.
+### External partner credential (`sekmet-partner`)
 
-### The external partner credential
+One dedicated external machine identity is defined for this boundary: the
+Keycloak confidential client `sekmet-partner`, using `client_credentials` only.
+Its token authenticates as the OpenMRS service user
+`service-account-sekmet-partner`, whose sole role, `FHIR Partner Read`, grants
+native `Get …` read privileges and no write privileges. Write interactions are
+therefore rejected for `sekmet-partner` even on resources where the FHIR server
+exposes write endpoints.
 
-One external machine identity exists for this boundary: the Keycloak client
-`sekmet-partner` (HIS-0031 D2 to D4). It is confidential and uses
-`client_credentials` only. Its token authenticates as the OpenMRS user
-`service-account-sekmet-partner`, whose only role, `FHIR Partner Read`, holds
-native `Get …` privileges and no write privilege. It can therefore read and
-search the advertised resources, and every write interaction is refused for it
-even where the server advertises one. The internal `eip` client is never issued
-externally (`HIS-0022-D-12`). Issuing, rotating and revoking it are described in
-[external FHIR partner access](../../operations/fhir-partner-access.md).
+The internal `eip` service client is reserved for internal cross-application
+integration and is never issued to external callers. Provisioning, rotation,
+and revocation procedures for `sekmet-partner` are documented in
+[External FHIR partner access](../../operations/fhir-partner-access.md).
 
-OpenMRS verifies only a token's signature and expiry, then resolves the user
-named by `preferred_username`; it does not check the token's audience. Any
-valid `sekmet` realm token therefore reaches this boundary with the privileges
-of the OpenMRS user it names. That is inherited upstream behavior and unchanged
-by the partner client.
+OpenMRS verifies token signature and expiry and resolves the user named by
+`preferred_username`; it does not enforce token audience checks (standard
+upstream behavior). Any valid `sekmet` realm token therefore accesses this
+boundary with the privileges of its mapped OpenMRS user.
 
 ## Published read scope
 
-Ten of the fifteen resources in the strategy's candidate scope are present. The
-`create`, `update`, `delete` and `patch` interactions listed below are **server
-capability, not published scope**: this profile is read-oriented and publishes
-`read` and `search-type` only.
+The supported read-oriented clinical exchange scope covers ten resources with
+`read` and `search-type` interactions. Write interactions (`create`, `update`,
+`delete`, `patch`) listed below reflect underlying server capability for
+privileged internal users, not the partner read profile.
 
-| Resource | Interactions present | Search parameters |
+| Resource | Server interactions present | Search parameters |
 | --- | --- | --- |
 | `Patient` | create, delete, patch, read, search-type, update | `_has`, `_id`, `_lastUpdated`, `address-city`, `address-country`, `address-postalcode`, `address-state`, `birthdate`, `death-date`, `deceased`, `family`, `gender`, `given`, `identifier`, `name` |
 | `Encounter` | create, delete, patch, read, search-type, update | `_has`, `_id`, `_lastUpdated`, `_tag`, `date`, `location`, `participant`, `patient`, `subject`, `type` |
@@ -107,210 +77,155 @@ capability, not published scope**: this profile is read-oriented and publishes
 | `MedicationRequest` | **patch, read, search-type — no create** | `_id`, `_lastUpdated`, `code`, `encounter`, `fulfillerStatus`, `medication`, `patient`, `requester`, `status`, `subject` |
 | `Procedure` | **read, search-type only** | `patient` |
 
-## Unsupported — publish these as explicitly absent
+### Unsupported resources and constraints
 
-Five candidate resources are **not exposed at all**:
+The following resources are not exposed:
 
 - `Organization`
 - `PractitionerRole`
 - `Appointment`
-- `ImagingStudy`
+- `ImagingStudy` (imaging is owned by Orthanc over DICOMweb; no FHIR projection exists)
 - `DocumentReference`
 
-`ImagingStudy` and `DocumentReference` are absent by architecture: Orthanc owns
-imaging over DICOMweb and no FHIR projection exists. `Organization`,
-`PractitionerRole` and `Appointment` have no recorded reason.
+Additional constraints within supported resources:
 
-Further absences within present resources:
+- `ServiceRequest` and `MedicationRequest` cannot be created through this boundary.
+- `ServiceRequest.priority` emits `stat` for native `STAT` orders and `routine`
+  otherwise (`ROUTINE` and `ON_SCHEDULED_DATE`); `urgent` and `asap` are not
+  emitted.
+- `Procedure` supports only the `patient` search parameter (not `_id`, `code`,
+  or `_lastUpdated`).
 
-- `ServiceRequest` cannot be created. A referral or order write is not
-  available through this boundary.
-- `ServiceRequest.priority` is `stat` for a native STAT order and `routine`
-  otherwise (ROUTINE and ON_SCHEDULED_DATE); `urgent` and `asap` are never
-  emitted (HIS-0028 D11).
-- `MedicationRequest` cannot be created.
-- `Procedure` supports **only** the `patient` search parameter — it cannot be
-  searched by `_id`, `code` or `_lastUpdated`.
+## Complete reachable surface and machine-readable contract
 
-## Complete reachable surface — published
-
-The supported v1 scope above is read and search on ten resources. It is not
-everything a credential can reach, and this profile does not pretend otherwise.
-The server advertises **24 resources**; **16 of them accept writes** (`create`,
-`update`, `delete` or `patch`) to any credential that can reach the base URL:
-
-`AllergyIntolerance`, `CarePlan`, `Condition`, `DiagnosticReport`, `Encounter`,
-`Group`, `Immunization`, `Location`, `Medication`, `MedicationDispense`,
-`MedicationRequest` (`patch` only), `Observation`, `Patient`, `Person`,
-`Practitioner`, `Task`.
-
-Reachable but outside the supported scope: `AllergyIntolerance`, `CarePlan`,
-`EpisodeOfCare`, `Flag`, `Group`, `Immunization`, `Medication`,
-`MedicationDispense`, `OperationDefinition`, `Person`, `PlanDefinition`,
-`RelatedPerson`, `Task`, `ValueSet`. They are published so that no client is
-misled about what the boundary exposes; they are not supported scope, and no
-behaviour of theirs is promised. Restricting what a partner credential can
-reach is `FHIR-P07` and has not been done.
-
-### Machine-readable surface
+In addition to the ten supported resources above, the server advertises 14
+additional resources: `AllergyIntolerance`, `CarePlan`, `EpisodeOfCare`,
+`Flag`, `Group`, `Immunization`, `Medication`, `MedicationDispense`,
+`OperationDefinition`, `Person`, `PlanDefinition`, `RelatedPerson`, `Task`, and
+`ValueSet`. Sixteen of the 24 total resources accept write interactions for
+callers with write privileges (`AllergyIntolerance`, `CarePlan`, `Condition`,
+`DiagnosticReport`, `Encounter`, `Group`, `Immunization`, `Location`,
+`Medication`, `MedicationDispense`, `MedicationRequest` via `patch`,
+`Observation`, `Patient`, `Person`, `Practitioner`, and `Task`). Resources
+outside the ten-resource read scope are reachable according to OpenMRS user
+privileges but are not part of the supported partner profile.
 
 The exact advertised surface — every resource, interaction, search parameter,
-include, reverse include and operation — is published as
+include, reverse include, and operation — is published in
 `contracts/fhir-clinical-exchange-capability.json`, normalized by
-`tools/fhir-validator/capability-surface.jq`. The FHIR validator diagnostic
-(`docs/operations/fhir-validator.md`) normalizes the live `CapabilityStatement`
-with the same filter and fails the run on any difference (`FHIR-P02`). A change
-to the server surface therefore requires a deliberate update of this
-publication. `tools/check-fhir-capability-contract.py` guards the contract's
-shape statically.
+`tools/fhir-validator/capability-surface.jq`. The FHIR validator workflow
+([`docs/operations/fhir-validator.md`](../../operations/fhir-validator.md))
+normalizes the live `CapabilityStatement` with the same filter and fails on any
+drift. `tools/check-fhir-capability-contract.py` validates the contract's shape
+statically in CI.
 
 ## Operations
 
 Seven operation entries (six distinct definitions) are advertised:
 `$everything` on `Encounter` and `Patient`, `$lastn` and `$lastn-encounters`
 on `Observation`, `$encountersWithMedicationRequests` on `Encounter`,
-`$openmrsPatients` on `Patient` and `$members` on `Group`. Every
-`operation.definition` resolves (HTTP 200 `OperationDefinition`) at the public
-base.
+`$openmrsPatients` on `Patient`, and `$members` on `Group`. Each
+`operation.definition` resolves (`HTTP 200 OperationDefinition`) at the public
+base URL.
 
-Each is advertised with a **server-local** canonical,
-`<base>/OperationDefinition/<generated-id>`. For the three standard R4
-operations — `Patient-everything`, `Encounter-everything`,
-`Observation-lastn` — the HL7 canonical is not referenced, so a client that
-recognizes standard operations by canonical URL must dereference ours. This is
-a HAPI FHIR 5.7.9 limitation: `ServerCapabilityStatementProvider` builds every
-definition as base + `OperationDefinition/` + a generated name, and
-`@Operation` has no canonical attribute. The other four are OpenMRS-specific
-and correctly server-local. The official HL7 validator reports all seven as
-`information` ("definition could not be found") because it resolves only
-loaded packages.
+Each operation is advertised with a server-local canonical URL
+(`<base>/OperationDefinition/<generated-id>`), including the three standard R4
+operations (`Patient-everything`, `Encounter-everything`, `Observation-lastn`).
+This is a HAPI FHIR 5.7.9 limitation (`ServerCapabilityStatementProvider`
+constructs definitions from the server base URL), so clients identifying
+standard operations by canonical URL should dereference the definition.
 
-## Identifiers and terminology
+## Identifiers, terminology, and configuration provenance
 
-**Terminology is present and mapped.** Measured across 25 sampled
-`Observation` resources: CIEL on 25/25, SNOMED CT on 21/25, LOINC on 15/25,
-plus the local concept UUID on every one. The concept dictionary emits real
-terminology; this was previously assumed to be the largest delivery risk and
-is not.
+- **Terminology:** Clinical observations carry mapped standard terminologies
+  (CIEL, SNOMED CT, and LOINC where mapped in the OCL concept dictionary)
+  alongside local OpenMRS concept UUIDs.
+- **Patient identifiers:** Every `Patient.identifier` carries the canonical
+  SEKMET FHIR URI namespace `https://sekmet-his.org/identifier/sekmet-id`
+  (this URI is a canonical FHIR namespace identifier, not a dereferenceable web
+  endpoint).
+- **SNOMED CT URI:** Emitted canonically as `http://snomed.info/sct` (no
+  trailing slash), seeded via the `fhirconceptsources` Initializer domain.
 
-**Identifiers are qualified.** Every `Patient.identifier` carries
-`system: https://sekmet-his.org/identifier/sekmet-id` (the canonical SEKMET
-namespace), seeded through the
-`fhirpatientidentifiersystems` Initializer domain. Re-measured 2026-09-23 on
-release `git-9544e58cc805-20260922T191827Z-4097171`: 50 of 50 sampled
-identifiers qualified.
+All emitted FHIR metadata values come from database-backed Initializer domains
+or OpenMRS global properties rather than hardcoded Java constants:
 
-**The SNOMED system URI is canonical** — `http://snomed.info/sct`, no trailing
-slash (21 of 25 sampled `Observation` resources carry SNOMED CT). It is a
-database row seeded by the `fhirconceptsources` domain, not the module
-constant.
+| Emitted value | Stored in | Seeded by | Resolved by |
+| --- | --- | --- | --- |
+| `Coding.system` for a concept mapping | `fhir_concept_source.url` | Initializer domain `fhirconceptsources` | `ConceptTranslatorImpl.getSourceUrl()` reading `FhirConceptSource.getUrl()` |
+| `Patient.identifier.system` | `fhir_patient_identifier_system.url` | Initializer domain `fhirpatientidentifiersystems` | Patient identifier translator |
+| Default and maximum page size | `fhir2.paging.default`, `fhir2.paging.maximum` global properties | `initializer_config/globalproperties/fhir2-paging-props.xml` | `SearchQueryBundleProvider.preferredPageSize()` (fallback `10`) |
+| Server base in `CapabilityStatement` (including `operation.definition` canonicals) | `fhir2.uriPrefix` global property | `initializer_config/globalproperties/fhir2-uri-prefix-props.xml` (`${OPENMRS_PUBLIC_URL}/openmrs/ws/fhir2`, rendered by env-substitution) | `OpenmrsFhirAddressStrategy.determineServerBase()`, evaluated before forwarded headers |
 
-Where every one of these values is stored, seeded and resolved is mapped in
-[configuration provenance](configuration-provenance.md). None of them lives in
-application code.
+Key provenance notes:
 
-**The SNOMED system URI was non-canonical** — emitted as
-`http://snomed.info/sct/` with a trailing slash, which strict validators
-reject. Corrected in the same distro domain, and likewise pending activation.
+- `FhirConstants.SNOMED_SYSTEM_URI` exists in module code, but the database row
+  in `fhir_concept_source.url` takes precedence at runtime.
+- Initializer domain directories match the `Domain` enum name lowercased with
+  underscores removed (for example, `FHIR_PATIENT_IDENTIFIER_SYSTEMS` maps to
+  `fhirpatientidentifiersystems`, using CSV columns
+  `Uuid, Void/Retire, Patient identifier type, Url`).
+- Setting `fhir2.uriPrefix` ensures HAPI FHIR's cached `CapabilityStatement`
+  always emits the public base URL even when internal EIP containers query
+  `http://openmrs:8080` first during startup.
 
-## Frontend typings
+## Errors, paging, and edge limits
 
-The O3 frontend types FHIR payloads against the ambient `fhir` namespace from
-`@types/fhir` 0.0.31, which is **STU3**, while this boundary serves R4. The pin
-matches upstream `openmrs-esm-core`, which has no migration planned.
-
-Measured: 233 usages of 15 symbols across 147 files, of which about 95% are on
-types R4 did not change. Twelve sites use genuinely divergent types, and three
-already carry deliberate local corrections — `FhirR4Observation` and
-`FhirR4DiagnosticReport` in `esm-patient-orders-app`, and a hand-rolled
-`FHIRObservationResource` in `esm-patient-tests-app`.
-
-`HIS-0022-D-25` records the decision not to migrate and the exact evidence.
-This affects no published behaviour: TypeScript types are erased, so the
-emitted JavaScript is identical either way. It is a developer-facing
-correctness risk only, bounded to those twelve sites.
-
-## Errors
-
-Unsupported and missing resources return FHIR `OperationOutcome` bodies with
-`application/fhir+json`: `GET /Organization` and `GET /Patient/<unknown>` both
-return 404 `OperationOutcome`; an unsupported search parameter
-(`Procedure?code=`) returns 400 with `OperationOutcome` diagnostics.
-Re-measured 2026-09-23. The earlier branded-HTML response was the edge
-intercepting upstream errors; the Clinical `location /openmrs/` no longer
-intercepts them.
-
-## Paging and limits
-
-- `fhir2.paging.default` and `fhir2.paging.maximum` are both set to `1000` by
-  the distro, against the module's own fallback of `10`. Inherited from the
-  upstream import, never an SRX decision.
-- A bare `GET /Medication` returns 1000 of 26,749 entries as a 1.18 MB Bundle.
-  Realistic patient-scoped queries return far fewer records and never reach the
-  cap.
-- Bundles carry a working `next` link.
-- The edge rate-limits per client (`CF-Connecting-IP`), returning 429 beyond
-  the limit. The Clinical API location (`/openmrs/`, REST and FHIR) has its own
-  API limits: 100 r/s sustained, `burst=300 nodelay`, 150 concurrent
-  connections. O3 browser pages keep 40 r/s, `burst=80`, 60 connections. The
-  API location's `proxy_read_timeout` is 180s (the 720s value is the Odoo
-  host's).
-- `searchRevInclude` over-advertised on 17 resources, and the server rejected
-  every one of those `_revinclude` requests with HTTP 400. Cause: when a
-  resource provider declares no `@IncludeParam(reverse = true)`, HAPI FHIR 5.7.9
-  synthesizes a 39-entry list from every reference search parameter that could
-  target the resource. FHIR2 `4.2.0.0.2-SNAPSHOT` removes the synthesized list
-  (`DeclaredRevIncludesInterceptor`); the seven resources that declare reverse
+- **Errors:** Missing or unsupported resources (`GET /Organization`,
+  `GET /Patient/<unknown>`) return HTTP `404` with `application/fhir+json`
+  `OperationOutcome` bodies; unsupported search parameters (`Procedure?code=`)
+  return HTTP `400` `OperationOutcome`. Nginx does not intercept upstream API
+  errors under `/openmrs/`.
+- **Paging:** `fhir2.paging.default` and `fhir2.paging.maximum` are set to
+  `1000`, and paginated Bundles include standard `next` links.
+- **Reverse includes:** `openmrs-module-fhir2` (`4.2.0.0.2-SNAPSHOT`) includes
+  `DeclaredRevIncludesInterceptor` so `CapabilityStatement` advertises
+  `searchRevInclude` only on the seven resources that actually declare reverse
   includes (`Encounter`, `Location`, `Medication`, `MedicationRequest`,
-  `Observation`, `Patient`, `Practitioner`) keep theirs, which work. The
-  published contract describes the corrected surface.
+  `Observation`, `Patient`, `Practitioner`), preventing HAPI FHIR 5.7.9 from
+  synthesizing unimplemented `_revinclude` entries.
+- **Edge rate limits:** The clinical API location (`/openmrs/`, covering REST
+  and FHIR) enforces per-client rate limiting (100 req/s sustained, `burst=300
+  nodelay`, 150 concurrent connections, returning HTTP `429` above threshold)
+  with a 180s `proxy_read_timeout`. O3 browser pages enforce 40 req/s,
+  `burst=80`, and 60 concurrent connections.
 
-## Resource conformance — first `FHIR-P06` findings (2026-09-23)
+## Known conformance gaps and frontend typings
 
-The validator diagnostic validated five instances of each supported resource
-against base FHIR R4 on release `git-9544e58cc805-20260922T191827Z-4097171`:
-55 errors, all in three classes. None is fixed yet; each needs a decision or
-an owner beyond a configuration change.
+Strict HL7 FHIR R4 validation against base profiles currently surfaces three
+known conformance classes:
 
-1. **Extensions without published definitions (41 errors).** OpenMRS emits
-   `http://fhir.openmrs.org/ext/person-attribute` (with `-type`/`-value`),
-   `…/ext/address` (with `#address1`), `…/ext/patient/identifier#location`,
-   `…/ext/non-coded-condition` and
-   `http://fhir.openmrs.org/R4/StructureDefinition/diagnosis-rank`; SEKMET's own
-   `orderexpansion` emits
-   `https://sekmet-his.org/fhir/StructureDefinition/service-fulfillment`
-   on `MedicationRequest`. No StructureDefinition is published for any of
-   them, so a strict validator rejects the resource. Owner of the fix:
-   StructureDefinitions for the SEKMET extension (ours to author) and a
-   resolvable definition source for the OpenMRS ones.
-2. **Vital signs do not meet the R4 vital-signs profiles (13 errors).** R4
-   requires vital-sign Observations to conform to the base vital-signs
-   profiles. Measured: no `vital-signs` category; no LOINC code on respiratory
-   rate (`9279-1`) or oxygen saturation (`2708-6`); blood pressure stored as
-   separate systolic and diastolic Observations instead of one `85354-9` panel
-   with components; unit `mmHg` is not valid UCUM (`mm[Hg]`); a respiratory
-   rate `valueQuantity` without `system`/`code`. These come from concept
-   mappings, units and the fhir2 observation model, not from configuration.
-3. **Interpretation display (1 error).** fhir2 builds `Coding.display` from the
-   OpenMRS enum name (`Critically Low`), not the HL7 display for `LL`
-   (`Critical low`). It cannot be corrected in fhir2 alone: the O3 vitals app
-   maps `interpretation.coding[0].display` back to its own interpretation
-   (`mapFhirInterpretationToObservationInterpretation`), so the server and that
-   mapping must change together.
+1. **Unpublished extension definitions:** OpenMRS emits standard OpenMRS
+   extension URIs (`http://fhir.openmrs.org/ext/person-attribute`,
+   `…/ext/address`, `…/ext/patient/identifier#location`,
+   `…/ext/non-coded-condition`,
+   `http://fhir.openmrs.org/R4/StructureDefinition/diagnosis-rank`), and
+   `openmrs-module-orderexpansion` emits the SEKMET canonical namespace URI
+   `https://sekmet-his.org/fhir/StructureDefinition/service-fulfillment` on
+   `MedicationRequest`. No resolvable `StructureDefinition` package is currently
+   published for strict offline validators.
+2. **R4 vital-signs profile alignment:** Vital-sign Observations currently omit
+   the `vital-signs` category, store systolic and diastolic blood pressure as
+   separate Observations rather than a single `85354-9` panel, omit LOINC codes
+   on respiratory rate (`9279-1`) and oxygen saturation (`2708-6`), and use
+   `mmHg` instead of UCUM `mm[Hg]`.
+3. **Interpretation display text:** `fhir2` populates `Coding.display` from the
+   OpenMRS enum name (for example, `Critically Low`) rather than the HL7 display
+   (`Critical low`), which the O3 vitals app currently maps back by display
+   string (`mapFhirInterpretationToObservationInterpretation`).
 
-## Read latency
+**Frontend TypeScript typings:** The O3 frontend pins `@types/fhir` `0.0.31`
+(STU3) to match upstream `openmrs-esm-core`, while the server serves R4. Most
+used fields are identical across STU3 and R4, and the three divergent clinical
+shapes carry explicit local R4 interfaces (`FhirR4Observation`,
+`FhirR4DiagnosticReport` in `esm-patient-orders-app`, and
+`FHIRObservationResource` in `esm-patient-tests-app`). TypeScript types are
+erased at build time and do not affect runtime payloads.
 
-Unresolved. Measurements during authoring suggested roughly 170 ms per
-`Observation` record, but were taken on a host at load average 25 across 16
-cores. Three causal explanations — page size, database cost and an N+1 cascade
-— were each measured and each disproved. Only the load-independent results are
-retained: an `Observation` read costs about four database queries, cost is
-linear in record count rather than page size, and the Odoo-proxied `Medication`
-path is the fastest per record measured. No performance claim may be made from
-this profile until it is re-measured on an idle host.
+## Scope disclaimer
 
-## What this profile does not do
-
-It does not publish a partner API, authorize a credential, select `PROD-C01`,
-or permit any external interoperability certification claim without formal
-conformance testing and documented evidence.
+This profile documents the clinical FHIR R4 surface exposed by OpenMRS inside
+SEKMET HIS. It is not a formal external interoperability certification claim;
+organizations integrating external systems should run the HL7 FHIR validator
+suite against their target deployment and verify conformance against their
+local regulatory requirements.

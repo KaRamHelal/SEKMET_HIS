@@ -6,7 +6,7 @@ This addon provides Odoo-native, manually operated payer and revenue-cycle
 records for UHIA, commercial and employer plans. It depends on
 `srx_hospital_finance` for patient/visit lineage and financial ownership.
 
-The supported golden workflow is internal:
+The supported hospital workflow is internal:
 
 1. maintain payer plans and patient coverage;
 2. record eligibility and prior-authorization requests and outcomes;
@@ -82,9 +82,10 @@ not write OpenMRS, SENAITE or Analytics and does not create a parallel EIP.
 Billing Administrators can manage the workflow; ordinary accounting users do
 not receive claims-management authority automatically.
 
-Electronic payer submission, eligibility queries, authorization queries and
-inbound remittance adapters are deliberately outside the golden configuration
-and are owned by future plan HIS-0010.
+Electronic payer submission, eligibility queries, authorization queries, and
+inbound remittance adapters are deliberately excluded from the default
+deployment configuration and require separate counterparty configuration and
+authorization.
 
 See `docs/architecture/hospital-finance-interoperability.md` and
 `docs/operations/hospital-finance.md` for lifecycle and upgrade details.

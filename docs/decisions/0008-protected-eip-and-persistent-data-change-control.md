@@ -1,21 +1,20 @@
 # Protected EIP and persistent-data change control
 
 Date: 2026-08-28  
-Status: accepted  
-Authority: Project maintainers, recorded in HIS-0011 D12
+Status: accepted
 
 ## Decision
 
 Ozone EIP behavior and every assembled persistent-data boundary are protected
-change classes and should not be modified incidentally. Changes touching paths
+change classes and must not be modified incidentally. Changes touching paths
 listed in `contracts/ozone-protected-boundaries.yaml` require deliberate
 maintainer review and a written impact analysis covering:
 
-- ownership; database and persistent-state shape;
-- writers, readers and CDC consumers; initialization, reconciliation, seed/reset
-  owners and every migrator including Liquibase;
-- complete upstream and downstream propagation; retry, ordering, offsets and
-  failure consequences;
+- ownership, database schema, and persistent-state shape;
+- writers, readers, and CDC consumers; initialization, reconciliation,
+  seed/reset owners, and every migrator including Liquibase;
+- complete upstream and downstream propagation, including retry, ordering,
+  offsets, and failure consequences;
 - retained-state migration, recovery, and bounded verification.
 
 `tools/check-protected-boundaries.py` verifies contract integrity as part of the
@@ -24,11 +23,9 @@ does not replace maintainer architectural review.
 
 ## Consequences
 
-- Liquibase changelogs and mechanics are explicitly protected.
-- ORM models, DAO/repository mappings, SQL, storage compose, EIP route/client
-  behavior, offsets/history, seed/reset/reconcile tools, and database readers
-  or migrators are protected even when a task is described as low priority.
-- Ordinary documentation does not grant authorization.
-- GitHub Free cannot prove a human's organizational title; the repository
-  binds authority through the recorded decision and still requires manual
-  promotion for the protected path.
+- Liquibase changelogs and database migration mechanics are explicitly
+  protected.
+- ORM models, DAO/repository mappings, SQL, storage Compose definitions, EIP
+  route/client behavior, CDC offsets/history, seed/reset/reconcile tools, and
+  database readers or migrators remain protected regardless of task size.
+- Documentation updates alone do not authorize protected-boundary changes.

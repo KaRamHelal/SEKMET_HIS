@@ -2,10 +2,8 @@
 
 ## Purpose and verdict
 
-This is the canonical current definition of the six SEKMET cross-surface
-workflow families first proven during the Golden milestone. It supersedes plan
-copies as the definition used for future release acceptance; old plans retain
-their exact historical results only.
+This is the canonical definition of the six SEKMET HIS cross-surface workflow
+families used for release acceptance.
 
 Execute the complete applicable matrix against one exact ready release. Use a
 fresh normal system Chrome profile, real `sekmet-50` login and unique

@@ -3,15 +3,16 @@
 ## Purpose and ownership
 
 This is the canonical deployed-frontend matrix for the authoritative Odoo
-finance, claims, Egyptian e-receipt and inventory behavior completed during
-HIS-0018. The exact domain contract remains
-`contracts/hospital-finance.yaml`; this matrix owns the staff-visible release
-journey and does not create another financial or stock authority.
+finance, claims, Egyptian e-receipt, and inventory surfaces. The exact domain
+contract remains `contracts/hospital-finance.yaml`; this matrix owns the
+staff-visible release journey and does not create another financial or stock
+authority.
 
 Run the applicable rows through the shared portal as the named ordinary role.
 Use disposable, uniquely marked records and native Odoo workflows. Supporting
-database, EIP and FHIR evidence comes from the separately catalogued
-`verify-odoo-authority-equivalence.sh`; it is not copied into browser code.
+database, EIP, and FHIR evidence comes from the separately catalogued
+`tools/verify-odoo-authority-equivalence.sh`; it is not copied into browser
+code.
 
 | ID | Contract outcomes | Identity and visible action | Required result |
 |---|---|---|---|

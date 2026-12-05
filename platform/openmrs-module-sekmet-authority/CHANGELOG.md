@@ -3,8 +3,8 @@
 ## 1.0.0.0.10-SNAPSHOT — 2026-09-29
 
 - Package the Registration Clerk's native `Manage Appointment Services`,
-  `app:appointments:manageServices` and
-  `app:appointments:manageServiceAvailability` (HIS-0027 D3).
+  `app:appointments:manageServices`, and
+  `app:appointments:manageServiceAvailability` privileges.
 
 ## 1.0.0.0.9-SNAPSHOT — 2026-09-27
 
@@ -19,12 +19,12 @@
 ## 1.0.0.0.7-SNAPSHOT — 2026-09-27
 
 - Package the Doctor's native `View OrderTemplates` read and the Pharmacist's
-  Dispensing price and stock reads under HIS-0025-D-35.
+  Dispensing price and stock reads.
 
 ## 1.0.0.0.6-SNAPSHOT — 2026-09-27
 
 - Package the Doctor role's order-basket price and stock reads
-  (`Get ChargeItemDefinition`, `Get InventoryItem`) under HIS-0025-D-34.
+  (`Get ChargeItemDefinition`, `Get InventoryItem`).
 
 ## 1.0.0.0.5-SNAPSHOT — 2026-09-26
 
@@ -42,11 +42,11 @@
 
 ## 1.0.0.0.2-SNAPSHOT
 
-- The bundled native role catalogue grants Hospital Administrator Manage Metadata Mapping, View Patient Flags and Manage Patient Flags (HIS-0034 D4), so the module takes its next downstream revision.
+- The bundled native role catalogue grants Hospital Administrator `Manage Metadata Mapping`, `View Patient Flags`, and `Manage Patient Flags`.
 
 ## 1.0.0.0.1-SNAPSHOT
 
-- The bundled native role catalogue gains Organizational: Billing Cashier (HIS-0020 D218). The catalogue is a production input, so the module takes its first downstream revision.
+- The bundled native role catalogue adds `Organizational: Billing Cashier`.
 
 ## 1.0.0-SNAPSHOT
 

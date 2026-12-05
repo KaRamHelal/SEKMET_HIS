@@ -21,4 +21,4 @@ requires a new explicit decision.
 
 ## Authority
 
-Maintainer architectural decision recorded on 2026-08-26 during golden configuration.
+Maintainer architectural decision recorded on 2026-08-26 for bilingual O3 presentation.

@@ -22,5 +22,5 @@
 ## Licensing & Clinical Disclaimer
 
 - **License:** Original SEKMET code is licensed under GNU AGPL-3.0-or-later (`platform/openmrs-module-sekmet-authority/` under MPL-2.0 with Healthcare Disclaimer). All 133 pinned upstream components (OpenMRS, Ozone HIS/EIP, Odoo 17 Community, OCA, SENAITE/Plone, Orthanc/OHIF/VolView/Stone, Apache Superset/Kafka/Flink, Keycloak, OpenBao) retain their original copyright and licenses.
-- **Corresponding Source (AGPL-3.0 §13):** https://github.com/karamhelal/SEKMET_HIS
+- **Corresponding Source (AGPL-3.0 §13):** https://github.com/KaRamHelal/SEKMET_HIS
 - **Clinical Disclaimer:** SEKMET HIS and its included imaging viewers (OHIF Viewer, VolView, Stone Web Viewer) are distributed AS IS and are NOT FDA/CE-cleared diagnostic medical devices.

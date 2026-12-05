@@ -1,9 +1,9 @@
 # Operations
 
-- [VPS build, release and deployment](vps-build-release-deploy.md)
+- [Build, release and deployment](vps-build-release-deploy.md)
 - [OpenBao deployment-secret operations](openbao-deployment-secrets.md)
 - [Persistent state, seeding and recovery](persistent-state-seeding-and-recovery.md)
-- [Edge routing, Cloudflare and TLS](edge-routing-and-tls.md)
+- [Edge routing and TLS](edge-routing-and-tls.md)
 - [Project-wide testing strategy](testing-strategy.md)
 - [Build & deployment flags reference](../BUILD_AND_DEPLOY_FLAGS.md)
 - [Managed access profile ledger and verification](../architecture/sekmet-managed-access-profiles.md)

@@ -4,7 +4,7 @@
 
 Because SEKMET HIS is designed for healthcare environments handling sensitive clinical, diagnostic, and financial data, **please do not report security vulnerabilities via public GitHub issues.**
 
-Instead, please use **GitHub Private Vulnerability Reporting** (Security Advisories) on <https://github.com/karamhelal/SEKMET_HIS> to report suspected security issues confidentially.
+Instead, please use **GitHub Private Vulnerability Reporting** (Security Advisories) on <https://github.com/KaRamHelal/SEKMET_HIS> to report suspected security issues confidentially.
 
 Please include:
 - A clear description of the vulnerability and affected component(s)

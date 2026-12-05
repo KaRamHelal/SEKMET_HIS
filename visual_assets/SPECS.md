@@ -3,8 +3,8 @@
 This document is the **single source of truth** for all visual assets, dimensions, color requirements, file formats, and directory destinations across the SEKMET hospital operating platform.
 
 Production assets are generated deterministically with
-`python tools/generate-visual-assets.py` and validated with
-`python tools/check-visual-assets.py`. `brand_master/` contains the clean
+`python3 tools/generate-visual-assets.py` and validated with
+`python3 tools/check-visual-assets.py`. `brand_master/` contains the clean
 vector masters used for production exports.
 
 ---
@@ -39,19 +39,19 @@ visual_assets/
 ├── favicons/                                # Browser tab icons, app tiles & PWA marks
 │   ├── favicon.ico                          # Multi-resolution ICO (16x16, 32x32, 48x48)
 │   ├── logo-512.png                         # 512×512 px square PNG (PWA / Mobile app mark)
-│   └── sekmet_emblem.svg                    # 1:1 standalone square canonical vector emblem
+│   └── sekmet_emblem.svg                    # 1:1 standalone square canonical vector emblem (512×512 px)
 │
 ├── o3_frontend/                             # OpenMRS 3.x Clinical EMR & Navigation
-│   ├── sekmet_navbar_logo.svg               # Top navbar brand logo (light/white vector artwork, H: 40px)
+│   ├── sekmet_navbar_logo.svg               # Top navbar brand logo (light/white vector artwork, 240×40 px)
 │   ├── sekmet_login_logo.svg                # Central login card logo (256×64 px, 4:1)
 │   └── sekmet_login_backdrop.webp           # Full-screen login wallpaper (1920×1080 px, 16:9)
 │
 ├── pharmacy/                                # SEKMET Pharmacy Clinical Dispensing Workspace
-│   ├── sekmet_pharmacy_logo.svg             # Dispensary header banner / Rx mark
-│   └── sekmet_pharmacy_icon.svg             # Pharmacy functional navigation icon
+│   ├── sekmet_pharmacy_logo.svg             # Dispensary header banner / Rx mark (240×40 px)
+│   └── sekmet_pharmacy_icon.svg             # Pharmacy functional navigation icon (64×64 px)
 │
 ├── keycloak/                                # Keycloak SSO Identity & Access Management
-│   ├── keycloak_header_logo.svg             # Keycloak login card banner (240×50 px)
+│   ├── keycloak_header_logo.svg             # Keycloak login card banner (250×50 px)
 │   └── keycloak_backdrop.jpg                # Keycloak login page backdrop (1920×1080 px, 16:9)
 │
 ├── odoo/                                    # Odoo 17 ERP (SEKMET Financials & Accounting)
@@ -71,19 +71,20 @@ visual_assets/
 
 | Subdirectory | Target File Name | Format | Dimensions | Aspect Ratio | Visual & Styling Requirements | Deployment Destination |
 |---|---|---|---|---|---|---|
-| `o3_frontend/` | `sekmet_navbar_logo.svg` | **SVG** (Vector) | H: `40px`<br>Max W: `300px`<br>(ideal: `240px`) | ~`6:1` | **Light / White artwork** or transparent cutout. High contrast against dark navbar (`#161616` / `#071F45`). | `ozone/ozone/distro/configs/openmrs/frontend_config/assets/` & `ozone-frontend-config.json` |
-| `o3_frontend/` | `sekmet_login_logo.svg` | **SVG** or high-res **PNG** | `256 × 64 px` (`16rem × 4rem`) | `4:1` | **Full-color primary logo** (navy wordmark + gold emblem). Rendered on light-gray login card (`$ui-02`). | `ozone-frontend-config.json` -> `@openmrs/esm-login-app.logo` |
-| `o3_frontend/` | `sekmet_login_backdrop.webp` | **WebP** / **JPG** (< 250 KB) | `1920 × 1080 px` (FHD) or `2560 × 1440 px` | `16:9` | Soft, low-contrast healthcare/abstract gradient ensuring high readability of the login card. | Mounted to frontend container `/usr/share/nginx/html/` |
-| `pharmacy/` | `sekmet_pharmacy_logo.svg` | **SVG** (Vector) | H: `40px`<br>Max W: `240px` | `6:1` | **SEKMET Pharmacy** header brand for dispensing queue header (`openmrs-esm-dispensing-app`). | `@openmrs/esm-dispensing-app` -> `appName: "SEKMET Pharmacy"` |
+| `o3_frontend/` | `sekmet_navbar_logo.svg` | **SVG** (Vector) | `240 × 40 px` | `6:1` | **Light / White artwork** or transparent cutout. High contrast against dark navbar (`#161616` / `#071F45`). | `ozone/ozone/distro/configs/openmrs/frontend_config/assets/` & `ozone-frontend-config.json` |
+| `o3_frontend/` | `sekmet_login_logo.svg` | **SVG** (Vector) | `256 × 64 px` (`16rem × 4rem`) | `4:1` | **Full-color primary logo** (navy wordmark + gold emblem). Rendered on light-gray login card (`$ui-02`). | `ozone-frontend-config.json` -> `@openmrs/esm-login-app.logo` |
+| `o3_frontend/` | `sekmet_login_backdrop.webp` | **WebP** (< 250 KB) | `1920 × 1080 px` (FHD) | `16:9` | Soft, low-contrast healthcare/abstract gradient ensuring high readability of the login card. | Mounted to frontend container `/usr/share/nginx/html/` |
+| `pharmacy/` | `sekmet_pharmacy_logo.svg` | **SVG** (Vector) | `240 × 40 px` | `6:1` | **SEKMET Pharmacy** header brand for dispensing queue header (`openmrs-esm-dispensing-app`). | `@openmrs/esm-dispensing-app` -> `appName: "SEKMET Pharmacy"` |
+| `pharmacy/` | `sekmet_pharmacy_icon.svg` | **SVG** (Vector) | `64 × 64 px` | `1:1` | Distinct **SEKMET Pharmacy** functional navigation icon (byte-distinct from `favicons/sekmet_emblem.svg`). | Pharmacy navigation & app tile icon |
 | `favicons/` | `favicon.ico` | **Multi-layer ICO** | `16×16, 32×32, 48×48 px` | `1:1` | Multi-resolution icon for browser tabs across all web services. | `esm-app-shell/src/assets/favicon.ico` |
 | `favicons/` | `logo-512.png` | **PNG** (transparent) | `512 × 512 px` | `1:1` | High-res square icon for PWA web manifest and mobile home screens. | `esm-app-shell/src/assets/logo-512.png` |
-| `favicons/` | `sekmet_emblem.svg` | **SVG** (Vector) | `1:1` square canvas | `1:1` | Standalone square gold emblem glyph for app tiles and icon slots. | `esm-app-shell/src/assets/logo.svg` |
-| `keycloak/` | `keycloak_header_logo.svg` | **SVG** or transparent **PNG** | H: `50px`<br>W: `240px` – `300px` | ~`5:1` | **SEKMET brand banner** visible against Keycloak SSO theme header. | `ozone/ozone/distro/configs/keycloak/themes/ozone/login/resources/img/logo.png` |
-| `keycloak/` | `keycloak_backdrop.jpg` | **JPG** / **WebP** (< 300 KB) | `1920 × 1080 px` | `16:9` | Keycloak SSO backdrop matching O3 visual palette. | Keycloak login theme background |
-| `odoo/` | `sekmet_company_logo_web.png` | **PNG** (transparent) or **SVG** | H: `40px` – `50px`<br>W: `150px` – `200px` | ~`3:1` to `4:1` | **SEKMET Financials** logo for Odoo top app bar. | Odoo web navbar `res.company.logo_web` |
+| `favicons/` | `sekmet_emblem.svg` | **SVG** (Vector) | `512 × 512 px` | `1:1` | Standalone square gold emblem glyph for app tiles and icon slots. | `esm-app-shell/src/assets/logo.svg` |
+| `keycloak/` | `keycloak_header_logo.svg` | **SVG** (Vector) | `250 × 50 px` | `5:1` | **SEKMET brand banner** visible against Keycloak SSO theme header. | `ozone/ozone/distro/configs/keycloak/themes/ozone/login/resources/img/` |
+| `keycloak/` | `keycloak_backdrop.jpg` | **JPG** (< 300 KB) | `1920 × 1080 px` | `16:9` | Keycloak SSO backdrop matching O3 visual palette. | Keycloak login theme background |
+| `odoo/` | `sekmet_company_logo_web.png` | **PNG** (transparent) | `180 × 50 px` | `18:5` | **SEKMET Financials** logo for Odoo top app bar. | Odoo web navbar `res.company.logo_web` |
 | `odoo/` | `sekmet_company_logo_print.png` | **High-Res PNG** @ 300 DPI | `600 × 200 px` | `3:1` | **SEKMET** crisp 300 DPI logo for customer invoices, prescriptions, and receipt PDF rendering. | `ozone/ozone/distro/configs/odoo/initializer_config/company/res.company.csv` |
-| `senaite/` | `sekmet_senaite_logo.png` | **PNG** (transparent) | H: `40px` – `50px`<br>W: `180px` – `240px` | ~`4:1` | **SEKMET Laboratory** logo visible on Plone 5 / SENAITE light top banner. | `lab/plone.initializer/` & SENAITE portal skin |
-| `orthanc/` | `sekmet_orthanc_logo.png` | **PNG** or **SVG** | H: `40px`<br>W: `160px` – `200px` | ~`4:1` | **SEKMET Radiology** light/white mark for high contrast against dark `#1e1e1e` DICOM viewer theme. | active Orthanc Explorer/viewer configuration |
+| `senaite/` | `sekmet_senaite_logo.png` | **PNG** (transparent) | `240 × 50 px` | `24:5` | **SEKMET Laboratory** logo visible on Plone 5 / SENAITE light top banner. | `lab/plone.initializer/` & SENAITE portal skin |
+| `orthanc/` | `sekmet_orthanc_logo.png` | **PNG** (transparent) | `200 × 50 px` | `4:1` | **SEKMET Radiology** light/white mark for high contrast against dark `#1e1e1e` DICOM viewer theme. | active Orthanc Explorer/viewer configuration |
 
 ---
 

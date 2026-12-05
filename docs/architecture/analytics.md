@@ -14,16 +14,16 @@ RUNNING, and expected datasets must contain correlated records.
 The Odoo connector captures every Odoo `public` table except the import
 wizard's scratch tables (`table.include.list` `public\.(?!base_import_).*`).
 `base_import_import` stores each uploaded file; the 6.2 MB drug catalogue
-seed made an 8.3 MB record, above Kafka's 1 MB limit, which killed the
+seed produced an 8.3 MB record, exceeding Kafka's 1 MB limit, which killed the
 connector and, through its open snapshot transaction, blocked Odoo's startup
-install (HIS-0020 D212). No Analytics source table is excluded.
+install. No Analytics source table is excluded.
 
 `analytics-connect-setup`, which registers both connectors, waits for Odoo to
 be healthy. Odoo's health check passes only once its registry has loaded
 (`/web/login?no_autologin=1`), so the first Odoo snapshot never overlaps the
 Odoo container's startup module update, whose schema changes allow only 15 s
-of lock wait (HIS-0020 D213). A stuck Odoo is reported unhealthy and is
-recreated by the next deployment instead of reused.
+of lock wait. A stuck Odoo is reported unhealthy and is recreated by the next
+deployment instead of reused.
 
 PostgreSQL Odoo CDC has one release-owned precondition. The existing
 `analytics-db-reconcile` owner derives the complete Odoo source-table set from
@@ -43,21 +43,21 @@ Docker health is state-aware and rejects missing/restarting jobs.
 ## One-shot and topic reconciliation
 
 Four terminating owners prepare the retained Analytics stack:
-`analytics-migration`, `kafka-setup`, `analytics-connect-setup` and
+`analytics-migration`, `kafka-setup`, `analytics-connect-setup`, and
 `superset-init`. The deployment wrapper binds each owner to a separate
-VPS-local HMAC receipt covering its source/configuration, relevant active image
-ID, declared environment and OpenBao materialization. An unchanged receipt is
-trusted only while that owner's previous container is still `exited:0`.
-Changed, missing, failed or forced state invalidates the old receipt before the
-native command runs; only a new zero exit records mode-0600 success atomically.
-The receipt gate never applies to Kafka, Kafka Connect, Flink, Superset web or
-the Superset worker.
+host-local, input-bound HMAC reconciliation receipt covering its
+source/configuration, relevant active image ID, declared environment, and
+OpenBao materialization. An unchanged receipt is trusted only while that
+owner's previous container is still `exited:0`. Changed, missing, failed, or
+forced state invalidates the old receipt before the native command runs; only a
+new zero exit records mode-0600 success atomically. The receipt gate never
+applies to Kafka, Kafka Connect, Flink, Superset web, or the Superset worker.
 
-`analytics-db-reconcile` remains the shared D20 database helper rather than a
-fifth Analytics one-shot. Its D20 HMAC includes the helper, Compose binding,
-active Analytics image and OpenBao materialization. This keeps database/CDC
-preconditions in their existing owner and prevents a second synchronization
-path.
+`analytics-db-reconcile` remains the shared database reconciliation helper
+rather than a fifth Analytics one-shot. Its input-bound HMAC receipt covers
+the helper, Compose binding, active Analytics image, and OpenBao
+materialization. This keeps database/CDC preconditions in their existing owner
+and prevents a second synchronization path.
 
 The `analytics-connect-setup` receipt proves that the declared connector
 configuration completed; it is not evidence that a long-running task survived
@@ -71,16 +71,17 @@ and its `--rm` container leaves no additional runtime owner.
 
 Kafka topic setup lists and describes state once. It creates only missing
 topics from `ANALYTICS_CREATE_TOPICS`, with the existing one-partition,
-replication-one shape and one-year retention, then alters only a drifted
-`retention.ms` on those declared data topics. It never deletes or recreates a
-topic and never edits partitions, replication, messages, offsets, Connect
-internal topics or Debezium history. The broker default is also one year, so
-future topics that inherit the default no longer silently receive seven days.
+replication-one shape and one-year retention (`31556736000` ms), then alters
+only a drifted `retention.ms` on those declared data topics. It never deletes
+or recreates a topic and never edits partitions, replication, messages,
+offsets, Connect internal topics, or Debezium history. The broker default is
+also one year (`31556736000` ms), so future topics that inherit the default do
+not fall back to seven days.
 
 ## Superset execution family
 
 Superset web, initialization and worker use the same source-built image from
-vendored Apache Superset and the pinned Mekom/Ozone SSO overlay plus SRX patches.
+vendored Apache Superset and the pinned Mekom/Ozone SSO overlay plus SEKMET patches.
 The worker is required for asynchronous queries and Celery tasks even while
 scheduled alerts/reports remain disabled.
 

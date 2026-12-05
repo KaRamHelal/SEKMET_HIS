@@ -2,11 +2,10 @@
 
 ## Purpose and verdict
 
-This is the maintained successor to the historical HIS-0002 C01-C20 customer
-browser matrix. Run one cumulative journey through a fresh normal system Chrome
-profile and normal `sekmet-50` login. Use unique `CER-<exact-source>-<UTC>`
-markers and disposable business records. Continue through independent rows and
-report all failures together.
+This matrix defines the cumulative Clinical and ERP browser acceptance journey.
+Run it through a fresh normal system Chrome profile and real `sekmet-50` login.
+Use unique `CER-<exact-source>-<UTC>` markers and disposable business records.
+Continue through independent rows and report all failures together.
 
 A release fails this matrix when a required action is unavailable, visually
 broken, unauthorized, fails to persist or propagate, creates a duplicate,
@@ -37,7 +36,7 @@ browser host.
 | CER-20 | Final correlation and duplicate-resistance reread | After every queue settles and one restart-bounded reread, Clinical and Odoo show one customer and one current line per active order, exact cancellations, preserved neighbors and no duplicate, stale or unrelated business state. |
 | CER-21 | Boundary outage and replay | While the Odoo EIP boundary is unavailable, create one uniquely marked supported clinical request and observe no false ERP success. Restore the same boundary, then repeat the same source/current-state input once; persistent retry converges exactly one correlated Odoo effect and an empty unexplained backlog. |
 
-## Emergency department (HIS-0028)
+## Emergency department
 
 Run these rows at the `Emergency Department` session location with the same
 `sekmet-50` persona and disposable marked patients.

@@ -3,10 +3,10 @@
 ## Purpose and verdict
 
 Hospital staff administer wards and beds, concept imports, metadata mappings,
-appointment clinics and service hours (HIS-0020 D228, HIS-0027) and patient flags in O3 without a
-developer (HIS-0034). This matrix accepts
-those surfaces through a fresh normal system Chrome profile, the canonical W1
-portal and Keycloak entry and a real `sekmet-50` (`hospital-admin`) login.
+appointment clinics and service hours, and patient flags in O3 without a
+developer. This matrix accepts those surfaces through a fresh normal system
+Chrome profile, the canonical W1 portal and Keycloak entry, and a real
+`sekmet-50` (`hospital-admin`) login.
 HADM-10 alone uses `sekmettest` (`golden-test`), because it proves a technical
 capability that hospital administration must not have.
 
@@ -31,10 +31,10 @@ changes an unrelated record or leaves residue after cleanup.
 | HADM-08 | Flag on the chart | The matching patient's chart shows the flag message in the priority's colour; a non-matching patient's chart does not. Edit flags switches it off for the matching patient and back on; each state survives reload. |
 | HADM-09 | Flagged patients, tags and re-evaluation | The flag's Flagged patients dialog lists the matching patient with a chart link; Re-evaluate completes and the list is unchanged. Filtering Manage flags by the marked tag lists only the marked flag; Re-evaluate all completes and reports the number of flags re-evaluated. |
 | HADM-10 | Scripted flags stay technical | As `sekmettest`, Manage flags offers SQL and Groovy rule types and saves a marked SQL flag; as `sekmet-50`, that flag shows no edit, re-evaluate or delete action. Delete the SQL flag as `sekmettest`. |
+| HADM-11 | Arabic | Sign out through the shared sign-out, choose Arabic on the shared `/login` page and sign in again (SEKMET's only language selector; O3 has none by design). Every administration page and dialog in this matrix renders right to left with Arabic labels and messages, no raw translation keys and no clipped controls; the ward form asks for the Arabic location name; the Arabic flag message renders correctly on the chart. |
+| HADM-12 | Cleanup and neighbours | Delete the marked flag, priority, tag and saved query; delete the marked bed and retire the marked ward. Wards, bed allocation, metadata mappings, flags and the matching patient's chart show no marked residue, and pre-existing records are unchanged. |
 | HADM-13 | Appointment service hours | Appointments **Clinics & schedules** opens for `sekmet-50`. For General Medicine, empty hours and no weekly schedule accept a booking with a named provider at any time. Add a weekly row for one provider; it saves, reloads and every control of the row sits inside the workspace panel. A booking with that provider outside the row is refused with "outside the service or provider schedule". Remove the row and save; the service shows no weekly schedule. |
 | HADM-14 | Specialty clinics and clinic-first booking | In **Clinics & schedules**, choosing Cardiology Clinic lists only its service; an administrator adds a clinic with English and Arabic names and a walk-in queue, then retires it. On the dashboard the **Clinic** selector narrows the list to that clinic's appointments. **Create new appointment** at Cardiology Clinic offers its service, lists doctors scheduled that day first and shows the service hours; the booking saves at that clinic. In Arabic the clinic and service names show in Arabic. |
-| HADM-11 | Arabic | Sign out through the shared sign-out, choose Arabic on the shared `/login` page and sign in again (SEKMET's only language selector; O3 has none by design). Every page and dialog above renders right to left with Arabic labels and messages, no raw translation keys and no clipped controls; the ward form asks for the Arabic location name; the Arabic flag message renders correctly on the chart. |
-| HADM-12 | Cleanup and neighbours | Delete the marked flag, priority, tag and saved query; delete the marked bed and retire the marked ward. Wards, bed allocation, metadata mappings, flags and the matching patient's chart show no marked residue, and pre-existing records are unchanged. |
 
 For every row retain the visible URL and rendered state, the relevant request
 status and console errors, and each created object's UUID. Supporting owners:

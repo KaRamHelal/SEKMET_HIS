@@ -19,9 +19,8 @@ which duplicate is canonical.
 Reference Application core contributes two archives, pinned Reference
 Application Demo 1.9.2 contributes 21, and the Ozone distro contributes the
 SEKMET CIEL collection (below). Counts describe source entries before
-cross-collection deduplication. The Reference Application archives are the
-latest OCL releases as of 2026-09-23 (HIS-0020 D199); each is the exact file OCL
-serves for that collection version, under OCL's own file name.
+cross-collection deduplication. Each Reference Application archive is the exact
+upstream file OCL serves for that collection version, under OCL's own file name.
 
 | Archive | Collection | Version | Concepts | Mappings |
 |---|---|---:|---:|---:|
@@ -98,13 +97,13 @@ empty names and repeats (keeping the fully specified, then the preferred,
 then the earliest name), keeps one fully specified and one preferred name
 (the preferred fully specified one, else the first) and demotes the rest to
 synonyms; each change is recorded under `name_normalizations`, and a concept
-still breaking a rule fails the build (HIS-0020 D204). 65 of the 7,955
+still breaking a rule fails the build. 65 of the 7,955
 concepts are normalized; counts are unchanged.
 
 A `CONCEPT-SET` or `Q-AND-A` mapping becomes a concept-to-concept link, and
 the importer rejects one whose target is neither a bundle concept nor reachable
 through a `SAME-AS` mapping (with `fail_on_error` that stops OpenMRS). Such
-mappings are dropped and recorded under `dropped_mappings` (HIS-0020 D205):
+mappings are dropped and recorded under `dropped_mappings`:
 eight CIEL set memberships of drugs CIEL has retired, and the arterial blood
 gas panel's member 5088 "Temperature (C)", which SEKMET defines only later
 through the Reference Application CSV. The importer also uses a link's
@@ -119,8 +118,8 @@ and accent-insensitively) must be unique across the bundle and every shipped
 concept CSV: OCL loads first on an empty database and OpenMRS then rejects a
 later row reusing it under another UUID. `verify-openmrs-distro-provenance.sh`
 checks the final bundle and final concept CSVs together. The Reference Application demo drug concepts and drugs
-duplicated CIEL and are excluded by the Ozone distro POM (HIS-0020 D206); the
-demo surgery form's two anesthesia answers use CIEL 161914/161916 (D207).
+duplicated CIEL and are excluded by the Ozone distro POM; the
+demo surgery form's two anesthesia answers use CIEL 161914/161916.
 
 The output is canonically sorted and uses fixed ZIP metadata. Therefore the
 same inputs produce the same bytes and Initializer checksum across releases.
@@ -128,7 +127,7 @@ Initializer imports the one bundle through the unchanged native Ozone OCL
 seeding path. Consolidation changes only the packaged input set; it does not
 replace, wrap or tune the importer's transaction, retry, validation or
 error-recording mechanics. Indexing is a platform setting: OpenMRS runs
-Hibernate Search with `read-sync` (HIS-0020 D203), because the default
+Hibernate Search with `read-sync`, because the default
 `write-sync` makes each imported item wait for a Lucene disk commit.
 
 ## Repository archival boundary

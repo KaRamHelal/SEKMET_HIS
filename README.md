@@ -160,7 +160,7 @@ A factual comparison of **SEKMET HIS** against widely used open-source hospital 
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/karamhelal/SEKMET_HIS.git /opt/sekmet-his
+   git clone https://github.com/KaRamHelal/SEKMET_HIS.git /opt/sekmet-his
    cd /opt/sekmet-his
    ```
 
@@ -250,7 +250,7 @@ No. OHIF Viewer, VolView, and Stone Web Viewer are open-source viewers intended 
 ## Upstream Attribution, Licensing & Clinical Disclaimer
 
 ### Licensing
-- **Original SEKMET Code:** Licensed under **GNU AGPL-3.0-or-later** — see [`LICENSE`](LICENSE). Under AGPL-3.0 Section 13, complete Corresponding Source is publicly hosted at <https://github.com/karamhelal/SEKMET_HIS>.
+- **Original SEKMET Code:** Licensed under **GNU AGPL-3.0-or-later** — see [`LICENSE`](LICENSE). Under AGPL-3.0 Section 13, complete Corresponding Source is publicly hosted at <https://github.com/KaRamHelal/SEKMET_HIS>.
 - **OpenMRS Authority Module (`platform/openmrs-module-sekmet-authority/`):** Licensed under **MPL-2.0 with Healthcare Disclaimer** (`platform/openmrs-module-sekmet-authority/LICENSE`) for direct compatibility with OpenMRS Core.
 - **Upstream Open-Source Components (133 Pinned Repositories):** Retain their exact original copyright, authorship, and licenses (MPL-2.0-with-HD, MPL-2.0, LGPL-3.0, AGPL-3.0, GPL-3.0, GPL-2.0, Apache-2.0, MIT, ISC). See [**`NOTICE`**](NOTICE), [**`THIRD_PARTY_LICENSES.md`**](THIRD_PARTY_LICENSES.md), and [**`import-manifest.csv`**](import-manifest.csv).
 
