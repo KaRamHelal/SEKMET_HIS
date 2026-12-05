@@ -14,3 +14,26 @@ analytics/superset-sso/patches/** -whitespace
 # OpenBao's captured setup state is verified byte for byte against its manifest
 # digests; Git must never normalize these files.
 deploy/secrets/setup-state/** -text
+
+# Mark large untouched upstream engines, vendored JS/frontend libraries,
+# generated outputs, and Tier 3 non-assembled reference trees for GitHub
+# Linguist so repository language stats reflect the active platform stack
+# (Java, TypeScript, C++, Python) rather than vendored third-party volume.
+erp/odoo-core/** linguist-vendored
+erp/oca/** linguist-vendored
+analytics/apache-superset/** linguist-vendored
+security/openbao/** linguist-vendored
+lab/senaite.core/** linguist-vendored
+lab/senaite.impress/** linguist-vendored
+lab/senaite.lims/** linguist-vendored
+lab/senaite.app.*/** linguist-vendored
+lab/senaite.jsonapi/** linguist-vendored
+imaging/threejs/** linguist-vendored
+imaging/volview/** linguist-vendored
+mobile/** linguist-vendored
+integration/openmrs-dbsync/** linguist-vendored
+integration/eip-analytics-dhis2/** linguist-vendored
+integration/eip-hcwathome-openmrs/** linguist-vendored
+ozone/ozone-docs/** linguist-vendored
+ozone/ozone-docker-embedded/** linguist-vendored
+docs/architecture/system-graph.html linguist-generated=true
