@@ -3,12 +3,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/KaRamHelal/SEKMET_HIS/actions/workflows/static-ci.yml"><img src="https://github.com/KaRamHelal/SEKMET_HIS/actions/workflows/static-ci.yml/badge.svg" alt="Static CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-C99018?style=flat-square" alt="License: AGPL-3.0-or-later" /></a>
-  <a href=".github/workflows/static-ci.yml"><img src="https://img.shields.io/badge/Static%20CI-51%2F51%20Checks-16A34A?style=flat-square" alt="Static CI: 51/51 Checks" /></a>
-  <img src="https://img.shields.io/badge/Platform-Java%2017%20%7C%20OpenMRS%202.8.8-0D213B?style=flat-square" alt="Java 17 | OpenMRS 2.8.8" />
-  <img src="https://img.shields.io/badge/ERP%20%26%20Cash%20POS-Odoo%2017%20%2B%20OCA-0D213B?style=flat-square" alt="Odoo 17 + OCA" />
-  <img src="https://img.shields.io/badge/LIMS%20%26%20PACS-SENAITE%20%7C%20Orthanc%201.13-0D213B?style=flat-square" alt="SENAITE | Orthanc 1.13" />
-  <img src="https://img.shields.io/badge/Languages-English%20%26%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20RTL-2563EB?style=flat-square" alt="English & Arabic RTL" />
+  <img src="https://img.shields.io/badge/Core-OpenMRS%203%20(Java%2017)%20%2B%20Odoo%2017-071F45?style=flat-square" alt="OpenMRS 3 (Java 17) + Odoo 17" />
+  <img src="https://img.shields.io/badge/Diagnostics-SENAITE%20%2B%20Orthanc%201.13-071F45?style=flat-square" alt="SENAITE + Orthanc 1.13" />
+  <img src="https://img.shields.io/badge/Bilingual-EN%20%2F%20AR%20RTL-1D4ED8?style=flat-square" alt="Bilingual EN / AR RTL" />
 </p>
 
 <p align="center">
@@ -22,9 +21,9 @@
   <a href="#نظرة-عامة-بالعربية-sekmet-his--نظام-معلومات-مستشفيات-مفتوح-المصدر">العربية</a>
 </p>
 
-# SEKMET HIS — Open-Source Hospital Information System for Developing-Country Hospitals
+# SEKMET HIS — Open-Source Hospital Information & Management System (HIS / HMS)
 
-**SEKMET HIS** is a standalone, **100% source-built**, bilingual (**English & Arabic RTL**) open-source **Hospital Information System (HIS)** uniting **EMR/EHR, Cash-First Outpatient & Inpatient Billing, Pharmacy FEFO Inventory, LIMS, PACS, Analytics, and Role-Based IAM** into one reproducible, zero-license-fee hospital platform.
+**SEKMET HIS** is a standalone, **self-hosted**, **100% source-built**, bilingual (**English & Arabic RTL**) open-source **Hospital Information System (HIS)** and **Hospital Management System (HMS / HMIS)** uniting **EMR/EHR, Cash-First Outpatient & Inpatient Billing, Pharmacy FEFO Inventory, LIMS, PACS, Analytics, and Role-Based IAM** into one reproducible, zero-license-fee hospital platform.
 
 Built specifically for the operational realities of **50–250 bed general hospitals in developing countries and low- and middle-income settings (MENA, Africa, South Asia, Latin America)**—where walk-in cash clinics, frequent tariff updates, power/WAN disruptions, pharmacy shortages, and zero commercial-PACS budgets are everyday realities—SEKMET HIS stands on modernized, explicitly credited upstream open-source foundations (**OpenMRS Core 2.8.8 / O3**, **Odoo 17 Community**, **SENAITE LIMS**, **Orthanc 1.13 PACS**, **Apache Superset 4**, **Keycloak 26**, **OpenBao 2.6**, and **Ozone EIP**) while delivering months of original hospital, financial, governance, localization, and build-performance engineering.
 
@@ -132,17 +131,21 @@ SEKMET HIS cleanly separates original SEKMET code from modernized upstream found
 
 ## How SEKMET HIS Compares
 
-| Capability | SEKMET HIS | Upstream Ozone HIS (Default) | OpenMRS-Only Deployment | Proprietary Hospital ERP + PACS |
-|---|---|---|---|---|
-| **License & Per-Seat / Per-Study Fees** | **Free & Open Source** (AGPL-3.0 / upstream OSS licenses; $0 fees) | Free & Open Source (MPL-2.0 / upstream OSS) | Free & Open Source (MPL-2.0 HD) | High recurring seat, module & per-study fees |
-| **Walk-In Cash Desk Inside O3 + Multi-Desk POS** | **Built-in** (3 concurrent POS desks, `OdooActor`, server-only pricing, deposits) | Not included | Not included | Paid add-on |
-| **Anti-Leakage Discounts, Refunds & Live Tariff** | **Built-in** (maker-checker + 10 non-forgeable sentinels + `NO_UPDATE` tariff) | Not included | Not included | Varies / custom ERP |
-| **10 Clinics, 106 Beds, 6-Station Hemodialysis, MAR & ED STAT** | **Built-in** (zero new clinical OMODs; native Initializer beds) | Demo clinic only | Requires heavy custom build | Custom implementation |
-| **FEFO Pharmacy & Delivered-Quantity Invoicing** | **Built-in** (Debezium CDC + shortage auto-retry) | Not included | Basic dispensing only | Paid pharmacy module |
-| **11-Plugin Orthanc 1.13 PACS + 3D/WSI Viewers** | **Built-in** (unified Debian 13 + shared ABI + Keycloak auth; investigational viewers) | Minimal/external | External | $50k–$250k+ PACS license |
-| **40 Hospital Job Roles + Delegated Keycloak Audit** | **Built-in** (`SEKMET Authority` + JPA SPI + OpenBao) | 0 hospital job templates | Manual OpenMRS roles only | Enterprise IAM tier |
-| **Arabic & RTL Across All 6 Hospital Surfaces** | **Built-in** (unified `sekmet-language` cookie + 175 localized locations + RTL) | Partial / uneven | O3 partial only | Often add-on or broken RTL |
-| **100% Source-Built, Parallel & Offline-Friendly** | **Yes** (`-T 4` Maven, 5-way Turbo, BuildKit GC, 0 CDN calls) | Fetches prebuilt artifacts | Partial | Closed binary vendor lock-in |
+A factual comparison of **SEKMET HIS** against widely used open-source hospital platforms (**Bahmni**, **Ozone HIS**, **OpenEMR**, **GNU Health**, and **ERPNext Healthcare**) for 50–250 bed general hospitals:
+
+| Capability | **SEKMET HIS** | **Ozone HIS (Upstream)** | **Bahmni** | **OpenEMR** | **GNU Health / ERPNext Healthcare** |
+|---|---|---|---|---|---|
+| **Primary Scope** | **Full self-hosted hospital HIS / HMS** (EMR + Cash ERP + Lab + PACS + BI + IAM) | Modular FHIR interoperability starter ecosystem | Turnkey low-resource HIS on OpenMRS + Odoo | Outpatient ambulatory EHR & practice billing | Population health HIS (GNU Health) / ERP-first clinic & hospital module (ERPNext) |
+| **Walk-In Cash Clinics Inside EMR + Multi-Desk POS** | **Built-in** (O3 Cashier Desk, 3 concurrent Odoo POS desks, `OdooActor`, server-only pricing, deposits) | Not included | Separate Odoo billing screen | Clinic billing / clearinghouse focus | ERP billing (no integrated O3 clinical cashier) |
+| **Anti-Leakage Discounts, Refunds & Live Tariff** | **Built-in** (maker-checker + 10 non-forgeable sentinels + runtime-editable tariff) | Not included | Standard Odoo permissions | Basic practice adjustments | Standard ERP permissions |
+| **Hospital Departments (Clinics, Beds, Dialysis, MAR, ED STAT)** | **Built-in** (10 clinics, 106 beds/cots, 6-station Hemodialysis, bedside MAR, care-first ED STAT) | Demo clinic only | Wards/beds & OPD supported | Primarily outpatient clinics | Wards/beds supported (varies by setup) |
+| **FEFO Pharmacy & Delivered-Quantity Invoicing** | **Built-in** (Debezium CDC + 30s shortage auto-retry + 26,420 packaged drugs) | Not included | Odoo inventory integration | Basic e-prescribing / dispensary | Stock/lot tracking in ERPNext |
+| **Integrated PACS + Multi-Viewer Stack** | **Built-in** (unified Debian 13 Orthanc 1.13 + 11 plugins + OHIF, VolView, Stone, WSI, Worklists)* | Minimal / external | External dcm4chee / Orthanc | External PACS | External PACS |
+| **40 Hospital Job Roles + Delegated Keycloak Audit & OpenBao** | **Built-in** (SEKMET Authority Portal + Keycloak 26 JPA audit SPI + OpenBao auto-unseal) | Keycloak SSO (no hospital job catalog) | Manual per-app roles | Native PHP RBAC | Native Tryton / Frappe RBAC |
+| **Unified Arabic (RTL) & English Across Every App** | **Built-in** (single `sekmet-language` cookie across all 6 surfaces + 175 localized locations) | Partial / uneven | Partial | Partial Arabic RTL | Good Arabic RTL in ERPNext; partial in GNU Health |
+| **100% Source-Built, Parallel & Offline-Friendly** | **Yes** (Java 17 / OpenMRS 2.8.8, `-T 4` Maven, 5-way Turbo, 0 runtime CDN calls) | Fetches prebuilt artifacts | Multi-image orchestration | LAMP / Docker | Python / Frappe bench |
+
+*\*Included radiology viewers (OHIF, VolView, Stone) are open-source investigational viewers and are not FDA/CE-cleared diagnostic medical devices.*
 
 ---
 
@@ -222,7 +225,7 @@ All cross-application writes flow exclusively through dedicated, source-built Ap
 `DEMO=true` (default in `deploy/golden.env`) is designed for fast post-deployment testing and evaluation: Keycloak pre-fills the `hospital-admin` (`sekmet-50`) sign-in credentials on the login page, and both managed accounts (`sekmet-50` and `sekmettest`) use convenient evaluation credentials. Setting `DEMO=false` in `deploy/site.env` disables sign-in autofill completely and causes OpenBao `secrets bootstrap-fresh` / `secrets extend-generated` to generate and preserve 40-character cryptographically random passwords for both managed accounts across rebuilds (see [`SECURITY.md`](SECURITY.md)).
 
 **How do I deploy SEKMET HIS on a brand-new Ubuntu server with my own domain?**
-Copy `deploy/site.env.example` to gitignored `deploy/site.env` to set your hospital hostnames, `SERVER_SCHEME`, `DEMO=false` (for production), and optional `ENABLE_ORTHANC=true|false`. Place your TLS certificate and key at `deploy/tls/fullchain.pem` and `deploy/tls/privkey.pem`, run `sudo bash deploy/srx-compose.sh secrets bootstrap-fresh` to initialize a fresh local OpenBao vault with unique secrets, and then run `sudo bash deploy/srx-compose.sh build --cold`. See [`docs/BUILD_AND_DEPLOY_FLAGS.md`](docs/BUILD_AND_DEPLOY_FLAGS.md) for every CLI flag and environment variable.
+Copy `deploy/site.env.example` to gitignored `deploy/site.env` to set your hospital hostnames, `SERVER_SCHEME`, `DEMO=false` (for production), and optional `ENABLE_ORTHANC=true|false`. Place your TLS certificate and key at `deploy/tls/sekmet-origin.crt` and `deploy/tls/sekmet-origin.key`, then run `sudo bash deploy/srx-compose.sh build --cold` (which automatically bootstraps a fresh local OpenBao vault with unique secrets, builds all components from source, and converges the stack). See [`docs/BUILD_AND_DEPLOY_FLAGS.md`](docs/BUILD_AND_DEPLOY_FLAGS.md) for every CLI flag and environment variable.
 
 **Are the included radiology viewers certified for primary clinical diagnosis?**
 No. OHIF Viewer, VolView, and Stone Web Viewer are open-source viewers intended for investigational use, clinical review, research, and quality assurance—they are **not FDA-cleared or CE-marked diagnostic medical devices**.
@@ -231,7 +234,7 @@ No. OHIF Viewer, VolView, and Stone Web Viewer are open-source viewers intended 
 
 ## نظرة عامة بالعربية (SEKMET HIS — نظام معلومات مستشفيات مفتوح المصدر)
 
-**سيكمت (SEKMET HIS)** هو **نظام معلومات مستشفيات (HIS) مفتوح المصدر ومبني بالكامل من الشيفرة المصدرية**، يدعم **اللغة العربية (RTL) والإنجليزية** أصلياً عبر جميع الواجهات، ومصمم خصيصاً لاحتياجات **المستشفيات العامة (50–250 سريراً) في الدول النامية ومنطقة الشرق الأوسط وشمال أفريقيا**.
+**سيكمت (SEKMET HIS)** هو **برنامج إدارة مستشفيات مفتوح المصدر** و**نظام معلومات مستشفيات (HIS / HMS)** متكامل ومستضاف ذاتياً (Self-Hosted) ومبني بالكامل من الشيفرة المصدرية، يجمع **السجل الطبي الإلكتروني (EMR / EHR)** مع **العيادات الخارجية والصيدلية والمخزون والمعمل والأشعة والحسابات والتحليلات**، ويدعم **اللغة العربية (RTL) والإنجليزية** أصلياً عبر جميع الواجهات — مصمم خصيصاً لاحتياجات **المستشفيات العامة (50–250 سريراً) في مصر والدول النامية ومنطقة الشرق الأوسط وشمال أفريقيا**.
 
 ### أبرز المزايا المصممة لواقع المستشفيات
 - **العيادات الخارجية والدفع النقدي داخل السجل الطبي (O3 Cashier Desk):** تحصيل فوري عبر **3 نقاط بيع (Odoo POS)** متزامنة من داخل واجهة العيادات، تسعير آمن من الخادم فقط، تأمينات/دفعات مقدمة للمرضى، **اعتماد مزدوج (Maker-Checker)** للخصومات والاستردادات، وتعريفة مستشفى موحدة قابلة للتحديث المباشر دون إعادة بناء النظام.

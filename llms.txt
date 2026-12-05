@@ -1,6 +1,6 @@
 # SEKMET HIS
 
-> SEKMET HIS is a standalone, 100% source-built, bilingual (English & Arabic RTL) open-source Hospital Information System (HIS) engineered for 50–250 bed general hospitals in developing countries and low- and middle-income settings (MENA, Africa, South Asia, Latin America).
+> SEKMET HIS is a standalone, self-hosted, 100% source-built, bilingual (English & Arabic RTL) open-source Hospital Information System (HIS) and Hospital Management System (HMS / HMIS) engineered for 50–250 bed general hospitals in developing countries and low- and middle-income settings (MENA, Egypt, Africa, South Asia, Latin America). Arabic: سيكمت — برنامج إدارة مستشفيات مفتوح المصدر ونظام معلومات مستشفيات وسجل طبي إلكتروني متكامل (عيادات خارجية، تنويم، غسيل كلوي، طوارئ، صيدلية، معمل، أشعة، وحسابات).
 
 ## Core Value & Original Engineering
 
