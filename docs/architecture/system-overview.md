@@ -262,7 +262,7 @@ python3 tools/check-docs.py
 These are local static documentation operations. They do not build or contact
 an application. The explorer tool is a diagnostic projection. It reuses the
 component-graph owner's constants and native readers, but it is not part of
-the component-lock guard that the release build runs (HIS-0009-D-56). `render`
+the component-lock guard that the release build runs. `render`
 reads the current component lock; an assembly change must first use the
 existing `update-lock` owner of `tools/application-component-graph.py`, then
 regenerate. The explorer's `check`, bound as the static `architecture-explorer`
@@ -270,7 +270,5 @@ guard, compares the generated HTML byte for byte. It rejects stale output,
 dangling graph endpoints and unresolved OMOD or EIP route edges. Source edits which leave
 all represented relationships unchanged may produce no HTML diff.
 
-The development runbook
-owns the working sequence and completion checks. The requirements originate
-in HIS-0009-D-55. Keep this overview's logical flow labels and linked architecture
-pages current in the same task; never edit generated HTML by hand.
+Keep this overview's logical flow labels and linked architecture
+pages current whenever assemblies change; never edit generated HTML by hand.

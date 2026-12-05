@@ -29,19 +29,11 @@ public SEKMET browser verification. Local profiles, traces and screenshots stay
 outside the worktree. Do not install another browser or Playwright copy in the
 repository.
 
-The sole source-test exception is the manifest-bound T0 static aggregate below,
-which produces the exact-SHA local publication receipt without building or
-contacting runtime state. If that local runner is missing, broken or
-incompatible, repair only its approved receipt environment or stop and report
-the publication blocker. Never replace it with an ad-hoc local container,
-frontend test, component test, application build or runtime verification; all
-such evidence remains VPS-owned.
-
-Operators may explicitly relocate one named static run for
-one exact candidate when needed. Treat it as a bounded exception rather than a new default:
-use an isolated checkout, record the host, reason, exact SHA and complete
-unmodified results, keep the canonical source checkout clean and do not extend
-the exception to application builds, later candidates or unrelated gates.
+The T0 static aggregate (`python3 tools/run-static-ci.py`, also run automatically
+by `.github/workflows/static-ci.yml`) executes all 51 declared static checks
+directly in the repository checkout without building images or contacting
+runtime state. Never substitute static checks for application builds, runtime
+convergence, or live browser verification.
 
 ## Per-change sequence
 
