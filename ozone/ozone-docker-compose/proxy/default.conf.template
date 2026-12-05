@@ -1,0 +1,375 @@
+client_max_body_size ${PROXY_CLIENT_MAX_BODY_SIZE};
+
+# Compression is an http-level default so every application inherits it. Only
+# the O3 frontend had it, which is why Odoo served its 4.69 MB JavaScript bundle
+# uncompressed on every cold sign-in - 1.03 MB gzipped, so 3.5 MB of every
+# operator's first load was waste. SENAITE, Superset, Keycloak and the portal
+# were in the same state.
+#
+# `no-transform` on the application blocks stays: it stops an intermediary
+# rewriting a response. It never prevented compressing at the origin, because
+# the origin is not an intermediary; nothing was compressing here at all.
+gzip on;
+gzip_vary on;
+gzip_min_length 1024;
+gzip_comp_level 6;
+gzip_proxied any;
+gzip_types text/css text/javascript text/plain application/importmap+json application/javascript application/json application/manifest+json image/svg+xml;
+
+
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  '' close;
+}
+
+map $http_cf_connecting_ip $client_ip {
+  default $http_cf_connecting_ip;
+  '' $remote_addr;
+}
+
+# Rate and connection limits key on $client_ip, not $remote_addr: behind
+# Cloudflare every request carries the same edge address, so limiting on
+# $remote_addr would throttle the whole estate as one client. $client_ip is
+# mapped above from CF-Connecting-IP and falls back to $remote_addr.
+limit_req_zone $client_ip zone=srx_req:10m rate=40r/s;
+limit_conn_zone $client_ip zone=srx_conn:10m;
+# REST and FHIR API clients page through Bundles and fetch in parallel, which
+# the browser-tuned limit above throttles; the Clinical API location uses this.
+limit_req_zone $client_ip zone=srx_api_req:10m rate=100r/s;
+limit_req_status 429;
+limit_conn_status 429;
+
+# The portal owns the one user-selected language preference. Public services
+# receive it through their native HTTP language boundary; direct clients that
+# have not visited the portal retain their browser's normal preference.
+# Nginx's $cookie_* variables cannot address the canonical hyphenated cookie
+# name. Parse that one existing cookie from the native Cookie header; do not
+# introduce an underscore alias or another locale owner.
+map $http_cookie $sekmet_cookie_language {
+  default "";
+  "~*(?:^|;\s*)sekmet-language=(?<sekmet_cookie_value>en|ar)(?:;|$)" $sekmet_cookie_value;
+}
+
+map $sekmet_cookie_language $sekmet_accept_language {
+  default $http_accept_language;
+  en en;
+  ar ar;
+}
+
+# Browser document responses on the Clinical host retire the historical
+# host-only /openmrs session cookie before O3 performs its first API request.
+# An empty add_header value is not emitted for assets or API requests.
+map $http_sec_fetch_dest $legacy_openmrs_cookie_expiry {
+  default "";
+  document "JSESSIONID=; Path=/openmrs; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Strict";
+}
+
+map $host $known_https_host {
+  default 0;
+  ${SEKMET_PORTAL_HOSTNAME} 1;
+  ${O3_HOSTNAME} 1;
+  ${KEYCLOAK_HOSTNAME} 1;
+  ${ODOO_HOSTNAME} 1;
+  ${SENAITE_HOSTNAME} 1;
+  ${ORTHANC_HOSTNAME} 1;
+  ${SUPERSET_HOSTNAME} 1;
+}
+
+server {
+  listen 80 default_server;
+  server_name _;
+  if ($known_https_host = 0) { return 444; }
+  return 308 https://$host$request_uri;
+}
+
+server {
+  listen 443 ssl default_server;
+  server_name _;
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  return 444;
+}
+
+server {
+  listen 443 ssl;
+  server_name ${SEKMET_PORTAL_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Cache-Control "no-transform" always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval'; base-uri 'self'; font-src 'self' data:; img-src 'self' data: blob:; frame-ancestors 'self';" always;
+
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Real-IP $client_ip;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header Accept-Language $sekmet_accept_language;
+  proxy_cookie_flags JSESSIONID secure httponly samesite=strict;
+  location = / {
+    return 302 /login;
+  }
+
+  location = /login {
+    root /usr/share/nginx/html/sekmet;
+    try_files /login/index.html =404;
+  }
+
+  location = /about {
+    root /usr/share/nginx/html/sekmet;
+    try_files /about/index.html =404;
+  }
+
+  location = /apps {
+    set $sekmet_authority sekmet-authority:8080;
+    proxy_intercept_errors on;
+    proxy_pass http://$sekmet_authority;
+  }
+
+  location = /authority {
+    return 308 /authority/;
+  }
+
+  location /authority/ {
+    set $sekmet_authority sekmet-authority:8080;
+    proxy_intercept_errors on;
+    proxy_pass http://$sekmet_authority;
+  }
+
+  location = /login/start {
+    set $openmrs openmrs:8080;
+    # The controller runs below /openmrs, while the public callback is exposed
+    # at /login/callback. Return the state-bearing session on that facade path.
+    proxy_cookie_path /openmrs "/; Domain=${SEKMET_COOKIE_DOMAIN}";
+    proxy_pass http://$openmrs/openmrs/oauth2login$is_args$args;
+  }
+
+  location = /login/callback {
+    set $openmrs openmrs:8080;
+    proxy_cookie_path /openmrs "/; Domain=${SEKMET_COOKIE_DOMAIN}";
+    proxy_pass http://$openmrs/openmrs/oauth2login$is_args$args;
+  }
+
+  location = /logout {
+    set $openmrs openmrs:8080;
+    proxy_pass http://$openmrs/openmrs/oauth2logout$is_args$args;
+  }
+
+}
+
+server {
+  listen 443 ssl;
+  server_name ${O3_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval'; base-uri 'self'; font-src 'self' data:; img-src 'self' data: blob:; frame-ancestors 'self';" always;
+  add_header Set-Cookie $legacy_openmrs_cookie_expiry always;
+
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Real-IP $client_ip;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Forwarded-Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header Accept-Language $sekmet_accept_language;
+  proxy_cookie_flags JSESSIONID secure httponly samesite=strict;
+
+  # Compatibility redirects are finite and only translate the superseded O3
+  # mount. Every current and future O3 module page is owned by the root SPA
+  # catch-all below; individual module routes are never enumerated here.
+  location = /openmrs/spa { return 308 /; }
+  location ~ ^/openmrs/spa/(.*)$ { return 308 /$1; }
+
+  # HIS-0018 keeps the deprecated Billing and Stock artifacts available only
+  # for corrected-predecessor rollback. Their O3 pages and every module-owned
+  # backend surface are intentionally absent from the public Clinical host.
+  location ~ ^/(?:billable-services|stock-management)(?:/|$) { return 404; }
+  location ~ ^/openmrs/ws/rest/v[12]/(?:billing|stockmanagement)(?:/|$) { return 404; }
+  location ~ ^/openmrs/module/(?:billing|stockmanagement)(?:/|$) { return 404; }
+  location ~ ^/openmrs/moduleResources/(?:billing|stockmanagement)(?:/|$) { return 404; }
+  location ~ ^/openmrs/(?:billing|stockmanagement)(?:[/.]|$) { return 404; }
+
+  location / {
+    set $frontend frontend:80;
+    # The O3 shell is read by a browser, so a frontend outage should render the
+    # branded page. Sibling location /openmrs/ deliberately does not intercept:
+    # it carries the REST and FHIR APIs, whose error bodies must survive.
+    proxy_intercept_errors on;
+    proxy_pass http://$frontend;
+  }
+
+  location /openmrs/ {
+    set $openmrs openmrs:8080;
+    # The portal callback and every Clinical API response must describe the
+    # same browser session. Otherwise a host-only /openmrs JSESSIONID outranks
+    # the authenticated shared cookie and O3 appears intermittently logged out.
+    proxy_cookie_path /openmrs "/; Domain=${SEKMET_COOKIE_DOMAIN}";
+    # REST and FHIR searches run inside this location. A bare FHIR Medication
+    # search measured 50s, within 10s of nginx's 60s default; a timeout here
+    # returns an nginx 504 instead of the upstream FHIR OperationOutcome.
+    proxy_read_timeout 180s;
+    # API clients (FHIR partners, EIP routes via the public host) get their own
+    # per-client limits; these replace the server-level browser limits here.
+    limit_req zone=srx_api_req burst=300 nodelay;
+    limit_conn srx_conn 150;
+    proxy_pass http://$openmrs;
+  }
+}
+
+server {
+  listen 443 ssl;
+  server_name ${KEYCLOAK_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Cache-Control "no-transform" always;
+
+  # Only the canonical SEKMET realm and its static resources are public.
+  # Keycloak administration, the master realm, health and metrics stay on the
+  # internal Docker network.
+  location ~ ^/(?:realms/sekmet/|resources/) {
+    set $keycloak keycloak:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_pass http://$keycloak;
+  }
+
+  location / { return 404; }
+}
+
+server {
+  listen 443 ssl;
+  server_name ${ODOO_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Cache-Control "no-transform" always;
+  proxy_read_timeout 720s;
+  proxy_connect_timeout 30s;
+  proxy_send_timeout 720s;
+
+  location ~* /web/static/ {
+    set $odoo odoo:8069;
+    expires 1d;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_pass http://$odoo;
+  }
+
+  location ~ ^/(?:longpolling|websocket) {
+    set $odoo_events odoo:8072;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_pass http://$odoo_events;
+  }
+
+  location / {
+    set $odoo odoo:8069;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_redirect off;
+    proxy_pass http://$odoo;
+  }
+}
+
+server {
+  listen 443 ssl;
+  server_name ${SENAITE_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Cache-Control "no-transform" always;
+
+  location / {
+    set $senaite senaite:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    rewrite ^/(.*)$ /VirtualHostBase/https/${SENAITE_HOSTNAME}/senaite/VirtualHostRoot/$1 break;
+    proxy_pass http://$senaite;
+  }
+}
+
+server {
+  listen 443 ssl;
+  server_name ${SUPERSET_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  # Burst absorbs the request fan-out of an O3 chart load; nodelay serves the
+  # burst immediately rather than queueing it. 429 is returned beyond that.
+  limit_req zone=srx_req burst=80 nodelay;
+  limit_conn srx_conn 60;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Cache-Control "no-transform" always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  proxy_read_timeout 300s;
+  proxy_send_timeout 300s;
+
+  location / {
+    set $superset superset:8088;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_pass http://$superset;
+  }
+}

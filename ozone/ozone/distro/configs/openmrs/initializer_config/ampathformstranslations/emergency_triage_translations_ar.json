@@ -1,0 +1,17 @@
+{
+  "uuid": "85ed5181-720f-4c27-ab72-27144901418f",
+  "form": "Emergency Triage",
+  "form_name_translation": "فرز الطوارئ",
+  "description": "Arabic translations for Emergency Triage",
+  "language": "ar",
+  "translations": {
+    "Triage": "الفرز",
+    "Arrival": "الوصول",
+    "Presenting complaint": "الشكوى الرئيسية",
+    "Mode of arrival": "طريقة الوصول",
+    "Walk-in": "حضر بنفسه",
+    "Ambulance": "سيارة إسعاف",
+    "Private vehicle": "سيارة خاصة",
+    "Police": "الشرطة"
+  }
+}

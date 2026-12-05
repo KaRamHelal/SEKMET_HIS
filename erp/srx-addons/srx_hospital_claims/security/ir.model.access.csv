@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_srx_payer_plan,SRX payer plan,model_srx_payer_plan,account.group_account_manager,1,1,1,0
+access_srx_patient_coverage,SRX patient coverage,model_srx_patient_coverage,account.group_account_manager,1,1,1,0
+access_srx_eligibility_check,SRX eligibility check,model_srx_eligibility_check,account.group_account_manager,1,1,1,0
+access_srx_prior_authorization,SRX prior authorization,model_srx_prior_authorization,account.group_account_manager,1,1,1,0
+access_srx_hospital_claim,SRX hospital claim,model_srx_hospital_claim,account.group_account_manager,1,1,1,0
+access_srx_hospital_claim_line,SRX hospital claim line,model_srx_hospital_claim_line,account.group_account_manager,1,1,1,0
+access_srx_claim_appeal,SRX claim appeal,model_srx_claim_appeal,account.group_account_manager,1,1,1,0
+access_srx_remittance,SRX remittance,model_srx_remittance,account.group_account_manager,1,1,1,0
+access_srx_remittance_line,SRX remittance line,model_srx_remittance_line,account.group_account_manager,1,1,1,0
+access_srx_bed_occupancy_integration,SRX bed occupancy integration,model_srx_bed_occupancy,srx_hospital_finance.group_srx_clinical_fulfillment_integration,1,0,0,0
+access_srx_bed_occupancy_cashier,SRX bed occupancy cashier,model_srx_bed_occupancy,srx_hospital_finance.group_srx_billing_cashier,1,0,0,0
+access_srx_bed_occupancy_finance,SRX bed occupancy finance,model_srx_bed_occupancy,srx_hospital_finance.group_srx_finance_officer,1,0,0,0

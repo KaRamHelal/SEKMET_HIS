@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<dataset>
+    <person person_id="1" uuid="5631b434-78aa-102b-91a0-001e378eb17e" gender="M" birthdate="1950-04-01" dead="false" creator="1" date_created="2005-01-01 00:00:00.0" voided="false"/>
+    <person_name person_name_id="1" preferred="true" person_id="1" given_name="Super" middle_name="" family_name="User" creator="1" date_created="2005-01-01 00:00:00.0" voided="false" uuid="0f127d08-076b-4fc6-acac-4bb91515141e"/>
+    <users user_id="100" person_id="1" system_id="1-8" username="userWithPrivilege" password="6c3de14392481ae4a55e1e8f2a58ec9906b033a9486dd8311eff9f91313b63d34d4c6efab3d9b4a2b206244c0bb9926a624bfdfb7494c3e31a3fcd66414aea0b" salt="77ee0588fa43f003557d7dc26c66448ededc912a928cedc310698bf1839ee703258dcbfa0dbc0583fda93c7a4f60f49bec02afde244ff9d7e222ed30c6ecf81c" secret_question="" creator="1" date_created="2005-01-01 00:00:00.0" changed_by="1" date_changed="2007-09-20 21:54:12.0" retired="false" retire_reason="" uuid="1210d442-e135-11de-babe-001e378eb670"/>
+    <privilege privilege="Create Teleconsultation" description="Able to create Teleconsultation Link in Teleconsultation module" uuid="5580ceed-c290-66c8-8d3a-96dc33d199fb"/>
+    <role role="Create Teleconsultation Role" description="To Create Teleconsultation Link" uuid="9480cddd-c291-46c8-8d3a-96dc33d109fb"/>
+    <role_privilege role="Create Teleconsultation Role" privilege="Create Teleconsultation"/>
+    <user_role user_id="100" role="Create Teleconsultation Role"/>
+    <!-- OpenMRS 2.8 requires "Get Global Properties" for AdministrationService.getGlobalProperty; core grants it
+         to the Authenticated role (liquibase core data), which the test datasets do not load. -->
+    <privilege privilege="Get Global Properties" description="Able to get global properties on the administration screen" uuid="d05118c6-2490-4d78-a41a-390e3596a226"/>
+    <role_privilege role="Authenticated" privilege="Get Global Properties"/>
+
+    <person person_id="4" uuid="5631b434-78aa-102b-91a0-001e378e0011" gender="M" birthdate="1950-04-01" dead="false" creator="1" date_created="2005-01-01 00:00:00.0" voided="false"/>
+    <users user_id="1003" person_id="4" system_id="1-8" username="userWithoutPrivilege" password="6c3de14392481ae4a55e1e8f2a58ec9906b033a9486dd8311eff9f91313b63d34d4c6efab3d9b4a2b206244c0bb9926a624bfdfb7494c3e31a3fcd66414aea0b" salt="77ee0588fa43f003557d7dc26c66448ededc912a928cedc310698bf1839ee703258dcbfa0dbc0583fda93c7a4f60f49bec02afde244ff9d7e222ed30c6ecf81c" secret_question="" creator="1" date_created="2005-01-01 00:00:00.0" changed_by="1" date_changed="2007-09-20 21:54:12.0" retired="false" retire_reason="" uuid="1299d442-e137-11de-babe-001e378eb670"/>
+
+</dataset>
+
+
+

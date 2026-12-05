@@ -1,0 +1,4 @@
+services:
+  superset:
+    ports:
+      - "${SUPERSET_PORT:-8888}:8088"

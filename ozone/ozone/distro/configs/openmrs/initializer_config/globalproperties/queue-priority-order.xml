@@ -1,0 +1,16 @@
+<config>
+    <globalProperties>
+        <!-- HIS-0028 D16: the distro excludes the demo globalproperties-core_demo.xml,
+             so SEKMET owns the queue ordering keys here. The generator ranks by the
+             position in the named set; the OCL priority set stores no order, so the
+             SRX set lists the native priorities least urgent first. -->
+        <globalProperty>
+            <property>queue.sortWeightGenerator</property>
+            <value>basicPrioritySortWeightGenerator</value>
+        </globalProperty>
+        <globalProperty>
+            <property>queue.priorityConceptSetName</property>
+            <value>e6a6ca09-e43a-416e-80f9-a7c254b81aa1</value>
+        </globalProperty>
+    </globalProperties>
+</config>

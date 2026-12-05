@@ -1,0 +1,37 @@
+Subject: Run each module's post_startup_hook after the registry is loaded
+
+Odoo has no post-startup hook. Ozone's odoo_initializer needs one: it loads all
+of Ozone's CSV/XML configuration into Odoo, and that has to happen after the
+registry is fully loaded rather than during module install.
+
+Originally carried by mekomsolutions/odoo, whose 17.0 branch was this one commit
+(OZ-820, eaa612b4, 2025-05-09) ahead of odoo/odoo 17.0 and 3,180 commits behind
+it. We take upstream 17.0 and carry the patch ourselves instead, so the
+divergence is seven visible lines in our own tree rather than a fork we do not
+control.
+
+Consumers:
+  erp/addons/odoo_initializer       post_startup_hook = start_init
+  erp/addons/odoo_auto_rounding     post_startup_hook = on_startup
+
+Anchors on the end of STEP 9 in load_modules(). `graph`, `cr` and `sys` are all
+in scope there (`with registry.cursor() as cr:` opens at the top of the
+function). Verified to apply cleanly and compile against odoo/odoo 17.0
+@ b57873f1 (2026-08-19).
+
+--- a/odoo/modules/loading.py
++++ b/odoo/modules/loading.py
+@@ -617,6 +617,13 @@
+             model._register_hook()
+         env.flush_all()
+ 
++        # STEP 10: Run modules 'post_startup_hook'
++        for index, package in enumerate(graph, 1):
++            py_module = sys.modules['odoo.addons.%s' % (package.name,)]
++            post_startup = package.info.get('post_startup_hook')
++            if post_startup:
++                getattr(py_module, post_startup)(cr)
++
+ 
+ def reset_modules_state(db_name):
+     """

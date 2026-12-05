@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": 2,
+  "description": "Supported SRX HIS verification lanes. goldenBlocking identifies exact-release verification in the single canonical live deployment before immutable pinning acceptance. This is JSON-compatible YAML so the standard-library validator needs no package installation.",
+  "staticCi": {
+    "schemaVersion": 1,
+    "owner": "srx",
+    "authority": "local-developer",
+    "execution": "sequential-continue-on-failure",
+    "contracts": [
+      {
+        "path": "contracts/arabic-localization-coverage.yaml",
+        "tests": [
+          "arabic-localization"
+        ]
+      },
+      {
+        "path": "contracts/deployment-secrets.yaml",
+        "tests": [
+          "deployment-secrets",
+          "openbao-secret-lifecycle"
+        ]
+      },
+      {
+        "path": "contracts/fhir-clinical-exchange-capability.json",
+        "tests": [
+          "fhir-capability-contract"
+        ]
+      },
+      {
+        "path": "contracts/hospital-finance.yaml",
+        "tests": [
+          "hospital-finance-contract"
+        ]
+      },
+      {
+        "path": "contracts/hospital-finance-inventory.json",
+        "tests": [
+          "hospital-finance-contract"
+        ]
+      },
+      {
+        "path": "contracts/ozone-protected-boundaries.yaml",
+        "tests": [
+          "protected-boundaries"
+        ]
+      },
+      {
+        "path": "contracts/sekmet-iam/manifest.json",
+        "tests": [
+          "sekmet-iam",
+          "sekmet-order-authority"
+        ]
+      },
+      {
+        "path": "deploy/stack-contract.json",
+        "tests": [
+          "application-component-graph",
+          "release-state"
+        ]
+      },
+      {
+        "path": "deploy/application-component-lock.json",
+        "tests": [
+          "application-component-graph",
+          "application-download-audit",
+          "openmrs-distro-provenance",
+          "sekmet-iam"
+        ]
+      },
+      {
+        "path": "deploy/application-network-policy.json",
+        "tests": [
+          "application-download-audit"
+        ]
+      },
+      {
+        "path": "deploy/d20-runtime-services.txt",
+        "tests": [
+          "docs-and-links"
+        ]
+      },
+      {
+        "path": "testing/test-catalog.yaml",
+        "tests": [
+          "test-catalog"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "id": "arabic-localization",
+        "argv": [
+          "python3",
+          "tools/check-arabic-localization.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3",
+          "bash"
+        ],
+        "expectedMarker": "ARABIC_LOCALIZATION=PASS",
+        "paths": [
+          "tools/check-arabic-localization.py",
+          "tools/reconcile-senaite-profile.sh"
+        ]
+      },
+      {
+        "id": "application-component-graph",
+        "argv": [
+          "python3",
+          "tools/application-component-graph.py",
+          "check"
+        ],
+        "timeoutSeconds": 180,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "application component graph: PASS",
+        "paths": [
+          "deploy/compose/docker-compose-build.yml",
+          "deploy/golden.env",
+          "deploy/srx-compose.sh",
+          "erp/.dockerignore",
+          "erp/README.md",
+          "erp/addons/README.md",
+          "import-manifest.csv",
+          "pom.xml",
+          "tools/application-component-graph.py",
+          "tools/audit-application-downloads.py",
+          "tools/check-maven-parallel-safety.py",
+          "tools/gen-odoo-addons.py",
+          "tools/gen-reactor.py"
+        ]
+      },
+      {
+        "id": "architecture-explorer",
+        "argv": [
+          "python3",
+          "tools/architecture-explorer.py",
+          "check"
+        ],
+        "timeoutSeconds": 180,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "architecture view: PASS",
+        "paths": [
+          "docs/architecture/system-graph.html",
+          "tools/architecture-explorer.py"
+        ]
+      },
+      {
+        "id": "application-download-audit",
+        "argv": [
+          "bash",
+          "tools/test-application-download-audit.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "application download audit fixture: PASS",
+        "paths": [
+          "tools/test-application-download-audit.sh"
+        ]
+      },
+      {
+        "id": "analytics-reconciliation",
+        "argv": [
+          "python3",
+          "tools/test-analytics-reconciliation.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "ANALYTICS_RECONCILIATION_TEST=PASS",
+        "paths": [
+          "tools/analytics-reconciliation.py",
+          "tools/test-analytics-reconciliation.py",
+          "deploy/analytics-one-shot-reconcile.sh",
+          "deploy/compose/docker-compose-analytics.yml",
+          "deploy/srx-compose.sh"
+        ]
+      },
+      {
+        "id": "analytics-topic-source-closure",
+        "argv": [
+          "bash",
+          "tools/test-analytics-topic-source-closure.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "ANALYTICS_TOPIC_SOURCE_CLOSURE=PASS",
+        "paths": [
+          "tools/test-analytics-topic-source-closure.sh"
+        ]
+      },
+      {
+        "id": "browser-branding",
+        "argv": [
+          "python3",
+          "tools/check-browser-branding.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "Browser branding gate: PASS",
+        "paths": [
+          "deploy/branding/i18n.js",
+          "tools/check-browser-branding.py"
+        ]
+      },
+      {
+        "id": "build-snapshot-preflight",
+        "argv": [
+          "python3",
+          "testing/check-build-snapshot-preflight.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "BUILD_SNAPSHOT_PREFLIGHT=PASS",
+        "paths": [
+          "testing/check-build-snapshot-preflight.py",
+          "deploy/srx-compose.sh"
+        ]
+      },
+      {
+        "id": "build-job-control",
+        "argv": [
+          "bash",
+          "tools/test-build-job-control.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "build job control fixtures passed",
+        "paths": [
+          "tools/build-job-control.sh",
+          "tools/test-build-job-control.sh"
+        ]
+      },
+      {
+        "id": "deployment-secrets",
+        "argv": [
+          "python3",
+          "tools/check-deployment-secrets.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "SECRET_AUTHORITY=PASS",
+        "paths": [
+          "tools/check-deployment-secrets.py"
+        ]
+      },
+      {
+        "id": "staff-coherence",
+        "argv": [
+          "python3",
+          "tools/check-staff-coherence.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "STAFF_COHERENCE=PASS",
+        "paths": [
+          "tools/check-staff-coherence.py",
+          "contracts/sekmet-iam/access-models.json",
+          "contracts/sekmet-iam/applications.json"
+        ]
+      },
+      {
+        "id": "d20-runtime-inspect",
+        "argv": [
+          "python3",
+          "testing/check-d20-runtime-inspect.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "D20_RUNTIME_INSPECT=PASS",
+        "paths": [
+          "testing/check-d20-runtime-inspect.py",
+          "tools/verify-d20-runtime.sh"
+        ]
+      },
+      {
+        "id": "docker-pins",
+        "argv": [
+          "bash",
+          "tools/check-docker-pins.sh"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "docker pin check PASSES",
+        "paths": [
+          "tools/check-docker-pins.sh",
+          "tools/check-superset-sso-source.sh"
+        ]
+      },
+      {
+        "id": "docs-and-links",
+        "argv": [
+          "python3",
+          "tools/check-docs.py"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "DOCS=PASS",
+        "paths": [
+          "tools/check-docs.py"
+        ]
+      },
+      {
+        "id": "egypt-v2-seed-boundary",
+        "argv": [
+          "bash",
+          "tools/test-egypt-v2-seed-boundary.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "EGYPT_V2_SEED_BOUNDARY_TEST=PASS",
+        "paths": [
+          "tools/test-egypt-v2-seed-boundary.sh"
+        ]
+      },
+      {
+        "id": "eip-commons",
+        "argv": [
+          "bash",
+          "tools/check-eip-commons.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "eip-commons check PASSES",
+        "paths": [
+          "tools/check-eip-commons.sh"
+        ]
+      },
+      {
+        "id": "frontend-test-gate-policy",
+        "argv": [
+          "bash",
+          "tools/test-run-frontend-test-gates.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "frontend test-gate policy: PASS",
+        "paths": [
+          "deploy/srx-compose.sh",
+          "tools/run-frontend-test-gates.sh",
+          "tools/test-run-frontend-test-gates.sh"
+        ]
+      },
+      {
+        "id": "frontend-test-runner-contract",
+        "argv": [
+          "bash",
+          "tools/test-run-frontend-tests.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "frontend test-runner argument contract passed",
+        "paths": [
+          "tools/test-run-frontend-tests.sh"
+        ]
+      },
+      {
+        "id": "fhir-capability-contract",
+        "argv": [
+          "python3",
+          "tools/check-fhir-capability-contract.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "FHIR_CAPABILITY_CONTRACT=PASS",
+        "paths": [
+          "tools/check-fhir-capability-contract.py",
+          "tools/fhir-validator/capability-surface.jq",
+          "docs/architecture/fhir/clinical-exchange-profile.md"
+        ]
+      },
+      {
+        "id": "hospital-finance-contract",
+        "argv": [
+          "python3",
+          "tools/check-hospital-finance-contract.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "HOSPITAL_FINANCE_CONTRACT=PASS",
+        "paths": [
+          "tools/check-hospital-finance-contract.py"
+        ]
+      },
+      {
+        "id": "keycloak-optional-pacs-realm",
+        "argv": [
+          "bash",
+          "tools/test-keycloak-optional-pacs-realm.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "KEYCLOAK_OPTIONAL_PACS_REALM=PASS",
+        "paths": [
+          "tools/test-keycloak-optional-pacs-realm.sh"
+        ]
+      },
+      {
+        "id": "kafka-topic-reconcile",
+        "argv": [
+          "bash",
+          "tools/test-kafka-topic-reconcile.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "KAFKA_TOPIC_RECONCILE_TEST=PASS",
+        "paths": [
+          "deploy/kafka-topic-reconcile.sh",
+          "tools/test-kafka-topic-reconcile.sh"
+        ]
+      },
+      {
+        "id": "maven-cache-lineage",
+        "argv": [
+          "python3",
+          "tools/test-maven-cache-lineage.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "MAVEN_CACHE_LINEAGE_FIXTURES=PASS",
+        "paths": [
+          "tools/maven-cache-lineage.py",
+          "tools/test-maven-cache-lineage.py"
+        ]
+      },
+      {
+        "id": "maven-input-revision",
+        "argv": [
+          "bash",
+          "tools/test-maven-input-revision.sh"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "MAVEN_INPUT_BOUNDARY_FIXTURES=PASS",
+        "paths": [
+          "tools/maven-input-paths.sh",
+          "tools/test-maven-input-revision.sh"
+        ]
+      },
+      {
+        "id": "nesting-path-assumptions",
+        "argv": [
+          "node",
+          "tools/check-nesting-path-assumptions.mjs"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "node"
+        ],
+        "expectedMarker": "No broken relative-path assumptions found.",
+        "paths": [
+          "tools/check-nesting-path-assumptions.mjs"
+        ]
+      },
+      {
+        "id": "odoo-sso-runtime-environment",
+        "argv": [
+          "bash",
+          "tools/test-odoo-sso-runtime-environment.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "ODOO_SSO_RUNTIME_ENVIRONMENT=PASS",
+        "paths": [
+          "tools/test-odoo-sso-runtime-environment.sh"
+        ]
+      },
+      {
+        "id": "openbao-secret-lifecycle",
+        "argv": [
+          "bash",
+          "tools/test-openbao-secret-lifecycle.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "OPENBAO_SECRET_LIFECYCLE_FIXTURE=PASS",
+        "paths": [
+          "contracts/deployment-secrets.yaml",
+          "deploy/secrets/Dockerfile",
+          "deploy/secrets/docker-compose.yml",
+          "deploy/secrets/entrypoint.sh",
+          "deploy/secrets/openbao.hcl",
+          "deploy/secrets-control.sh",
+          "deploy/systemd/srx-his-openbao.service",
+          "tools/check-deployment-secrets.py",
+          "tools/install-srx-openbao-boot.sh",
+          "tools/openbao-secrets.py",
+          "tools/test-openbao-runtime.sh",
+          "tools/test-openbao-secret-lifecycle.sh",
+          "docs/operations/openbao-deployment-secrets.md"
+        ]
+      },
+      {
+        "id": "orthanc-wasm-downloads",
+        "argv": [
+          "python3",
+          "testing/check-orthanc-wasm-builder.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "ORTHANC_WASM_DOWNLOAD_CONTRACT=PASS",
+        "paths": [
+          "testing/check-orthanc-wasm-builder.py"
+        ]
+      },
+      {
+        "id": "orthanc-stone-framework",
+        "argv": [
+          "python3",
+          "testing/check-orthanc-stone-framework.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "ORTHANC_STONE_FRAMEWORK_CONTRACT=PASS",
+        "paths": [
+          "testing/check-orthanc-stone-framework.py"
+        ]
+      },
+      {
+        "id": "orthanc-build-scope",
+        "argv": [
+          "python3",
+          "testing/check-orthanc-build-scope.py"
+        ],
+        "timeoutSeconds": 30,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "ORTHANC_BUILD_SCOPE_CONTRACT=PASS",
+        "paths": [
+          "testing/check-orthanc-build-scope.py",
+          "deploy/build/docker-bake.hcl",
+          "deploy/stack-contract.json",
+          "import-manifest.csv"
+        ]
+      },
+      {
+        "id": "openmrs-distro-provenance",
+        "argv": [
+          "bash",
+          "tools/test-openmrs-distro-provenance.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3",
+          "sha256sum",
+          "unzip"
+        ],
+        "expectedMarker": "OpenMRS distro provenance fixtures: exact inventory and content chain enforced; assembly copies ignored; stale content and duplicate owners rejected",
+        "paths": [
+          "deploy/application-component-lock.json",
+          "tools/test-openmrs-distro-provenance.sh",
+          "tools/verify-openmrs-distro-provenance.sh"
+        ]
+      },
+      {
+        "id": "pom-version-trust",
+        "argv": [
+          "python3",
+          "tools/verify_pom_versions.py"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "POM_VERSION_TRUST=PASS",
+        "paths": [
+          "tools/verify_pom_versions.py"
+        ]
+      },
+      {
+        "id": "protected-boundaries",
+        "argv": [
+          "python3",
+          "tools/check-protected-boundaries.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "PROTECTED_BOUNDARIES=PASS",
+        "paths": [
+          "tools/check-protected-boundaries.py"
+        ]
+      },
+      {
+        "id": "reactor-path-assumptions",
+        "argv": [
+          "python3",
+          "tools/check-reactor-path-assumptions.py"
+        ],
+        "timeoutSeconds": 180,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "No broken path assumptions found.",
+        "paths": [
+          "tools/check-reactor-path-assumptions.py"
+        ]
+      },
+      {
+        "id": "reconcile-sekmet-identity",
+        "argv": [
+          "bash",
+          "tools/test-reconcile-sekmet-identity.sh"
+        ],
+        "timeoutSeconds": 300,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "SEKMET_IDENTITY_RECONCILER_TEST=PASS",
+        "paths": [
+          "tools/reconcile-sekmet-identity.sh",
+          "tools/test-reconcile-sekmet-identity.sh"
+        ]
+      },
+      {
+        "id": "sekmet-access-profiles",
+        "argv": [
+          "python3",
+          "tools/check-sekmet-access-profiles.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "SEKMET_ACCESS_PROFILES=PASS",
+        "paths": [
+          "tools/check-sekmet-access-profiles.py",
+          "tools/render-sekmet-access-ledger.py",
+          "tools/sekmet-access-profiles.sh",
+          "docs/architecture/sekmet-managed-access-profiles.md"
+        ]
+      },
+      {
+        "id": "sekmet-iam",
+        "argv": [
+          "python3",
+          "tools/test-sekmet-iam.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "OK",
+        "paths": [
+          "contracts/sekmet-iam/inventory/internal-services.lock.json",
+          "contracts/sekmet-iam/module-specialties.json",
+          "contracts/sekmet-iam/touchpoints.json",
+          "deploy/application-component-lock.json",
+          "tools/sekmet-iam.py",
+          "tools/test-sekmet-iam.py"
+        ]
+      },
+      {
+        "id": "sekmet-authority-portal",
+        "argv": [
+          "python3",
+          "tools/check-sekmet-authority-portal.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "SEKMET_AUTHORITY_PORTAL=PASS",
+        "paths": [
+          "tools/check-sekmet-authority-portal.py",
+          "tools/reconcile-sekmet-authority.py",
+          "platform/sekmet-authority-portal/authority.py",
+          "platform/sekmet-authority-portal/test_authority.py",
+          "platform/sekmet-authority-portal/Dockerfile",
+          "platform/sekmet-authority-portal/README.md",
+          "platform/sekmet-authority-portal/CHANGELOG.md",
+          "deploy/compose/docker-compose-authority-sso.yml",
+          "deploy/srx-compose.sh",
+          "docs/architecture/sekmet-authority.md",
+          "docs/operations/sekmet-authority.md"
+        ]
+      },
+      {
+        "id": "sekmet-order-authority",
+        "argv": [
+          "python3",
+          "tools/check-sekmet-order-authority.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "SEKMET_ORDER_AUTHORITY=PASS",
+        "paths": [
+          "tools/check-sekmet-order-authority.py",
+          "contracts/sekmet-iam/inventory/openmrs-native.lock.json",
+          "platform/openmrs-module-sekmet-authority/pom.xml",
+          "platform/openmrs-module-sekmet-authority/api/pom.xml",
+          "platform/openmrs-module-sekmet-authority/omod/pom.xml",
+          "platform/openmrs-module-sekmet-authority/README.md",
+          "platform/openmrs-module-sekmet-authority/CHANGELOG.md",
+          "platform/openmrs-module-sekmet-authority/api/src/main/java/org/openmrs/module/sekmetauthority/SekmetAuthorityConstants.java",
+          "platform/openmrs-module-sekmet-authority/api/src/main/java/org/openmrs/module/sekmetauthority/RoleCatalogueValidator.java",
+          "platform/openmrs-module-sekmet-authority/api/src/main/java/org/openmrs/module/sekmetauthority/SekmetAuthorityActivator.java",
+          "platform/openmrs-module-sekmet-authority/api/src/test/java/org/openmrs/module/sekmetauthority/RoleCatalogueValidatorTest.java",
+          "platform/openmrs-module-sekmet-authority/omod/src/main/resources/config.xml",
+          "platform/pom.xml",
+          "docs/architecture/sekmet-authority.md",
+          "docs/architecture/srx-openmrs-module-standard.md",
+          "docs/operations/sekmet-authority.md"
+        ]
+      },
+      {
+        "id": "refresh-frontend-build-context",
+        "argv": [
+          "bash",
+          "tools/test-refresh-frontend-build-context.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "frontend build context fixtures passed",
+        "paths": [
+          "tools/test-refresh-frontend-build-context.sh"
+        ]
+      },
+      {
+        "id": "refresh-frontend-deps-context",
+        "argv": [
+          "bash",
+          "tools/test-refresh-frontend-deps-context.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "frontend dependency context fixtures passed",
+        "paths": [
+          "tools/test-refresh-frontend-deps-context.sh"
+        ]
+      },
+      {
+        "id": "release-runtime-mount-fixtures",
+        "argv": [
+          "python3",
+          "tools/test-release-runtime-mounts.py",
+          "-v"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "OK",
+        "paths": [
+          "tools/check-release-runtime-mounts.py",
+          "tools/test-release-runtime-mounts.py"
+        ]
+      },
+      {
+        "id": "release-state",
+        "argv": [
+          "python3",
+          "tools/test-release-state.py",
+          "-v"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "OK",
+        "paths": [
+          "deploy/srx-compose.sh",
+          "tools/release-state.py",
+          "tools/test-release-state.py"
+        ]
+      },
+      {
+        "id": "release-adoption",
+        "argv": [
+          "bash",
+          "tools/test-release-adoption.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash",
+          "python3"
+        ],
+        "expectedMarker": "RELEASE_ADOPTION_TEST=PASS",
+        "paths": [
+          "tools/test-release-adoption.sh",
+          "tools/release-state.py"
+        ]
+      },
+      {
+        "id": "seed-data",
+        "argv": [
+          "python3",
+          "tools/check-seed-data.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "SEED_DATA=PASS",
+        "paths": [
+          "tools/check-seed-data.py"
+        ]
+      },
+      {
+        "id": "seed-sekmet-user",
+        "argv": [
+          "bash",
+          "tools/test-seed-sekmet-user.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "SEKMET_ACCOUNT_RECONCILER_TEST=PASS",
+        "paths": [
+          "tools/test-seed-sekmet-user.sh",
+          "tools/sekmet-access-profiles.sh"
+        ]
+      },
+      {
+        "id": "source-executable-modes",
+        "argv": [
+          "bash",
+          "tools/check-source-executable-modes.sh"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "bash"
+        ],
+        "expectedMarker": "source executable-mode check PASSES",
+        "paths": [
+          "tools/check-source-executable-modes.sh"
+        ]
+      },
+      {
+        "id": "srx-gc-policy",
+        "argv": [
+          "bash",
+          "tools/test-srx-gc.sh"
+        ],
+        "timeoutSeconds": 120,
+        "requiredTools": [
+          "bash",
+          "python3",
+          "timeout"
+        ],
+        "expectedMarker": "SRX_GC_TEST=PASS",
+        "paths": [
+          "tools/srx-gc.sh",
+          "tools/test-srx-gc.sh"
+        ]
+      },
+      {
+        "id": "test-catalog",
+        "argv": [
+          "python3",
+          "tools/check-test-catalog.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "TEST_CATALOG=PASS",
+        "paths": [
+          "tools/check-test-catalog.py"
+        ]
+      },
+      {
+        "id": "visual-assets",
+        "argv": [
+          "python3",
+          "tools/check-visual-assets.py"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "python3"
+        ],
+        "expectedMarker": "Visual asset gate: PASS",
+        "paths": [
+          "tools/check-visual-assets.py"
+        ]
+      },
+      {
+        "id": "workspaces",
+        "argv": [
+          "node",
+          "tools/check-workspaces.mjs"
+        ],
+        "timeoutSeconds": 60,
+        "requiredTools": [
+          "node"
+        ],
+        "expectedMarker": "A3 workspace check PASSES",
+        "paths": [
+          "tools/check-workspaces.mjs"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "paths": [
+          "tools/check-disabled-tests.mjs"
+        ],
+        "reason": "Its only current SRX-owned JavaScript target is the deployed-browser spec; imported frontend test roots are excluded from SRX static CI."
+      },
+      {
+        "paths": [
+          "tools/check-provenance.sh",
+          "tools/check-release-runtime-mounts.py"
+        ],
+        "reason": "Requires an assembled release or live provenance inputs."
+      },
+      {
+        "paths": [
+          "tools/test-frontend-task-cache-scope.sh",
+          "tools/test-maven-work-cache.sh"
+        ],
+        "reason": "Executes frontend tooling or Docker BuildKit; not static."
+      },
+      {
+        "paths": [
+          "tools/test-golden-deployment-scope.sh",
+          "tools/test-golden-live-reset.sh"
+        ],
+        "reason": "Exercises the deployment wrapper; excluded from static CI."
+      },
+      {
+        "paths": [
+          "tools/test-openbao-runtime.sh"
+        ],
+        "reason": "Starts an OpenBao container; runtime fixture."
+      },
+      {
+        "paths": [
+          "tools/check-compose-shape.py",
+          "tools/verify-d20-runtime.sh",
+          "tools/verify-d20-transactions.sh",
+          "tools/verify-egypt-v2-runtime.sh",
+          "tools/verify-egypt-v2-senaite.py",
+          "tools/verify-empty-secret-bootstrap.sh",
+          "tools/verify-o3-enabled-surface.sh",
+          "tools/verify-openmrs-distro-provenance.sh",
+          "tools/verify-openmrs-omod-outputs.sh",
+          "tools/verify-sekmet-access-profiles.sh",
+          "tools/verify-sekmet-access-senaite.py",
+          "tools/verify-sekmet-authority.py",
+          "tools/verify-sekmet-milestone.sh"
+        ],
+        "reason": "Build-artifact, stateful or live-runtime verification."
+      },
+      {
+        "paths": [
+          "tools/verify-odoo-authority-equivalence.sh",
+          "tools/verify-odoo-authority-equivalence.py",
+          "tools/verify-odoo-authority-boundaries.sh"
+        ],
+        "reason": "Optional stateful exact-release Odoo authority verifier; intentionally excluded from static CI and the mandatory build/deployment lifecycle."
+      },
+      {
+        "paths": [
+          "tools/verify-nplus1-runtime.sh"
+        ],
+        "reason": "Optional exact-release static N+1 shape gate; intentionally outside the normal static aggregate, ordinary application suites and every build, deployment, promotion and acceptance lifecycle."
+      },
+      {
+        "paths": [
+          "erp/srx-addons/srx_hospital_claims/tests/test_internal_claims.py",
+          "erp/srx-addons/srx_hospital_finance/tests/test_approvals.py",
+          "erp/srx-addons/srx_hospital_finance/tests/test_cashier_desk.py",
+          "erp/srx-addons/srx_hospital_finance/tests/test_inventory.py",
+          "erp/srx-addons/srx_hospital_finance/tests/test_outbox.py",
+          "erp/srx-addons/srx_hospital_finance/tests/test_outpatient_payment.py",
+          "erp/srx-addons/srx_l10n_eg_ereceipt/tests/test_receipt.py"
+        ],
+        "reason": "SRX-owned Odoo unit/component tests require the application test harness."
+      },
+      {
+        "paths": [
+          "platform/openmrs-module-patientdocuments/api/src/test/java/org/openmrs/module/patientdocuments/renderer/EncounterPdfReportRendererStylesheetTest.java"
+        ],
+        "reason": "SRX-owned bilingual encounter PDF regression runs in the OpenMRS module Maven test harness on the VPS, not local static CI."
+      },
+      {
+        "paths": [
+          "testing/ozone-e2e/e2e/tests/sekmet-branded-milestone.spec.ts"
+        ],
+        "reason": "SRX-owned non-blocking deployed-browser diagnostic; T4, not static."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "t0.documentation-and-catalogue",
+      "title": "Documentation and supported test catalogue integrity",
+      "level": "T0",
+      "owner": "project documentation",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "read-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "python3 tools/check-arabic-localization.py",
+        "python3 tools/check-docs.py",
+        "python3 tools/check-hospital-finance-contract.py",
+        "python3 tools/check-protected-boundaries.py",
+        "python3 tools/check-test-catalog.py"
+      ],
+      "paths": [
+        "tools/check-arabic-localization.py",
+        "tools/check-docs.py",
+        "tools/check-hospital-finance-contract.py",
+        "tools/check-protected-boundaries.py",
+        "testing/test-catalog.yaml",
+        "contracts/arabic-localization-coverage.yaml",
+        "contracts/hospital-finance.yaml",
+        "contracts/hospital-finance-inventory.json",
+        "contracts/ozone-protected-boundaries.yaml"
+      ],
+      "evidence": "ARABIC_LOCALIZATION=PASS, DOCS=PASS, HOSPITAL_FINANCE_CONTRACT=PASS, PROTECTED_BOUNDARIES=PASS and TEST_CATALOG=PASS"
+    },
+    {
+      "id": "t0.build-and-helper-fixtures",
+      "title": "Build policy, cache, identity and deployment helper fixtures",
+      "level": "T0",
+      "owner": "tools",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "isolated-temporary-state",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/test-application-download-audit.sh",
+        "python3 testing/check-build-snapshot-preflight.py",
+        "bash tools/test-build-job-control.sh",
+        "bash tools/test-frontend-task-cache-scope.sh",
+        "bash tools/test-golden-deployment-scope.sh",
+        "bash tools/test-golden-live-reset.sh",
+        "python3 tools/test-analytics-reconciliation.py",
+        "bash tools/test-analytics-topic-source-closure.sh",
+        "bash tools/test-kafka-topic-reconcile.sh",
+        "bash tools/test-keycloak-optional-pacs-realm.sh",
+        "python3 tools/test-release-runtime-mounts.py",
+        "bash tools/test-release-adoption.sh",
+        "bash tools/test-egypt-v2-seed-boundary.sh",
+        "python3 tools/test-maven-cache-lineage.py",
+        "bash tools/test-maven-input-revision.sh",
+        "bash tools/test-maven-work-cache.sh",
+        "bash tools/test-odoo-sso-runtime-environment.sh",
+        "python3 testing/check-orthanc-wasm-builder.py",
+        "python3 testing/check-orthanc-stone-framework.py",
+        "python3 testing/check-orthanc-build-scope.py",
+        "bash tools/test-openmrs-distro-provenance.sh",
+        "bash tools/test-reconcile-sekmet-identity.sh",
+        "python3 tools/check-sekmet-access-profiles.py",
+        "python3 tools/test-sekmet-iam.py",
+        "python3 tools/check-sekmet-order-authority.py",
+        "bash tools/test-refresh-frontend-build-context.sh",
+        "bash tools/test-refresh-frontend-deps-context.sh",
+        "bash tools/test-run-frontend-test-gates.sh",
+        "bash tools/test-run-frontend-tests.sh",
+        "bash tools/test-seed-sekmet-user.sh",
+        "bash tools/test-srx-gc.sh"
+      ],
+      "paths": [
+        "tools/test-application-download-audit.sh",
+        "testing/check-build-snapshot-preflight.py",
+        "tools/test-build-job-control.sh",
+        "tools/test-frontend-task-cache-scope.sh",
+        "tools/test-golden-deployment-scope.sh",
+        "tools/test-golden-live-reset.sh",
+        "tools/test-analytics-reconciliation.py",
+        "tools/test-analytics-topic-source-closure.sh",
+        "tools/test-kafka-topic-reconcile.sh",
+        "tools/test-keycloak-optional-pacs-realm.sh",
+        "tools/test-release-runtime-mounts.py",
+        "tools/test-release-adoption.sh",
+        "tools/test-egypt-v2-seed-boundary.sh",
+        "tools/test-maven-cache-lineage.py",
+        "tools/test-maven-input-revision.sh",
+        "tools/test-maven-work-cache.sh",
+        "tools/test-odoo-sso-runtime-environment.sh",
+        "testing/check-orthanc-wasm-builder.py",
+        "imaging/orthanc-wasm-builder/wasm-builder/Dockerfile",
+        "testing/check-orthanc-stone-framework.py",
+        "testing/check-orthanc-build-scope.py",
+        "deploy/build/docker-bake.hcl",
+        "deploy/restic-compose-backup/src/restic_compose_backup/cli.py",
+        "deploy/restic-compose-backup/src/restic_compose_backup/containers.py",
+        "deploy/restic-compose-backup/src/restic_compose_backup/enums.py",
+        "ozone/ozone-docker-compose/docker-compose-orthanc.yml",
+        "ozone/ozone-docker-compose/docker-compose-eip-openmrs-orthanc.yml",
+        "imaging/orthanc-builder/docker/orthanc/Dockerfile",
+        "imaging/orthanc-builder/docker/orthanc/Dockerfile.builder-base",
+        "imaging/orthanc-builder/docker/orthanc/Dockerfile.runner-base",
+        "imaging/orthanc-builder/docker/orthanc/build-or-download.sh",
+        "imaging/orthanc-core/OrthancFramework/SharedLibrary/CMakeLists.txt",
+        "imaging/orthanc-core/OrthancServer/UnitTestsSources/ServerIndexTests.cpp",
+        "imaging/orthanc-stl/Resources/CMake/LibVtkConfiguration.cmake",
+        "imaging/orthanc-stone-web-viewer/Applications/StoneWebViewer/WebAssembly/docker-internal.sh",
+        "tools/test-openmrs-distro-provenance.sh",
+        "tools/test-reconcile-sekmet-identity.sh",
+        "tools/check-sekmet-access-profiles.py",
+        "tools/render-sekmet-access-ledger.py",
+        "tools/sekmet-access-profiles.sh",
+        "tools/sekmet-iam.py",
+        "tools/test-sekmet-iam.py",
+        "tools/check-sekmet-order-authority.py",
+        "platform/openmrs-module-sekmet-authority",
+        "platform/sekmet-keycloak-audit",
+        "deploy/build/keycloak.Dockerfile",
+        "tools/test-refresh-frontend-build-context.sh",
+        "tools/test-refresh-frontend-deps-context.sh",
+        "tools/test-run-frontend-test-gates.sh",
+        "tools/test-run-frontend-tests.sh",
+        "tools/test-seed-sekmet-user.sh",
+        "tools/test-srx-gc.sh"
+      ],
+      "evidence": "Every fixture exits zero and reports its owner-specific PASS marker"
+    },
+    {
+      "id": "t0.source-and-artifact-contracts",
+      "title": "Source closure, pins, OMOD and POM contracts",
+      "level": "T0",
+      "owner": "application component graph",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "read-only",
+      "milestoneBlocking": true,
+      "goldenBlocking": false,
+      "commands": [
+        "python3 tools/application-component-graph.py check",
+        "python3 tools/audit-application-downloads.py inventory",
+        "python3 tools/verify_pom_versions.py",
+        "python3 tools/check-sekmet-order-authority.py",
+        "python3 tools/check-sekmet-authority-portal.py"
+      ],
+      "paths": [
+        "tools/application-component-graph.py",
+        "tools/audit-application-downloads.py",
+        "tools/verify_pom_versions.py",
+        "tools/verify-openmrs-distro-provenance.sh",
+        "tools/verify-openmrs-omod-outputs.sh",
+        "tools/check-sekmet-order-authority.py",
+        "platform/openmrs-module-sekmet-authority",
+        "tools/check-sekmet-authority-portal.py",
+        "platform/sekmet-authority-portal"
+      ],
+      "evidence": "Component graph, network inventory, pins and source-owned artifact contract pass"
+    },
+    {
+      "id": "t1.release-state",
+      "title": "Release planning, reuse and activation fixtures",
+      "level": "T1",
+      "owner": "tools/release-state.py",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "isolated-temporary-state",
+      "milestoneBlocking": true,
+      "goldenBlocking": false,
+      "commands": [
+        "python3 tools/test-release-state.py"
+      ],
+      "paths": [
+        "tools/release-state.py",
+        "tools/test-release-state.py"
+      ],
+      "evidence": "Dependency expansion, exact reuse, drift rejection, atomic activation and default build-to-ready lifecycle fixtures pass"
+    },
+    {
+      "id": "t1.odoo-native-owner-tests",
+      "title": "Native SRX Odoo finance, claims and Egyptian receipt tests",
+      "level": "T1",
+      "owner": "Odoo 17 native test loader",
+      "applicability": "golden-only",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "isolated-disposable-database",
+      "milestoneBlocking": false,
+      "goldenBlocking": true,
+      "commands": [
+        "bash -eu -o pipefail -c 'db=srx_h19_$(date -u +%Y%m%d%H%M%S)_$$; compose=(bash deploy/srx-compose.sh); case \"$db\" in srx_h19_[0-9_]*) ;; *) exit 2 ;; esac; cleanup() { rc=$?; trap - EXIT HUP INT TERM; set +e; \"${compose[@]}\" run --rm --no-deps -e SRX_ODOO_TEST_DB=\"$db\" --entrypoint sh odoo -eu -c \"case \\\"\\$SRX_ODOO_TEST_DB\\\" in srx_h19_[0-9_]*) rm -rf \\\"/var/lib/odoo/filestore/\\$SRX_ODOO_TEST_DB\\\" ;; *) exit 2 ;; esac\"; \"${compose[@]}\" exec -T -e SRX_ODOO_TEST_DB=\"$db\" postgresql sh -eu -c \"export PGPASSWORD=\\\"\\$POSTGRES_PASSWORD\\\"; dropdb --if-exists -h 127.0.0.1 -U \\\"\\$POSTGRES_USER\\\" \\\"\\$SRX_ODOO_TEST_DB\\\"; ! psql -X -qAt -h 127.0.0.1 -U \\\"\\$POSTGRES_USER\\\" -d postgres -c \\\"SELECT datname FROM pg_database\\\" | grep -Fxq \\\"\\$SRX_ODOO_TEST_DB\\\"\"; db_rc=$?; \"${compose[@]}\" run --rm --no-deps -e SRX_ODOO_TEST_DB=\"$db\" --entrypoint sh odoo -eu -c \"test ! -e /var/lib/odoo/filestore/\\$SRX_ODOO_TEST_DB\"; files_rc=$?; if [ \"$db_rc\" -eq 0 ] && [ \"$files_rc\" -eq 0 ]; then printf \"ODOO_NATIVE_TEST_CLEANUP=PASS database=%s\\n\" \"$db\"; else printf \"ODOO_NATIVE_TEST_CLEANUP=FAIL database=%s database_rc=%s filestore_rc=%s\\n\" \"$db\" \"$db_rc\" \"$files_rc\" >&2; rc=70; fi; exit \"$rc\"; }; trap cleanup EXIT HUP INT TERM; \"${compose[@]}\" exec -T -e SRX_ODOO_TEST_DB=\"$db\" postgresql sh -eu -c \"export PGPASSWORD=\\\"\\$POSTGRES_PASSWORD\\\"; createdb -h 127.0.0.1 -U \\\"\\$POSTGRES_USER\\\" -O \\\"\\$ODOO_DB_USER\\\" \\\"\\$SRX_ODOO_TEST_DB\\\"\"; \"${compose[@]}\" run --rm --no-deps odoo -d \"$db\" -i srx_hospital_finance,srx_hospital_claims,srx_l10n_eg_ereceipt --test-enable --test-tags /srx_hospital_finance,/srx_hospital_claims,/srx_l10n_eg_ereceipt --stop-after-init'"
+      ],
+      "paths": [
+        "deploy/srx-compose.sh",
+        "erp/srx-addons/srx_hospital_finance",
+        "erp/srx-addons/srx_hospital_claims",
+        "erp/srx-addons/srx_l10n_eg_ereceipt"
+      ],
+      "workflows": [
+        "W4",
+        "W6"
+      ],
+      "evidence": "Odoo reports its native at-install and post-install suite result, then ODOO_NATIVE_TEST_CLEANUP=PASS proves the disposable database and matching filestore are absent"
+    },
+    {
+      "id": "t1.maven-reactor",
+      "title": "Maven owner tests with test execution",
+      "level": "T1",
+      "owner": "root Maven reactor",
+      "applicability": "golden-only",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "build-cache-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "SRX_MAVEN_TEST_MODE=run bash deploy/srx-compose.sh build-check runtime-artifacts"
+      ],
+      "paths": [
+        "pom.xml",
+        "deploy/build/maven-artifacts.Dockerfile",
+        "deploy/srx-compose.sh"
+      ],
+      "evidence": "Docker-capable OpenMRS EIP and Flink phases report independently, then the complete Orthanc-enabled reactor executes at Maven T4 with no required module failure or skip; cleanup and exact-source checks pass. SRX_MAVEN_TEST_MODULES scopes the same command to named projects as a diagnostic only; its result is never this verdict"
+    },
+    {
+      "id": "t1.frontend-production-gates",
+      "title": "Independent O3 unit/component recovery runner",
+      "level": "T1",
+      "owner": "HIS-0006 frontend failure recovery",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "build-cache-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash deploy/srx-compose.sh build-check frontend-tests"
+      ],
+      "paths": [
+        "tools/run-frontend-test-inventory.sh",
+        "tools/run-frontend-test-gates.sh",
+        "deploy/build/frontend-tests.Dockerfile",
+        "tools/run-frontend-tests.mjs",
+        "package.json",
+        "turbo.json"
+      ],
+      "evidence": "Read exported summary.txt; HIS-0006 owns known failures and production candidate builds never invoke this target"
+    },
+    {
+      "id": "t1.frontend-diagnostic-inventory",
+      "title": "All frontend gates with durable failure logs, including the repository type check",
+      "level": "T1",
+      "owner": "frontend diagnostic inventory",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "build-cache-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash deploy/srx-compose.sh build-check frontend-tests"
+      ],
+      "paths": [
+        "tools/run-frontend-test-inventory.sh",
+        "deploy/build/frontend-tests.Dockerfile"
+      ],
+      "evidence": "Read exported summary.txt; the runner exit code is intentionally not the verdict. The typescript gate is the only executable repository type check; it runs here because Turbo needs the declared package manager, which exists only inside this image"
+    },
+    {
+      "id": "t1.nplus1-behavior-observation",
+      "title": "Optional exact-release static N+1 shape gate",
+      "level": "T1",
+      "owner": "HIS-0018 opt-in static N+1 diagnostic",
+      "applicability": "optional",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "advisory-evidence-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-nplus1-runtime.sh --expected-source <sha> --expected-release <release-id>"
+      ],
+      "paths": [
+        "tools/verify-nplus1-runtime.sh",
+        "platform/sekmet-authority-portal/authority.py",
+        "erp/srx-addons/srx_hospital_finance/models/approvals.py",
+        "erp/srx-addons/srx_hospital_finance/models/requisition.py",
+        "erp/srx-addons/srx_hospital_finance/views/hospital_finance_rc3_views.xml"
+      ],
+      "evidence": "NPLUS1_STATIC=PASS for enrolled source shapes plus an advisory JSON report; REVIEW proves structural growth only, while notEvaluated entries remain explicit and non-failing"
+    },
+    {
+      "id": "t1.openbao-secret-authority",
+      "title": "Canonical deployment secret contract and fail-closed wiring",
+      "level": "T1",
+      "owner": "OpenBao deployment secret authority",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "ephemeral-container-and-tmpfs",
+      "milestoneBlocking": true,
+      "goldenBlocking": true,
+      "commands": [
+        "bash tools/test-openbao-secret-lifecycle.sh",
+        "SRX_SOURCE_REVISION=<sha> bash deploy/srx-compose.sh secrets build-check",
+        "bash tools/test-openbao-runtime.sh"
+      ],
+      "paths": [
+        "contracts/deployment-secrets.yaml",
+        "deploy/secrets/Dockerfile",
+        "deploy/secrets/docker-compose.yml",
+        "deploy/secrets/entrypoint.sh",
+        "deploy/secrets/openbao.hcl",
+        "deploy/secrets-control.sh",
+        "deploy/systemd/srx-his-openbao.service",
+        "tools/install-srx-openbao-boot.sh",
+        "tools/openbao-secrets.py",
+        "tools/check-deployment-secrets.py",
+        "tools/test-openbao-secret-lifecycle.sh",
+        "tools/test-openbao-runtime.sh",
+        "tools/verify-empty-secret-bootstrap.sh"
+      ],
+      "evidence": "One contract, one generator, static auto-unseal, root-owned AppRole custody, automatic reboot materialization, blank tracked credentials and empty-state rotation boundary pass"
+    },
+    {
+      "id": "t2.scoped-build-and-provenance",
+      "title": "Affected source build and provenance",
+      "level": "T2",
+      "owner": "deploy/srx-compose.sh",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "build-cache-only",
+      "milestoneBlocking": true,
+      "goldenBlocking": false,
+      "commands": [
+        "bash deploy/srx-compose.sh build-check <affected-target>"
+      ],
+      "paths": [
+        "deploy/srx-compose.sh",
+        "deploy/stack-contract.json"
+      ],
+      "evidence": "Dependency-expanded scoped build passes and creates no candidate"
+    },
+    {
+      "id": "t2.complete-candidate",
+      "title": "Complete dependency-correct release and verified development activation",
+      "level": "T2",
+      "owner": "deploy/srx-compose.sh",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "candidate-build-cache-activation-reconciliation-and-runtime-observation",
+      "milestoneBlocking": true,
+      "goldenBlocking": true,
+      "commands": [
+        "bash deploy/srx-compose.sh build"
+      ],
+      "paths": [
+        "deploy/srx-compose.sh",
+        "tools/release-state.py",
+        "tools/verify-openmrs-distro-provenance.sh",
+        "tools/verify-openmrs-omod-outputs.sh"
+      ],
+      "evidence": "Default build completes the immutable candidate, activates it, performs both Compose passes, reconciles retained state, restarts the proxy and passes strict provenance, D20 and O3 readiness; --build-only alone leaves the candidate inert"
+    },
+    {
+      "id": "t3.runtime-topology",
+      "title": "Activated D20 topology and route stability",
+      "level": "T3",
+      "owner": "runtime verification",
+      "applicability": "default",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "read-only-runtime-observation",
+      "milestoneBlocking": true,
+      "goldenBlocking": true,
+      "commands": [
+        "bash tools/wait-openmrs-initialization.sh",
+        "bash tools/verify-d20-runtime.sh",
+        "bash tools/verify-o3-enabled-surface.sh",
+        "bash tools/verify-egypt-v2-runtime.sh"
+      ],
+      "paths": [
+        "tools/wait-openmrs-initialization.sh",
+        "tools/verify-d20-runtime.sh",
+        "tools/verify-o3-enabled-surface.sh",
+        "tools/verify-egypt-v2-runtime.sh",
+        "tools/verify-egypt-v2-senaite.py",
+        "tools/verify-sekmet-authority.py"
+      ],
+      "evidence": "Stable valid service states, databases, EIPs, Analytics, routes, enabled O3 surface and read-only Egyptian V2 convergence; exact Authority verification remains lifecycle-owned inside its secret-bearing service"
+    },
+    {
+      "id": "t3.d20-transactions",
+      "title": "Diagnostic Playwright D20 transaction probes",
+      "level": "T4",
+      "owner": "D20 diagnostic automation",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh"
+      ],
+      "paths": [
+        "tools/verify-d20-transactions.sh",
+        "tools/run-ozone-e2e.sh"
+      ],
+      "evidence": "Non-blocking diagnostic clues for direct browser verification; automation alone supplies no browser-acceptance verdict"
+    },
+    {
+      "id": "t4.primary-chrome-journey",
+      "title": "Direct browser deployed-workflow verification",
+      "level": "T4",
+      "owner": "Installed system Chrome",
+      "applicability": "default",
+      "authority": "local-browser",
+      "kind": "procedure",
+      "mutation": "browser-session-and-disposable-business-data",
+      "milestoneBlocking": true,
+      "goldenBlocking": true,
+      "commands": [
+        "Follow docs/operations/testing-strategy.md and execute every row of every matrix named in this lane's matrices binding in a clean system Chrome profile against the exact deployed release; testing/ozone-e2e/matrices/README.md indexes them and check-test-catalog.py enforces that the binding and the index match the matrices on disk"
+      ],
+      "paths": [
+        "docs/operations/testing-strategy.md",
+        "deploy/EDGE_CONTRACT.md",
+        "testing/ozone-e2e/README.md",
+        "testing/ozone-e2e/matrices/README.md",
+        "testing/ozone-e2e/matrices/w1-w6-cross-surface-release-acceptance.md",
+        "testing/ozone-e2e/matrices/clinical-erp-customer-release-acceptance.md",
+        "testing/ozone-e2e/matrices/odoo-finance-inventory-release-acceptance.md",
+        "testing/ozone-e2e/matrices/o3-responsive-layout-release-acceptance.md",
+        "testing/ozone-e2e/matrices/pacs-release-acceptance.md",
+        "testing/ozone-e2e/matrices/o3-hospital-administration-release-acceptance.md"
+      ],
+      "matrices": [
+        "w1-w6-cross-surface-release-acceptance.md",
+        "clinical-erp-customer-release-acceptance.md",
+        "odoo-finance-inventory-release-acceptance.md",
+        "o3-responsive-layout-release-acceptance.md",
+        "pacs-release-acceptance.md",
+        "o3-hospital-administration-release-acceptance.md"
+      ],
+      "workflows": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "evidence": "One runbook-compliant collect-all exact-release result for every applicable named frontend matrix, including visible URLs, redirects, network, console, rendered surfaces, responsive layout, canonical correlation and cleanup"
+    },
+    {
+      "id": "t4.playwright-facade",
+      "title": "Diagnostic Playwright branded portal and Arabic probes",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "browser-session",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-sekmet-milestone.sh"
+      ],
+      "paths": [
+        "tools/verify-sekmet-milestone.sh",
+        "tools/run-ozone-e2e.sh",
+        "testing/ozone-e2e/e2e/tests/sekmet-branded-milestone.spec.ts",
+        "testing/ozone-e2e/matrices/w1-w6-cross-surface-release-acceptance.md"
+      ],
+      "workflows": [
+        "W1"
+      ],
+      "evidence": "Non-blocking repeatable diagnostic for the browser-verified W1 journey; automation alone supplies no acceptance verdict"
+    },
+    {
+      "id": "t4.playwright-clinical-erp-lab",
+      "title": "Diagnostic Playwright Clinical, ERP and SENAITE probes",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh odoo-openmrs-flows.spec.ts openmrs-senaite-flows.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/odoo-openmrs-flows.spec.ts",
+        "testing/ozone-e2e/e2e/tests/openmrs-senaite-flows.spec.ts",
+        "testing/ozone-e2e/matrices/w1-w6-cross-surface-release-acceptance.md",
+        "testing/ozone-e2e/matrices/clinical-erp-customer-release-acceptance.md"
+      ],
+      "workflows": [
+        "W2",
+        "W3",
+        "W4",
+        "W6"
+      ],
+      "evidence": "Non-blocking diagnostic clues for browser-verified Clinical, ERP and Laboratory matrix rows"
+    },
+    {
+      "id": "t4.playwright-outpatient-cash",
+      "title": "Diagnostic Playwright outpatient cash payment backend probe",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh outpatient-cash-payment.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/outpatient-cash-payment.spec.ts",
+        "testing/ozone-e2e/matrices/w1-w6-cross-surface-release-acceptance.md"
+      ],
+      "workflows": [
+        "W3",
+        "W4"
+      ],
+      "evidence": "Non-blocking browserless proof that OpenMRS collect-cash creates exactly one paid Odoo POS order for a disposable Consultation ServiceRequest"
+    },
+    {
+      "id": "t4.playwright-emergency-department",
+      "title": "Diagnostic Playwright emergency department backend probe",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh emergency-department.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/emergency-department.spec.ts",
+        "testing/ozone-e2e/matrices/clinical-erp-customer-release-acceptance.md"
+      ],
+      "workflows": [
+        "W2"
+      ],
+      "evidence": "Non-blocking browserless proof that emergency queues sit at a non-visit Emergency Department, rank Emergency above Urgent above Not Urgent and create no pre-paid consultation (HIS-0028 CER-ED-01, CER-ED-02)"
+    },
+    {
+      "id": "t4.playwright-hospital-administration",
+      "title": "Diagnostic Playwright O3 hospital administration probes",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh openmrs-hospital-administration.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/openmrs-hospital-administration.spec.ts",
+        "testing/ozone-e2e/matrices/o3-hospital-administration-release-acceptance.md"
+      ],
+      "workflows": [],
+      "evidence": "Non-blocking repeat of HADM-01, HADM-02, HADM-05 and HADM-07 as the hospital administrator: same-host admin links, ward creation with the required Arabic name and bed layout, metadata mapping lifecycle and flag priority/tag saves, each cleaned up"
+    },
+    {
+      "id": "t4.playwright-analytics",
+      "title": "Diagnostic Playwright Analytics projection probes",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh openmrs-superset-flows.spec.ts odoo-superset-flows.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/openmrs-superset-flows.spec.ts",
+        "testing/ozone-e2e/e2e/tests/odoo-superset-flows.spec.ts",
+        "testing/ozone-e2e/matrices/w1-w6-cross-surface-release-acceptance.md"
+      ],
+      "workflows": [
+        "W2",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "evidence": "Non-blocking diagnostic clues for browser-verified Analytics matrix rows"
+    },
+    {
+      "id": "t4.identity-application-contracts",
+      "title": "Diagnostic Playwright logout and native-role probes",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "managed-identity-state",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh keycloak-openmrs-flows.spec.ts keycloak-odoo-flows.spec.ts keycloak-senaite-flows.spec.ts keycloak-superset-flows.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/keycloak-openmrs-flows.spec.ts",
+        "testing/ozone-e2e/e2e/tests/keycloak-odoo-flows.spec.ts",
+        "testing/ozone-e2e/e2e/tests/keycloak-senaite-flows.spec.ts",
+        "testing/ozone-e2e/e2e/tests/keycloak-superset-flows.spec.ts"
+      ],
+      "workflows": [
+        "W1"
+      ],
+      "evidence": "Non-blocking automation clues for logout and native role projection; managed-profile readback and browser-verified journeys own verdicts"
+    },
+    {
+      "id": "t4.managed-access-profiles",
+      "title": "Canonical managed-account native role and privilege projection",
+      "level": "T4",
+      "owner": "SEKMET managed access verifier",
+      "applicability": "golden-only",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "read-only",
+      "milestoneBlocking": false,
+      "goldenBlocking": true,
+      "commands": [
+        "bash tools/verify-sekmet-access-profiles.sh --scope live"
+      ],
+      "paths": [
+        "tools/verify-sekmet-access-profiles.sh",
+        "tools/verify-sekmet-access-senaite.py",
+        "tools/sekmet-access-profiles.sh",
+        "docs/architecture/sekmet-managed-access-profiles.md"
+      ],
+      "workflows": [
+        "W1",
+        "W4"
+      ],
+      "evidence": "Exact Keycloak and native OpenMRS, Odoo, SENAITE, Superset and Orthanc projections pass in the canonical live deployment; Golden acceptance consumes that same evidence"
+    },
+    {
+      "id": "t4.odoo-authority-equivalence",
+      "title": "Optional exact-release Odoo authority equivalence",
+      "level": "T4",
+      "owner": "HIS-0018 Odoo authority sub-scope",
+      "applicability": "optional",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "retained-proof-business-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-odoo-authority-equivalence.sh --expected-source <sha> --expected-release <release-id>"
+      ],
+      "paths": [
+        "tools/verify-odoo-authority-equivalence.sh",
+        "tools/verify-odoo-authority-equivalence.py",
+        "tools/verify-odoo-authority-boundaries.sh"
+      ],
+      "evidence": "ODOO_AUTHORITY_EQUIVALENCE=PASS outcomes=32 boundaries=3 release=<release-id>"
+    },
+    {
+      "id": "t4.orthanc",
+      "title": "Diagnostic Playwright PACS integration probe",
+      "level": "T4",
+      "owner": "Ozone E2E",
+      "applicability": "diagnostic",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "disposable-clinical-imaging-data",
+      "milestoneBlocking": false,
+      "goldenBlocking": false,
+      "commands": [
+        "bash tools/verify-d20-transactions.sh openmrs-orthanc-flows.spec.ts"
+      ],
+      "paths": [
+        "testing/ozone-e2e/e2e/tests/openmrs-orthanc-flows.spec.ts",
+        "testing/ozone-e2e/matrices/pacs-release-acceptance.md"
+      ],
+      "matrices": [
+        "pacs-release-acceptance.md"
+      ],
+      "evidence": "Non-blocking diagnostic clues for the browser-owned PACS matrix; automation alone supplies no acceptance verdict"
+    },
+    {
+      "id": "t5.release-baseline",
+      "title": "Exact live release verification and deployment baseline",
+      "level": "T5",
+      "owner": "release baseline verifier",
+      "applicability": "golden-only",
+      "authority": "vps",
+      "kind": "command",
+      "mutation": "candidate-activation-business-data-registry-publication-and-evidence",
+      "milestoneBlocking": false,
+      "goldenBlocking": true,
+      "commands": [
+        "SRX_FRONTEND_SKIP_TESTS=true bash deploy/srx-compose.sh build",
+        "bash tools/wait-openmrs-initialization.sh",
+        "bash tools/verify-egypt-v2-runtime.sh --wait"
+      ],
+      "paths": [
+        "deploy/srx-compose.sh",
+        "tools/release-state.py",
+        "tools/seed-egypt-v2.sh",
+        "tools/wait-openmrs-initialization.sh"
+      ],
+      "workflows": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6"
+      ],
+      "evidence": "One exact-main complete cache-backed candidate has complete logs and manifest provenance, reaches ready in the canonical live deployment, passes manual Egyptian V2 and the sekmet-his customer matrix in that same runtime, and binds the exact source and release to immutable remote Golden image digests without creating a second deployment"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Uuid,Void/Retire,Entity name,Name,Description,Min occurs,Max occurs,Datatype classname,Datatype config,Preferred handler classname,Handler config,_order:2000
+ad3546ff-2f50-4e23-9c3e-9d15c13d592a,,AppointmentService,Arabic service name,Arabic display name of an appointment service (HIS-0027 D7),0,1,org.openmrs.customdatatype.datatype.FreeTextDatatype,,,,

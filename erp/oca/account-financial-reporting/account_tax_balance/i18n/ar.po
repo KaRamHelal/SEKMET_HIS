@@ -1,0 +1,241 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * account_tax_balance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/wizard/open_tax_balances.py
+#, python-format
+msgid "%(name)s: %(target)s from %(from)s to %(to)s"
+msgstr "%(name)s: %(target)s من %(from)s إلى %(to)s"
+
+#. module: account_tax_balance
+msgid "Account Tax"
+msgstr "ضريبة الحساب"
+
+#. module: account_tax_balance
+msgid "All Entries"
+msgstr "كل القيود"
+
+#. module: account_tax_balance
+msgid "All Posted Entries"
+msgstr "كل القيود المُرحّلة"
+
+#. module: account_tax_balance
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: account_tax_balance
+msgid "Balance Refund"
+msgstr "رصيد الاسترداد"
+
+#. module: account_tax_balance
+msgid "Base Balance"
+msgstr "رصيد الأساس"
+
+#. module: account_tax_balance
+msgid "Base Balance Refund"
+msgstr "رصيد أساس الاسترداد"
+
+#. module: account_tax_balance
+msgid "Base Total"
+msgstr "إجمالي الأساس"
+
+#. module: account_tax_balance
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: account_tax_balance
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: account_tax_balance
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: account_tax_balance
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: account_tax_balance
+msgid "Date Range"
+msgstr "نطاق التاريخ "
+
+#. module: account_tax_balance
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: account_tax_balance
+msgid "Financial Type"
+msgstr "النوع المالي"
+
+#. module: account_tax_balance
+msgid "Financial type"
+msgstr "النوع المالي"
+
+#. module: account_tax_balance
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: account_tax_balance
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: account_tax_balance
+msgid "Has balance in period"
+msgstr "له رصيد خلال الفترة"
+
+#. module: account_tax_balance
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: account_tax_balance
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: account_tax_balance
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: account_tax_balance
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: account_tax_balance
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Liquidity"
+msgstr "السيولة"
+
+#. module: account_tax_balance
+msgid "Open Taxes"
+msgstr "فتح الضرائب"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Other"
+msgstr "غير ذلك"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Payable"
+msgstr "الدائن"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Payable refund"
+msgstr "استرداد مستحق الدفع"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Receivable"
+msgstr "المدين"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py
+msgid "Receivable refund"
+msgstr "استرداد مستحق القبض"
+
+#. module: account_tax_balance
+msgid "Short Name"
+msgstr "الاسم المختصر"
+
+#. module: account_tax_balance
+msgid "Target Moves"
+msgstr "القيود المستهدفة"
+
+#. module: account_tax_balance
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: account_tax_balance
+msgid "Tax Group"
+msgstr "مجموعة الضريبة"
+
+#. module: account_tax_balance
+msgid "Tax Scope"
+msgstr "نطاق الضريبة"
+
+#. module: account_tax_balance
+msgid "Taxes Balance"
+msgstr "رصيد الضرائب"
+
+#. module: account_tax_balance
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: account_tax_balance
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: account_tax_balance
+msgid "Total Balance"
+msgstr "الرصيد الكلي "
+
+#. module: account_tax_balance
+msgid "Total Base Balance"
+msgstr "إجمالي رصيد الأساس"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_tax.py
+msgid "Unsupported search operator"
+msgstr "معامل البحث غير مدعوم"
+
+#. module: account_tax_balance
+msgid "View base lines"
+msgstr "عرض بنود الأساس"
+
+#. module: account_tax_balance
+msgid "View base refund lines"
+msgstr "عرض بنود أساس الاسترداد"
+
+#. module: account_tax_balance
+msgid "View base regular lines"
+msgstr "عرض بنود الأساس العادية"
+
+#. module: account_tax_balance
+msgid "View tax lines"
+msgstr "عرض بنود الضريبة"
+
+#. module: account_tax_balance
+msgid "View tax refund lines"
+msgstr "عرض بنود استرداد الضريبة"
+
+#. module: account_tax_balance
+msgid "View tax regular lines"
+msgstr "عرض بنود الضريبة العادية"
+
+#. module: account_tax_balance
+msgid "Wizard Open Tax Balances"
+msgstr "معالج فتح أرصدة الضرائب"
+
+#. module: account_tax_balance
+msgid "or"
+msgstr "أو"
+

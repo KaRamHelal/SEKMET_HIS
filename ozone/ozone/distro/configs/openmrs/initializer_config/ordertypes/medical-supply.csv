@@ -1,0 +1,2 @@
+Uuid,Void/Retire,Name,Description,Java class name,Parent,Concept Classes,_order:1000
+67a92bd6-0f88-11ea-8d71-362b9e155667,,Medical Supply Order,An order for clinical medical supplies,org.openmrs.module.orderexpansion.api.model.MedicalSupplyOrder,,Medical supply,

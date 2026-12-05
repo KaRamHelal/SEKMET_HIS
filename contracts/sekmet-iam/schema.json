@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://sekmet-his.org/contracts/sekmet-iam/schema.json",
+  "title":"SEKMET IAM root manifest",
+  "type":"object",
+  "required":["schemaVersion","manifestId","status","files","documentation"],
+  "properties":{
+    "schemaVersion":{"const":3},
+    "manifestId":{"const":"sekmet-iam"},
+    "status":{"enum":["implementation","active"]},
+    "authority":{"type":"string"},
+    "files":{"type":"array","minItems":5,"uniqueItems":true,"items":{"type":"string","pattern":"^[a-z0-9][a-z0-9./-]+\\.json$"}},
+    "documentation":{"type":"array","minItems":3,"uniqueItems":true,"items":{"type":"string","pattern":"^docs/[a-z0-9][a-z0-9./-]+\\.md$"}}
+  },
+  "additionalProperties":false
+}

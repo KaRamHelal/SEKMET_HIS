@@ -1,0 +1,12 @@
+id,name,name:ar_001,categ_id/id,type,purchase_ok,sale_ok,available_in_pos,invoice_policy,lst_price
+init.e96e2ce6-e326-46f2-8015-17572689c401,Outpatient Consultation,,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.476cd17a-9029-4027-b05f-942b364bc01b,Ophthalmology Consultation,كشف العيون,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.d01a6a74-44c2-43bd-b1d8-eeb9f0100cea,Orthopedics Consultation,كشف العظام,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.d98a900a-c9a8-46bc-b74d-fced1b8ab7fd,Internal Medicine Consultation,كشف الباطنة,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.e11714ae-a3b0-408d-a460-de6460688b92,General Surgery Consultation,كشف الجراحة العامة,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.738921c4-c474-4073-bb80-c3737a12fe1b,Pediatrics Consultation,كشف طب الأطفال,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.a46a3f6d-15d7-4815-86b7-4dbdbd2d1a4a,Obstetrics and Gynecology Consultation,كشف النساء والتوليد,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.f4ab1b6b-9f18-41fc-8696-7a80b319fd7b,Cardiology Consultation,كشف القلب,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.aaf4c128-196e-460d-9d99-14467592ea27,ENT Consultation,كشف الأنف والأذن والحنجرة,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.1702a308-6330-419c-b724-0b2b94938632,Dermatology Consultation,كشف الجلدية,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.ea3d77e5-e58c-4c3d-9d3d-b234266bf591,Dental Consultation,كشف الأسنان,init.categ_services_consultation_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00

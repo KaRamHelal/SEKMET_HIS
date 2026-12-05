@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "SEKMET HIS: Source-Built, Bilingual Arabic/RTL, Cash-Clinic-Ready Open-Source Hospital Information System"
+message: "If you use SEKMET HIS in a hospital deployment, research paper, or digital health evaluation, please cite it using this metadata."
+type: software
+authors:
+  - name: "SEKMET Contributors"
+repository-code: "https://github.com/karamhelal/SEKMET_HIS"
+url: "https://github.com/karamhelal/SEKMET_HIS"
+license: AGPL-3.0-or-later
+keywords:
+  - hospital-information-system
+  - his
+  - electronic-health-record
+  - ehr
+  - openmrs
+  - odoo
+  - senaite
+  - orthanc
+  - pacs
+  - lims
+  - arabic-rtl
+  - developing-countries
+  - lmic-healthcare
+  - fhir-r4
+  - healthcare-erp
+  - open-source-his
+abstract: >-
+  SEKMET HIS is a standalone, 100% source-built, bilingual (English and Arabic RTL)
+  open-source Hospital Information System engineered for general hospitals in
+  developing countries and low- and middle-income settings. Built on modernized
+  OpenMRS Core 2.8.8 / O3 (Java 17), Odoo 17 Community, SENAITE LIMS, Orthanc 1.13
+  PACS (11 plugins), Apache Superset 4, Keycloak 26, OpenBao 2.6, and Ozone EIP,
+  SEKMET HIS delivers walk-in outpatient cash collection directly inside O3,
+  maker-checker anti-leakage financial controls, runtime-editable hospital tariffs,
+  10 specialty clinics, 100 inpatient beds plus 6-station Hemodialysis and bedside
+  MAR, FEFO pharmacy dispensing, 40 hospital job roles with cryptographic delegated
+  audit, and multithreaded reproducible source builds.

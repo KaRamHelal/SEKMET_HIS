@@ -1,0 +1,31 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+    <route id="debezium-event-listener" errorHandlerRef="watcherShutdownErrorHandler">
+        <from uri="direct:debezium-event-listener" />
+        
+        <log loggingLevel="DEBUG" message="Start: ${routeId}" />
+
+        <setProperty name="debeziumEvent">
+            <spel>#{new org.openmrs.eip.mysql.watcher.management.entity.DebeziumEvent()}</spel>
+        </setProperty>
+        <script>
+            <spel>
+                <!-- TODO Take care of situation where a table has a composite FK -->
+                #{getProperty('debeziumEvent').setEvent(getProperty('event'))}
+                #{getProperty('debeziumEvent').setDateCreated(new java.util.Date())}
+            </spel>
+        </script>
+
+        <setBody>
+            <simple>${exchangeProperty.debeziumEvent}</simple>
+        </setBody>
+
+        <log loggingLevel="DEBUG" message="Saving debezium event to event queue: ${exchangeProperty.debeziumEvent}" />
+
+        <to uri="jpa:DebeziumEvent?usePersist=true" />
+
+        <log message="Debezium event added to event queue" />
+
+        <log loggingLevel="DEBUG" message="End: ${routeId}" />
+
+    </route>
+</routes>

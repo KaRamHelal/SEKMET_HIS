@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<dataset>
+    <privilege privilege="Add Reports" description="This is a test privilege" uuid="e879d066-15e6-467c-9d4b-cb575ef97f0f"/>
+    <privilege privilege="Edit Reports" description="This is a test privilege" uuid="g879d066-15e6-467c-9d4b-cb575ef97f0f"/>
+    <role_privilege role="Some Role" privilege="Add Reports" />
+    <role_privilege role="Some Role" privilege="Edit Reports" />
+    <!-- OpenMRS 2.8 requires "Get Global Properties" for AdministrationService.getGlobalProperty (the report XML
+         macros); core grants it to the Authenticated role (liquibase core data), which the test datasets do not load. -->
+    <privilege privilege="Get Global Properties" description="Able to get global properties on the administration screen" uuid="d05118c6-2490-4d78-a41a-390e3596a226"/>
+    <role_privilege role="Authenticated" privilege="Get Global Properties"/>
+</dataset>

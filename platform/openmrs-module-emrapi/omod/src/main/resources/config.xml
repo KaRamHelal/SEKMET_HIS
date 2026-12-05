@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module configVersion="1.6">
+
+    <!-- Module Properties -->
+    <id>${project.parent.artifactId}</id>
+    <name>${project.parent.name}</name>
+    <version>${project.parent.version}</version>
+    <package>${project.parent.groupId}.${project.parent.artifactId}</package>
+    <author>OpenMRS</author>
+    <description>
+        ${project.parent.description}
+    </description>
+    <updateURL>https://modules.openmrs.org/modules/download/${project.parent.artifactId}/update.rdf</updateURL>
+	<require_version>${openMRSVersion}</require_version>
+
+    <conditionalResources>
+        <conditionalResource>
+            <path>/lib/emrapi-api-reporting-${project.version}.jar</path>
+            <modules>
+                <module>
+                    <moduleId>reporting</moduleId>
+                    <version>*.*</version>
+                </module>
+            </modules>
+        </conditionalResource>
+    </conditionalResources>
+
+    <aware_of_modules>
+        <aware_of_module>org.openmrs.module.legacyui</aware_of_module>
+        <aware_of_module>org.openmrs.module.metadatasharing</aware_of_module>
+        <aware_of_module version="${reportingModuleVersion}">org.openmrs.module.reporting</aware_of_module>
+    </aware_of_modules>
+
+    <require_modules>
+        <require_module version="${metadatamappingVersion}">org.openmrs.module.metadatamapping</require_module>
+        <require_module version="${eventVersion}">org.openmrs.event</require_module>
+        <require_module version="${webservicesRestModuleVersion}">org.openmrs.module.webservices.rest</require_module>
+        <require_module version="${fhir2Version}">org.openmrs.module.fhir2</require_module>
+    </require_modules>
+
+    <activator>${project.parent.groupId}.${project.parent.artifactId}.EmrApiActivator</activator>
+
+    <!-- Internationalization -->
+    <!-- All message codes should start with ${project.parent.artifactId}. -->
+    <messages>
+        <lang>en</lang>
+        <file>messages.properties</file>
+    </messages>
+    <messages>
+        <lang>fr</lang>
+        <file>messages_fr.properties</file>
+    </messages>
+    <messages>
+        <lang>de</lang>
+        <file>messages_de.properties</file>
+    </messages>
+    <messages>
+        <lang>es</lang>
+        <file>messages_es.properties</file>
+    </messages>
+    <messages>
+        <lang>ht</lang>
+        <file>messages_ht.properties</file>
+    </messages>
+    <!-- /Internationalization -->
+
+	<!-- Extensions -->
+	<extension>
+		<point>org.openmrs.admin.list</point>
+		<class>${project.parent.groupId}.${project.parent.artifactId}.extension.html.AdminList</class>
+	</extension>
+
+    <globalProperty>
+        <property>emr.encounterMatcher</property>
+        <defaultValue></defaultValue>
+        <description>
+            Class name of a custom encounter matcher (e.g. org.openmrs.module.example.customEncounterMatcher)
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>emrapi.suppressedDiagnosisConcepts</property>
+        <defaultValue></defaultValue>
+        <description>
+            UUIDs or mappings of suppressed diagnosis concepts
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>emrapi.nonDiagnosisConceptSets</property>
+        <defaultValue></defaultValue>
+        <description>
+            UUIDs or mapping of non diagnosis concept sets
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>emrapi.lastViewedPatientSizeLimit</property>
+        <defaultValue>50</defaultValue>
+        <description>
+            Specifies the system wide number of patients to store as last viewed for a single user,
+            defaults to 50 if not specified
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>conditionList.endReasonConceptSetUuid</property>
+        <defaultValue></defaultValue>
+        <description>
+            UUID of end reason concept set
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>conditionList.nonCodedUuid</property>
+        <defaultValue></defaultValue>
+        <description>
+            UUID of non coded concept
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>emrapi.emrApiVisitAssignmentHandler.disabled</property>
+        <defaultValue>false</defaultValue>
+        <description>
+            Allows disabling of the visit assignment handler
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>emrapi.EmrApiVisitAssignmentHandler.encounterTypeToNewVisitTypeMap</property>
+        <defaultValue></defaultValue>
+        <description>
+            Specifies the mapping of encounter types to new visit types for more see https://wiki.openmrs.org/x/vgF4Aw
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>emrapi.EmrApiVisitAssignmentHandler.adjustEncounterTimeOfDayIfNecessary</property>
+        <defaultValue>false</defaultValue>
+        <description>
+            If true, and a visit is found on the same day but the encounter is not within that timeframe will adjust the encounter time as needed
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>emrapi.conceptSourcesForDiagnosisSearch</property>
+        <defaultValue>ICD-10-WHO</defaultValue>
+        <description>
+            Specifies comma separated list of reference term source names to be used for diagnosis and condition search
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>emrapi.useLegacyDiagnosisService</property>
+        <defaultValue>false</defaultValue>
+        <description>
+            When running Core 2.2+, use the legacy diagnosis service instead of the new one provided to work with the new diagnosis model
+        </description>
+    </globalProperty>
+
+    <globalProperty>
+        <property>emrapi.serializer.whitelist.types</property>
+        <defaultValue>org.openmrs.module.emrapi.metadata.MetadataPackagesConfig,org.openmrs.module.emrapi.metadata.MetadataPackageConfig</defaultValue>
+        <description></description>
+    </globalProperty>
+
+    <!-- privileges for conditions, see  org.openmrs.module.emrapi.conditionslist.PrivilegeConstants -->
+    <privilege>
+        <name>Edit conditions</name>
+        <description>Able to edit conditions</description>
+    </privilege>
+
+    <privilege>
+        <name>Get conditions</name>
+        <description>Able to get conditions</description>
+    </privilege>
+
+    <!-- privileges for procedures, see org.openmrs.module.emrapi.PrivilegeConstants -->
+    <privilege>
+        <name>Get Procedures</name>
+        <description>Able to get procedures</description>
+    </privilege>
+
+    <privilege>
+        <name>Manage Procedures</name>
+        <description>Able to add, edit, void, and unvoid procedures</description>
+    </privilege>
+
+    <privilege>
+        <name>Purge Procedures</name>
+        <description>Able to permanently delete procedures</description>
+    </privilege>
+
+    <privilege>
+        <name>Get Procedure Types</name>
+        <description>Able to get procedure types</description>
+    </privilege>
+
+    <privilege>
+        <name>Manage Procedure Types</name>
+        <description>Able to add, edit, retire, and unretire procedure types</description>
+    </privilege>
+
+    <privilege>
+        <name>Purge Procedure Types</name>
+        <description>Able to permanently delete procedure types</description>
+    </privilege>
+
+</module>

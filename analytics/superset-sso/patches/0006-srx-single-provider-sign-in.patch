@@ -1,0 +1,49 @@
+Sign in Superset deep links through the single Keycloak provider
+
+SEKMET configures exactly one OAuth provider, so the provider chooser page is a
+dead end for a desk, bookmark or shared link: an unauthenticated visit stopped
+there with an "Access is Denied" flash. The login view now continues to that
+provider, keeping `next`. Logout without a Superset session no longer reads a
+Redis token for a missing user (HIS-0025).
+
+--- a/security.py
++++ b/security.py
+@@ -4,7 +4,7 @@
+ from six.moves.urllib.parse import urlencode
+ 
+ import redis
+-from flask import Response, g, redirect, request
++from flask import Response, g, redirect, request, session
+ from flask_appbuilder.baseviews import expose
+ from flask_appbuilder.security.views import AuthOAuthView
+ from superset.security import SupersetSecurityManager
+@@ -20,6 +20,20 @@
+ 
+ 
+ class CustomAuthOAuthView(AuthOAuthView):
++    @expose("/login/")
++    @expose("/login/<provider>")
++    def login(self, provider=None):
++        # SEKMET has exactly one identity provider. The provider chooser is a
++        # dead end for a deep link (a desk, bookmark or shared chart): go to it
++        # directly and keep `next`, and drop the "Access is Denied" flash that
++        # the redirect to login left for an unauthenticated visit.
++        providers = self.appbuilder.sm.oauth_providers
++        authenticated = g.user is not None and g.user.is_authenticated
++        if provider is None and len(providers) == 1 and not authenticated:
++            session.pop("_flashes", None)
++            provider = providers[0]["name"]
++        return super().login(provider=provider)
++
+     @expose("/logout/")
+     def logout(self, provider="keycloak", register=None):
+         user_id = str(g.user.id) if getattr(g.user, "id", None) is not None else None
+@@ -39,7 +53,7 @@
+             "client_id": provider_obj.client_id,
+             "post_logout_redirect_uri": redirect_url,
+         }
+-        id_token = redis_db.get(TOKEN_PREFIX + user_id)
++        id_token = redis_db.get(TOKEN_PREFIX + user_id) if user_id else None
+         if id_token:
+             params["id_token_hint"] = id_token
+ 

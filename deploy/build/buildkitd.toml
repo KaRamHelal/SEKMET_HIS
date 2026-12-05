@@ -1,0 +1,17 @@
+[worker.oci]
+  # tools/srx-gc.sh is the sole cache-deletion owner. It first solves the one
+  # currently enabled stack-contract graph with cache-only outputs, then keeps
+  # the touched record/parent closure. Native age, type and disk-pressure GC
+  # cannot express that reachability boundary and must not race it.
+  gc = false
+  # srx-compose.sh submits `buildx bake` and `docker compose build` concurrently
+  # and relies on this daemon to bound them, so this value is the real build
+  # concurrency across ~20 images. Held well below half the cores because the
+  # VPS is shared with unrelated live project stacks and with the live SRX
+  # stack itself, which runs unbounded.
+  #
+  # Raised 3 -> 4 on 2026-08-24 after the host went from 8 cores / 23 GB to
+  # 16 cores / 62 GB. Deliberately not 6 or 8: this only helps multi-image
+  # builds, and the reactor - the actual long pole - is a single build step
+  # that no amount of daemon parallelism can split.
+  max-parallelism = 4

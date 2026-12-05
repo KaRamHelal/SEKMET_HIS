@@ -1,0 +1,28 @@
+version: '3'
+services:
+  odoo:
+    image: mekomsolutions/odoo:latest
+    command: --stop-after-init --test-enable
+    environment: 
+      - HOST=db
+      - DB_NAME=odoo
+      - ADDONS=sale_management,stock,account_account
+      - INITIALIZER_DATA_FILES_PATH=/mnt/odoo_config
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-filestore:/var/lib/odoo/filestore
+      - ${sources}:/mnt/extra-addons/odoo_initializer
+      - ${testResources}/config:/etc/odoo
+      - ${testResources}/odoo_csv:/mnt/odoo_config
+      - ${testResources}/openmrs_csv:/mnt/openmrs_config
+      - odoo-checksums:/mnt/checksums
+  db:
+    image: postgres:10
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+volumes:
+   odoo-filestore:
+   odoo-checksums:

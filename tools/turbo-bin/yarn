@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+if [ "${1:-}" = "run" ]; then
+  shift
+  exec npm run "$@"
+fi
+
+exec "${SRX_REAL_YARN:-/usr/local/bin/yarn}" "$@"

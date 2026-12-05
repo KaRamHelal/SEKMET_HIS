@@ -1,0 +1,123 @@
+#!/bin/bash -aeu
+#	This Source Code Form is subject to the terms of the Mozilla Public License, 
+#	v. 2.0. If a copy of the MPL was not distributed with this file, You can 
+#	obtain one at http://mozilla.org/MPL/2.0/. OpenMRS is also distributed under 
+#	the terms of the Healthcare Disclaimer located at http://openmrs.org/license.
+#	
+#	Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS 
+#	graphic logo is a trademark of OpenMRS Inc.
+
+source /openmrs/startup-init.sh
+
+echo "Waiting for database to initialize..."
+
+/openmrs/wait-for-it.sh -t 3600 -h "${OMRS_DB_HOSTNAME}" -p "${OMRS_DB_PORT}"
+
+echo "Verifying database authentication..."
+if [ "${OMRS_DB}" = "mysql" ] || [ "${OMRS_DB}" = "mariadb" ]; then
+  DB_CLIENT="$(command -v mariadb || command -v mysql || true)"
+  if [ -z "$DB_CLIENT" ]; then
+    echo "ERROR: MariaDB/MySQL client is absent from the OpenMRS runtime image."
+    exit 1
+  fi
+  DB_READY=false
+  for i in $(seq 1 30); do
+    if "$DB_CLIENT" -h "${OMRS_DB_HOSTNAME}" -P "${OMRS_DB_PORT}" \
+        -u "${OMRS_DB_USERNAME}" -p"${OMRS_DB_PASSWORD}" \
+        --ssl=0 -e "SELECT 1" > /dev/null 2>&1; then
+      DB_READY=true
+      echo "Database authentication successful."
+      break
+    fi
+    echo "  Database not accepting credentials yet (attempt ${i}/30) — retrying in 2s..."
+    sleep 2
+  done
+
+  if [ "$DB_READY" = false ]; then
+    echo "ERROR: Database did not accept credentials after 30 attempts."
+    exit 1
+  fi
+fi
+
+wait_for_es()
+{
+	IFS=',' read -a es_uris <<< "${OMRS_SEARCH_ES_URIS}"
+    
+    EXIT_STATUS=1  
+    while [ $EXIT_STATUS -ne 0 ]
+    do
+		for es_uri in "${es_uris[@]}"; do
+			echo "Waiting for ES node ${es_uri} to initialize..."
+			ELASTIC_SEARCH_HOST_PORT=(${es_uri//// })
+			/openmrs/wait-for-it.sh -t 15 "${ELASTIC_SEARCH_HOST_PORT[1]}" 
+			EXIT_STATUS=$?
+			if [ $EXIT_STATUS -eq 0 ]; then
+            	break 
+            fi
+            
+		done
+    done
+    
+    return 0
+}
+
+if [ "${OMRS_SEARCH}" = "elasticsearch" ]; then
+	set +e
+	echo "Waiting for ElasticSearch ${OMRS_SEARCH_ES_URIS} to initialize..."
+	wait_for_es
+	set -e
+fi
+
+TOMCAT_DIR="/usr/local/tomcat"
+TOMCAT_WEBAPPS_DIR="$TOMCAT_DIR/webapps"
+TOMCAT_WORK_DIR="$TOMCAT_DIR/work"
+TOMCAT_TEMP_DIR="$TOMCAT_DIR/temp"
+TOMCAT_SETENV_FILE="$TOMCAT_DIR/bin/setenv.sh"
+
+echo "Clearing out Tomcat directories"
+
+find "$TOMCAT_WEBAPPS_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+find "$TOMCAT_WORK_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+find "$TOMCAT_TEMP_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
+echo "Loading WAR into appropriate location"
+
+cp -r "${OMRS_DISTRO_CORE}/." "${TOMCAT_WEBAPPS_DIR}"
+
+echo "Writing out $TOMCAT_SETENV_FILE file"
+
+JAVA_OPTS="$OMRS_JAVA_SERVER_OPTS"
+CATALINA_OPTS="${OMRS_JAVA_MEMORY_OPTS} -DOPENMRS_INSTALLATION_SCRIPT=${OMRS_SERVER_PROPERTIES_FILE} -DOPENMRS_APPLICATION_DATA_DIRECTORY=${OMRS_DATA_DIR}/"
+
+if [ -n "${OMRS_DEV_DEBUG_PORT-}" ]; then
+  echo "Enabling debugging on port ${OMRS_DEV_DEBUG_PORT}"
+  
+  JAVA_VERSION=$(java -version 2>&1 | awk -F '"' '/version/ {print $2}' | awk -F '.' '/.*/ {print $1}')
+  
+  if [[ "$JAVA_VERSION" -gt "8" ]]; then
+  	CATALINA_OPTS="$CATALINA_OPTS -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:${OMRS_DEV_DEBUG_PORT}"
+  else
+  	CATALINA_OPTS="$CATALINA_OPTS -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=${OMRS_DEV_DEBUG_PORT}"
+  fi
+fi
+
+cat > $TOMCAT_SETENV_FILE << EOF
+export JAVA_OPTS="$JAVA_OPTS"
+export CATALINA_OPTS="$CATALINA_OPTS"
+EOF
+
+echo "Starting up OpenMRS..."
+
+# OpenMRS checks its process working directory before the configured
+# application-data directory. Starting from the canonical data directory makes
+# that native lookup resolve the one retained runtime-properties owner.
+cd "$OMRS_DATA_DIR"
+/usr/local/tomcat/bin/catalina.sh run &
+
+# Trigger first filter to start data import
+sleep 15
+curl -sL "http://localhost:8080/${OMRS_WEBAPP_NAME}/" > /dev/null || true
+sleep 15
+
+# Bring tomcat process to foreground again
+wait ${!}

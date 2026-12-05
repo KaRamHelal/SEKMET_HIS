@@ -1,0 +1,49 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+    <changeSet author="sekmet" id="202609130001-imaging-diagnostic-report-results">
+        <createTable tableName="diagnostic_report_results">
+            <column name="diagnostic_report_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="result_obs_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="report_uuid" type="VARCHAR"/>
+            <column name="order_uuid" type="VARCHAR"/>
+            <column name="patient_uuid" type="VARCHAR"/>
+            <column name="encounter_uuid" type="VARCHAR"/>
+            <column name="code_uuid" type="VARCHAR"/>
+            <column name="status" type="VARCHAR"/>
+            <column name="issued" type="TIMESTAMP"/>
+            <column name="date_changed" type="TIMESTAMP"/>
+            <column name="performer_uuid" type="VARCHAR"/>
+            <column name="result_obs_uuid" type="VARCHAR"/>
+            <column name="question_uuid" type="VARCHAR"/>
+            <column name="report_voided" type="BOOLEAN"/>
+            <column name="result_voided" type="BOOLEAN"/>
+        </createTable>
+        <addPrimaryKey tableName="diagnostic_report_results"
+            columnNames="diagnostic_report_id,result_obs_id"
+            constraintName="diagnostic_report_results_pkey"/>
+    </changeSet>
+    <changeSet author="sekmet" id="202609130002-imaging-procedures">
+        <createTable tableName="procedures">
+            <column name="procedure_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="procedures_pkey"/>
+            </column>
+            <column name="procedure_uuid" type="VARCHAR"/>
+            <column name="requested_order_uuid" type="VARCHAR"/>
+            <column name="patient_uuid" type="VARCHAR"/>
+            <column name="encounter_uuid" type="VARCHAR"/>
+            <column name="procedure_type_uuid" type="VARCHAR"/>
+            <column name="procedure_concept_uuid" type="VARCHAR"/>
+            <column name="body_site_uuid" type="VARCHAR"/>
+            <column name="performer_uuid" type="VARCHAR"/>
+            <column name="status_uuid" type="VARCHAR"/>
+            <column name="actual_start" type="TIMESTAMP"/>
+            <column name="actual_end" type="TIMESTAMP"/>
+            <column name="voided" type="BOOLEAN"/>
+            <column name="date_created" type="TIMESTAMP"/>
+            <column name="date_changed" type="TIMESTAMP"/>
+            <column name="date_voided" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

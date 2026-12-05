@@ -1,0 +1,238 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * account_payroll_sheet_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: account_payroll_sheet_import
+msgid ""
+"<i class=\"fa fa-exclamation-triangle text-warning\" aria-hidden=\"true\" style"
+"=\"margin-right: 8px;\"/>\n"
+"          The following employees could not be identified.\n"
+"          Please create them and ensure their Identification Nº or Passport is set "
+"correctly."
+msgstr ""
+"<i class=\"fa fa-exclamation-triangle text-warning\" aria-hidden=\"true\" style"
+"=\"margin-right: 8px;\"/>\n"
+"          تعذر التعرف على الموظفين التاليين.\n"
+"          يُرجى إنشاء سجلاتهم والتأكد من صحة رقم الهوية أو جواز السفر."
+
+#. module: account_payroll_sheet_import
+msgid "<strong>ID Numbers:</strong>"
+msgstr "<strong>أرقام الهوية:</strong>"
+
+#. module: account_payroll_sheet_import
+msgid "Account"
+msgstr "الحساب "
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+#, python-format
+msgid ""
+"Balance mismatch for employee %(employee)s (%(vat)s):\n"
+"  Total Debit: %(debit).2f / Total Credit: %(credit).2f\n"
+"\n"
+"%(lines)s"
+msgstr ""
+"عدم تطابق الرصيد للموظف %(employee)s (%(vat)s):\n"
+"  إجمالي المدين: %(debit).2f / إجمالي الدائن: %(credit).2f\n"
+"\n"
+"%(lines)s"
+
+#. module: account_payroll_sheet_import
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: account_payroll_sheet_import
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: account_payroll_sheet_import
+msgid "Column Mapping"
+msgstr "ربط الأعمدة"
+
+#. module: account_payroll_sheet_import
+msgid "Column Mappings"
+msgstr "عمليات ربط الأعمدة"
+
+#. module: account_payroll_sheet_import
+msgid "Company"
+msgstr "الشركة "
+
+#. module: account_payroll_sheet_import
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: account_payroll_sheet_import
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/models/payroll_import_mapping.py
+msgid "Credit"
+msgstr "الدائن"
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/models/payroll_import_mapping.py
+msgid "Debit"
+msgstr "المدين"
+
+#. module: account_payroll_sheet_import
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: account_payroll_sheet_import
+msgid "Excel Column Name"
+msgstr "اسم عمود Excel"
+
+#. module: account_payroll_sheet_import
+msgid "Excel File"
+msgstr "ملف Excel"
+
+#. module: account_payroll_sheet_import
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: account_payroll_sheet_import
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: account_payroll_sheet_import
+msgid "ID Column"
+msgstr "عمود رقم الهوية"
+
+#. module: account_payroll_sheet_import
+msgid "Import"
+msgstr "استيراد"
+
+#. module: account_payroll_sheet_import
+msgid "Import Payroll"
+msgstr "استيراد كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: account_payroll_sheet_import
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: account_payroll_sheet_import
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: account_payroll_sheet_import
+msgid "Mapping Name"
+msgstr "اسم الربط"
+
+#. module: account_payroll_sheet_import
+msgid "Mapping of Excel columns to accounting accounts"
+msgstr "ربط أعمدة Excel بالحسابات المحاسبية"
+
+#. module: account_payroll_sheet_import
+msgid "Missing Contacts"
+msgstr "جهات اتصال مفقودة"
+
+#. module: account_payroll_sheet_import
+msgid "Missing Employees from Payroll Import"
+msgstr "موظفون مفقودون من استيراد كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Missing IDs"
+msgstr "أرقام هوية مفقودة"
+
+#. module: account_payroll_sheet_import
+msgid "Move Type"
+msgstr "نوع الحركة "
+
+#. module: account_payroll_sheet_import
+msgid ""
+"Name of the column in the Excel file that contains\n"
+"        VAT/ID/Pasport numbers to map with the contact.\n"
+"        It uses the identification_id or passport_id field of the employee."
+msgstr ""
+"اسم العمود في ملف Excel الذي يحتوي على الرقم الضريبي أو رقم الهوية أو رقم جواز السفر "
+"لربطه بجهة الاتصال.\n"
+"        يستخدم حقل identification_id أو passport_id في سجل الموظف."
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+msgid "No valid data found in the file."
+msgstr "لم يتم العثور على بيانات صالحة في الملف."
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+msgid "Only Excel files are supported."
+msgstr "ملفات Excel فقط هي المدعومة."
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Excel Importer"
+msgstr "أداة استيراد كشف الرواتب من Excel"
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Import"
+msgstr "استيراد كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Import Mapping"
+msgstr "ربط استيراد كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Mapping"
+msgstr "ربط كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Mapping Line"
+msgstr "بند ربط كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+msgid "Payroll Mapping Lines"
+msgstr "بنود ربط كشف الرواتب"
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+msgid "Please upload a file."
+msgstr "يُرجى رفع ملف."
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+#, python-format
+msgid ""
+"The VAT/ID column '%(column)s' specified in the mapping is missing from the uploaded "
+"file."
+msgstr ""
+"عمود الرقم الضريبي أو رقم الهوية '%(column)s' المحدد في الربط غير موجود في الملف "
+"المرفوع."
+
+#. module: account_payroll_sheet_import
+#. odoo-python
+#: code:addons/account_payroll_sheet_import/wizard/payroll_import_wizard.py
+#, python-format
+msgid ""
+"The following mapped Excel columns are missing from the uploaded file:\n"
+"- %s"
+msgstr ""
+"أعمدة Excel المرتبطة التالية غير موجودة في الملف المرفوع:\n"
+"- %s"
+

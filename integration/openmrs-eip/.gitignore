@@ -1,0 +1,15 @@
+.idea/
+*.iml
+target/
+data/
+log/
+#Ignore all application.properties file that might contain data from local device
+app/src/main/resources/**/application*.properties
+
+.project
+.settings/
+
+**/.classpath
+
+# Visual Studio Code
+.vscode/

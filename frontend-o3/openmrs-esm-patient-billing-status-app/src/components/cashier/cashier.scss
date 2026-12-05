@@ -1,0 +1,28 @@
+@use '@carbon/layout';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.page {
+  padding: layout.$spacing-05;
+}
+
+.section {
+  margin-bottom: layout.$spacing-07;
+}
+
+.actions {
+  display: flex;
+  gap: layout.$spacing-03;
+  align-items: flex-end;
+}
+
+.receipt {
+  font-family: monospace;
+
+  table {
+    width: 100%;
+  }
+
+  td:last-child {
+    text-align: right;
+  }
+}

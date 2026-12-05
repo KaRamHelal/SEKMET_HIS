@@ -1,0 +1,70 @@
+/* 
+	This file is for customization purposes.  It is overwritten if/when 
+	an implementation adds custom.style.css.file=C:\\style.css to the runtime properties
+*/
+
+html[dir="rtl"] body,
+html[dir="rtl"] #content,
+html[dir="rtl"] #contentMinimal {
+	direction: rtl;
+	text-align: right;
+}
+
+html[dir="rtl"] #pageBody,
+html[dir="rtl"] #banner,
+html[dir="rtl"] #bannerbar,
+html[dir="rtl"] #content,
+html[dir="rtl"] #contentMinimal,
+html[dir="rtl"] #footer {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+html[dir="rtl"] #userBar {
+	left: 5px;
+	right: auto;
+	padding-left: 5px;
+	padding-right: 0;
+	text-align: left;
+}
+
+html[dir="rtl"] #userBar span {
+	border-left: 0;
+	border-right: 1px solid #333333;
+}
+
+html[dir="rtl"] #userBar > span:first-child,
+html[dir="rtl"] #userBar span.firstChild {
+	border-right-style: none;
+}
+
+html[dir="rtl"] #banner,
+html[dir="rtl"] table.left-aligned-th th,
+html[dir="rtl"] #footer {
+	text-align: right;
+}
+
+html[dir="rtl"] #footerInner {
+	padding: 2px 4px 0 0;
+}
+
+html[dir="rtl"] #footer #poweredBy {
+	float: left;
+}
+
+html[dir="rtl"] #footer span {
+	margin-left: 5px;
+	margin-right: 0;
+}
+
+html[dir="rtl"] #menu {
+	padding-left: 0;
+	padding-right: 2px;
+}
+
+html[dir="rtl"] #menu li {
+	border-left: 0;
+	border-right: 1px solid black;
+	padding-left: 2px;
+	padding-right: 5px;
+}

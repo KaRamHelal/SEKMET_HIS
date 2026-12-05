@@ -1,0 +1,40 @@
+services:
+  orthanc:
+    command: /run/secrets/
+    secrets:
+      - orthanc.json # CAUTION: This is an experimental implementation, not for production use.
+    image: mekomsolutions/orthanc:1.0-0.1.0
+    labels:
+      traefik.enable: "true"
+      traefik.http.services.orthanc.loadbalancer.server.port: "8042"
+      traefik.http.routers.orthanc.rule: "Host(`${ORTHANC_HOSTNAME}`)"
+      restic-compose-backup.volumes: true
+      restic-compose-backup.volumes.include: "orthanc-db"
+      # Stop after the EIP; resume before it.
+      restic-compose-backup.quiesce-order: 20
+    platform: linux/amd64
+    restart: always
+    volumes:
+      - orthanc-db:/var/lib/orthanc/db
+      - "${ORTHANC_CONFIG_PATH}/branding:/etc/orthanc/branding:ro"
+    networks:
+      web:
+      ozone:
+        aliases:
+         - orthanc
+  mysql:
+    volumes:
+      - "${SQL_SCRIPTS_PATH}/mysql/eip-openmrs-orthanc:/docker-entrypoint-initdb.d/db/eip-openmrs-orthanc"
+
+  env-substitution:
+    environment:
+      - ORTHANC_PUBLIC_URL=${SERVER_SCHEME}://${ORTHANC_HOSTNAME}
+      - ORTHANC_MAXIMUM_STORAGE_SIZE_MB=${ORTHANC_MAXIMUM_STORAGE_SIZE_MB}
+      - ORTHANC_AUTH_SERVICE_PASSWORD=${ORTHANC_AUTH_SERVICE_PASSWORD}
+
+secrets:
+  orthanc.json:
+    file: ${ORTHANC_CONFIG_PATH}/orthanc.json
+
+volumes:
+  orthanc-db:

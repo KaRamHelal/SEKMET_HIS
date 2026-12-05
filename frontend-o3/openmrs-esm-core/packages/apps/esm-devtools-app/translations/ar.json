@@ -1,0 +1,19 @@
+{
+  "addModule": "إضافة وحدة",
+  "addNewModule": "إضافة وحدة جديدة",
+  "apply": "تطبيق",
+  "cancel": "إلغاء",
+  "default": "افتراضي",
+  "defaultUrl": "الرابط الافتراضي",
+  "domain": "النطاق",
+  "editModule": "تعديل الوحدة {{- moduleName}}",
+  "externalOverride": "تجاوز خارجي",
+  "filename": "اسم الملف",
+  "inlineOverride": "تجاوز مباشر",
+  "moduleName": "اسم الوحدة",
+  "moduleStatus": "حالة الوحدة",
+  "overrideDisabled": "التجاوز معطل",
+  "overrideUrl": "رابط التجاوز",
+  "resetOverrides": "إعادة تعيين جميع التجاوزات",
+  "searchModules": "البحث عن الوحدات"
+}

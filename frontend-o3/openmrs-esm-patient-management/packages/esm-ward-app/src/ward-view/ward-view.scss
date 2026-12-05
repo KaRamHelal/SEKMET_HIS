@@ -1,0 +1,49 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.wardView {
+  background-color: #e4e4e4;
+  display: flex;
+  flex-direction: column;
+  padding: 0 layout.$spacing-05;
+
+  &.verticalTiling {
+    height: calc(100vh - var(--omrs-topnav-height));
+  }
+}
+
+.roomGroup {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-03;
+  break-inside: avoid;
+  margin-bottom: layout.$spacing-03;
+}
+
+.roomHeading {
+  @include type.type-style('heading-compact-01');
+
+  background: var(--cds-layer);
+  border-inline-start: 0.25rem solid var(--cds-border-interactive);
+  padding: layout.$spacing-03 layout.$spacing-05;
+}
+
+.wardViewMain {
+  background-color: #e4e4e4;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: grid;
+  gap: layout.$spacing-05;
+
+  &.verticalTiling {
+    display: block;
+    column-width: 280px;
+    overflow-x: auto;
+    height: calc(100% - 4rem);
+
+    > div {
+      break-inside: avoid;
+      margin-bottom: 10px;
+    }
+  }
+}

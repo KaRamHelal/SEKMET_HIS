@@ -1,0 +1,27 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+
+.detailsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-03;
+}
+
+.resultDetail {
+  display: flex;
+  flex-direction: row;
+  gap: layout.$spacing-05;
+}
+
+.resultMetadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: layout.$spacing-05;
+  align-items: center;
+}
+
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-03;
+}

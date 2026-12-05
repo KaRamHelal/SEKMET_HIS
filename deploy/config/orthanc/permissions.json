@@ -1,0 +1,49 @@
+{
+  "roles": {
+    "Admin": {
+      "authorized-labels": ["*"],
+      "permissions": ["all"]
+    },
+    "Hospital Administrator": {
+      "authorized-labels": ["*"],
+      "permissions": [
+        "anonymize",
+        "delete",
+        "download",
+        "modify",
+        "q-r-remote-modalities",
+        "send",
+        "share",
+        "upload",
+        "view",
+        "worklists"
+      ]
+    },
+    "Radiology Technician": {
+      "authorized-labels": ["*"],
+      "permissions": [
+        "download",
+        "upload",
+        "view",
+        "worklists"
+      ]
+    },
+    "Clinical Image Viewer": {
+      "authorized-labels": ["*"],
+      "permissions": [
+        "download",
+        "view"
+      ]
+    },
+    "PACS Administrator": {
+      "authorized-labels": ["*"],
+      "permissions": [
+        "admin-permissions",
+        "settings",
+        "view",
+        "worklists"
+      ]
+    }
+  },
+  "available-labels": []
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Daily Nursing Progress Note",
+  "description": "Daily nursing shift evaluation and care documentation",
+  "version": "1.0",
+  "published": true,
+  "retired": false,
+  "encounter": "Inpatient Nursing Assessment",
+  "pages": [
+    {
+      "label": "Shift Progress",
+      "sections": [
+        {
+          "label": "Shift Assessment & Notes",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Daily Shift Progress Note",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d38b58f9-18c4-42b8-99d2-77a3d8be5a02",
+                "rows": 8
+              },
+              "id": "shiftProgressNote"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "processor": "EncounterFormProcessor",
+  "referencedForms": []
+}

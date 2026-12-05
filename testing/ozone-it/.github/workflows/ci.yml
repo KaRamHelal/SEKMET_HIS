@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+# Cancel superseded runs for the same PR; never cancel main/release (they publish).
+# NOTE: the distinct `-top-` token keeps this group from colliding with the
+# `maven-spotless-check` reusable workflow's own concurrency group (which evaluates
+# to `${{ github.workflow }}-<ref>` here) — an identical group would deadlock.
+concurrency:
+  group: ${{ github.workflow }}-top-${{ github.event.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    uses: mekomsolutions/shared-github-workflow/.github/workflows/maven-build-test.yml@main
+    secrets:
+      NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+      NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+
+  # Runs in parallel with `validate` (it is independent of build/test) for faster feedback.
+  spotless:
+    uses: mekomsolutions/shared-github-workflow/.github/workflows/maven-spotless-check.yml@main
+
+  publish:
+    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'release' }}
+    needs: [validate, spotless]
+    uses: mekomsolutions/shared-github-workflow/.github/workflows/maven-publish.yml@main
+    secrets:
+      NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+      NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}

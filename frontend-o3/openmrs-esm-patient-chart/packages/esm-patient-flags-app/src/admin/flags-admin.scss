@@ -1,0 +1,39 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+
+.page {
+  padding: layout.$spacing-05 layout.$spacing-07;
+}
+
+.title {
+  @include type.type-style('heading-04');
+  margin: layout.$spacing-05 0 layout.$spacing-03;
+}
+
+.explanation {
+  @include type.type-style('body-01');
+  margin-bottom: layout.$spacing-05;
+  max-width: 48rem;
+}
+
+.tabContent {
+  padding-top: layout.$spacing-05;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: layout.$spacing-03;
+  margin-bottom: layout.$spacing-05;
+}
+
+.filter {
+  margin-inline-end: auto;
+}
+
+.emptyState {
+  @include type.type-style('body-01');
+  padding: layout.$spacing-05;
+}

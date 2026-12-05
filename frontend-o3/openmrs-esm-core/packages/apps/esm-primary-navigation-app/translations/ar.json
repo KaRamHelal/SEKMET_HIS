@@ -1,0 +1,14 @@
+{
+  "AppMenuTooltip": "قائمة التطبيقات",
+  "cancel": "إلغاء",
+  "change": "تغيير",
+  "changeDefaultLocale": "تحديث لغتك الافتراضية",
+  "changeDefaultLocaleExplanation": "اترك هذا الخيار دون تحديد لتغيير اللغة في هذه الجلسة فقط",
+  "changeLanguage": "تغيير اللغة",
+  "changingLanguage": "جارٍ تغيير اللغة",
+  "noPathInDashboardExtension": "لا يمكن عرض إضافة لوحة المعلومات دون تحديد الخاصية \"path\" في مخطط الإعداد",
+  "notifications": "الإشعارات",
+  "userMenu": "قائمة المستخدم",
+  "userMenuOptions": "خيارات قائمة المستخدم",
+  "userMenuTooltip": "حسابي"
+}

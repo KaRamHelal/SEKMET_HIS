@@ -1,0 +1,9 @@
+# `srxerp` contains runtime addon source, not a second Odoo core or deferred
+# legacy ERP tree. The relative links in addons/ resolve into these two roots.
+*
+!addons
+!addons/**
+!oca
+!oca/**
+!srx-addons
+!srx-addons/**

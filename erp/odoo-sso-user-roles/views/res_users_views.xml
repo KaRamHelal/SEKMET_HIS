@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_users_form_fixed_session_language" model="ir.ui.view">
+    <field name="name">res.users.form.fixed.session.language</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='preferences']//field[@name='lang']/parent::div" position="replace"/>
+      <xpath expr="//page[@name='preferences']//label[@for='lang']" position="replace"/>
+    </field>
+  </record>
+
+  <record id="view_users_preferences_fixed_session_language" model="ir.ui.view">
+    <field name="name">res.users.preferences.fixed.session.language</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='preferences_page']//field[@name='lang']/parent::div" position="replace"/>
+      <xpath expr="//page[@name='preferences_page']//label[@for='lang']" position="replace"/>
+    </field>
+  </record>
+
+  <template id="webclient_bootstrap_fixed_session_language" inherit_id="web.webclient_bootstrap">
+    <xpath expr="//t[@t-call='web.layout']" position="inside">
+      <t t-set="html_data" t-value="{
+        'lang': request.env.user.lang.replace('_', '-'),
+        'dir': request.env['res.lang']._lang_get(request.env.user.lang).direction,
+      }"/>
+    </xpath>
+  </template>
+</odoo>

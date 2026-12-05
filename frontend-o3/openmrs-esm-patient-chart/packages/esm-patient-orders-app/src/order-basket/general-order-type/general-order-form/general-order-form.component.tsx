@@ -1,0 +1,349 @@
+import React, { type ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import classNames from 'classnames';
+import { Button, ButtonSet, Column, Form, Grid, Layer, Select, SelectItem, TextArea, TextInput } from '@carbon/react';
+import { useTranslation } from 'react-i18next';
+import { Controller, type ControllerRenderProps, type FieldErrors, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  priorityOptions,
+  type OrderBasketItem,
+  type OrderUrgency,
+  useOrderBasket,
+  useOrderType,
+  postOrder,
+  useMutatePatientOrders,
+  ServiceFulfillmentFields,
+  type ServiceFulfillmentSelection,
+} from '@openmrs/esm-patient-common-lib';
+import {
+  useLayoutType,
+  useConfig,
+  ExtensionSlot,
+  OpenmrsDatePicker,
+  type Workspace2DefinitionProps,
+  showSnackbar,
+} from '@openmrs/esm-framework';
+import { ordersEqual, prepOrderPostData } from '../resources';
+import { type ConfigObject } from '../../../config-schema';
+import styles from './general-order-form.scss';
+
+export interface OrderFormProps {
+  initialOrder: OrderBasketItem;
+  orderToEditOrdererUuid?: string;
+  orderTypeUuid: string;
+  closeWorkspace: Workspace2DefinitionProps['closeWorkspace'];
+  onCancel: () => void;
+  setHasUnsavedChanges: (hasUnsavedChanges: boolean) => void;
+  patient: fhir.Patient;
+}
+
+// Designs:
+//   https://app.zeplin.io/project/60d5947dd636aebbd63dce4c/screen/640b06c440ee3f7af8747620
+//   https://app.zeplin.io/project/60d5947dd636aebbd63dce4c/screen/640b06d286e0aa7b0316db4a
+export function OrderForm({
+  patient,
+  initialOrder,
+  orderToEditOrdererUuid,
+  orderTypeUuid,
+  closeWorkspace,
+  onCancel,
+  setHasUnsavedChanges,
+}: OrderFormProps) {
+  const { t } = useTranslation();
+  const isTablet = useLayoutType() === 'tablet';
+  const { orders, setOrders, clearOrders } = useOrderBasket<OrderBasketItem>(patient, orderTypeUuid, prepOrderPostData);
+  const { orderType } = useOrderType(orderTypeUuid);
+  const config = useConfig<ConfigObject>();
+  const { mutate: mutateOrders } = useMutatePatientOrders(patient.id);
+  const [isFulfillmentValid, setIsFulfillmentValid] = useState(false);
+
+  const OrderFormSchema = useMemo(
+    () =>
+      z
+        .object({
+          instructions: z.string().nullish(),
+          urgency: z.string().refine((value) => value !== '', {
+            message: t('priorityRequired', 'Priority is required'),
+          }),
+          accessionNumber: z.string().nullish(),
+          concept: z.object(
+            { display: z.string(), uuid: z.string() },
+            {
+              required_error: t('orderableConceptRequired', 'Orderable concept is required'),
+              invalid_type_error: t('orderableConceptRequired', 'Orderable concept is required'),
+            },
+          ),
+          scheduledDate: z.date().nullish(),
+          serviceFulfillment: z.custom<ServiceFulfillmentSelection>().optional(),
+        })
+        .refine((data) => data.urgency !== 'ON_SCHEDULED_DATE' || data.scheduledDate, {
+          message: t('scheduledDateRequired', 'Scheduled date is required'),
+          path: ['scheduledDate'],
+        }),
+    [t],
+  );
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isDirty, isSubmitting },
+    setValue,
+    watch,
+  } = useForm<OrderBasketItem>({
+    mode: 'all',
+    resolver: zodResolver(OrderFormSchema),
+    defaultValues: {
+      ...initialOrder,
+    },
+  });
+
+  const isScheduledDateRequired = watch('urgency') === 'ON_SCHEDULED_DATE';
+  const serviceFulfillment = watch('serviceFulfillment');
+
+  const handleFulfillmentChange = useCallback(
+    (selection: ServiceFulfillmentSelection) => {
+      setValue('serviceFulfillment', selection, { shouldDirty: true, shouldValidate: true });
+    },
+    [setValue],
+  );
+
+  const saveOrderToBasket = useCallback(
+    (data: OrderBasketItem) => {
+      if (!isFulfillmentValid) {
+        return;
+      }
+      const finalizedOrder: OrderBasketItem = {
+        ...initialOrder,
+        ...data,
+      };
+
+      const newOrders = [...orders];
+      const existingOrder = orders.find((order) => ordersEqual(order, finalizedOrder));
+
+      if (existingOrder) {
+        newOrders[orders.indexOf(existingOrder)] = {
+          ...finalizedOrder,
+          // Incomplete orders should be marked completed on saving the form
+          isOrderIncomplete: false,
+        };
+      } else {
+        newOrders.push(finalizedOrder);
+      }
+
+      setOrders(newOrders);
+
+      closeWorkspace({ discardUnsavedChanges: true });
+    },
+    [orders, setOrders, initialOrder, closeWorkspace, isFulfillmentValid],
+  );
+
+  const submitOrderToServer = useCallback(
+    (data: OrderBasketItem) => {
+      if (!isFulfillmentValid) {
+        return;
+      }
+      const finalizedOrder: OrderBasketItem = {
+        ...initialOrder,
+        ...data,
+      };
+
+      return postOrder(
+        prepOrderPostData(finalizedOrder, patient.id, finalizedOrder?.encounterUuid, orderToEditOrdererUuid),
+      )
+        .then(() => {
+          clearOrders();
+          mutateOrders();
+          showSnackbar({
+            isLowContrast: false,
+            kind: 'success',
+            title: t('successSavingDrugOrder', 'Order saved'),
+          });
+          closeWorkspace({ discardUnsavedChanges: true });
+        })
+        .catch((error) => {
+          showSnackbar({
+            isLowContrast: false,
+            kind: 'error',
+            title: t('errorSavingDrugOrder', 'Error saving order'),
+            subtitle: error instanceof Error ? error.message : undefined,
+          });
+        });
+    },
+    [clearOrders, closeWorkspace, initialOrder, isFulfillmentValid, mutateOrders, patient.id, orderToEditOrdererUuid, t],
+  );
+
+  const onError = (errors: FieldErrors<OrderBasketItem>) => {
+    console.error('Error in order form', errors);
+  };
+
+  const handleUpdateUrgency = (fieldOnChange: ControllerRenderProps['onChange']) => {
+    return (e: ChangeEvent<HTMLSelectElement>) => {
+      const value = e.target.value as OrderUrgency;
+      if (value !== 'ON_SCHEDULED_DATE') {
+        setValue('scheduledDate', null);
+      }
+      fieldOnChange(e);
+    };
+  };
+
+  useEffect(() => {
+    setHasUnsavedChanges(isDirty);
+  }, [isDirty, setHasUnsavedChanges]);
+
+  const responsiveSize = isTablet ? 'lg' : 'sm';
+
+  return (
+    <>
+      <Form
+        className={styles.orderForm}
+        onSubmit={handleSubmit(initialOrder?.action === 'REVISE' ? submitOrderToServer : saveOrderToBasket, onError)}
+        id="generalOrderForm"
+      >
+        <div className={styles.form}>
+          <ExtensionSlot name="top-of-lab-order-form-slot" state={{ order: initialOrder }} />
+          <Grid className={styles.gridRow}>
+            <Column lg={16} md={8} sm={4}>
+              <InputWrapper>
+                <label className={styles.testTypeLabel}>{t('testType', 'Test type')}</label>
+                <p className={styles.testType}>{initialOrder?.concept?.display}</p>
+              </InputWrapper>
+            </Column>
+          </Grid>
+          {config.showReferenceNumberField && (
+            <Grid className={styles.gridRow}>
+              <Column lg={16} md={8} sm={4}>
+                <InputWrapper>
+                  <Controller
+                    name="accessionNumber"
+                    control={control}
+                    render={({ field: { onChange, onBlur, value } }) => (
+                      <TextInput
+                        id="labReferenceNumberInput"
+                        invalid={!!errors.accessionNumber}
+                        invalidText={errors.accessionNumber?.message}
+                        labelText={t('referenceNumber', 'Reference number', {
+                          orderType: orderType?.display,
+                        })}
+                        maxLength={150}
+                        onBlur={onBlur}
+                        onChange={onChange}
+                        size={responsiveSize}
+                        value={value}
+                      />
+                    )}
+                  />
+                </InputWrapper>
+              </Column>
+            </Grid>
+          )}
+          <Grid className={styles.gridRow}>
+            <Column lg={8} md={8} sm={4}>
+              <InputWrapper>
+                <Controller
+                  name="urgency"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Select
+                      id="priorityInput"
+                      {...field}
+                      onChange={handleUpdateUrgency(field.onChange)}
+                      invalid={Boolean(fieldState?.error)}
+                      invalidText={fieldState?.error?.message}
+                      labelText={t('priority', 'Priority')}
+                    >
+                      {priorityOptions.map((option) => (
+                        <SelectItem key={option.value} text={option.label} value={option.value} />
+                      ))}
+                    </Select>
+                  )}
+                />
+              </InputWrapper>
+            </Column>
+          </Grid>
+          {isScheduledDateRequired && (
+            <Grid className={styles.gridRow}>
+              <Column lg={8} md={8} sm={4}>
+                <InputWrapper>
+                  <Controller
+                    name="scheduledDate"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                      <OpenmrsDatePicker
+                        labelText={t('scheduledDate', 'Scheduled date')}
+                        id="scheduledDate"
+                        {...field}
+                        invalid={Boolean(fieldState?.error?.message)}
+                        invalidText={fieldState?.error?.message}
+                        minDate={new Date()}
+                        size={responsiveSize}
+                      />
+                    )}
+                  />
+                </InputWrapper>
+              </Column>
+            </Grid>
+          )}
+          <Grid className={styles.gridRow}>
+            <Column lg={16} md={8} sm={4}>
+              <ServiceFulfillmentFields
+                conceptUuid={initialOrder?.concept?.uuid}
+                value={serviceFulfillment}
+                onChange={handleFulfillmentChange}
+                onValidityChange={setIsFulfillmentValid}
+              />
+            </Column>
+          </Grid>
+          <Grid className={styles.gridRow}>
+            <Column lg={16} md={8} sm={4}>
+              <InputWrapper>
+                <Controller
+                  name="instructions"
+                  control={control}
+                  render={({ field: { onChange, onBlur, value } }) => (
+                    <TextArea
+                      enableCounter
+                      id="additionalInstructionsInput"
+                      invalid={!!errors.instructions}
+                      invalidText={errors.instructions?.message}
+                      labelText={t('additionalInstructions', 'Additional instructions')}
+                      maxCount={500}
+                      onBlur={onBlur}
+                      onChange={onChange}
+                      value={value}
+                    />
+                  )}
+                />
+              </InputWrapper>
+            </Column>
+          </Grid>
+        </div>
+        <ButtonSet
+          className={classNames(styles.buttonSet, isTablet ? styles.tabletButtonSet : styles.desktopButtonSet)}
+        >
+          <Button className={styles.button} kind="secondary" onClick={onCancel} size="xl">
+            {t('discard', 'Discard')}
+          </Button>
+          <Button
+            className={styles.button}
+            kind="primary"
+            size="xl"
+            type="submit"
+            disabled={isSubmitting || !isFulfillmentValid}
+          >
+            {t('saveOrder', 'Save order')}
+          </Button>
+        </ButtonSet>
+      </Form>
+    </>
+  );
+}
+
+function InputWrapper({ children }) {
+  const isTablet = useLayoutType() === 'tablet';
+  return (
+    <Layer level={isTablet ? 1 : 0}>
+      <div className={styles.field}>{children}</div>
+    </Layer>
+  );
+}

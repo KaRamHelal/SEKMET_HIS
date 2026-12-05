@@ -1,0 +1,50 @@
+name: Bug Report
+description: Report a bug in SEKMET HIS build, deployment, clinical, finance, IAM, or localization workflows
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug in SEKMET HIS. Please **do not** include patient PHI, real credentials, or security vulnerabilities here (use GitHub Security Advisories for security issues).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component / Area
+      options:
+        - Cash Clinic / Hospital Finance (Odoo / O3 Cashier Desk)
+        - Clinical Workflows (OpenMRS Core / O3 / Clinics / Beds / MAR / ED / Hemodialysis)
+        - Laboratory (SENAITE LIMS / EIP)
+        - Radiology (Orthanc PACS / Viewers / EIP)
+        - IAM / SSO / Portal / OpenBao
+        - Arabic Localization / RTL
+        - Build / Compose / Release Lifecycle / Static CI
+        - Documentation / Licensing
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear summary of what went wrong and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure deploy/site.env with ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS / Kernel:
+        - Docker / Compose version:
+        - Commit SHA:
+        - ENABLE_ORTHANC / DEMO flags:

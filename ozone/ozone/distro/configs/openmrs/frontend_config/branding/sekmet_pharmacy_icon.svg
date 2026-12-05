@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Pharmacy dispensing</title>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#071F45" stroke-width="3"/>
+  <g transform="rotate(-35 32 32)">
+    <rect x="25" y="11" width="14" height="42" rx="7" fill="none" stroke="#C99018" stroke-width="5"/>
+    <path d="M25 32h14" stroke="#C99018" stroke-width="5"/>
+    <path d="M28 16h8v14h-8z" fill="#F3EFE6"/>
+  </g>
+  <circle cx="47" cy="17" r="3" fill="#C99018"/>
+</svg>

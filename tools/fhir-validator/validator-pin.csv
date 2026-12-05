@@ -1,0 +1,14 @@
+# Pin record for the official HL7 FHIR Validator (validator_cli.jar).
+#
+# This is intentionally separate from import-manifest.csv. That file's
+# schema and tools/check-docker-pins.sh's verification are for git-cloned
+# source trees frozen at the squash-import cutover and wired into a build
+# context via `COPY --from=`. validator_cli.jar is a downloaded binary
+# release asset with no source tree, never reaches a Docker build context,
+# and is not part of any application component — see
+# docs/operations/fhir-validator.md for the full pin-rule/update procedure.
+#
+# Never point release_tag at "latest". Update release_tag and sha256
+# together when refreshing this pin.
+target_path,org,repo,download_url,release_tag,asset_name,sha256,pin_rule,license
+tools/fhir-validator,hapifhir,org.hl7.fhir.core,https://github.com/hapifhir/org.hl7.fhir.core/releases/download/6.10.4/validator_cli.jar,6.10.4,validator_cli.jar,1106b9d58f9e363e47bea7c4fc065841e5fc91fe9d062775c3bfdd212bd653cc,manual-diagnostic-pin,Apache-2.0

@@ -1,0 +1,1 @@
+../../../login/resources/js/sekmet-locale.js

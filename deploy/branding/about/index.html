@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-title-en="About SEKMET — Hospital information platform" data-title-ar="عن سيكمت — منظومة معلومات المستشفى">About SEKMET — Hospital information platform</title>
+  <meta name="description" content="SEKMET is an open-source, unified bilingual hospital information system built on OpenMRS, Odoo, SENAITE, Orthanc, Superset, Keycloak and OpenBao.">
+  <link rel="icon" href="/__sekmet_branding/assets/favicon.ico">
+  <link rel="stylesheet" href="/__sekmet_branding/about/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#overview"><span data-lang="en">Skip to content</span><span data-lang="ar" hidden>انتقل إلى المحتوى</span></a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/about" aria-label="SEKMET / سيكمت"><img src="/__sekmet_branding/assets/sekmet_logo.svg" alt="SEKMET" width="256" height="64"></a>
+      <nav class="section-nav" aria-label="SEKMET / سيكمت">
+        <a href="#systems"><span data-lang="en">Systems</span><span data-lang="ar" hidden>الأنظمة</span></a>
+        <a href="#operations"><span data-lang="en">Hospital operations</span><span data-lang="ar" hidden>تشغيل المستشفى</span></a>
+        <a href="#foundation"><span data-lang="en">Foundation</span><span data-lang="ar" hidden>الأساس التقني</span></a>
+      </nav>
+      <div class="header-controls">
+        <div class="language-control" aria-label="Language / اللغة">
+          <button type="button" data-select-language="en" lang="en">EN</button>
+          <button type="button" data-select-language="ar" lang="ar">العربية</button>
+        </div>
+        <a class="sign-in" href="/login"><span data-lang="en">Sign in</span><span data-lang="ar" hidden>تسجيل الدخول</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="overview">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow"><span data-lang="en">SEKMET Open-Source HIS</span><span data-lang="ar" hidden>سيكمت — منظومة معلومات المستشفى مفتوحة المصدر</span></p>
+        <h1><span data-lang="en">A unified hospital<br class="desktop-break"> information platform.</span><span data-lang="ar" hidden>منظومة متكاملة<br class="desktop-break"> لمعلومات المستشفى.</span></h1>
+        <p class="hero-description"><span data-lang="en">Designed around real Egyptian hospital operations. SEKMET brings clinical care, diagnostics, finance and administration together in one bilingual platform.</span><span data-lang="ar" hidden>مصممة حول واقع العمل في المستشفيات المصرية. تجمع سيكمت الرعاية الطبية والتشخيص والإدارة المالية وإدارة المستشفى في منظومة واحدة تدعم العربية والإنجليزية.</span></p>
+        <div class="hero-note"><span class="note-line" aria-hidden="true"></span><span data-lang="en">Actively developed. Built around connected hospital workflows.</span><span data-lang="ar" hidden>منظومة يجري تطويرها باستمرار، حول مسارات عمل مترابطة للمستشفى.</span></div>
+      </div>
+    </section>
+    <section class="systems-section section-space" id="systems">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span data-lang="en">The hospital platform</span><span data-lang="ar" hidden>منظومة المستشفى</span></p>
+          <h2><span data-lang="en">One platform. Defined responsibilities.</span><span data-lang="ar" hidden>منظومة واحدة، ومسؤوليات واضحة.</span></h2>
+          <p><span data-lang="en">Clinical, financial and diagnostic systems work within defined ownership and controlled integration boundaries, as parts of one hospital platform.</span><span data-lang="ar" hidden>تعمل الأنظمة الطبية والمالية والتشخيصية ضمن مسؤوليات محددة وحدود تكامل منضبطة، باعتبارها أجزاءً من منظومة واحدة للمستشفى.</span></p>
+        </div>
+        <div class="systems-grid">
+          <article class="system-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="24" rx="2"/><path d="M12 5V3h8v2M12 12h8M16 8v8M12 21h8M12 25h5"/></svg><span class="card-index" aria-hidden="true">01</span></div>
+            <h3><span data-lang="en">Clinical care</span><span data-lang="ar" hidden>الرعاية الطبية</span></h3>
+            <p><span data-lang="en">Patient registration and records, appointments, walk-in service queues and clinical orders. Connected outpatient and inpatient workflows include admissions, ward and bed management, and clinical reporting.</span><span data-lang="ar" hidden>تسجيل المرضى وملفاتهم، والمواعيد وطوابير الخدمة للحضور المباشر والطلبات الطبية. تشمل مسارات العيادات الخارجية والإقامة الداخلية الدخول إلى المستشفى وإدارة الأقسام والأسرة والتقارير الطبية.</span></p>
+            <p class="card-detail"><span data-lang="en">Clinical facts remain owned by the clinical system.</span><span data-lang="ar" hidden>يظل النظام الطبي مسؤولاً عن البيانات الطبية.</span></p>
+          </article>
+          <article class="system-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10 16 4l12 6-12 6-12-6Zm0 0v13l12 6 12-6V10M16 16v13M10 7l12 6"/></svg><span class="card-index" aria-hidden="true">02</span></div>
+            <h3><span data-lang="en">Finance &amp; inventory</span><span data-lang="ar" hidden>الإدارة المالية والمخزون</span></h3>
+            <p><span data-lang="en">Odoo owns finance and inventory, connected to clinical identities and events. Hospital extensions cover billing and cash payments, requisitions, dispensing, partial fulfillment, returns, FEFO stock allocation and medical-supply consumption.</span><span data-lang="ar" hidden>يتولى Odoo الإدارة المالية والمخزون، مع ربطه بهويات المرضى والأحداث الطبية. تشمل امتدادات المستشفى الفواتير والتحصيل النقدي وطلبات المخزون والصرف والتنفيذ الجزئي والمرتجعات والصرف حسب أقرب تاريخ انتهاء واستهلاك المستلزمات الطبية.</span></p>
+            <p class="card-detail"><span data-lang="en">Claims foundations, care packages, bed charges and professional fees.</span><span data-lang="ar" hidden>أسس إدارة المطالبات، وباقات الرعاية، ورسوم الإقامة، وأتعاب الأطباء.</span></p>
+          </article>
+          <article class="system-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v10L6 25a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-8-11V4M10 20h12"/><circle cx="14" cy="24" r="1"/></svg><span class="card-index" aria-hidden="true">03</span></div>
+            <h3><span data-lang="en">Laboratory</span><span data-lang="ar" hidden>المعمل</span></h3>
+            <p><span data-lang="en">SENAITE owns laboratory execution and results: requests, sample handling, analysis and result workflows. Controlled integration links clinical requests and laboratory results back to the patient's clinical record.</span><span data-lang="ar" hidden>يتولى SENAITE تنفيذ العمل المعملي ونتائجه، من الطلبات والتعامل مع العينات إلى التحليل وإصدار النتائج. يربط التكامل المنضبط الطلبات الطبية والنتائج المعملية بملف المريض الطبي.</span></p>
+            <p class="card-detail"><span data-lang="en">One owner for laboratory work and result authoring.</span><span data-lang="ar" hidden>جهة واحدة مسؤولة عن العمل المعملي وتسجيل النتائج.</span></p>
+          </article>
+          <article class="system-card radiology-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4H4v7M21 4h7v7M28 21v7h-7M11 28H4v-7"/><circle cx="16" cy="16" r="7"/><path d="M16 12v8M12 16h8"/></svg><span class="card-index" aria-hidden="true">04</span></div>
+            <h3><span data-lang="en">Radiology &amp; PACS</span><span data-lang="ar" hidden>الأشعة وإدارة الصور الطبية</span></h3>
+            <p><span data-lang="en">Orthanc and its viewer/plugin family connect imaging studies to clinical orders, worklists, reporting and authorization. Browser viewing includes OHIF and VolView, with specialized whole-slide, STL, NIfTI and Stone JPEG2000 paths.</span><span data-lang="ar" hidden>يربط Orthanc وعائلة العارضات والإضافات التابعة له دراسات التصوير بالطلبات الطبية وقوائم العمل والتقارير والصلاحيات. يشمل العرض عبر المتصفح OHIF وVolView، ومسارات متخصصة للشرائح الكاملة وSTL وNIfTI وStone JPEG2000.</span></p>
+            <p class="card-detail"><span data-lang="en">Integrated imaging workflows, from request to clinical report.</span><span data-lang="ar" hidden>مسارات تصوير مترابطة، من الطلب إلى التقرير الطبي.</span></p>
+          </article>
+          <article class="system-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4v24h24M10 23v-6M17 23V9M24 23V13"/></svg><span class="card-index" aria-hidden="true">05</span></div>
+            <h3><span data-lang="en">Analytics</span><span data-lang="ar" hidden>التحليلات</span></h3>
+            <p><span data-lang="en">Superset and the analytics pipeline provide clinical, financial and operational dashboards and reporting. Data projections connect information across hospital domains while the native systems retain ownership of their underlying records.</span><span data-lang="ar" hidden>يوفر Superset ومسار معالجة البيانات لوحات معلومات وتقارير طبية ومالية وتشغيلية. تجمع البيانات المخصصة للتحليل معلومات مجالات المستشفى، مع بقاء السجلات الأصلية تحت مسؤولية أنظمتها.</span></p>
+            <p class="card-detail"><span data-lang="en">Shared insight without a second source of operational truth.</span><span data-lang="ar" hidden>رؤية مشتركة دون إنشاء مصدر بديل للبيانات التشغيلية.</span></p>
+          </article>
+          <article class="system-card">
+            <div class="card-top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v9c0 6-5 10-11 13C10 26 5 22 5 16V7l11-4Z"/><path d="m11 16 3 3 7-7"/></svg><span class="card-index" aria-hidden="true">06</span></div>
+            <h3><span data-lang="en">Identity &amp; hospital administration</span><span data-lang="ar" hidden>الحسابات وإدارة المستشفى</span></h3>
+            <p><span data-lang="en">Unified sign-in and organizational access management connect staff to their workspaces. Native applications retain role-based authorization. Administrative and supporting workflows follow the same organizational and domain boundaries.</span><span data-lang="ar" hidden>يربط تسجيل الدخول الموحد وإدارة الوصول على مستوى المؤسسة العاملين بمساحات عملهم. تحتفظ التطبيقات بصلاحياتها الأصلية القائمة على الأدوار، وتتبع الأعمال الإدارية والمساندة نفس حدود المؤسسة ومسؤوليات الأنظمة.</span></p>
+            <p class="card-detail"><span data-lang="en">Native Arabic and RTL across major system surfaces.</span><span data-lang="ar" hidden>دعم أصيل للعربية واتجاه الكتابة من اليمين إلى اليسار عبر الواجهات الرئيسية.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="operations-section section-space" id="operations">
+      <div class="container operations-layout">
+        <div class="section-heading">
+          <p class="eyebrow"><span data-lang="en">The Egyptian operating model</span><span data-lang="ar" hidden>نموذج العمل المصري</span></p>
+          <h2><span data-lang="en">Designed around how the hospital works.</span><span data-lang="ar" hidden>مصممة حول طريقة عمل المستشفى.</span></h2>
+          <p><span data-lang="en">SEKMET's hospital workflows are designed around Egyptian clinical and commercial operations, with Arabic and right-to-left behavior in the native system surfaces.</span><span data-lang="ar" hidden>صُممت مسارات العمل في سيكمت حول الواقع الطبي والتجاري للمستشفيات المصرية، مع دعم العربية واتجاه العرض من اليمين إلى اليسار داخل واجهات الأنظمة نفسها.</span></p>
+        </div>
+        <div class="operations-list">
+          <div class="operation"><span class="operation-marker" aria-hidden="true">01</span><div><h3><span data-lang="en">Outpatient services</span><span data-lang="ar" hidden>خدمات العيادات الخارجية</span></h3><p><span data-lang="en">Walk-in outpatient care, cash collection, external orders and services delivered through external providers.</span><span data-lang="ar" hidden>استقبال الحضور المباشر بالعيادات، والتحصيل النقدي، والطلبات الخارجية، والخدمات المقدمة من خلال مقدمي خدمات خارجيين.</span></p></div></div>
+          <div class="operation"><span class="operation-marker" aria-hidden="true">02</span><div><h3><span data-lang="en">Inpatient organization</span><span data-lang="ar" hidden>تنظيم الإقامة الداخلية</span></h3><p><span data-lang="en">Wards, rooms and beds, including ICU and nursery structures, linked to inpatient care and hospital administration.</span><span data-lang="ar" hidden>الأقسام والغرف والأسرة، بما فيها هياكل العناية المركزة والحضّانات، وربطها بالرعاية الداخلية وإدارة المستشفى.</span></p></div></div>
+          <div class="operation"><span class="operation-marker" aria-hidden="true">03</span><div><h3><span data-lang="en">Hospital commerce</span><span data-lang="ar" hidden>المعاملات المالية للمستشفى</span></h3><p><span data-lang="en">Doctor and professional fees, care packages, bed charging, claims foundations and hospital-specific supply and fulfillment workflows.</span><span data-lang="ar" hidden>أتعاب الأطباء والمهنيين، وباقات الرعاية، ورسوم الإقامة، وأسس المطالبات، ومسارات التوريد والتنفيذ الخاصة بالمستشفى.</span></p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="interoperability-section section-space" id="interoperability">
+      <div class="container interoperability-layout">
+        <div class="section-heading">
+          <p class="eyebrow"><span data-lang="en">Interoperability</span><span data-lang="ar" hidden>التكامل وتبادل البيانات</span></p>
+          <h2><span data-lang="en">Connected information.<br>Controlled boundaries.</span><span data-lang="ar" hidden>بيانات مترابطة.<br>وحدود تكامل منضبطة.</span></h2>
+          <p><span data-lang="en">Dedicated integration services connect clinical, financial, laboratory and imaging workflows using shared patient, visit and order references. FHIR R4 supports clinical exchange; DICOM and DICOMweb support imaging. Requests, results, dispensing and related financial events stay correlated across their owning systems.</span><span data-lang="ar" hidden>تربط خدمات تكامل مخصصة المسارات الطبية والمالية والمعملية والتصوير باستخدام مراجع مشتركة للمريض والزيارة والطلب. يدعم FHIR R4 التبادل الطبي، ويدعم DICOM وDICOMweb التصوير. تظل الطلبات والنتائج والصرف والأحداث المالية المرتبطة بها مترابطة بين الأنظمة المسؤولة عنها.</span></p>
+        </div>
+        <div class="integration-map">
+          <div class="map-row"><span data-lang="en">Clinical</span><span data-lang="ar" hidden>الرعاية الطبية</span><span class="map-node" aria-hidden="true"></span><span data-lang="en">Finance &amp; inventory</span><span data-lang="ar" hidden>المالية والمخزون</span></div>
+          <div class="map-center"><span data-lang="en">Shared patient, visit &amp; order references</span><span data-lang="ar" hidden>مراجع مشتركة للمريض والزيارة والطلب</span></div>
+          <div class="map-row"><span data-lang="en">Laboratory</span><span data-lang="ar" hidden>المعمل</span><span class="map-node" aria-hidden="true"></span><span data-lang="en">Radiology</span><span data-lang="ar" hidden>الأشعة</span></div>
+          <p class="map-caption"><span data-lang="en">Domain ownership · Controlled integration · Analytics projections</span><span data-lang="ar" hidden>مسؤوليات محددة · تكامل منضبط · بيانات مخصصة للتحليل</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="foundation-section section-space" id="foundation">
+      <div class="container">
+        <div class="section-heading foundation-heading">
+          <p class="eyebrow"><span data-lang="en">Foundation &amp; engineering</span><span data-lang="ar" hidden>الأساس التقني والهندسة</span></p>
+          <h2><span data-lang="en">Established foundations.<br>Substantial system engineering.</span><span data-lang="ar" hidden>أسس راسخة.<br>وهندسة متكاملة للمنظومة.</span></h2>
+        </div>
+        <div class="foundation-grid">
+          <article><h3><span data-lang="en">Open-source foundations</span><span data-lang="ar" hidden>أسس مفتوحة المصدر</span></h3><p><span data-lang="en">SEKMET is developed on established projects including Ozone/OpenMRS/O3, Odoo, SENAITE, Orthanc, Superset, Keycloak and OpenBao. These upstream projects provide substantial foundations and retain their authorship. SEKMET adds integration, dependency modernization, Egyptian hospital workflows, localization, access management, release and deployment engineering, and original extensions.</span><span data-lang="ar" hidden>تُطوّر سيكمت على أسس مشاريع راسخة تشمل Ozone/OpenMRS/O3 وOdoo وSENAITE وOrthanc وSuperset وKeycloak وOpenBao. توفر هذه المشاريع أساساً كبيراً للمنظومة، ويظل تطويرها منسوباً إلى أصحابها. تضيف سيكمت التكامل وتحديث الاعتماديات ومسارات المستشفى المصري والتعريب وإدارة الوصول وهندسة الإصدارات والنشر والامتدادات الأصلية.</span></p></article>
+          <article><h3><span data-lang="en">A controlled, source-built system</span><span data-lang="ar" hidden>منظومة منضبطة تُبنى من المصدر</span></h3><p><span data-lang="en">A unified build and release lifecycle combines dependency-aware builds, selective cache reuse and invalidation, and parallel Maven and frontend builds. Exact-release provenance, native testing and automated deployment convergence connect source changes to the assembled system.</span><span data-lang="ar" hidden>تجمع دورة موحدة للبناء والإصدار بين البناء حسب الاعتماديات، وإعادة استخدام الذاكرة المؤقتة وإبطالها بشكل انتقائي، والبناء المتوازي عبر Maven وللواجهات. تربط إمكانية تتبع كل إصدار والاختبارات الأصلية والمطابقة الآلية لحالة النشر تغييرات المصدر بالمنظومة المجمعة.</span></p></article>
+        </div>
+        <div class="philosophy"><span class="philosophy-rule" aria-hidden="true"></span><p><span data-lang="en">Clear domain and source ownership. Reproducible deployment. Controlled integrations. Extend mature native systems, preserve one source of truth for each fact, and avoid rebuilding capabilities that already have a sound owner.</span><span data-lang="ar" hidden>مسؤوليات واضحة للبيانات والمصدر، ونشر قابل لإعادة التنفيذ، وتكامل منضبط. نمدّ الأنظمة الأصلية الناضجة، ونحافظ على مصدر واحد لكل معلومة، ونتجنب إعادة بناء قدرات لها بالفعل جهة مسؤولة وأساس مناسب.</span></p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SEKMET</strong><span class="footer-endorsement">Open-Source HIS</span></p>
+      <div class="footer-links"><a href="/legal_sources"><span data-lang="en">Open-source licenses, disclaimers &amp; attribution</span><span data-lang="ar" hidden>التراخيص مفتوحة المصدر وإخلاء المسؤولية والمصادر</span></a></div>
+    </div>
+  </footer>
+  <script src="/__sekmet_branding/i18n.js"></script>
+</body>
+</html>

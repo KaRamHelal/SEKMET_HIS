@@ -1,0 +1,122 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * report_xlsx_helper
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ""
+"%(__name__)s, _write_line : programming error detected while processing "
+"col_specs_section %(col_specs_section)s, column %(col)s"
+msgstr ""
+"%(__name__)s، _write_line: تم اكتشاف خطأ برمجي أثناء معالجة col_specs_section "
+"%(col_specs_section)s، العمود %(col)s"
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/models/ir_actions_report.py
+#, python-format
+msgid "%s model was not found"
+msgstr "لم يتم العثور على النموذج %s"
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ", cellvalue %s"
+msgstr "، قيمة الخلية %s"
+
+#. module: report_xlsx_helper
+msgid "Abstract XLSX Report"
+msgstr "تقرير XLSX عام"
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ""
+"Programming Error:\n"
+"\n"
+"Excel Sheet name '%(name)s' contains unsupported special characters: "
+"'%(special_chars)s'."
+msgstr ""
+"خطأ برمجي:\n"
+"\n"
+"اسم ورقة Excel '%(name)s' يحتوي على رموز خاصة غير مدعومة: '%(special_chars)s'."
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ""
+"Programming Error:\n"
+"\n"
+"Excel Sheet name '%(name)s' should not exceed %(max_chars)s characters."
+msgstr ""
+"خطأ برمجي:\n"
+"\n"
+"يجب ألا يتجاوز اسم ورقة Excel '%(name)s' عدد %(max_chars)s حرفاً."
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ""
+"Programming Error:\n"
+"\n"
+"The '%s' column is not defined in the worksheet column specifications."
+msgstr ""
+"خطأ برمجي:\n"
+"\n"
+"العمود '%s' غير معرّف في مواصفات أعمدة ورقة العمل."
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+#, python-format
+msgid ""
+"Programming Error:\n"
+"\n"
+"The '%s' column is not defined the worksheet column specifications."
+msgstr ""
+"خطأ برمجي:\n"
+"\n"
+"العمود '%s' غير معرّف في مواصفات أعمدة ورقة العمل."
+
+#. module: report_xlsx_helper
+#. odoo-python
+#: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py
+msgid ""
+"Programming Error:\n"
+"\n"
+"The 'title' parameter is mandatory when calling the '_write_ws_title' method."
+msgstr ""
+"خطأ برمجي:\n"
+"\n"
+"المعامل 'title' مطلوب عند استدعاء الدالة '_write_ws_title'."
+
+#. module: report_xlsx_helper
+msgid "Report Action"
+msgstr "إجراء التقرير"
+
+#. module: report_xlsx_helper
+msgid "Test Partner XLSX Report"
+msgstr "تقرير XLSX تجريبي لجهات الاتصال"
+

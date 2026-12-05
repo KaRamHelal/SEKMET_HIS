@@ -1,0 +1,16 @@
+# Normalize all text files to LF on checkout and commit across all platforms.
+* text=auto eol=lf
+
+# Imported upstream snapshots retain their source formatting. First-party files
+# outside these paths remain subject to Git's normal whitespace checks.
+analytics/apache-superset/** -whitespace
+analytics/debezium-timestamp-converter/** -whitespace
+
+# These bytes are authenticated by analytics/superset-sso/UPSTREAM.sha256; Git
+# must not normalize line endings. Patch context necessarily mirrors them.
+analytics/superset-sso/upstream/** -text -whitespace
+analytics/superset-sso/patches/** -whitespace
+
+# OpenBao's captured setup state is verified byte for byte against its manifest
+# digests; Git must never normalize these files.
+deploy/secrets/setup-state/** -text

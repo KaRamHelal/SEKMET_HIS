@@ -1,0 +1,2606 @@
+{
+  "applicationId": "superset",
+  "containerKind": "FAB role",
+  "containers": [
+    {
+      "effectivePrimitives": [
+        "all_database_access|all_database_access",
+        "all_datasource_access|all_datasource_access",
+        "all_query_access|all_query_access",
+        "can_activate|TabStateView",
+        "can_add_role_permissions|Role",
+        "can_add|DynamicPlugin",
+        "can_add|RoleModelView",
+        "can_add|Tags",
+        "can_add|UserOAuthModelView",
+        "can_bulk_create|Tag",
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_delete_embedded|Dashboard",
+        "can_delete_query|TabStateView",
+        "can_delete|DynamicPlugin",
+        "can_delete|PermissionViewMenu",
+        "can_delete|RegisterUserModelView",
+        "can_delete|Role",
+        "can_delete|RoleModelView",
+        "can_delete|TabStateView",
+        "can_delete|TableSchemaView",
+        "can_delete|Tags",
+        "can_delete|User",
+        "can_delete|UserOAuthModelView",
+        "can_delete|ViewMenu",
+        "can_download|DynamicPlugin",
+        "can_download|Tags",
+        "can_duplicate|Dataset",
+        "can_edit|DynamicPlugin",
+        "can_edit|RoleModelView",
+        "can_edit|Tags",
+        "can_edit|UserOAuthModelView",
+        "can_estimate_query_cost|SQLLab",
+        "can_execute_sql_query|SQLLab",
+        "can_expanded|TableSchemaView",
+        "can_explore_json|Superset",
+        "can_explore|Superset",
+        "can_export_csv|SQLLab",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_export|Database",
+        "can_export|Dataset",
+        "can_export|ImportExportRestApi",
+        "can_export|SavedQuery",
+        "can_external_metadata_by_name|Datasource",
+        "can_external_metadata|Datasource",
+        "can_fetch_datasource_metadata|Superset",
+        "can_format_sql|SQLLab",
+        "can_get_column_values|Datasource",
+        "can_get_embedded|Dashboard",
+        "can_get_or_create_dataset|Dataset",
+        "can_get_results|SQLLab",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_get|MenuApi",
+        "can_get|OpenApi",
+        "can_get|Permission",
+        "can_get|PermissionViewMenu",
+        "can_get|Role",
+        "can_get|TabStateView",
+        "can_get|User",
+        "can_get|ViewMenu",
+        "can_grant_guest_token|SecurityRestApi",
+        "can_import_|ImportExportRestApi",
+        "can_info|Permission",
+        "can_info|PermissionViewMenu",
+        "can_info|Role",
+        "can_info|User",
+        "can_info|ViewMenu",
+        "can_invalidate|CacheRestApi",
+        "can_list_role_permissions|Role",
+        "can_list|AsyncEventsRestApi",
+        "can_list|DynamicPlugin",
+        "can_list|RegisterUserModelView",
+        "can_list|RoleModelView",
+        "can_list|SavedQuery",
+        "can_list|Tags",
+        "can_list|UserOAuthModelView",
+        "can_log|Superset",
+        "can_migrate_query|TabStateView",
+        "can_post|PermissionViewMenu",
+        "can_post|Role",
+        "can_post|TabStateView",
+        "can_post|TableSchemaView",
+        "can_post|User",
+        "can_post|ViewMenu",
+        "can_put|PermissionViewMenu",
+        "can_put|Role",
+        "can_put|TabStateView",
+        "can_put|User",
+        "can_put|ViewMenu",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|Annotation",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|CssTemplate",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Database",
+        "can_read|Dataset",
+        "can_read|EmbeddedDashboard",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|Log",
+        "can_read|Query",
+        "can_read|ReportSchedule",
+        "can_read|Row Level Security",
+        "can_read|RowLevelSecurity",
+        "can_read|SQLLab",
+        "can_read|SavedQuery",
+        "can_read|SecurityRestApi",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_samples|Datasource",
+        "can_save|Datasource",
+        "can_set_embedded|Dashboard",
+        "can_share_chart|Superset",
+        "can_share_dashboard|Superset",
+        "can_show|DynamicPlugin",
+        "can_show|RegisterUserModelView",
+        "can_show|RoleModelView",
+        "can_show|SwaggerView",
+        "can_show|Tags",
+        "can_show|UserOAuthModelView",
+        "can_slice|Superset",
+        "can_sqllab_history|Superset",
+        "can_sqllab|Superset",
+        "can_store|KV",
+        "can_tags|TagView",
+        "can_this_form_get|ColumnarToDatabaseView",
+        "can_this_form_get|CsvToDatabaseView",
+        "can_this_form_get|ExcelToDatabaseView",
+        "can_this_form_get|ResetMyPasswordView",
+        "can_this_form_get|ResetPasswordView",
+        "can_this_form_get|UserInfoEditView",
+        "can_this_form_post|ColumnarToDatabaseView",
+        "can_this_form_post|CsvToDatabaseView",
+        "can_this_form_post|ExcelToDatabaseView",
+        "can_this_form_post|ResetMyPasswordView",
+        "can_this_form_post|ResetPasswordView",
+        "can_this_form_post|UserInfoEditView",
+        "can_time_range|Api",
+        "can_userinfo|UserOAuthModelView",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "can_warm_up_cache|Chart",
+        "can_warm_up_cache|Dataset",
+        "can_warm_up_cache|Superset",
+        "can_write|Annotation",
+        "can_write|Chart",
+        "can_write|CssTemplate",
+        "can_write|Dashboard",
+        "can_write|DashboardFilterStateRestApi",
+        "can_write|DashboardPermalinkRestApi",
+        "can_write|Database",
+        "can_write|Dataset",
+        "can_write|DynamicPlugin",
+        "can_write|ExploreFormDataRestApi",
+        "can_write|ExplorePermalinkRestApi",
+        "can_write|Log",
+        "can_write|ReportSchedule",
+        "can_write|Row Level Security",
+        "can_write|SavedQuery",
+        "can_write|Tag",
+        "copyrole|RoleModelView",
+        "menu_access|Action Log",
+        "menu_access|Alerts & Report",
+        "menu_access|Annotation Layers",
+        "menu_access|CSS Templates",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Databases",
+        "menu_access|Datasets",
+        "menu_access|Home",
+        "menu_access|List Roles",
+        "menu_access|List Users",
+        "menu_access|Manage",
+        "menu_access|Plugins",
+        "menu_access|Query Search",
+        "menu_access|Row Level Security",
+        "menu_access|SQL Editor",
+        "menu_access|SQL Lab",
+        "menu_access|Saved Queries",
+        "menu_access|Security",
+        "menu_access|Tags",
+        "menu_access|User Registrations",
+        "userinfoedit|UserOAuthModelView"
+      ],
+      "nativeId": "Admin"
+    },
+    {
+      "effectivePrimitives": [
+        "all_database_access|all_database_access",
+        "all_datasource_access|all_datasource_access",
+        "can_add|Tags",
+        "can_bulk_create|Tag",
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_delete_embedded|Dashboard",
+        "can_delete|TableSchemaView",
+        "can_delete|Tags",
+        "can_download|Tags",
+        "can_duplicate|Dataset",
+        "can_edit|Tags",
+        "can_estimate_query_cost|SQLLab",
+        "can_expanded|TableSchemaView",
+        "can_explore_json|Superset",
+        "can_explore|Superset",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_export|Dataset",
+        "can_export|ImportExportRestApi",
+        "can_external_metadata_by_name|Datasource",
+        "can_external_metadata|Datasource",
+        "can_fetch_datasource_metadata|Superset",
+        "can_format_sql|SQLLab",
+        "can_get_column_values|Datasource",
+        "can_get_embedded|Dashboard",
+        "can_get_or_create_dataset|Dataset",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_get|MenuApi",
+        "can_get|OpenApi",
+        "can_import_|ImportExportRestApi",
+        "can_invalidate|CacheRestApi",
+        "can_list|AsyncEventsRestApi",
+        "can_list|DynamicPlugin",
+        "can_list|SavedQuery",
+        "can_list|Tags",
+        "can_log|Superset",
+        "can_post|TableSchemaView",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|Annotation",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|CssTemplate",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Database",
+        "can_read|Dataset",
+        "can_read|EmbeddedDashboard",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|ReportSchedule",
+        "can_read|RowLevelSecurity",
+        "can_read|SecurityRestApi",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_samples|Datasource",
+        "can_save|Datasource",
+        "can_share_chart|Superset",
+        "can_share_dashboard|Superset",
+        "can_show|DynamicPlugin",
+        "can_show|SwaggerView",
+        "can_show|Tags",
+        "can_slice|Superset",
+        "can_store|KV",
+        "can_tags|TagView",
+        "can_this_form_get|ColumnarToDatabaseView",
+        "can_this_form_get|CsvToDatabaseView",
+        "can_this_form_get|ExcelToDatabaseView",
+        "can_this_form_get|ResetMyPasswordView",
+        "can_this_form_post|ColumnarToDatabaseView",
+        "can_this_form_post|CsvToDatabaseView",
+        "can_this_form_post|ExcelToDatabaseView",
+        "can_this_form_post|ResetMyPasswordView",
+        "can_time_range|Api",
+        "can_userinfo|UserOAuthModelView",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "can_write|Annotation",
+        "can_write|Chart",
+        "can_write|CssTemplate",
+        "can_write|Dashboard",
+        "can_write|DashboardFilterStateRestApi",
+        "can_write|DashboardPermalinkRestApi",
+        "can_write|Dataset",
+        "can_write|ExploreFormDataRestApi",
+        "can_write|ExplorePermalinkRestApi",
+        "can_write|ReportSchedule",
+        "can_write|Tag",
+        "menu_access|Alerts & Report",
+        "menu_access|Annotation Layers",
+        "menu_access|CSS Templates",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Databases",
+        "menu_access|Datasets",
+        "menu_access|Home",
+        "menu_access|Manage",
+        "menu_access|Plugins",
+        "menu_access|Tags"
+      ],
+      "nativeId": "Alpha"
+    },
+    {
+      "effectivePrimitives": [
+        "can_add|Tags",
+        "can_bulk_create|Tag",
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_delete_embedded|Dashboard",
+        "can_delete|Tags",
+        "can_download|Tags",
+        "can_edit|Tags",
+        "can_estimate_query_cost|SQLLab",
+        "can_explore_json|Superset",
+        "can_explore|Superset",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_external_metadata_by_name|Datasource",
+        "can_external_metadata|Datasource",
+        "can_fetch_datasource_metadata|Superset",
+        "can_format_sql|SQLLab",
+        "can_get_embedded|Dashboard",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_get|MenuApi",
+        "can_get|OpenApi",
+        "can_invalidate|CacheRestApi",
+        "can_list|AsyncEventsRestApi",
+        "can_list|DynamicPlugin",
+        "can_list|SavedQuery",
+        "can_list|Tags",
+        "can_log|Superset",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Database",
+        "can_read|Dataset",
+        "can_read|EmbeddedDashboard",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|RowLevelSecurity",
+        "can_read|SecurityRestApi",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_share_chart|Superset",
+        "can_share_dashboard|Superset",
+        "can_show|DynamicPlugin",
+        "can_show|SwaggerView",
+        "can_show|Tags",
+        "can_slice|Superset",
+        "can_store|KV",
+        "can_tags|TagView",
+        "can_this_form_get|ResetMyPasswordView",
+        "can_this_form_post|ResetMyPasswordView",
+        "can_time_range|Api",
+        "can_userinfo|UserOAuthModelView",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "can_write|Chart",
+        "can_write|Dashboard",
+        "can_write|DashboardFilterStateRestApi",
+        "can_write|DashboardPermalinkRestApi",
+        "can_write|ExploreFormDataRestApi",
+        "can_write|ExplorePermalinkRestApi",
+        "can_write|Tag",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Databases",
+        "menu_access|Datasets",
+        "menu_access|Home",
+        "menu_access|Plugins",
+        "menu_access|Tags"
+      ],
+      "nativeId": "Gamma"
+    },
+    {
+      "effectivePrimitives": [
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_explore_json|Superset",
+        "can_explore|Superset",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_fetch_datasource_metadata|Superset",
+        "can_get_column_values|Datasource",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_log|Superset",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Dataset",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|Query",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_samples|Datasource",
+        "can_share_chart|Superset",
+        "can_share_dashboard|Superset",
+        "can_slice|Superset",
+        "can_store|KV",
+        "can_tags|TagView",
+        "can_time_range|Api",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "can_warm_up_cache|Chart",
+        "can_warm_up_cache|Dataset",
+        "can_write|Chart",
+        "can_write|Dashboard",
+        "can_write|DashboardFilterStateRestApi",
+        "can_write|DashboardPermalinkRestApi",
+        "can_write|ExploreFormDataRestApi",
+        "can_write|ExplorePermalinkRestApi",
+        "datasource_access|[Analytics].[appointments](id:8)",
+        "datasource_access|[Analytics].[concepts](id:10)",
+        "datasource_access|[Analytics].[conditions](id:3)",
+        "datasource_access|[Analytics].[dialysis_station_utilization](id:6)",
+        "datasource_access|[Analytics].[encounter_diagnoses](id:2)",
+        "datasource_access|[Analytics].[encounter_diagnoses_with_names](id:11)",
+        "datasource_access|[Analytics].[encounters](id:4)",
+        "datasource_access|[Analytics].[inpatient_bed_census](id:9)",
+        "datasource_access|[Analytics].[locations](id:1)",
+        "datasource_access|[Analytics].[mar_administration_events](id:14)",
+        "datasource_access|[Analytics].[observations](id:13)",
+        "datasource_access|[Analytics].[orders](id:17)",
+        "datasource_access|[Analytics].[patient_programs](id:7)",
+        "datasource_access|[Analytics].[patients](id:5)",
+        "datasource_access|[Analytics].[sale_order_lines](id:15)",
+        "datasource_access|[Analytics].[visits](id:12)",
+        "datasource_access|[Analytics].[visits_with_returning_rate](id:16)",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Datasets",
+        "menu_access|Home"
+      ],
+      "nativeId": "Hospital Administrator"
+    },
+    {
+      "effectivePrimitives": [
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_explore_json|Superset",
+        "can_explore|Superset",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_fetch_datasource_metadata|Superset",
+        "can_get_column_values|Datasource",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_log|Superset",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Dataset",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_samples|Datasource",
+        "can_share_chart|Superset",
+        "can_share_dashboard|Superset",
+        "can_slice|Superset",
+        "can_store|KV",
+        "can_tags|TagView",
+        "can_time_range|Api",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "can_write|Chart",
+        "can_write|Dashboard",
+        "can_write|DashboardFilterStateRestApi",
+        "can_write|DashboardPermalinkRestApi",
+        "can_write|ExploreFormDataRestApi",
+        "can_write|ExplorePermalinkRestApi",
+        "datasource_access|[Analytics].[appointments](id:8)",
+        "datasource_access|[Analytics].[concepts](id:10)",
+        "datasource_access|[Analytics].[conditions](id:3)",
+        "datasource_access|[Analytics].[dialysis_station_utilization](id:6)",
+        "datasource_access|[Analytics].[encounter_diagnoses](id:2)",
+        "datasource_access|[Analytics].[encounter_diagnoses_with_names](id:11)",
+        "datasource_access|[Analytics].[encounters](id:4)",
+        "datasource_access|[Analytics].[inpatient_bed_census](id:9)",
+        "datasource_access|[Analytics].[locations](id:1)",
+        "datasource_access|[Analytics].[mar_administration_events](id:14)",
+        "datasource_access|[Analytics].[observations](id:13)",
+        "datasource_access|[Analytics].[orders](id:17)",
+        "datasource_access|[Analytics].[patient_programs](id:7)",
+        "datasource_access|[Analytics].[patients](id:5)",
+        "datasource_access|[Analytics].[sale_order_lines](id:15)",
+        "datasource_access|[Analytics].[visits](id:12)",
+        "datasource_access|[Analytics].[visits_with_returning_rate](id:16)",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Datasets",
+        "menu_access|Home"
+      ],
+      "nativeId": "Hospital Analytics Author"
+    },
+    {
+      "effectivePrimitives": [
+        "can_csv|Superset",
+        "can_dashboard_permalink|Superset",
+        "can_dashboard|Superset",
+        "can_explore_json|Superset",
+        "can_export|Chart",
+        "can_export|Dashboard",
+        "can_fetch_datasource_metadata|Superset",
+        "can_get_column_values|Datasource",
+        "can_get_value|KV",
+        "can_get|Datasource",
+        "can_log|Superset",
+        "can_query_form_data|Api",
+        "can_query|Api",
+        "can_read|AdvancedDataType",
+        "can_read|AvailableDomains",
+        "can_read|Chart",
+        "can_read|Dashboard",
+        "can_read|DashboardFilterStateRestApi",
+        "can_read|DashboardPermalinkRestApi",
+        "can_read|Dataset",
+        "can_read|Explore",
+        "can_read|ExploreFormDataRestApi",
+        "can_read|ExplorePermalinkRestApi",
+        "can_read|Tag",
+        "can_recent_activity|Log",
+        "can_samples|Datasource",
+        "can_slice|Superset",
+        "can_tags|TagView",
+        "can_time_range|Api",
+        "can_view_chart_as_table|Dashboard",
+        "can_view_query|Dashboard",
+        "datasource_access|[Analytics].[appointments](id:8)",
+        "datasource_access|[Analytics].[concepts](id:10)",
+        "datasource_access|[Analytics].[conditions](id:3)",
+        "datasource_access|[Analytics].[dialysis_station_utilization](id:6)",
+        "datasource_access|[Analytics].[encounter_diagnoses](id:2)",
+        "datasource_access|[Analytics].[encounter_diagnoses_with_names](id:11)",
+        "datasource_access|[Analytics].[encounters](id:4)",
+        "datasource_access|[Analytics].[inpatient_bed_census](id:9)",
+        "datasource_access|[Analytics].[locations](id:1)",
+        "datasource_access|[Analytics].[mar_administration_events](id:14)",
+        "datasource_access|[Analytics].[observations](id:13)",
+        "datasource_access|[Analytics].[orders](id:17)",
+        "datasource_access|[Analytics].[patient_programs](id:7)",
+        "datasource_access|[Analytics].[patients](id:5)",
+        "datasource_access|[Analytics].[sale_order_lines](id:15)",
+        "datasource_access|[Analytics].[visits](id:12)",
+        "datasource_access|[Analytics].[visits_with_returning_rate](id:16)",
+        "menu_access|Charts",
+        "menu_access|Dashboards",
+        "menu_access|Data",
+        "menu_access|Datasets",
+        "menu_access|Home"
+      ],
+      "nativeId": "Hospital Analytics Viewer"
+    },
+    {
+      "effectivePrimitives": [],
+      "nativeId": "Public"
+    },
+    {
+      "effectivePrimitives": [
+        "can_activate|TabStateView",
+        "can_csv|Superset",
+        "can_delete_query|TabStateView",
+        "can_delete|TabStateView",
+        "can_execute_sql_query|SQLLab",
+        "can_export_csv|SQLLab",
+        "can_export|SavedQuery",
+        "can_get_results|SQLLab",
+        "can_get|TabStateView",
+        "can_migrate_query|TabStateView",
+        "can_post|TabStateView",
+        "can_put|TabStateView",
+        "can_read|Database",
+        "can_read|Query",
+        "can_read|SQLLab",
+        "can_read|SavedQuery",
+        "can_sqllab_history|Superset",
+        "can_sqllab|Superset",
+        "can_write|SavedQuery",
+        "menu_access|Query Search",
+        "menu_access|SQL Editor",
+        "menu_access|SQL Lab",
+        "menu_access|Saved Queries"
+      ],
+      "nativeId": "sql_lab"
+    }
+  ],
+  "counts": {
+    "permissionViewBindings": 580,
+    "permissionViews": 210,
+    "resources": 19,
+    "roles": 8
+  },
+  "enforcementConsumers": [
+    "Flask AppBuilder security manager",
+    "Superset datasource and dashboard access",
+    "Superset row-level security"
+  ],
+  "lifecycle": "active",
+  "primitiveKind": "permission-view",
+  "primitives": [
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "all_database_access|all_database_access"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "all_datasource_access|all_datasource_access"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "all_query_access|all_query_access"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_activate|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_add_role_permissions|Role"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_add|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_add|RoleModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_add|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_add|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_bulk_create|Tag"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_csv|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_dashboard_permalink|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_dashboard|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete_embedded|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete_query|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|PermissionViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|RegisterUserModelView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|Role"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|RoleModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|TableSchemaView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|User"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_delete|ViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_download|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_download|Tags"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_duplicate|Dataset"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_edit|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_edit|RoleModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_edit|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_edit|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_estimate_query_cost|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_execute_sql_query|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_expanded|TableSchemaView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_explore_json|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_explore|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export_csv|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|Chart"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|Database"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|Dataset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|ImportExportRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_export|SavedQuery"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_external_metadata_by_name|Datasource"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_external_metadata|Datasource"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_fetch_datasource_metadata|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_format_sql|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get_column_values|Datasource"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get_embedded|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get_or_create_dataset|Dataset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get_results|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get_value|KV"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|Datasource"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|MenuApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|OpenApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|Permission"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|PermissionViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|Role"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|User"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_get|ViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_grant_guest_token|SecurityRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_import_|ImportExportRestApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_info|Permission"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_info|PermissionViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_info|Role"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_info|User"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_info|ViewMenu"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_invalidate|CacheRestApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list_role_permissions|Role"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|AsyncEventsRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|RegisterUserModelView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|RoleModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|SavedQuery"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_list|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_log|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_migrate_query|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|PermissionViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|Role"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|TableSchemaView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|User"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_post|ViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_put|PermissionViewMenu"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_put|Role"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_put|TabStateView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_put|User"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_put|ViewMenu"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_query_form_data|Api"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_query|Api"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|AdvancedDataType"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Annotation"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|AvailableDomains"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Chart"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|CssTemplate"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|DashboardFilterStateRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|DashboardPermalinkRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Database"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Dataset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|EmbeddedDashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Explore"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|ExploreFormDataRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|ExplorePermalinkRestApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Log"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Hospital Administrator",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Query"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|ReportSchedule"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Row Level Security"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|RowLevelSecurity"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|SQLLab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|SavedQuery"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|SecurityRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_read|Tag"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_recent_activity|Log"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_samples|Datasource"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_save|Datasource"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_set_embedded|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_share_chart|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_share_dashboard|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|RegisterUserModelView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|RoleModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|SwaggerView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_show|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_slice|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_sqllab_history|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_sqllab|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_store|KV"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_tags|TagView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|ColumnarToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|CsvToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|ExcelToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|ResetMyPasswordView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|ResetPasswordView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_get|UserInfoEditView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|ColumnarToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|CsvToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|ExcelToDatabaseView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|ResetMyPasswordView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|ResetPasswordView"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_this_form_post|UserInfoEditView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_time_range|Api"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_userinfo|UserOAuthModelView"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_view_chart_as_table|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_view_query|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Hospital Administrator"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_warm_up_cache|Chart"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Hospital Administrator"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_warm_up_cache|Dataset"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_warm_up_cache|Superset"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Annotation"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Chart"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|CssTemplate"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Dashboard"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|DashboardFilterStateRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|DashboardPermalinkRestApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Database"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Dataset"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|DynamicPlugin"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|ExploreFormDataRestApi"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|ExplorePermalinkRestApi"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Log"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|ReportSchedule"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Row Level Security"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|SavedQuery"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "can_write|Tag"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "copyrole|RoleModelView"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[appointments](id:8)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[concepts](id:10)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[conditions](id:3)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[dialysis_station_utilization](id:6)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[encounter_diagnoses](id:2)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[encounter_diagnoses_with_names](id:11)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[encounters](id:4)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[inpatient_bed_census](id:9)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[locations](id:1)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[mar_administration_events](id:14)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[observations](id:13)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[orders](id:17)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[patient_programs](id:7)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[patients](id:5)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[sale_order_lines](id:15)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[visits](id:12)"
+    },
+    {
+      "containers": [
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "datasource_access|[Analytics].[visits_with_returning_rate](id:16)"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Action Log"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Alerts & Report"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Annotation Layers"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|CSS Templates"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Charts"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Dashboards"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Data"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Databases"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Datasets"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma",
+        "Hospital Administrator",
+        "Hospital Analytics Author",
+        "Hospital Analytics Viewer"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Home"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|List Roles"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|List Users"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Manage"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Plugins"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Query Search"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Row Level Security"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|SQL Editor"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|SQL Lab"
+    },
+    {
+      "containers": [
+        "Admin",
+        "sql_lab"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Saved Queries"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Security"
+    },
+    {
+      "containers": [
+        "Admin",
+        "Alpha",
+        "Gamma"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|Tags"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "menu_access|User Registrations"
+    },
+    {
+      "containers": [
+        "Admin"
+      ],
+      "kind": "permission-view",
+      "nativeId": "userinfoedit|UserOAuthModelView"
+    }
+  ],
+  "resources": {
+    "database": [
+      {
+        "nativeId": "1",
+        "values": [
+          "Analytics"
+        ]
+      },
+      {
+        "nativeId": "2",
+        "values": [
+          "examples"
+        ]
+      }
+    ],
+    "dataset": [
+      {
+        "nativeId": "1",
+        "values": [
+          "locations"
+        ]
+      },
+      {
+        "nativeId": "2",
+        "values": [
+          "encounter_diagnoses"
+        ]
+      },
+      {
+        "nativeId": "3",
+        "values": [
+          "conditions"
+        ]
+      },
+      {
+        "nativeId": "4",
+        "values": [
+          "encounters"
+        ]
+      },
+      {
+        "nativeId": "5",
+        "values": [
+          "patients"
+        ]
+      },
+      {
+        "nativeId": "6",
+        "values": [
+          "dialysis_station_utilization"
+        ]
+      },
+      {
+        "nativeId": "7",
+        "values": [
+          "patient_programs"
+        ]
+      },
+      {
+        "nativeId": "8",
+        "values": [
+          "appointments"
+        ]
+      },
+      {
+        "nativeId": "9",
+        "values": [
+          "inpatient_bed_census"
+        ]
+      },
+      {
+        "nativeId": "10",
+        "values": [
+          "concepts"
+        ]
+      },
+      {
+        "nativeId": "11",
+        "values": [
+          "encounter_diagnoses_with_names"
+        ]
+      },
+      {
+        "nativeId": "12",
+        "values": [
+          "visits"
+        ]
+      },
+      {
+        "nativeId": "13",
+        "values": [
+          "observations"
+        ]
+      },
+      {
+        "nativeId": "14",
+        "values": [
+          "mar_administration_events"
+        ]
+      },
+      {
+        "nativeId": "15",
+        "values": [
+          "sale_order_lines"
+        ]
+      },
+      {
+        "nativeId": "16",
+        "values": [
+          "visits_with_returning_rate"
+        ]
+      },
+      {
+        "nativeId": "17",
+        "values": [
+          "orders"
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "capturedAt": "2026-09-24T15:25:00Z",
+    "releaseId": "git-65338604a309-20260924T123459Z-3104944",
+    "sourceRevision": "65338604a3092919f67deff51e99e7926c99cd98"
+  },
+  "schemaVersion": 2
+}

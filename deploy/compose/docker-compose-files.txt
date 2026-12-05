@@ -1,0 +1,62 @@
+# Compose files loaded by deploy/srx-compose.sh, in order. Lines are repo-relative;
+# the script prefixes $REPO_ROOT and hard-fails on a missing file.
+#
+# *-sso.yml and docker-compose-keycloak.yml are filtered at run time only when
+# ENABLE_SSO=false is explicitly requested. D20 supersedes D17: SSO is on by
+# default for the golden topology.
+#
+# THIS IS THE D20 DELIBERATE TOPOLOGY. Counts must be taken from the rendered
+# service set, not by adding per-file counts (override files repeat services):
+#
+#   this file lists                                  28 compose entries
+#   SSO=true, ORTHANC=false (supported opt-out)     19 load
+#   SSO=false, ORTHANC=false (recovery/debug only)   12 load
+#   SSO=true, ORTHANC=true (default RC3 PACS)        24 load
+#
+# The omission was previously implicit, which made it indistinguishable from an
+# oversight - ozone/ozone/distro assembles binaries and configs for the full
+# topology, so deploy/distro legitimately contains artifacts with no consumer in
+# this deployment. Recorded here so the two never get confused again.
+#
+# Deliberately not loaded, and why:
+#
+#   external-ports                     Publishes service ports directly to the host.
+#                                      deploy/compose/docker-compose-proxy.yml is how
+#                                      this deployment exposes anything.
+#   logging-grafana                    D20 requires the agent and a real destination;
+#                                      local Loki provides that destination. Grafana is
+#                                      observability, not the active Superset/Ozone
+#                                      Analytics product surface.
+#   restore, restore-sso               Backup restore topology, brought up deliberately
+#                                      when restoring rather than run continuously.
+#
+# Adding a service means adding its file here AND confirming deploy/distro carries
+# what it mounts - tools/check-provenance.sh and the golden gate cover the rest.
+#
+ozone/ozone-docker-compose/docker-compose-common.yml
+ozone/ozone-docker-compose/docker-compose-keycloak.yml
+ozone/ozone-docker-compose/docker-compose-odoo.yml
+ozone/ozone-docker-compose/docker-compose-odoo-sso.yml
+ozone/ozone-docker-compose/docker-compose-openmrs.yml
+ozone/ozone-docker-compose/docker-compose-openmrs-sso.yml
+ozone/ozone-docker-compose/docker-compose-senaite.yml
+ozone/ozone-docker-compose/docker-compose-senaite-sso.yml
+ozone/ozone-docker-compose/docker-compose-orthanc.yml
+ozone/ozone-docker-compose/docker-compose-redis.yml
+ozone/ozone-docker-compose/docker-compose-backup.yml
+ozone/ozone-docker-compose/docker-compose-eip-odoo-openmrs.yml
+ozone/ozone-docker-compose/docker-compose-eip-odoo-openmrs-sso.yml
+ozone/ozone-docker-compose/docker-compose-eip-openmrs-senaite.yml
+ozone/ozone-docker-compose/docker-compose-eip-openmrs-senaite-sso.yml
+ozone/ozone-docker-compose/docker-compose-eip-openmrs-orthanc.yml
+ozone/ozone-docker-compose/docker-compose-eip-openmrs-orthanc-sso.yml
+ozone/ozone-docker-compose/docker-compose-demo.yml
+ozone/ozone-docker-compose/docker-compose-logging-loki.yaml
+ozone/ozone-docker-compose/docker-compose-logging-agent.yml
+deploy/compose/docker-compose-analytics.yml
+deploy/compose/docker-compose-build.yml
+deploy/compose/docker-compose-authority-sso.yml
+deploy/compose/docker-compose-proxy.yml
+deploy/compose/docker-compose-orthanc-proxy.yml
+deploy/compose/docker-compose-build-sso.yml
+deploy/compose/docker-compose-d20.yml

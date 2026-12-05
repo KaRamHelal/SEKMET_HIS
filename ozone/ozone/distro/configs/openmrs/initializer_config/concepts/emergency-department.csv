@@ -1,0 +1,11 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Short name:en,Description:en,Data class,Data type,Answers,Members,Attribute|7c3a3235-1588-413b-90dc-ff31ea97c7c3,_version:1,_order:3305
+44748e3f-b6cc-4b47-9189-5286cbb89e64,,,Emergency care,Emergency care,Emergency department treatment service,Misc,N/A,,,,,
+7458d290-7f96-4441-b347-ab8f38f859ad,,,Emergency department consultation,ED consultation,Emergency department clinician assessment and treatment,Procedure,N/A,,,internal,,
+1e60e105-5d0e-4695-9508-8f4872ac011f,,,Left without being seen,Left without being seen,Patient left the emergency department before clinician assessment,Misc,N/A,,,,,
+213e5419-02fe-4964-8bbd-314736343744,,,Left against medical advice,Left against medical advice,Patient left the emergency department against medical advice,Misc,N/A,,,,,
+1def5b9b-7e66-4633-b0a6-ff34924694d6,,,Walk-in,Walk-in,Patient arrived at the emergency department on foot or unassisted,Misc,N/A,,,,,
+17194529-046c-4fb8-bbf4-59cd4eb83f34,,,Ambulance,Ambulance,Patient arrived at the emergency department by ambulance,Misc,N/A,,,,,
+64613156-11a7-4b35-abb0-66976b35d277,,,Private vehicle,Private vehicle,Patient arrived at the emergency department by private vehicle,Misc,N/A,,,,,
+c041558c-2de6-4feb-8b99-8d530c5c1fc5,,,Police,Police,Patient was brought to the emergency department by police,Misc,N/A,,,,,
+74d7904f-e775-46ec-8617-d8684f056aee,,,Mode of arrival,Mode of arrival,How the patient arrived at the emergency department,Question,Coded,1def5b9b-7e66-4633-b0a6-ff34924694d6;17194529-046c-4fb8-bbf4-59cd4eb83f34;64613156-11a7-4b35-abb0-66976b35d277;c041558c-2de6-4feb-8b99-8d530c5c1fc5,,,,
+e6a6ca09-e43a-416e-80f9-a7c254b81aa1,,,Queue priority order,Queue priority order,"Native queue priorities, least urgent first; queue.sortWeightGenerator ranks by this order",ConvSet,N/A,,f4620bfa-3625-4883-bd3f-84c2cce14470;dc3492ef-24a5-4fd9-b58d-4fd2acf7071f;04f6f7e0-e3cb-4e13-a133-4479f759574e,,,

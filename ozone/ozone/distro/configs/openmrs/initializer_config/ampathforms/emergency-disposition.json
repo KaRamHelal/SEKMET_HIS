@@ -1,0 +1,66 @@
+{
+  "name": "Emergency Disposition",
+  "description": "Emergency department outcome other than admission. Admission uses the Ward Admission form.",
+  "version": "1.0",
+  "published": true,
+  "retired": false,
+  "encounter": "Consultation",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Disposition",
+      "sections": [
+        {
+          "label": "Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Emergency disposition",
+              "type": "obsGroup",
+              "questionOptions": {
+                "rendering": "group",
+                "concept": "CIEL:169405"
+              },
+              "id": "emergencyDispositionConstruct",
+              "questions": [
+                {
+                  "label": "Outcome",
+                  "type": "obs",
+                  "required": "true",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "CIEL:169402",
+                    "answers": [
+                      {
+                        "concept": "CIEL:169401",
+                        "label": "Discharged home"
+                      },
+                      {
+                        "concept": "CIEL:167732",
+                        "label": "Transferred to another facility"
+                      },
+                      {
+                        "concept": "1e60e105-5d0e-4695-9508-8f4872ac011f",
+                        "label": "Left without being seen"
+                      },
+                      {
+                        "concept": "213e5419-02fe-4964-8bbd-314736343744",
+                        "label": "Left against medical advice"
+                      },
+                      {
+                        "concept": "CIEL:159",
+                        "label": "Died in the department"
+                      }
+                    ]
+                  },
+                  "id": "disposition"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

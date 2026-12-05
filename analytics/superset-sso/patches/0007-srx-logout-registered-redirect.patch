@@ -1,0 +1,21 @@
+Return Superset logout to the Keycloak-registered Superset root
+
+The identity reconciler registers only `SUPERSET_PUBLIC_URL` as the
+`sekmet-analytics` post-logout redirect, the same value as
+`LOGOUT_REDIRECT_URL`. Logout asked Keycloak to return to `/login/`, which
+Keycloak rejected with "Invalid redirect uri", so the Keycloak session stayed
+open. Logout now returns to the configured root, which sends an anonymous
+visit on to sign-in (HIS-0025).
+
+--- a/security.py
++++ b/security.py
+@@ -44,7 +44,8 @@
+             return Response(status=204)
+ 
+         provider_obj = self.appbuilder.sm.oauth_remotes[provider]
+-        redirect_url = request.url_root.strip("/") + self.appbuilder.get_url_for_login
++        # Keycloak accepts only the registered Superset root after logout.
++        redirect_url = self.appbuilder.app.config["LOGOUT_REDIRECT_URL"]
+         logout_base_url = (
+             os.environ["KEYCLOAK_PUBLIC_URL"].rstrip("/")
+             + "/realms/sekmet/protocol/openid-connect/logout"

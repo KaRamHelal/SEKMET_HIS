@@ -1,0 +1,1415 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* srx_hospital_claims
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 19:21+0000\n"
+"PO-Revision-Date: 2026-08-29 19:30+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5;\n"
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_hospital_claim_line_srx_claim_resource_unique
+msgid "A clinical resource may occur only once in a claim."
+msgstr "لا يجوز إدراج السجل السريري أكثر من مرة في المطالبة."
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_patient_coverage_srx_coverage_member_unique
+msgid "A member identifier may occur only once in a payer plan."
+msgstr "لا يجوز تكرار معرّف العضو في خطة جهة السداد."
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_payer_plan_srx_plan_external_unique
+msgid "A payer plan identifier must be unique."
+msgstr "يجب أن يكون معرّف خطة جهة السداد فريداً."
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_remittance_srx_remittance_external_unique
+msgid "A payer remittance identifier must be unique."
+msgstr "يجب أن يكون معرّف إشعار السداد فريداً."
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_claim_appeal__state__accepted
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__accepted
+msgid "Accepted"
+msgstr "تم القبول"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__active
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__adjudication_fhir
+msgid "Adjudication Fhir"
+msgstr "نتيجة البت بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__adjustment_code
+msgid "Adjustment Code"
+msgstr "رمز التسوية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__annual_limit
+msgid "Annual Limit"
+msgstr "الحد السنوي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__appeal_ids
+msgid "Appeal"
+msgstr "تظلّم"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__appeal_identifier
+msgid "Appeal Identifier"
+msgstr "معرّف التظلّم"
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_claim_appeal_srx_appeal_identifier_unique
+msgid "Appeal identifiers must be unique."
+msgstr "يجب أن تكون معرّفات التظلّمات فريدة."
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__appealed
+msgid "Appealed"
+msgstr "قُدّم تظلّم بشأنه"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_claim_appeal
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_claim_appeal
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Appeals"
+msgstr "التظلّمات"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__approved
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_tree
+msgid "Approved"
+msgstr "تمت الموافقة "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__approved_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__approved_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__approved_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__approved_amount
+msgid "Approved Amount"
+msgstr "المبلغ المعتمد"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__authorization_id
+msgid "Authorization"
+msgstr "الموافقة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__authorization_identifier
+msgid "Authorization Identifier"
+msgstr "معرّف الموافقة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_prior_authorization_srx_authorization_request_unique
+msgid "Authorization request identifiers must be unique."
+msgstr "يجب أن تكون معرّفات طلبات الموافقة فريدة."
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__cancelled
+msgid "Cancelled"
+msgstr "تم الإلغاء "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_patient_coverage__relationship__child
+msgid "Child"
+msgstr "ابن / ابنة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__claim_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__claim_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__claim_id
+msgid "Claim"
+msgstr "المطالبة"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_claim_appeal
+msgid "Claim Appeal"
+msgstr "تظلّم على مطالبة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__claim_fhir
+msgid "Claim Fhir"
+msgstr "المطالبة بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__claim_identifier
+msgid "Claim Identifier"
+msgstr "معرّف المطالبة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__claim_line_id
+msgid "Claim Line"
+msgstr "بند المطالبة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_hospital_claim_srx_claim_identifier_unique
+msgid "Claim identifiers must be unique."
+msgstr "يجب أن تكون معرّفات المطالبات فريدة."
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_tree
+msgid "Claimed"
+msgstr "مُطالب به"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__claimed_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__claimed_amount
+msgid "Claimed Amount"
+msgstr "المبلغ المُطالب به"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_hospital_claim
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_hospital_claim
+msgid "Claims"
+msgstr "المطالبات"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_payer_plan__payer_type__commercial
+msgid "Commercial / Private"
+msgstr "تجاري / خاص"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__coverage_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__coverage_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__coverage_id
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_patient_coverage
+msgid "Coverage"
+msgstr "التغطية"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_eligibility_check
+msgid "Coverage Eligibility Check"
+msgstr "التحقق من أهلية التغطية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__coverage_percent
+msgid "Coverage Percent"
+msgstr "نسبة التغطية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__create_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__denial_code
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__denial_code
+msgid "Denial Code"
+msgstr "رمز الرفض"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__denial_reason
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__denial_reason
+msgid "Denial Reason"
+msgstr "سبب الرفض"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_claim_appeal__state__denied
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__denied
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__denied
+msgid "Denied"
+msgstr "مرفوض"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Deny"
+msgstr "رفض "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__display_name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_claim_appeal__state__draft
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__draft
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: srx_hospital_claims
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_eligibility_check
+msgid "Eligibility"
+msgstr "الأهلية"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_eligibility_check
+msgid "Eligibility Checks"
+msgstr "عمليات التحقق من الأهلية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.constraint,message:srx_hospital_claims.constraint_srx_eligibility_check_srx_eligibility_request_unique
+msgid "Eligibility request identifiers must be unique."
+msgstr "يجب أن تكون معرّفات طلبات التحقق من الأهلية فريدة."
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_eligibility_check__outcome__eligible
+msgid "Eligible"
+msgstr "مؤهل"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_payer_plan__payer_type__employer
+msgid "Employer / Corporate"
+msgstr "جهة عمل / شركة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_eligibility_check__outcome__error
+msgid "Error"
+msgstr "خطأ"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__error_message
+msgid "Error Message"
+msgstr "رسالة الخطأ"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__expired
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__external_identifier
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__external_identifier
+msgid "External Identifier"
+msgstr "مُعرف خارجي"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "FHIR Claim"
+msgstr "مطالبة FHIR"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_claim_appeal_form
+msgid "FHIR request"
+msgstr "طلب FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__fhir_coverage
+msgid "Fhir Coverage"
+msgstr "التغطية بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__fhir_explanation_of_benefit
+msgid "Fhir Explanation Of Benefit"
+msgstr "بيان المنافع بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_claim_appeal_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Finalize Internally"
+msgstr "اعتماد نهائي داخلياً"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__finalized_at
+msgid "Finalized At"
+msgstr "وقت الاعتماد النهائي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء) "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثال: fa-tasks "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة "
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_hospital_claim
+msgid "Hospital Claim"
+msgstr "مطالبة المستشفى"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_hospital_claim_line
+msgid "Hospital Claim Line"
+msgstr "بند مطالبة المستشفى"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_payer_plan
+msgid "Hospital Payer Plan"
+msgstr "خطة جهة سداد المستشفى"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى. "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها. "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__message_has_error
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__openmrs_patient_uuid
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_patient_coverage__openmrs_patient_uuid
+msgid ""
+"Immutable clinical identity. It must never be reused for another patient."
+msgstr "هوية سريرية ثابتة. يجب عدم إعادة استخدامها لمريض آخر."
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_eligibility_check__outcome__ineligible
+msgid "Ineligible"
+msgstr "غير مؤهل"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__invoice_ids
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__invoice_line_id
+msgid "Invoice Line"
+msgstr "بند الفاتورة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__write_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__line_ids
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__line_ids
+msgid "Line"
+msgstr "البند "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__member_identifier
+msgid "Member Identifier"
+msgstr "معرّف العضو"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__name
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الفعالية التالية في تقويم الأنشطة "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__openmrs_patient_uuid
+msgid "OpenMRS Patient UUID"
+msgstr "معرّف UUID لمريض OpenMRS"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__openmrs_visit_uuid
+msgid "Openmrs Visit Uuid"
+msgstr "معرّف UUID لزيارة OpenMRS"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_patient_coverage__relationship__other
+msgid "Other"
+msgstr "غير ذلك"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__outcome
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__paid
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_tree
+msgid "Paid"
+msgstr "مدفوع"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__paid_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__paid_amount
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__paid_amount
+msgid "Paid Amount"
+msgstr "المبلغ المسدد"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_eligibility_check__outcome__partial
+msgid "Partial"
+msgstr "جزئي"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Partial Approval"
+msgstr "موافقة جزئية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__partial
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__partial
+msgid "Partially Approved"
+msgstr "معتمد جزئياً"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__patient_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__patient_id
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Patient"
+msgstr "المريض"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_patient_coverage
+#: model:ir.model,name:srx_hospital_claims.model_srx_patient_coverage
+msgid "Patient Coverage"
+msgstr "تغطية المريض"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__patient_percent
+msgid "Patient Percent"
+msgstr "نسبة المريض"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__patient_responsibility
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__patient_responsibility
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__patient_responsibility
+msgid "Patient Responsibility"
+msgstr "مسؤولية المريض"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__payer_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__payer_id
+msgid "Payer"
+msgstr "جهة السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_payer_plan
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_payer_plan
+msgid "Payer Plans"
+msgstr "خطط جهات السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_remittance
+msgid "Payer Remittance"
+msgstr "إشعار سداد من جهة السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_remittance_line
+msgid "Payer Remittance Line"
+msgstr "بند إشعار السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__payer_type
+msgid "Payer Type"
+msgstr "نوع جهة السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_eligibility_check__outcome__pending
+msgid "Pending"
+msgstr "قيد الانتظار "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__plan_id
+msgid "Plan"
+msgstr "الخطة "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_remittance__state__posted
+msgid "Posted"
+msgstr "مُرحّل "
+
+#. module: srx_hospital_claims
+#: model:ir.model,name:srx_hospital_claims.model_srx_prior_authorization
+msgid "Prior Authorization"
+msgstr "موافقة مسبقة"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_prior_authorization
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_prior_authorization
+msgid "Prior Authorizations"
+msgstr "الموافقات المسبقة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_claim_appeal__state__ready
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__ready
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_remittance__state__received
+msgid "Received"
+msgstr "تم الاستلام "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__received_at
+msgid "Received At"
+msgstr "وقت الاستلام"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_remittance__state__reconciled
+msgid "Reconciled"
+msgstr "تمت التسوية"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Record Paid"
+msgstr "تسجيل السداد"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_patient_coverage_form
+msgid "Recorded FHIR representation"
+msgstr "نسخة FHIR المسجلة"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_remittance_form
+msgid "Recorded explanation of benefit"
+msgstr "بيان المنافع المسجل"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_eligibility_check_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_prior_authorization_form
+msgid "Recorded request"
+msgstr "الطلب المسجل"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_claim_appeal_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_eligibility_check_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_prior_authorization_form
+msgid "Recorded response"
+msgstr "الاستجابة المسجلة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__relationship
+msgid "Relationship"
+msgstr "صلة القرابة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance_line__remittance_id
+msgid "Remittance"
+msgstr "إشعار السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.actions.act_window,name:srx_hospital_claims.action_srx_remittance
+#: model:ir.ui.menu,name:srx_hospital_claims.menu_srx_remittance
+msgid "Remittances"
+msgstr "إشعارات السداد"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__request_date
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__request_date
+msgid "Request Date"
+msgstr "تاريخ الطلب"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__request_fhir
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__request_fhir
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__request_fhir
+msgid "Request Fhir"
+msgstr "الطلب بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__request_identifier
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__request_identifier
+msgid "Request Identifier"
+msgstr "معرّف الطلب"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__requires_authorization
+msgid "Requires Authorization"
+msgstr "يتطلب موافقة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_payer_plan__requires_eligibility
+msgid "Requires Eligibility"
+msgstr "يتطلب تحققاً من الأهلية"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__response_date
+msgid "Response Date"
+msgstr "تاريخ الاستجابة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__response_fhir
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_eligibility_check__response_fhir
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__response_fhir
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__response_fhir
+msgid "Response Fhir"
+msgstr "الاستجابة بصيغة FHIR"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_patient_coverage__relationship__self
+msgid "Self"
+msgstr "ذاتي "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__sequence
+msgid "Sequence"
+msgstr "تسلسل "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__service_date
+msgid "Service Date"
+msgstr "تاريخ الخدمة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__source_resource_type
+msgid "Source Resource Type"
+msgstr "نوع السجل المصدر"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__source_resource_uuid
+msgid "Source Resource Uuid"
+msgstr "معرّف UUID للسجل المصدر"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_patient_coverage__relationship__spouse
+msgid "Spouse"
+msgstr "الزوج / الزوجة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_account_bank_statement_line__srx_claim_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_account_move__srx_claim_id
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_account_payment__srx_claim_id
+msgid "Srx Claim"
+msgstr "مطالبة SRX"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__state
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__state
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__state
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__state
+msgid "State"
+msgstr "الولاية "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الأنشطة المعتمدة على الحالة\nالمتأخرة: تاريخ الاستحقاق مر\nاليوم: تاريخ النشاط هو اليوم\nالمخطط: الأنشطة المستقبلية."
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_prior_authorization__state__submitted
+msgid "Submitted"
+msgstr "تم الإرسال"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__subscriber_name
+msgid "Subscriber Name"
+msgstr "اسم المشترك"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_claim_appeal__supporting_information
+msgid "Supporting Information"
+msgstr "المعلومات الداعمة"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_claim_appeal_form
+msgid "Supporting information"
+msgstr "المعلومات الداعمة"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_remittance_tree
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_remittance__total_amount
+msgid "Total Amount"
+msgstr "المبلغ الإجمالي"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل. "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_payer_plan__payer_type__uhia
+msgid "UHIA"
+msgstr "UHIA"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim_line__unit_price
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__valid_from
+msgid "Valid From"
+msgstr "صالح من"
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_patient_coverage__valid_to
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_prior_authorization__valid_to
+msgid "Valid To"
+msgstr "صالح حتى"
+
+#. module: srx_hospital_claims
+#: model_terms:ir.ui.view,arch_db:srx_hospital_claims.view_srx_hospital_claim_form
+msgid "Validate"
+msgstr "تصديق "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields.selection,name:srx_hospital_claims.selection__srx_hospital_claim__state__validated
+msgid "Validated"
+msgstr "تم التصديق "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,field_description:srx_hospital_claims.field_srx_hospital_claim__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني "
+
+#. module: srx_hospital_claims
+#: model:ir.model.fields,help:srx_hospital_claims.field_srx_hospital_claim__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني "
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/coverage.py:0
+msgid "Coverage percentages must be between 0 and 100."
+msgstr "يجب أن تكون نسب التغطية بين 0 و100."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/coverage.py:0
+msgid "Payer and patient percentages must total 100."
+msgstr "يجب أن يكون مجموع نسبتي جهة السداد والمريض 100."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/coverage.py:0
+msgid "The annual coverage limit cannot be negative."
+msgstr "لا يمكن أن يكون الحد السنوي للتغطية سالبًا."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/coverage.py:0
+msgid "Coverage cannot end before it starts."
+msgstr "لا يمكن أن تنتهي التغطية قبل تاريخ بدايتها."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Only a draft claim can be validated."
+msgstr "لا يمكن التحقق إلا من مطالبة في حالة المسودة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "The selected coverage is not active."
+msgstr "التغطية المحددة غير نشطة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "The selected coverage belongs to another patient."
+msgstr "التغطية المحددة تخص مريضًا آخر."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "The selected coverage is not valid on the service date."
+msgstr "التغطية المحددة غير سارية في تاريخ الخدمة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "The claim must use the payer plan currency."
+msgstr "يجب أن تستخدم المطالبة عملة خطة جهة السداد."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "This claim requires recorded eligibility for the same visit."
+msgstr "تتطلب هذه المطالبة تسجيل الأهلية للزيارة نفسها."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Prior authorization must match the claim coverage and visit."
+msgstr "يجب أن يطابق التفويض المسبق تغطية المطالبة وزيارتها."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Prior authorization is not approved."
+msgstr "لم تتم الموافقة على التفويض المسبق."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Prior authorization must use the claim currency."
+msgstr "يجب أن يستخدم التفويض المسبق عملة المطالبة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Prior authorization expired before the service date."
+msgstr "انتهت صلاحية التفويض المسبق قبل تاريخ الخدمة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Prior authorization does not cover the expected payer share."
+msgstr "لا يغطي التفويض المسبق الحصة المتوقعة على جهة السداد."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Claim amounts cannot be negative."
+msgstr "لا يمكن أن تكون مبالغ المطالبة سالبة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Approved amount cannot exceed the claimed amount."
+msgstr "لا يمكن أن يتجاوز المبلغ الموافق عليه مبلغ المطالبة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Paid amount cannot exceed the approved amount."
+msgstr "لا يمكن أن يتجاوز المبلغ المدفوع المبلغ الموافق عليه."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Approved and patient amounts cannot exceed the claimed amount."
+msgstr "لا يمكن أن يتجاوز مجموع المبلغ الموافق عليه وحصة المريض مبلغ المطالبة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Submitted claim facts cannot be changed after validation."
+msgstr "لا يمكن تغيير بيانات المطالبة المقدمة بعد التحقق منها."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Submitted claim lines cannot be added, moved, changed, or removed after validation."
+msgstr "لا يمكن إضافة بنود المطالبة المقدمة أو نقلها أو تغييرها أو حذفها بعد التحقق منها."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "Claims in an annual benefit aggregate must use the payer plan currency."
+msgstr "يجب أن تستخدم المطالبات ضمن إجمالي المنفعة السنوية عملة خطة جهة السداد."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/claim.py:0
+msgid "The annual coverage limit is exceeded for this coverage and service year."
+msgstr "تم تجاوز حد التغطية السنوي لهذه التغطية ولسنة الخدمة."
+
+#. module: srx_hospital_claims
+#: code:addons/srx_hospital_claims/models/coverage.py:0
+msgid "The coverage payer plan changed; retry the claim action."
+msgstr "تغيرت خطة جهة السداد للتغطية؛ أعد محاولة إجراء المطالبة."
+
+#. module: srx_hospital_claims
+msgid "Bed Occupancy"
+msgstr "إشغال الأسرة"
+
+#. module: srx_hospital_claims
+msgid "Hospital Bed Occupancy Commercial State"
+msgstr "الحالة المالية لإشغال أسرة المستشفى"
+
+#. module: srx_hospital_claims
+msgid "Self Pay"
+msgstr "دفع ذاتي"
+
+#. module: srx_hospital_claims
+msgid "Applied"
+msgstr "مُطبق"
+
+#. module: srx_hospital_claims
+msgid "Mapping Pending"
+msgstr "في انتظار الربط"
+
+#. module: srx_hospital_claims
+msgid "Coverage Pending"
+msgstr "في انتظار التغطية"
+
+#. module: srx_hospital_claims
+msgid "Unpriced"
+msgstr "غير مُسعّر"
+
+#. module: srx_hospital_claims
+msgid "Poisoned"
+msgstr "موقوف لتعارض البيانات"
+
+#. module: srx_hospital_claims
+msgid "Reconciliation Required"
+msgstr "تتطلب تسوية"
+
+#. module: srx_hospital_claims
+msgid "Reversed"
+msgstr "معكوس"
+
+#. module: srx_hospital_claims
+msgid "Reconcile Native Accounting"
+msgstr "تسوية السجلات المحاسبية الأصلية"
+
+#. module: srx_hospital_claims
+msgid "Clinical source"
+msgstr "المصدر السريري"
+
+#. module: srx_hospital_claims
+msgid "Interval"
+msgstr "فترة الإشغال"
+
+#. module: srx_hospital_claims
+msgid "Frozen commercial context"
+msgstr "السياق المالي المُثبت"
+
+#. module: srx_hospital_claims
+msgid "Native lineage"
+msgstr "تسلسل السجلات الأصلية"
+
+#. module: srx_hospital_claims
+msgid "%(label)s must be a canonical UUID."
+msgstr "يجب أن يكون %(label)s معرّف UUID قياسياً."
+
+#. module: srx_hospital_claims
+msgid "Coverage responsibility requires one patient coverage."
+msgstr "تتطلب مسؤولية التغطية سجل تغطية واحداً للمريض."
+
+#. module: srx_hospital_claims
+msgid "Patient coverage is allowed only for coverage responsibility."
+msgstr "لا يُسمح بتغطية المريض إلا عند اختيار مسؤولية التغطية."
+
+#. module: srx_hospital_claims
+msgid "A visit billing selection frozen by occupancy cannot be changed."
+msgstr "لا يمكن تغيير اختيار فوترة الزيارة بعد تثبيته بواسطة إشغال السرير."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy sale lines are managed by their occupancy record."
+msgstr "تُدار بنود بيع إشغال السرير من خلال سجل الإشغال الخاص بها."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy is restricted to the integration service identity."
+msgstr "يقتصر إدخال إشغال السرير على هوية خدمة التكامل."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy payload must be an exact object."
+msgstr "يجب أن تكون حمولة إشغال السرير كائناً مطابقاً للعقد."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy payload fields or order are not canonical."
+msgstr "حقول حمولة إشغال السرير أو ترتيبها غير قياسي."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy operation or resource type is not canonical."
+msgstr "عملية إشغال السرير أو نوع المورد غير قياسي."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy digest is invalid."
+msgstr "بصمة حمولة إشغال السرير غير صالحة."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy digest does not match its payload."
+msgstr "بصمة إشغال السرير لا تطابق الحمولة."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy revision must be a non-negative integer."
+msgstr "يجب أن تكون مراجعة إشغال السرير عدداً صحيحاً غير سالب."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy void state must be boolean."
+msgstr "يجب أن تكون حالة إلغاء إشغال السرير قيمة منطقية."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy company must be a positive integer."
+msgstr "يجب أن تكون شركة إشغال السرير معرّفاً صحيحاً موجباً."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy company does not exist."
+msgstr "شركة إشغال السرير غير موجودة."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy cannot end before it starts."
+msgstr "لا يمكن أن ينتهي إشغال السرير قبل بدايته."
+
+#. module: srx_hospital_claims
+msgid "%(field)s must be a UTC instant."
+msgstr "يجب أن يكون %(field)s توقيتاً لحظياً وفق UTC."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy cutover is not initialized."
+msgstr "لم تتم تهيئة نقطة بدء فوترة إشغال الأسرة."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy cutover is invalid."
+msgstr "نقطة بدء فوترة إشغال الأسرة غير صالحة."
+
+#. module: srx_hospital_claims
+msgid "OpenMRS patient mapping is inconsistent."
+msgstr "ربط مريض OpenMRS غير متسق."
+
+#. module: srx_hospital_claims
+msgid "Bed type product mapping must be one active Day service product."
+msgstr "يجب أن يرتبط نوع السرير بمنتج خدمة يومي نشط واحد."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy pricelist context is inconsistent."
+msgstr "سياق قائمة أسعار إشغال السرير غير متسق."
+
+#. module: srx_hospital_claims
+msgid "OpenMRS visit sale-order mapping is inconsistent."
+msgstr "ربط زيارة OpenMRS بأمر البيع غير متسق."
+
+#. module: srx_hospital_claims
+msgid "The OpenMRS visit sale order is cancelled."
+msgstr "أمر البيع المرتبط بزيارة OpenMRS ملغى."
+
+#. module: srx_hospital_claims
+msgid "OpenMRS visit sale-order patient is inconsistent."
+msgstr "مريض أمر البيع المرتبط بزيارة OpenMRS غير متسق."
+
+#. module: srx_hospital_claims
+msgid "Self-pay visit cannot select patient coverage."
+msgstr "لا يمكن لزيارة الدفع الذاتي اختيار تغطية للمريض."
+
+#. module: srx_hospital_claims
+msgid "Only a Finance Officer may reconcile bed occupancy."
+msgstr "لا يجوز تسوية إشغال السرير إلا لمسؤول المالية."
+
+#. module: srx_hospital_claims
+msgid "Only unresolved bed occupancy may be reconciled."
+msgstr "لا تجوز التسوية إلا لإشغال سرير غير محسوم."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy reconciliation has no sale line."
+msgstr "لا تحتوي تسوية إشغال السرير على بند بيع."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy adjustment is outside its native invoice lineage."
+msgstr "تعديل إشغال السرير خارج تسلسل فواتيره الأصلية."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy adjustment does not preserve the native sale line."
+msgstr "تعديل إشغال السرير لا يحافظ على بند البيع الأصلي."
+
+#. module: srx_hospital_claims
+msgid "Bed occupancy credits require the approved refund workflow."
+msgstr "تتطلب الإشعارات الدائنة لإشغال السرير مسار الاسترداد المعتمد."
+
+#. module: srx_hospital_claims
+msgid "A visit with frozen occupancy cannot change patient identity."
+msgstr "لا يمكن تغيير هوية المريض لزيارة تم تثبيت إشغال السرير بها."
+
+#. module: srx_hospital_claims
+msgid "Resource Uuid"
+msgstr "معرّف UUID لسجل الإشغال"
+
+#. module: srx_hospital_claims
+msgid "Revision"
+msgstr "المراجعة"
+
+#. module: srx_hospital_claims
+msgid "Digest"
+msgstr "البصمة"
+
+#. module: srx_hospital_claims
+msgid "Conflict Digest"
+msgstr "بصمة التعارض"
+
+#. module: srx_hospital_claims
+msgid "Patient Uuid"
+msgstr "معرّف UUID للمريض"
+
+#. module: srx_hospital_claims
+msgid "Encounter Uuid"
+msgstr "معرّف UUID للمقابلة"
+
+#. module: srx_hospital_claims
+msgid "Visit Uuid"
+msgstr "معرّف UUID للزيارة"
+
+#. module: srx_hospital_claims
+msgid "Bed Uuid"
+msgstr "معرّف UUID للسرير"
+
+#. module: srx_hospital_claims
+msgid "Bed Type Uuid"
+msgstr "معرّف UUID لنوع السرير"
+
+#. module: srx_hospital_claims
+msgid "Ward Location Uuid"
+msgstr "معرّف UUID لموقع الجناح"
+
+#. module: srx_hospital_claims
+msgid "Room Location Uuid"
+msgstr "معرّف UUID لموقع الغرفة"
+
+#. module: srx_hospital_claims
+msgid "Start Datetime"
+msgstr "وقت البداية"
+
+#. module: srx_hospital_claims
+msgid "End Datetime"
+msgstr "وقت النهاية"
+
+#. module: srx_hospital_claims
+msgid "Voided"
+msgstr "ملغى"
+
+#. module: srx_hospital_claims
+msgid "Company Location Uuid"
+msgstr "معرّف UUID لموقع الشركة"
+
+#. module: srx_hospital_claims
+msgid "Company"
+msgstr "الشركة"
+
+#. module: srx_hospital_claims
+msgid "Effective Start Datetime"
+msgstr "وقت البداية الفعلي للفوترة"
+
+#. module: srx_hospital_claims
+msgid "Pricelist"
+msgstr "قائمة الأسعار"
+
+#. module: srx_hospital_claims
+msgid "Pricelist Item"
+msgstr "قاعدة قائمة الأسعار"
+
+#. module: srx_hospital_claims
+msgid "Daily Rate"
+msgstr "السعر اليومي"
+
+#. module: srx_hospital_claims
+msgid "Billing Responsibility"
+msgstr "مسؤولية الفوترة"
+
+#. module: srx_hospital_claims
+msgid "Payer Plan"
+msgstr "خطة جهة السداد"
+
+#. module: srx_hospital_claims
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: srx_hospital_claims
+msgid "Sale Line"
+msgstr "بند البيع"
+
+#. module: srx_hospital_claims
+msgid "Reconciliation Move"
+msgstr "قيد مرجعي للتسوية"
+
+#. module: srx_hospital_claims
+msgid "Adjustment"
+msgstr "قيد التعديل"
+
+#. module: srx_hospital_claims
+msgid "Status Detail"
+msgstr "تفاصيل الحالة"

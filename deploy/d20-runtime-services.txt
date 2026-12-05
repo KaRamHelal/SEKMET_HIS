@@ -1,0 +1,30 @@
+# The D20 application/topology services. Reconciliation helpers are deployment
+# controls and are checked separately; they do not change this application count.
+analytics
+analytics-connect
+analytics-connect-setup
+analytics-migration
+backup
+eip-odoo-openmrs
+eip-openmrs-senaite
+env-substitution
+fhir-odoo
+frontend
+grafana-agent
+kafka
+kafka-setup
+keycloak
+loki
+mysql
+odoo
+openmrs
+postgresql
+proxy
+redis
+redis-insight
+senaite
+sekmet-authority
+superset
+superset-init
+superset-worker
+zookeeper

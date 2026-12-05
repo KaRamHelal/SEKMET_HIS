@@ -1,0 +1,7 @@
+{
+  "billingDetails": "Détails de facturation",
+  "billingStatus": "État de facturation",
+  "date": "Date",
+  "orderBillingStatuses": "États de facturation des commandes",
+  "status": "Statut"
+}

@@ -1,0 +1,17 @@
+{
+  "uuid": "99408336-b225-4862-b5d3-b67baa881e2f",
+  "form": "Emergency Triage",
+  "form_name_translation": "Emergency Triage",
+  "description": "English translations for Emergency Triage",
+  "language": "en",
+  "translations": {
+    "Triage": "Triage",
+    "Arrival": "Arrival",
+    "Presenting complaint": "Presenting complaint",
+    "Mode of arrival": "Mode of arrival",
+    "Walk-in": "Walk-in",
+    "Ambulance": "Ambulance",
+    "Private vehicle": "Private vehicle",
+    "Police": "Police"
+  }
+}

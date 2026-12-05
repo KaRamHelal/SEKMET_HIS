@@ -1,0 +1,17 @@
+{
+  "uuid": "dc612470-0d01-4f38-81fe-8b48ab45f2b4",
+  "form": "Emergency Disposition",
+  "form_name_translation": "Emergency Disposition",
+  "description": "English translations for Emergency Disposition",
+  "language": "en",
+  "translations": {
+    "Disposition": "Disposition",
+    "Outcome": "Outcome",
+    "Emergency disposition": "Emergency disposition",
+    "Discharged home": "Discharged home",
+    "Transferred to another facility": "Transferred to another facility",
+    "Left without being seen": "Left without being seen",
+    "Left against medical advice": "Left against medical advice",
+    "Died in the department": "Died in the department"
+  }
+}

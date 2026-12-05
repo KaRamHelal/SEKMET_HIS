@@ -1,0 +1,29 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": [
+        "dist"
+      ]
+    },
+    "extract-translations": {
+      "outputs": [
+        "./translations"
+      ]
+    },
+    "lint": {},
+    "test": {},
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "coverage": {
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "typescript": {},
+    "verify": {}
+  }
+}

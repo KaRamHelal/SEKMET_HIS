@@ -1,0 +1,43 @@
+Pending changes in the mainline
+===============================
+
+
+Version 1.4 (2026-05-08)
+========================
+
+* Fix DICOM-ization of Nexus files, which was broken in release 1.3
+
+
+Version 1.3 (2025-10-10)
+========================
+
+* Added configuration option "STL.3DHOP.CanvasStyle" to change the
+  background of the 3DHOP viewer
+* Basic Viewer + Online3DViewer: Added support for a "token" get URL
+  argument that is then passed as an "Authorization" HTTP header when
+  querying the model from the Orthanc REST API.
+
+
+Version 1.2 (2024-06-16)
+========================
+
+* Added 3DHOP viewer (version 4.3) for Nexus models
+* Upgraded Nexus viewer to version 4.3 (Nexus 2020)
+
+
+Version 1.1 (2024-05-22)
+========================
+
+=> Minimum SDK version: 1.2.0 <=
+
+* Support for DICOM-ization of adaptive 3D models in the Nexus format:
+  https://vcg.isti.cnr.it/nexus/ (version 4.2 - Nexus 2018)
+
+
+Version 1.0 (2024-04-06)
+========================
+
+=> Minimum SDK version: 1.0.0 <=
+
+* Initial release
+* Embeds Online3DViewer 0.12.0

@@ -1,0 +1,15 @@
+services:
+  odoo:
+    environment:
+      - ADDONS=${ODOO_ADDONS},auth_oidc,auth_oauth_autologin,sso_user_roles
+      # The Odoo image entrypoint runs envsubst over initializer CSVs immediately
+      # before startup. These values must therefore be present in the Odoo
+      # container itself; defining them only on the shared env-substitution
+      # service makes auth.oauth.provider.csv collapse to relative /realms/...
+      # endpoints and an empty client secret.
+      - KEYCLOAK_URL=${SERVER_SCHEME}://${KEYCLOAK_HOSTNAME}
+      - KEYCLOAK_INTERNAL_HOST_URL=${KEYCLOAK_INTERNAL_HOST_URL}
+      - ODOO_CLIENT_SECRET=${ODOO_CLIENT_SECRET}
+      # The ERP activation route returns to the O3 cashier desk (HIS-0020 D222).
+      - O3_HOSTNAME=${O3_HOSTNAME}
+      - SERVER_SCHEME=${SERVER_SCHEME}

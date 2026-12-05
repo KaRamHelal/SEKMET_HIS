@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "applicationComponentLock": "deploy/application-component-lock.json",
+  "topology": {
+    "composeFileList": "deploy/compose/docker-compose-files.txt",
+    "longRunningInventory": "deploy/d20-runtime-services.txt",
+    "publicSurfaceOwner": "deploy/compose/docker-compose-proxy.yml",
+    "laboratorySystemOfRecord": "senaite",
+    "deferredInternalSystems": []
+  },
+  "buildUnits": {
+    "runtime-artifacts": {
+      "executor": "bake",
+      "target": "runtime-artifacts",
+      "environmentInputs": ["ENABLE_ORTHANC"],
+      "inputs": ["@maven-graph", "deploy/build/maven-artifacts.Dockerfile", "deploy/build/docker-bake.hcl"]
+    },
+    "keycloak": {
+      "executor": "compose",
+      "target": "keycloak",
+      "inputs": ["deploy/build/keycloak.Dockerfile", "deploy/compose/docker-compose-build.yml", "ozone/ozone/distro/configs/keycloak", "platform/sekmet-keycloak-audit"]
+    },
+    "sekmet-authority": {
+      "executor": "compose",
+      "target": "sekmet-authority",
+      "inputs": ["platform/sekmet-authority-portal", "deploy/compose/docker-compose-authority-sso.yml", "contracts/sekmet-iam"]
+    },
+    "eip-client": {
+      "executor": "bake",
+      "target": "eip-client",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": ["@maven-production:integration/eip-client/app"]
+      },
+      "inputs": ["integration/eip-client/Dockerfile", "deploy/build/docker-bake.hcl"]
+    },
+    "senaite-base": {
+      "executor": "bake",
+      "target": "senaite-base",
+      "inputs": ["lab/senaite-docker/senaite", "lab/senaite.core", "lab/senaite.lims", "lab/senaite.app.listing", "lab/senaite.app.spotlight", "lab/senaite.app.supermodel", "lab/senaite.impress", "lab/senaite.jsonapi", "lab/plone.initializer", "lab/senaite.indexer", "lab/senaite.monkeypatches", "deploy/build/docker-bake.hcl"]
+    },
+    "openmrs": {
+      "executor": "bake",
+      "target": "openmrs",
+      "scopedTarget": "openmrs-runtime",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": [
+          "@maven-production:platform/openmrs-core/webapp",
+          "@maven-production:ozone/ozone/distro"
+        ]
+      },
+      "inputs": ["platform/openmrs-core/Dockerfile.runtime", "platform/openmrs-core/LICENSE", "platform/openmrs-core/startup-init.sh", "platform/openmrs-core/startup.sh", "platform/openmrs-core/wait-for-it.sh", "deploy/build/docker-bake.hcl"]
+    },
+    "frontend": {
+      "executor": "compose",
+      "target": "frontend",
+      "environmentInputs": ["SRX_FRONTEND_SKIP_TESTS"],
+      "inputs": ["package.json", "yarn.lock", ".yarnrc.yml", ".yarn/releases", "turbo.json", "frontend-o3", "platform/openmrs-distro-referenceapplication/frontend", "ozone/ozone/distro/configs/openmrs/frontend_config", "tools/refresh-frontend-deps-context.sh", "tools/refresh-frontend-build-context.sh", "tools/check-disabled-tests.mjs", "tools/check-nesting-path-assumptions.mjs", "tools/check-workspaces.mjs", "tools/pack-frontend-modules.mjs", "tools/run-frontend-test-gates.sh", "tools/run-frontend-test-inventory.sh", "tools/run-frontend-tests.mjs", "tools/run-openmrs-cli.mjs", "tools/test-frontend-task-cache-scope.sh", "tools/turbo-bin/yarn", "deploy/compose/docker-compose-build.yml"]
+    },
+    "odoo": {
+      "executor": "compose",
+      "target": "odoo",
+      "inputs": ["erp/.dockerignore", "erp/addons", "erp/oca", "erp/odoo-core", "erp/odoo-docker/Dockerfile", "erp/odoo-docker/patches", "erp/odoo-docker/requirements-srx.txt", "erp/odoo-docker/resources", "erp/srx-addons", "deploy/compose/docker-compose-build.yml"]
+    },
+    "fhir-odoo": {
+      "executor": "bake",
+      "target": "fhir-odoo",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": ["@maven-production:integration/fhir-odoo/fhir-odoo-app"]
+      },
+      "inputs": ["integration/fhir-odoo/Dockerfile", "deploy/build/docker-bake.hcl"]
+    },
+    "senaite": {
+      "executor": "bake",
+      "target": "senaite",
+      "dependsOn": ["senaite-base"],
+      "inputs": ["lab/senaite-docker/senaite-sso", "lab/ftw.oidcauth", "lab/senaite.monkeypatches", "deploy/build/docker-bake.hcl"]
+    },
+    "orthanc-auth-service": {
+      "executor": "bake",
+      "target": "orthanc-auth-service",
+      "enabledBy": "ENABLE_ORTHANC",
+      "inputs": ["imaging/orthanc-auth-service", "deploy/build/docker-bake.hcl"]
+    },
+    "orthanc": {
+      "executor": "bake",
+      "target": "orthanc",
+      "enabledBy": "ENABLE_ORTHANC",
+      "inputs": [
+        "imaging/orthanc-builder",
+        "imaging/orthanc-wasm-builder",
+        "imaging/emsdk",
+        "imaging/orthanc-core",
+        "imaging/orthanc-gdcm",
+        "imaging/orthanc-dicomweb",
+        "imaging/orthanc-wsi",
+        "imaging/orthanc-authorization",
+        "imaging/orthanc-neuro",
+        "imaging/orthanc-stl",
+        "imaging/orthanc-explorer-2",
+        "imaging/orthanc-volview",
+        "imaging/orthanc-ohif",
+        "imaging/orthanc-stone-web-viewer",
+        "imaging/orthanc-worklists",
+        "imaging/ohif-viewers",
+        "imaging/volview",
+        "imaging/online3dviewer",
+        "imaging/threejs",
+        "deploy/build/docker-bake.hcl"
+      ]
+    },
+    "demo-data": {
+      "executor": "bake",
+      "target": "demo-data",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": ["@maven-production:ozone/ozone-demo-data"]
+      },
+      "inputs": ["ozone/ozone-demo-data/Dockerfile", "deploy/build/docker-bake.hcl"]
+    },
+    "env-substitution": {
+      "executor": "compose",
+      "target": "env-substitution",
+      "inputs": ["deploy/env-substitution", "deploy/compose/docker-compose-build.yml"]
+    },
+    "backup": {
+      "executor": "compose",
+      "target": "backup",
+      "inputs": ["deploy/restic-compose-backup/src", "deploy/compose/docker-compose-build.yml"]
+    },
+    "analytics": {
+      "executor": "bake",
+      "target": "analytics",
+      "scopedTarget": "analytics-runtime",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": [
+          "@maven-production:analytics/ozone-flink-jobs",
+          "analytics/ozone-analytics-queries/analytics"
+        ]
+      },
+      "inputs": ["analytics/ozone-flink-jobs/Dockerfile.runtime", "analytics/ozone-flink-jobs/healthcheck.sh", "analytics/ozone-flink-jobs/streamimg-etl.sh", "deploy/build/docker-bake.hcl"]
+    },
+    "analytics-connect": {
+      "executor": "bake",
+      "target": "analytics-connect",
+      "dependsOn": ["runtime-artifacts"],
+      "dependencyInputs": {
+        "runtime-artifacts": ["@maven-production:analytics/debezium-timestamp-converter"]
+      },
+      "inputs": ["deploy/build/analytics-connect.Dockerfile", "deploy/build/docker-bake.hcl"]
+    },
+    "analytics-connect-setup": {
+      "executor": "bake",
+      "target": "analytics-connect-setup",
+      "inputs": ["analytics/ozone-flink-jobs/development/setup-connect", "deploy/build/docker-bake.hcl"]
+    },
+    "superset": {
+      "executor": "bake",
+      "target": "superset",
+      "inputs": ["analytics/apache-superset", "analytics/superset-sso", "deploy/build/docker-bake.hcl"]
+    }
+  }
+}

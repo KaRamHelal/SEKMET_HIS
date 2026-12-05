@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Repository set for the SRX HIS reactor.
+
+  Why this file has to exist, rather than each module declaring its own
+  <repositories> block: Maven must resolve a module's PARENT pom before it can
+  build that module's effective model, and therefore before it can read that
+  module's own <repositories>. A repository declared inside a pom is useless for
+  resolving that pom's own parent.
+
+  bahmni/openmrs-module-clientregistry is the concrete case. It declares
+  https://mavenrepo.openmrs.org/public in its <repositories> (pom.xml:146-158),
+  and its parent is org.openmrs.maven.parents:maven-parent-openmrs-module:1.1.1,
+  which exists only on that OpenMRS repository - Maven Central returns 404 for it.
+  So the parent is looked up against Central only, fails, the failure is cached in
+  the local repository as a .lastUpdated marker, and every later build reports
+  "present, but unavailable" without retrying.
+
+  Settings-level repositories are consulted before parent resolution, which is the
+  only layer that fixes this.
+
+  This file is also where the W6 artifact mirror will be configured (a <mirror>
+  with <mirrorOf>*</mirrorOf>), so the build has exactly one place that decides
+  where artifacts come from.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <profiles>
+    <profile>
+      <id>srx-his-repositories</id>
+
+      <repositories>
+        <repository>
+          <id>openmrs-repo</id>
+          <name>OpenMRS Nexus Repository</name>
+          <url>https://mavenrepo.openmrs.org/public</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>true</enabled>
+          </snapshots>
+        </repository>
+      </repositories>
+
+      <pluginRepositories>
+        <pluginRepository>
+          <id>openmrs-repo</id>
+          <name>OpenMRS Nexus Repository</name>
+          <url>https://mavenrepo.openmrs.org/public</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>true</enabled>
+          </snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <!--
+    Listed explicitly rather than relying on <activeByDefault>: an
+    activeByDefault profile is switched off as soon as any other profile is
+    activated on the command line, and this reactor does activate profiles
+    (-P distro, for one). This repository set must never be silently dropped.
+  -->
+  <activeProfiles>
+    <activeProfile>srx-his-repositories</activeProfile>
+  </activeProfiles>
+
+</settings>

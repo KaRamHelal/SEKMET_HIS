@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This Source Code Form is subject to the terms of the Mozilla Public License,
+    v. 2.0. If a copy of the MPL was not distributed with this file, You can
+    obtain one at http://mozilla.org/MPL/2.0/. OpenMRS is also distributed under
+    the terms of the Healthcare Disclaimer located at http://openmrs.org/license.
+
+    Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS
+    graphic logo is a trademark of OpenMRS Inc.
+-->
+
+<!DOCTYPE module PUBLIC "-//OpenMRS//DTD OpenMRS Config 1.0//EN"
+        "https://resources.openmrs.org/doctype/config-1.6.dtd">
+<module configVersion="1.6">
+
+    <!-- Module Properties -->
+    <id>${project.parent.artifactId}</id>
+    <name>${project.parent.name}</name>
+    <version>${project.parent.version}</version>
+    <package>${project.parent.groupId}.${project.parent.artifactId}</package>
+    <author>OpenMRS Platform Team</author>
+    <description>
+        ${project.parent.description}
+    </description>
+    <updateURL>https://modules.openmrs.org/modules/download/${project.parent.artifactId}/update.rdf
+    </updateURL>
+    <require_version>2.0.5 - 2.*</require_version>
+    <!-- / Module Properties -->
+
+    <!-- Module Activator -->
+    <activator>${project.parent.groupId}.${project.parent.artifactId}.CohortModuleActivator
+    </activator>
+    <require_modules>
+        <require_module version="${webservicesRestVersion}">
+            org.openmrs.module.webservices.rest
+        </require_module>
+    </require_modules>
+
+    <aware_of_modules>
+        <aware_of_module>org.openmrs.module.legacyui</aware_of_module>
+    </aware_of_modules>
+
+    <!-- Adds link to admin page -->
+    <extension>
+        <point>org.openmrs.admin.list</point>
+        <class>${project.parent.groupId}.${project.parent.artifactId}.extension.html.AdminList
+        </class>
+    </extension>
+
+    <!-- Maps hibernate file's, if present -->
+    <mappingFiles>
+        CohortMemberAttribute.hbm.xml
+        CohortMemberAttributeType.hbm.xml
+        CohortAttribute.hbm.xml
+        CohortAttributeType.hbm.xml
+    </mappingFiles>
+
+    <privilege>
+        <name>View Cohorts In Cohort Module</name>
+        <description>Allows to view Cohorts</description>
+    </privilege>
+
+    <privilege>
+        <name>Edit Cohorts In Cohort Module</name>
+        <description>Allows to edit Cohorts</description>
+    </privilege>
+
+    <privilege>
+        <name>Manage Cohorts In Cohort Module</name>
+        <description>Allows to manage Cohorts' metadata</description>
+    </privilege>
+
+    <!-- Internationalization -->
+    <!-- All message codes should start with ${project.parent.artifactId}. -->
+    <messages>
+        <lang>en</lang>
+        <file>messages.properties</file>
+    </messages>
+    <messages>
+        <lang>fr</lang>
+        <file>messages_fr.properties</file>
+    </messages>
+    <messages>
+        <lang>es</lang>
+        <file>messages_es.properties</file>
+    </messages>
+    <!-- /Internationalization -->
+</module>
+

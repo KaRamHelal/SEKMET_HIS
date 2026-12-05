@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<rolemap>
+  <permissions>
+    <permission name="Manage users" acquire="False">
+      <role name="Manager"/>
+    </permission>
+    <permission name="FTP access" acquire="False">
+      <role name="Manager"/>
+    </permission>
+  </permissions>
+</rolemap>

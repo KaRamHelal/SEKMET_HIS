@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Odoo creates the company's default pricelist before the initializer
+      localizes base.main_company. Configure that existing owner instead of
+      importing a second "Default" pricelist under an SRX external ID.
+      The hospital tariff (pricelist/00_hospital_tariff.csv) is the patients'
+      pricelist and the only service price owner (HIS-0020 D238), so this empty
+      Odoo default is archived rather than left as a second pricelist.
+    -->
+    <function model="product.pricelist" name="write">
+        <value model="product.pricelist"
+               eval="obj().search([('company_id', '=', ref('base.main_company')), ('sequence', '=', 10), ('item_ids', '=', False)], limit=1).ids"/>
+        <value eval="{'currency_id': ref('base.EGP'), 'name': 'Default EGP pricelist', 'active': False}"/>
+    </function>
+</odoo>

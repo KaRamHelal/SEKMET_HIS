@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "applicationId": "superset",
+  "capturedAt": "2026-08-30",
+  "sourcePaths": [
+    "analytics/superset-sso/srx/hospital_admin_role.py",
+    "analytics/superset-sso/srx/security.py",
+    "analytics/superset-sso/patches/0001-srx-security-hardening.patch"
+  ],
+  "nativeCatalogue": "inventory/superset-native.lock.json",
+  "nativeAccessModels": [
+    {
+      "id": "superset.role.admin",
+      "name": "Admin",
+      "status": "active",
+      "assignable": false
+    },
+    {
+      "id": "superset.role.hospital-administrator",
+      "name": "Hospital Administrator",
+      "status": "active",
+      "assignable": true,
+      "nativeContainerId": "Hospital Administrator",
+      "projection": {
+        "clientId": "sekmet-analytics",
+        "roleName": "Hospital Administrator"
+      }
+    },
+    {
+      "id": "superset.role.gamma",
+      "name": "Gamma",
+      "status": "active",
+      "assignable": false,
+      "nativeContainerId": "Gamma",
+      "projection": {
+        "clientId": "sekmet-analytics",
+        "roleName": "Gamma"
+      }
+    },
+    {
+      "id": "superset.role.alpha",
+      "name": "Alpha",
+      "status": "active",
+      "assignable": false
+    },
+    {
+      "id": "superset.role.sql-lab",
+      "name": "sql_lab",
+      "status": "active",
+      "assignable": false
+    },
+    {
+      "id": "superset.role.hospital-analytics-viewer",
+      "name": "Hospital Analytics Viewer",
+      "status": "active",
+      "assignable": true,
+      "projection": {
+        "clientId": "sekmet-analytics",
+        "roleName": "Hospital Analytics Viewer"
+      }
+    },
+    {
+      "id": "superset.role.hospital-analytics-author",
+      "name": "Hospital Analytics Author",
+      "status": "active",
+      "assignable": true,
+      "projection": {
+        "clientId": "sekmet-analytics",
+        "roleName": "Hospital Analytics Author"
+      }
+    }
+  ],
+  "finding": "The retained native catalogue is a prior-release snapshot. Current source admits Admin, Hospital Administrator, Gamma, Hospital Analytics Viewer and Hospital Analytics Author. Ordinary Viewer has dashboard and datasource reads without chart/dashboard writes; Author adds those writes. The two new native closures require exact-release runtime readback after activation; Admin remains technical only."
+}

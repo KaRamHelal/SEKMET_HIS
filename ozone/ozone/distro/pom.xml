@@ -1,0 +1,921 @@
+<project>
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.ozonehis</groupId>
+    <artifactId>maven-commons</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <relativePath>../maven-commons</relativePath>
+  </parent>
+
+  <artifactId>ozone-distro</artifactId>
+  <name>Ozone Distribution</name>
+  <description>The enterprise-grade health information system built with OpenMRS 3</description>
+  <packaging>pom</packaging>
+
+  <organization>
+    <name>Ozone HIS</name>
+    <url>https://www.ozone-his.com</url>
+  </organization>
+  <developers>
+    <developer>
+      <name>Mekom Solutions</name>
+      <url>https://www.mekomsolutions.com</url>
+    </developer>
+  </developers>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Dependency versions -->
+    <referenceapplicationDistroVersion>3.7.1</referenceapplicationDistroVersion>
+
+    <!-- OpenMRS modules versions -->
+    <commonreportsVersion>1.6.0.0.6-SNAPSHOT</commonreportsVersion>
+    <oauth2loginVersion>1.6.0.0.8-SNAPSHOT</oauth2loginVersion>
+    <fhirproxyVersion>1.1.0.0.4-SNAPSHOT</fhirproxyVersion>
+    <erpVersion>2.2.0.0.17-SNAPSHOT</erpVersion>
+    <patientsummaryVersion>2.2.0.0.8</patientsummaryVersion>
+    <orderExpansionVersion>1.0.1.0.13-SNAPSHOT</orderExpansionVersion>
+    <sekmetAuthorityVersion>1.0.0.0.10-SNAPSHOT</sekmetAuthorityVersion>
+
+    <!-- Odoo addons versions -->
+    <odooInitializerVersion>2.4.0-SNAPSHOT</odooInitializerVersion>
+    <odooInitializerArtifactId>odoo-initializer</odooInitializerArtifactId>
+    <odooAuthRolesVersion>1.1.0-SNAPSHOT</odooAuthRolesVersion>
+    <odooSsoUserRolesArtifactId>odoo-sso-user-roles</odooSsoUserRolesArtifactId>
+
+    <!-- EIP Routes artifact versions -->
+    <eipOpenMRSSenaiteVersion>2.3.0-SNAPSHOT</eipOpenMRSSenaiteVersion>
+    <eipOdooOpenMRSVersion>2.3.0-SNAPSHOT</eipOdooOpenMRSVersion>
+    <eipOpenMRSOrthancVersion>1.0.0-SNAPSHOT</eipOpenMRSOrthancVersion>
+
+    <!-- EIP Routes artifact Ids -->
+    <eipOpenMRSSenaiteArtifactId>eip-openmrs-senaite</eipOpenMRSSenaiteArtifactId>
+    <eipOdooOpenMRSArtifactId>eip-odoo-openmrs</eipOdooOpenMRSArtifactId>
+    <eipOpenMRSOrthancArtifactId>eip-openmrs-orthanc</eipOpenMRSOrthancArtifactId>
+
+    <!-- Ozone Analytics Queries -->
+    <analyticsQueriesVersion>1.4.0-SNAPSHOT</analyticsQueriesVersion>
+    <analyticsQueriesArtifactId>analytics-queries</analyticsQueriesArtifactId>
+
+    <!-- Classifier for the dependency report artifact -->
+    <dependencyReportClassifier>dependencies</dependencyReportClassifier>
+  </properties>
+
+  <modules>
+    <module>configs/superset</module>
+    <module>configs/openmrs</module>
+  </modules>
+
+  <dependencies>
+    <!-- OpenMRS Ref App -->
+    <dependency>
+      <groupId>org.openmrs</groupId>
+      <artifactId>distro-emr-configuration</artifactId>
+      <type>zip</type>
+      <version>${referenceapplicationDistroVersion}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.openmrs</groupId>
+      <artifactId>distro-emr-frontend</artifactId>
+      <type>zip</type>
+      <version>${referenceapplicationDistroVersion}</version>
+    </dependency>
+
+    <!--  Odoo addons-->
+    <dependency>
+      <groupId>net.mekomsolutions.odoo</groupId>
+      <artifactId>${odooInitializerArtifactId}</artifactId>
+      <version>${odooInitializerVersion}</version>
+      <type>zip</type>
+    </dependency>
+    <dependency>
+      <groupId>com.ozonehis.odoo</groupId>
+      <artifactId>${odooSsoUserRolesArtifactId}</artifactId>
+      <type>zip</type>
+      <version>${odooAuthRolesVersion}</version>
+    </dependency>
+
+    <!--  OpenMRS modules -->
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>patientsummary-omod</artifactId>
+      <version>${patientsummaryVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>commonreports-omod</artifactId>
+      <version>${commonreportsVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>fhirproxy-omod</artifactId>
+      <version>${fhirproxyVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>erp-omod</artifactId>
+      <version>${erpVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>oauth2login-omod</artifactId>
+      <version>${oauth2loginVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>orderexpansion-omod</artifactId>
+      <version>${orderExpansionVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>sekmet-authority-omod</artifactId>
+      <version>${sekmetAuthorityVersion}</version>
+      <type>jar</type>
+    </dependency>
+
+    <!-- EIP services -->
+    <dependency>
+      <groupId>com.ozonehis</groupId>
+      <artifactId>${eipOpenMRSSenaiteArtifactId}</artifactId>
+      <version>${eipOpenMRSSenaiteVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>com.ozonehis</groupId>
+      <artifactId>${eipOdooOpenMRSArtifactId}</artifactId>
+      <version>${eipOdooOpenMRSVersion}</version>
+      <type>jar</type>
+    </dependency>
+    <!-- Ozone Analytics Queries -->
+    <dependency>
+      <groupId>com.ozonehis</groupId>
+      <artifactId>${analyticsQueriesArtifactId}</artifactId>
+      <version>${analyticsQueriesVersion}</version>
+      <type>zip</type>
+    </dependency>
+
+    <dependency>
+      <groupId>com.ozonehis</groupId>
+      <artifactId>ozone-superset-configs</artifactId>
+      <version>${project.version}</version>
+      <type>zip</type>
+    </dependency>
+
+    <dependency>
+      <groupId>com.ozonehis</groupId>
+      <artifactId>ozone-openmrs-configs</artifactId>
+      <version>${project.version}</version>
+      <type>zip</type>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <!-- Every application dependency below is built in this reactor under
+             stable coordinates. Retained targets and dependency markers must
+             never preserve a prior same-version producer artifact. -->
+        <configuration>
+          <overWriteReleases>true</overWriteReleases>
+          <overWriteSnapshots>true</overWriteSnapshots>
+        </configuration>
+        <executions>
+          <execution>
+            <id>Copy Odoo Initializer add-on</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/binaries/odoo/addons</outputDirectory>
+              <includeArtifactIds>${odooInitializerArtifactId}</includeArtifactIds>
+            </configuration>
+          </execution>
+          <execution>
+            <id>Copy Odoo Ozone Auth Roles add-on</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/binaries/odoo/addons/sso_user_roles
+              </outputDirectory>
+              <includeArtifactIds>${odooSsoUserRolesArtifactId}</includeArtifactIds>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Copy OpenMRS modules to a temporary location</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <useBaseVersion>true</useBaseVersion>
+              <outputDirectory>${project.build.directory}/openmrs_modules/</outputDirectory>
+              <!-- Copying JARs and OMODs only. -->
+              <includeTypes>jar, omod</includeTypes>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Copy EIP OpenMRS SENAITE JAR</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.ozonehis</groupId>
+                  <artifactId>${eipOpenMRSSenaiteArtifactId}</artifactId>
+                  <version>${eipOpenMRSSenaiteVersion}</version>
+                  <type>jar</type>
+                  <overWrite>true</overWrite>
+                  <outputDirectory>
+                    ${project.build.directory}/${project.artifactId}-${project.version}/binaries/${eipOpenMRSSenaiteArtifactId}</outputDirectory>
+                </artifactItem>
+              </artifactItems>
+              <useBaseVersion>true</useBaseVersion>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Copy EIP Odoo OpenMRS JAR</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.ozonehis</groupId>
+                  <artifactId>${eipOdooOpenMRSArtifactId}</artifactId>
+                  <version>${eipOdooOpenMRSVersion}</version>
+                  <type>jar</type>
+                  <overWrite>true</overWrite>
+                  <outputDirectory>
+                    ${project.build.directory}/${project.artifactId}-${project.version}/binaries/${eipOdooOpenMRSArtifactId}</outputDirectory>
+                </artifactItem>
+              </artifactItems>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Copy Ozone Analytics Queries</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <useBaseVersion>true</useBaseVersion>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/configs/analytics</outputDirectory>
+              <includeArtifactIds>${analyticsQueriesArtifactId}</includeArtifactIds>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Unpack Superset configs sub-module</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/configs/superset</outputDirectory>
+              <includeArtifactIds>ozone-superset-configs</includeArtifactIds>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Unpack Openmrs configs sub-module to temporary folder</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <excludeTransitive>true</excludeTransitive>
+              <outputDirectory>${project.build.directory}/ozone-openmrs-configs</outputDirectory>
+              <includeArtifactIds>ozone-openmrs-configs</includeArtifactIds>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Prefix content packages so that the overwrite order can be determined -->
+            <id>prefix content packages</id>
+            <phase>package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${project.basedir}/../scripts/openmrs/prefix-content-packages.sh</argument>
+                <argument>${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config</argument>
+                <!-- File which contains list of content packages in order in which the configs should be applied -->
+                <argument>${project.basedir}/../scripts/openmrs/content-packages.txt</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Copy binaries/ folder -->
+            <id>Copy local binaries/ resources</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/binaries</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/binaries</directory>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Copy configs/ folder -->
+            <id>Copy local configs/ resources</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/configs</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/configs</directory>
+                  <excludes>
+                    <!-- Exclude Superset & Openmrs config because it is included via artifact dependency -->
+                    <exclude>superset/**</exclude>
+                    <exclude>openmrs/**</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Copy data/ folder -->
+            <id>Copy local data/ resources</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/data</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/data</directory>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Copy OpenMRS modules -->
+            <id>Copy OpenMRS modules</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/binaries/openmrs/modules</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/openmrs_modules</directory>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Copy OpenMRS configs -->
+            <id>Copy OpenMRS configs</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/ozone-openmrs-configs</directory>
+                  <excludes>
+                    <exclude>initializer_config/**</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Exclude files from O3 Ref App -->
+            <id>Exclude some OpenMRS Ref App files</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}/openmrs_config</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}/distro-emr-configuration/sdk-distro/web/openmrs_config</directory>
+                  <excludes>
+                    <exclude>**/globalproperties-core_demo*</exclude>
+                    <!-- SEKMET's drug catalogue is its own (drugs-egyptian on CIEL); the demo
+                         drug concepts duplicate CIEL names and stop a cold boot (HIS-0020 D206) -->
+                    <exclude>**/drugs_concepts-core_demo*</exclude>
+                    <exclude>**/drugs-core_demo*</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+
+          <execution>
+            <!-- Copy ozone-info.json file to the final package -->
+            <id>Copy Ozone Info to the final package</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/${project.artifactId}-${project.version}</outputDirectory>
+              <overwrite>true</overwrite>
+              <resources>
+                <resource>
+                  <directory>${project.build.directory}</directory>
+                  <includes>
+                    <include>ozone-info.json</include>
+                  </includes>
+                  <filtering>false</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>Reset generated distro assembly</id>
+            <phase>initialize</phase>
+            <configuration>
+              <target>
+                <!-- The reactor deliberately retains module targets for warm builds.
+                     These directories are assembly products, not reusable compiler
+                     outputs. Keeping them lets timestamp-aware unpack/copy tasks retain
+                     bytes from an older producer built under the same Maven version. -->
+                <delete dir="${project.build.directory}/${project.artifactId}-${project.version}"/>
+                <delete dir="${project.build.directory}/distro-emr-configuration"/>
+                <delete dir="${project.build.directory}/openmrs_frontend"/>
+                <delete dir="${project.build.directory}/openmrs_modules"/>
+                <delete dir="${project.build.directory}/openmrs_config"/>
+                <delete dir="${project.build.directory}/ozone-openmrs-configs"/>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <execution>
+            <id>Unpack reactor Reference Application artifacts</id>
+            <phase>generate-resources</phase>
+            <configuration>
+              <target>
+                <!-- Keep the declared ZIP dependencies for reactor ordering, but
+                     never resolve their runtime bytes through the local/remote
+                     repository: these stable coordinates can otherwise select a
+                     prior same-version artifact under a parallel warm build. -->
+                <unzip
+                  src="${maven.multiModuleProjectDirectory}/platform/openmrs-distro-referenceapplication/distro/target/distro-emr-configuration-${referenceapplicationDistroVersion}.zip"
+                  dest="${project.build.directory}/distro-emr-configuration"
+                  overwrite="true"/>
+                <unzip
+                  src="${maven.multiModuleProjectDirectory}/platform/openmrs-distro-referenceapplication/frontend/target/distro-emr-frontend-${referenceapplicationDistroVersion}.zip"
+                  dest="${project.build.directory}/openmrs_frontend"
+                  overwrite="true"/>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <execution>
+            <id>Rename JAR to OMOD</id>
+            <phase>process-resources</phase>
+            <configuration>
+              <target>
+                <move todir="${project.build.directory}/openmrs_modules">
+                  <fileset dir="${project.build.directory}/openmrs_modules" />
+                  <mapper from="^(.+)-omod-(.+)\.jar" to="\1-\2.omod" type="regexp" />
+                </move>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <!-- Copy Openmrs config and modify initializer_config to mimic content package structure -->
+          <execution>
+            <id>copy-openmrs--config-and-modify-initializer-config</id>
+            <phase>process-resources</phase>
+            <configuration>
+              <target>
+                <mkdir dir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config"/>
+
+                <copy todir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config">
+                  <fileset dir="${project.build.directory}/ozone-openmrs-configs/initializer_config"/>
+                  <mapper type="regexp"
+                          from="^([^/]+)/(.+)$"
+                          to="\1/${project.artifactId}/\2"/>
+                </copy>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+            <!-- Temporary workaround because of AH not loading in Ref App 3.4.0 -->
+            <!-- Flatten addresshierarchy folder structure -->
+            <execution>
+                <id>Flatten OpenMRS Address Hierarchy files</id>
+                <phase>package</phase>
+                <configuration>
+                    <target>
+                        <!-- Copy all files from subfolders into the parent folder -->
+                        <copy todir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config/addresshierarchy" overwrite="true">
+                            <fileset dir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config/addresshierarchy">
+                                <!-- Include all subfolder files -->
+                                <include name="*/**"/>
+                            </fileset>
+                            <!-- flattenmapper removes the subfolder structure -->
+                            <flattenmapper/>
+                        </copy>
+                    </target>
+                </configuration>
+                <goals>
+                    <goal>run</goal>
+                </goals>
+            </execution>
+
+          <execution>
+            <id>Remove non-OMODs from Modules</id>
+            <!-- Because we copy all dependencies, it's possible to get non-OMOD Jars in the
+            openmrs_modules folder.
+                 This job, run after "Rename JAR to OMOD" removes the non-OMODs -->
+            <phase>process-resources</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <delete>
+                  <fileset dir="${project.build.directory}/openmrs_modules" excludes="**/*.omod" />
+                </delete>
+              </target>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Rename spa-assemble-config.json to reference-application-spa-assemble-config.json</id>
+            <phase>generate-resources</phase>
+            <configuration>
+              <target>
+                <copy
+                  todir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/frontend_assembly">
+                  <fileset dir="${project.build.directory}/openmrs_frontend" />
+                  <mapper from="spa-assemble-config.json"
+                    to="reference-application-spa-assemble-config.json" type="regexp" />
+                </copy>
+                <move todir="${project.build.directory}/openmrs_frontend">
+                  <fileset dir="${project.build.directory}/openmrs_frontend" />
+                  <mapper from="spa-assemble-config.json"
+                    to="reference-application-spa-assemble-config.json" type="regexp" />
+                </move>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <execution>
+                <id>Copy OpenMRS SPA configuration</id>
+                <phase>process-resources</phase>
+                <configuration>
+                    <target>
+                        <copy todir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/frontend_config">
+                            <fileset dir="${project.build.directory}/distro-emr-configuration/sdk-distro/web/openmrs_spa" includes="**/*.json" erroronmissingdir="false"/>
+                        </copy>
+                    </target>
+                </configuration>
+                <goals>
+                    <goal>run</goal>
+                </goals>
+            </execution>
+
+            <execution>
+            <id>Copy filtered OpenMRS configuration</id>
+            <phase>prepare-package</phase>
+            <configuration>
+              <target>
+                <copy
+                  todir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config">
+                  <fileset
+                    dir="${project.build.directory}/openmrs_config" />
+                </copy>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <execution>
+            <id>Copy filtered OpenMRS modules</id>
+            <phase>prepare-package</phase>
+            <configuration>
+              <target>
+                <copy
+                  todir="${project.build.directory}/${project.artifactId}-${project.version}/binaries/openmrs/modules">
+                  <fileset
+                          dir="${project.build.directory}/distro-emr-configuration/sdk-distro/web/openmrs_modules">
+                  </fileset>
+                </copy>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+
+          <!-- copy over merged/packaged OpenMRS config for validation at the integration-test phase -->
+          <execution>
+            <id>Copy OpenMRS config for validation</id>
+            <phase>pre-integration-test</phase>
+            <configuration>
+              <target>
+                <copy todir="${project.build.directory}/configuration">
+                  <fileset
+                    dir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config" />
+                </copy>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.gmavenplus</groupId>
+        <artifactId>gmavenplus-plugin</artifactId>
+        <executions>
+          <!-- DELIBERATELY SUPERSEDED - not skipped. This step runs npx with
+               legacy-peer-deps against openmrs@<version> assemble,
+               which fetches the openmrs CLI and all 45 frontend modules from the npm
+               registry. SRX HIS builds the SPA from frontend-o3/ instead (see
+               platform/openmrs-distro-referenceapplication/frontend/Dockerfile and
+               tools/pack-frontend-modules.mjs), so leaving this active would put a
+               registry-sourced frontend into the distro alongside the one we build -
+               the exact provenance failure the import exists to eliminate. It also
+               requires Node on the build host, which is why it failed with
+               'Cannot run program "npx"'.
+
+               Verified unused before disabling, rather than assumed: this step writes
+               binaries/openmrs/frontend, which reaches the stack as
+               OPENMRS_FRONTEND_BINARY_PATH mounted at /usr/share/nginx/html
+               (ozone/ozone-docker-compose/docker-compose-openmrs.yml:94). The rendered
+               config from `deploy/srx-compose.sh config` shows the frontend service's
+               volumes reduced by deploy/compose/docker-compose-build.yml's `!override`
+               to the configs bind mount alone - that mount is gone, and the served
+               content comes from our own image.
+
+               Re-enable only if the frontend stops being built from frontend-o3/. -->
+          <execution>
+            <id>Build OpenMRS Frontend</id>
+            <goals>
+              <goal>execute</goal>
+            </goals>
+            <phase>none</phase>
+            <configuration>
+              <scripts>
+                <script>
+                  file://${project.basedir}/../scripts/openmrs/frontend_assembly/build-openmrs-frontend.groovy</script>
+              </scripts>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Generate Ozone Info JSON file</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>execute</goal>
+            </goals>
+            <configuration>
+              <scripts>
+                <script>
+                  file://${project.basedir}/../scripts/generate-ozone-info.groovy</script>
+              </scripts>
+            </configuration>
+          </execution>
+
+          <execution>
+            <id>Build canonical OCL bundle</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>execute</goal>
+            </goals>
+            <configuration>
+              <scripts>
+                <script>
+                  file://${project.basedir}/../scripts/openmrs/merge-ocl-bundle.groovy</script>
+              </scripts>
+            </configuration>
+          </execution>
+
+        </executions>
+      </plugin>
+
+      <!-- packaging the distro as a installable/deployable file -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>Package distro artifacts</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <appendAssemblyId>false</appendAssemblyId>
+              <descriptors>
+                <descriptor>assembly.xml</descriptor>
+              </descriptors>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Compile a dependency report -->
+      <plugin>
+        <groupId>net.mekomsolutions.maven.plugin</groupId>
+        <artifactId>dependency-tracker-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>Compile dependency report</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>track</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>orthanc</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.ozonehis</groupId>
+          <artifactId>${eipOpenMRSOrthancArtifactId}</artifactId>
+          <version>${eipOpenMRSOrthancVersion}</version>
+          <type>jar</type>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>Copy EIP OpenMRS Orthanc JAR</id>
+                <phase>prepare-package</phase>
+                <goals>
+                  <goal>copy</goal>
+                </goals>
+                <configuration>
+                  <artifactItems>
+                    <artifactItem>
+                      <groupId>com.ozonehis</groupId>
+                      <artifactId>${eipOpenMRSOrthancArtifactId}</artifactId>
+                      <version>${eipOpenMRSOrthancVersion}</version>
+                      <type>jar</type>
+                      <overWrite>true</overWrite>
+                      <outputDirectory>
+                        ${project.build.directory}/${project.artifactId}-${project.version}/binaries/${eipOpenMRSOrthancArtifactId}</outputDirectory>
+                    </artifactItem>
+                  </artifactItems>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>validator</id>
+      <build>
+        <plugins>
+          <!-- copy over merged/packaged OpenMRS config for validation at the integration-test phase -->
+          <plugin>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>Copy OpenMRS Initializer configs for validation</id>
+                <phase>pre-integration-test</phase>
+                <configuration>
+                  <target>
+                    <copy todir="${project.build.directory}/validator/configuration">
+                      <fileset
+                        dir="${project.build.directory}/${project.artifactId}-${project.version}/configs/openmrs/initializer_config" />
+                    </copy>
+                  </target>
+                </configuration>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <!-- hooking the OpenMRS config validation to the integration-test phase -->
+          <plugin>
+            <groupId>org.openmrs.maven.plugins</groupId>
+            <artifactId>openmrs-packager-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>Validate OpenMRS Initializer configs</id>
+                <phase>integration-test</phase>
+                <goals>
+                  <goal>validate-configurations</goal>
+                </goals>
+                <configuration>
+                  <sourceDir>
+                    ${project.build.directory}/validator/configuration</sourceDir>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

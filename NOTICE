@@ -1,0 +1,74 @@
+SEKMET HIS — Open-Source Attribution & Notice
+==============================================
+
+SEKMET HIS is an independent, source-built Hospital Information System
+distribution integrating and extending established open-source projects.
+Original SEKMET engineering, extensions, integration orchestration, Odoo
+finance/claims/e-receipt addons, IAM authority portal, build/release tooling,
+and deployment configuration are Copyright (c) SEKMET Contributors and licensed
+under GNU AGPL-3.0-or-later (see LICENSE), except:
+  - platform/openmrs-module-sekmet-authority/ — licensed under MPL-2.0 with
+    Healthcare Disclaimer (see platform/openmrs-module-sekmet-authority/LICENSE)
+    for compatibility with OpenMRS Core.
+
+Corresponding Source (GNU AGPL-3.0 Section 13):
+  https://github.com/karamhelal/SEKMET_HIS
+
+Every upstream open-source project incorporated into SEKMET HIS retains its own
+copyright, authorship, trademarks, and license terms. Nothing in SEKMET HIS
+claims authorship over upstream code, upstream translations, or upstream
+clinical/financial/imaging platforms.
+
+Major Upstream Projects & Licenses
+----------------------------------
+
+1. OpenMRS Core & OpenMRS 3 (O3) Micro-Frontends
+   Copyright (c) OpenMRS Inc. and contributors
+   License: Mozilla Public License 2.0 with Healthcare Disclaimer (MPL-2.0-with-HD)
+   (openmrs-module-bedmanagement: AGPL-3.0)
+   Website: https://openmrs.org | https://github.com/openmrs
+
+2. Ozone HIS & Ozone EIP (Mekom Solutions & contributors)
+   Copyright (c) Mekom Solutions and Ozone HIS contributors
+   License: Mozilla Public License 2.0 (MPL-2.0)
+   Website: https://www.ozone-his.com | https://github.com/ozone-his
+
+3. Odoo 17 Community & Odoo Community Association (OCA) Modules
+   Copyright (c) Odoo S.A. (Odoo 17 Community: LGPL-3.0)
+   Copyright (c) Odoo Community Association (OCA) & contributors (AGPL-3.0)
+   Website: https://www.odoo.com | https://odoo-community.org
+
+4. SENAITE LIMS & Plone
+   Copyright (c) SENAITE Foundation / Riding Bytes / Naralabs & contributors
+   License: GNU General Public License v2.0 (GPL-2.0)
+   Website: https://www.senaite.com | https://github.com/senaite
+
+5. Orthanc PACS Server, Plugins & Viewers
+   - Orthanc Core, GDCM, Neuro: GPL-3.0 (with OpenSSL exception)
+   - Orthanc OHIF, STL, VolView plugins & Orthanc Auth Service: GPL-3.0-or-later
+   - Orthanc Explorer 2, DICOMweb, Authorization, Stone Web Viewer, WSI, Worklists: AGPL-3.0
+   - OHIF Viewer: MIT (Copyright (c) Open Health Imaging Foundation)
+   - VolView: Apache-2.0 (Copyright (c) Kitware, Inc.)
+   - Online3DViewer & Three.js & Emscripten (emsdk): MIT
+   Website: https://www.orthanc-server.com | https://ohif.org | https://volview.kitware.com
+
+6. Apache Superset, Apache Kafka, Apache Flink & Debezium
+   Copyright (c) The Apache Software Foundation & contributors
+   License: Apache License 2.0 (debezium-timestamp-converter: GPL-2.0)
+   Website: https://superset.apache.org
+
+7. Keycloak & OpenBao
+   - Keycloak: Apache License 2.0 (https://www.keycloak.org)
+   - OpenBao: Mozilla Public License 2.0 (https://openbao.org)
+
+Complete component-level inventory (all 133 pinned upstream repositories, exact
+commit SHAs, and licenses verified directly from each component tree) is
+recorded in THIRD_PARTY_LICENSES.md and import-manifest.csv.
+
+Clinical & Medical Device Disclaimer
+------------------------------------
+SEKMET HIS and its included imaging viewers (OHIF Viewer, VolView, Stone Web
+Viewer) are distributed AS IS, without warranty of any kind, and are NOT
+cleared or certified medical devices. Clinical diagnosis, treatment, medication
+dispensing, and imaging/laboratory interpretation remain solely the
+responsibility of licensed healthcare professionals and deploying institutions.

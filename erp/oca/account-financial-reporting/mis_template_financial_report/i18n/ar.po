@@ -1,0 +1,88 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mis_template_financial_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: mis_template_financial_report
+msgid "Allow Horizontal"
+msgstr "السماح بالعرض الأفقي"
+
+#. module: mis_template_financial_report
+msgid "Assets"
+msgstr "أصول "
+
+#. module: mis_template_financial_report
+msgid "Balance Sheet"
+msgstr "الميزانية العمومية"
+
+#. module: mis_template_financial_report
+msgid "Horizontal"
+msgstr "أفقي"
+
+#. module: mis_template_financial_report
+msgid "Liabilities"
+msgstr "الالتزامات "
+
+#. module: mis_template_financial_report
+msgid "Liability"
+msgstr "التزام"
+
+#. module: mis_template_financial_report
+msgid "Loss"
+msgstr "خسارة"
+
+#. module: mis_template_financial_report
+msgid "MIS Report Instance"
+msgstr "نسخة التقرير الإداري"
+
+#. module: mis_template_financial_report
+msgid "MIS Report KPI"
+msgstr "مؤشر أداء التقرير الإداري"
+
+#. module: mis_template_financial_report
+msgid "Profit"
+msgstr "الربح"
+
+#. module: mis_template_financial_report
+msgid "Profit & Loss"
+msgstr "الربح والخسارة."
+
+#. module: mis_template_financial_report
+msgid "Profit / Loss"
+msgstr "الربح / الخسارة"
+
+#. module: mis_template_financial_report
+msgid "Profit or loss to report"
+msgstr "الربح أو الخسارة المطلوب عرضها"
+
+#. module: mis_template_financial_report
+msgid "Split After"
+msgstr "الفصل بعد"
+
+#. module: mis_template_financial_report
+msgid ""
+"Split the table after this KPI. This allows displaying KPIs next to each other in "
+"non-comparison mode"
+msgstr ""
+"قسّم الجدول بعد مؤشر الأداء هذا. يتيح ذلك عرض مؤشرات الأداء بجوار بعضها عند عدم "
+"استخدام وضع المقارنة"
+
+#. module: mis_template_financial_report
+msgid "Splitting"
+msgstr "التقسيم"
+

@@ -1,0 +1,47 @@
+{
+  "users": [
+    {
+      "username": "jdoe",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "jdoe@example.com",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "gender": "M",
+        "provider": "true"
+      },
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-sekmet"
+      ],
+      "clientRoles": {
+        "sekmet-analytics": [
+          "Admin"
+        ],
+        "sekmet-laboratory": [
+          "Manager"
+        ],
+        "sekmet-clinical": [
+          "System Developer"
+        ],
+        "sekmet-erp": [
+          "Administration / Settings",
+          "Sales / Administrator",
+          "Inventory / Administrator",
+          "Invoicing / Billing",
+          "Purchase / Administrator"
+        ]
+      },
+      "notBefore": 0,
+      "groups": []
+    }
+  ]
+}

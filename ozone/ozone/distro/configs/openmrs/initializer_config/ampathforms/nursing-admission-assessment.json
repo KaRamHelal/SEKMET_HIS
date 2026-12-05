@@ -1,0 +1,70 @@
+{
+  "name": "Nursing Admission Assessment",
+  "description": "Comprehensive nursing assessment upon inpatient ward admission",
+  "version": "1.0",
+  "published": true,
+  "retired": false,
+  "encounter": "Inpatient Nursing Assessment",
+  "pages": [
+    {
+      "label": "Admission Assessment",
+      "sections": [
+        {
+          "label": "Admission Safety & Risks",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Allergies Reconciled",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "d38b58f9-18c4-42b8-99d2-77a3d8be5a03",
+                "answers": [
+                  { "concept": "cf82933b-3f3f-45e7-a5ab-5d31aaee3da3", "label": "Yes" },
+                  { "concept": "488b58ff-64f5-4f8a-8979-fa79940b1594", "label": "No" }
+                ]
+              },
+              "id": "allergiesReconciled"
+            },
+            {
+              "label": "Fall Risk Score",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "d38b58f9-18c4-42b8-99d2-77a3d8be5a04"
+              },
+              "id": "fallRiskScore"
+            },
+            {
+              "label": "Pressure Ulcer Risk (Braden Score)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "d38b58f9-18c4-42b8-99d2-77a3d8be5a05"
+              },
+              "id": "bradenScore"
+            }
+          ]
+        },
+        {
+          "label": "Clinical Assessment Narrative",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Nursing Admission Narrative Note",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d38b58f9-18c4-42b8-99d2-77a3d8be5a01",
+                "rows": 6
+              },
+              "id": "admissionNarrative"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "processor": "EncounterFormProcessor",
+  "referencedForms": []
+}

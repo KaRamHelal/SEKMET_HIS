@@ -1,0 +1,44 @@
+# HIS-0014 adds one source-built, stateless organizational portal. Keycloak
+# remains the durable identity/policy owner and OpenBao owns both identifiers.
+services:
+  sekmet-authority:
+    image: srx-his/sekmet-authority:${SRX_RELEASE_TAG:-development}
+    build:
+      context: ../..
+      dockerfile: platform/sekmet-authority-portal/Dockerfile
+      labels:
+        org.opencontainers.image.revision: ${SRX_SOURCE_REVISION:-unknown}
+      args:
+        SRX_SOURCE_REVISION: ${SRX_SOURCE_REVISION:-unknown}
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_PUBLIC_URL: ${SERVER_SCHEME}://${KEYCLOAK_HOSTNAME}
+      SEKMET_AUTHORITY_PUBLIC_URL: ${SERVER_SCHEME}://${SEKMET_PORTAL_HOSTNAME}
+      SEKMET_AUTHORITY_CLIENT_ID: sekmet-authority
+      SEKMET_AUTHORITY_CLIENT_SECRET: ${SEKMET_AUTHORITY_CLIENT_SECRET}
+      SEKMET_PROTECTED_USERNAMES: sekmet-50,sekmettest
+      # The launcher renders its cards server-side, so the portal needs the same
+      # public addresses the proxy already receives. Orthanc's are supplied only
+      # when PACS is enabled, which is what marks its card unavailable.
+      SERVER_SCHEME: ${SERVER_SCHEME}
+      SEKMET_COOKIE_DOMAIN: ${SEKMET_COOKIE_DOMAIN:-}
+      O3_HOSTNAME: ${O3_HOSTNAME}
+      ODOO_HOSTNAME: ${ODOO_HOSTNAME}
+      SENAITE_HOSTNAME: ${SENAITE_HOSTNAME}
+      SUPERSET_HOSTNAME: ${SUPERSET_HOSTNAME}
+      ENABLE_ORTHANC: ${ENABLE_ORTHANC:-true}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/proxy/branding:/opt/sekmet-authority/branding:ro
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    networks:
+      - ozone

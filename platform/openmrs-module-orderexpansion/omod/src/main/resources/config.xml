@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module configVersion="1.2">
+
+	<!-- Base Module Properties -->
+	<id>${project.parent.artifactId}</id>
+	<name>${project.parent.name}</name>
+	<version>${project.parent.version}</version>
+	<package>org.openmrs.module.orderexpansion</package>
+	<author>jecihjoy</author>
+	<description>
+		${project.parent.description}
+	</description>
+
+	<activator>org.openmrs.module.orderexpansion.ProceduresActivator</activator>
+
+	<require_version>2.0.5 - 2.*</require_version>
+
+	<require_modules>
+		<require_module version="${fhir2Version}">org.openmrs.module.fhir2</require_module>
+		<require_module version="${queueVersion}">org.openmrs.module.queue</require_module>
+		<require_module>org.openmrs.module.webservices.rest</require_module>
+		<!-- started() applies fulfillment-policy defaults to Initializer-loaded orderables (HIS-0020-D-202) -->
+		<require_module version="${initializerVersion}">org.openmrs.module.initializer</require_module>
+	</require_modules>
+
+	<!-- Maps hibernate files, if present -->
+	<mappingFiles>
+		ProcedureOrder.hbm.xml
+		MedicalSupplyOrder.hbm.xml
+	</mappingFiles>
+
+	<messages>
+		<lang>en</lang>
+		<file>messages.properties</file>
+	</messages>
+	<messages>
+		<lang>fr</lang>
+		<file>messages_fr.properties</file>
+	</messages>
+	<messages>
+		<lang>es</lang>
+		<file>messages_es.properties</file>
+	</messages>
+	<!-- /Internationalization -->
+
+</module>

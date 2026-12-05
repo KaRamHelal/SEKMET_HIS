@@ -1,0 +1,44 @@
+{
+  "PatientID" : "C123456789",
+  "PatientName" : "SOME^PATIENT",
+  "PatientBirthDate" : "19700101",
+  "PatientSex" : "M",
+  "StudyID" : "NONE",
+  "SeriesNumber" : "1",
+  "ReferringPhysicianName" : "SOME^PHYSICIAN",
+  "AccessionNumber" : "123456789",
+
+  "FocusMethod" : "AUTO",
+  "ExtendedDepthOfField" : "NO",
+
+  "AcquisitionContextSequence" : [
+  ],
+  "AcquisitionDuration" : "100",
+
+  "ContainerIdentifier" : "CI_12345",
+  "IssuerOfTheContainerIdentifierSequence" : [
+  ],
+  "ContainerTypeCodeSequence" : [
+  ],
+  "IssuerOfTheContainerIdentifierSequence" : [
+  ],
+
+  "SpecimenDescriptionSequence" : [
+    {
+      "SpecimenIdentifier" : "Specimen^Identifier",
+      "SpecimenUID" : "1.2.276.0.7230010.3.1.4.3252829876.4112.1426166133.871",
+      "IssuerOfTheSpecimenIdentifierSequence" : [
+      ],
+      "SpecimenPreparationSequence" : [
+      ]
+    }
+  ],
+  "DimensionOrganizationSequence": [
+    {
+      "DimensionOrganizationUID" : "1.2.276.0.7230010.3.1.4.1757367822.227496.1762338018.13870"
+    }
+  ],
+
+  "SpecimenLabelInImage" : "NO",
+  "BurnedInAnnotation" : "NO"
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Advisory)
+    url: https://github.com/karamhelal/SEKMET_HIS/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: Engineering Highlights & Architecture
+    url: https://github.com/karamhelal/SEKMET_HIS/blob/main/docs/ENGINEERING_HIGHLIGHTS.md
+    about: Read the full technical overview of SEKMET HIS before proposing architectural changes.

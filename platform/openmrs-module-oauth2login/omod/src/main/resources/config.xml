@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module configVersion="1.2">
+
+	<id>${project.parent.artifactId}</id>
+	<name>${project.parent.name}</name>
+	<version>${project.parent.version}</version>
+	<package>${project.parent.groupId}.${project.parent.artifactId}</package>
+	<author>${project.parent.organization.name}</author>
+	<description>${project.parent.description}</description>
+
+	<activator>org.openmrs.module.oauth2login.OAuth2LoginActivator</activator>
+
+	<require_version>${openmrsPlatformVersion}</require_version>
+	<require_modules>
+		<require_module version="${authenticationModuleVersion}">org.openmrs.module.authentication</require_module>
+	</require_modules>
+	<aware_of_modules>
+		<aware_of_module>org.openmrs.module.fhir2</aware_of_module>
+	</aware_of_modules>
+	<filter>
+		<filter-name>oauth2-logout-filter</filter-name>
+		<filter-class>org.openmrs.module.oauth2login.web.filter.OAuth2LogoutFilter</filter-class>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>oauth2-logout-filter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+</module>

@@ -1,0 +1,238 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mis_builder_cash_flow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: mis_builder_cash_flow
+msgid "+1w"
+msgstr "+أسبوع"
+
+#. module: mis_builder_cash_flow
+msgid "+2w"
+msgstr "+أسبوعين"
+
+#. module: mis_builder_cash_flow
+msgid "+3w"
+msgstr "+3 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "+4w"
+msgstr "+4 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "+5w"
+msgstr "+5 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "+6w"
+msgstr "+6 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "+7w"
+msgstr "+7 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "+8w"
+msgstr "+8 أسابيع"
+
+#. module: mis_builder_cash_flow
+msgid "Account"
+msgstr "الحساب "
+
+#. module: mis_builder_cash_flow
+msgid ""
+"Account Type is used for information purpose, to generate country-specific legal "
+"reports, and set the rules to close a fiscal year and generate opening entries."
+msgstr ""
+"يُستخدم نوع الحساب في إنشاء التقارير  القانونية المخصصة لكل دولة، وتضع القواعد "
+"اللازمة لإقفال السنة المالية وإنشاء القيود الافتتاحية للسنة المالية اللاحقة. "
+
+#. module: mis_builder_cash_flow
+msgid "BALANCE"
+msgstr "الرصيد"
+
+#. module: mis_builder_cash_flow
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: mis_builder_cash_flow
+msgid "Cash Flow"
+msgstr "التدفق النقدي"
+
+#. module: mis_builder_cash_flow
+msgid "Cash Flow Forecast Line"
+msgstr "بند توقع التدفق النقدي"
+
+#. module: mis_builder_cash_flow
+msgid "Company"
+msgstr "الشركة "
+
+#. module: mis_builder_cash_flow
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: mis_builder_cash_flow
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: mis_builder_cash_flow
+msgid "Credit"
+msgstr "الدائن"
+
+#. module: mis_builder_cash_flow
+msgid "Current"
+msgstr "الحالي "
+
+#. module: mis_builder_cash_flow
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mis_builder_cash_flow
+msgid "Debit"
+msgstr "المدين"
+
+#. module: mis_builder_cash_flow
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: mis_builder_cash_flow
+msgid "Forecast Line"
+msgstr "بند التوقع"
+
+#. module: mis_builder_cash_flow
+msgid "Hide in Cash Flow?"
+msgstr "إخفاؤه من التدفق النقدي؟"
+
+#. module: mis_builder_cash_flow
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: mis_builder_cash_flow
+msgid "IN TOTAL"
+msgstr "إجمالي التدفقات الداخلة"
+
+#. module: mis_builder_cash_flow
+msgid "In forecast"
+msgstr "وارد متوقع"
+
+#. module: mis_builder_cash_flow
+msgid "In receivable"
+msgstr "وارد من مستحقات القبض"
+
+#. module: mis_builder_cash_flow
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: mis_builder_cash_flow
+msgid "Journal items where matching number isn't set"
+msgstr "عناصر دفتر اليومية التي لم يتم تعيين رقم مطابق لها "
+
+#. module: mis_builder_cash_flow
+msgid "LIQUIDITY"
+msgstr "السيولة"
+
+#. module: mis_builder_cash_flow
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mis_builder_cash_flow
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: mis_builder_cash_flow
+msgid "Line Type"
+msgstr "نوع البند"
+
+#. module: mis_builder_cash_flow
+msgid "MIS Cash Flow"
+msgstr "التدفق النقدي للتقارير الإدارية"
+
+#. module: mis_builder_cash_flow
+msgid "MIS Cash Flow Forecast Line"
+msgstr "بند توقع التدفق النقدي للتقارير الإدارية"
+
+#. module: mis_builder_cash_flow
+msgid "Matching Number"
+msgstr "رقم المطابقة"
+
+#. module: mis_builder_cash_flow
+msgid "Name"
+msgstr "الاسم"
+
+#. module: mis_builder_cash_flow
+msgid "OUT TOTAL"
+msgstr "إجمالي التدفقات الخارجة"
+
+#. module: mis_builder_cash_flow
+msgid "Open Journal Item / Forecast Line"
+msgstr "فتح بند اليومية أو بند التوقع"
+
+#. module: mis_builder_cash_flow
+msgid "Out forecast"
+msgstr "صادر متوقع"
+
+#. module: mis_builder_cash_flow
+msgid "Out payable"
+msgstr "صادر لسداد المستحقات"
+
+#. module: mis_builder_cash_flow
+msgid "PERIOD BALANCE"
+msgstr "رصيد الفترة"
+
+#. module: mis_builder_cash_flow
+msgid "Parent State"
+msgstr "حالة السجل الأصلي"
+
+#. module: mis_builder_cash_flow
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: mis_builder_cash_flow
+msgid "Reconciled"
+msgstr "تمت التسوية"
+
+#. module: mis_builder_cash_flow
+#. odoo-python
+#: code:addons/mis_builder_cash_flow/models/mis_cash_flow_forecast_line.py
+msgid "The Company and the Company of the Account must be the same."
+msgstr "يجب أن تكون الشركة هي نفسها الشركة المرتبطة بالحساب."
+
+#. module: mis_builder_cash_flow
+msgid "The account of the forecast line is only for informative purpose"
+msgstr "حساب بند التوقع مخصص للعرض فقط"
+
+#. module: mis_builder_cash_flow
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: mis_builder_cash_flow
+msgid "Type"
+msgstr "النوع"
+
+#. module: mis_builder_cash_flow
+msgid "Unreconciled"
+msgstr "غير المسواة"
+
+#. module: mis_builder_cash_flow
+msgid "fourth month"
+msgstr "الشهر الرابع"
+
+#. module: mis_builder_cash_flow
+msgid "third month"
+msgstr "الشهر الثالث"
+

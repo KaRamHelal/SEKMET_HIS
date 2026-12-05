@@ -1,0 +1,53 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": [
+    ".yarnrc.yml"
+  ],
+  "globalEnv": [
+    "NODE_ENV",
+    "BROWSERSLIST_ENV",
+    "SRX_FRONTEND_NODE_VERSION"
+  ],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/frontend-o3/**/mock.ts",
+        "$TURBO_ROOT$/frontend-o3/**/mock.tsx",
+        "$TURBO_ROOT$/frontend-o3/**/mock-jest.ts",
+        "$TURBO_ROOT$/frontend-o3/**/mock-jest.tsx"
+      ],
+      "outputs": []
+    },
+    "typescript": {
+      "dependsOn": ["^typescript"],
+      "outputs": ["dist/**/*.d.ts"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.*",
+        "!**/*.spec.*",
+        "!**/__tests__/**",
+        "!**/test/**",
+        "!**/tests/**",
+        "!**/test-utils/**",
+        "!**/setup-tests.*",
+        "!**/setupTests.*",
+        "!mock.ts",
+        "!mock.tsx",
+        "!mock-jest.ts",
+        "!mock-jest.tsx",
+        "!**/e2e/**",
+        "!**/jest.config.*",
+        "!**/vitest.config.*",
+        "!**/karma.conf.*",
+        "!**/playwright.config.*",
+        "!**/cypress.config.*"
+      ],
+      "outputs": ["dist/**"]
+    }
+  }
+}

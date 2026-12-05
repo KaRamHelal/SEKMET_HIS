@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+	    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="wluyima" id="20200205-0901">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="receiver_retry_queue"/>
+            </not>
+        </preConditions>
+        <comment>Adding receiver_retry_queue table</comment>
+
+        <createTable tableName="receiver_retry_queue">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="model_class_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entity_payload" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="attempt_count" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="exception_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="message" type="VARCHAR(1024)"/>
+            <column name="date_created" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_changed" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20200205-0902">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="receiver_conflict_queue"/>
+            </not>
+        </preConditions>
+        <comment>Adding receiver_conflict_queue table</comment>
+
+        <createTable tableName="receiver_conflict_queue">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="date_created" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entity_payload" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="model_class_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_resolved" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20210902-1400">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="receiver_sync_msg"/>
+            </not>
+        </preConditions>
+        <comment>Adding receiver_sync_msg table</comment>
+
+        <createTable tableName="receiver_sync_msg">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="model_class_name" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="entity_payload" type="TEXT">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1801">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="person_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding person_hash table</comment>
+
+        <createTable tableName="person_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1802">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="patient_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding patient_hash table</comment>
+
+        <createTable tableName="patient_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1803">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="visit_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding visit_hash table</comment>
+
+        <createTable tableName="visit_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1804">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="encounter_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding encounter_hash table</comment>
+
+        <createTable tableName="encounter_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1805">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="obs_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding obs_hash table</comment>
+
+        <createTable tableName="obs_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1806">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="person_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding person_attribute_hash table</comment>
+
+        <createTable tableName="person_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1807">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="patient_program_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding patient_program_hash table</comment>
+
+        <createTable tableName="patient_program_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1808">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="patient_state_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding patient_state_hash table</comment>
+
+        <createTable tableName="patient_state_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1809">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="visit_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding visit_attribute_hash table</comment>
+
+        <createTable tableName="visit_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1810">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="encounter_diagnosis_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding encounter_diagnosis_hash table</comment>
+
+        <createTable tableName="encounter_diagnosis_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1811">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="condition_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding condition_hash table</comment>
+
+        <createTable tableName="condition_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1812">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="person_name_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding person_name_hash table</comment>
+
+        <createTable tableName="person_name_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1813">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="allergy_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding allergy_hash table</comment>
+
+        <createTable tableName="allergy_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1814">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="person_address_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding person_address_hash table</comment>
+
+        <createTable tableName="person_address_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1815">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="patient_identifier_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding patient_identifier_hash table</comment>
+
+        <createTable tableName="patient_identifier_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1816">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="orders_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding orders_hash table</comment>
+
+        <createTable tableName="orders_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1817">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="drug_order_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding drug_order_hash table</comment>
+
+        <createTable tableName="drug_order_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1818">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="test_order_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding test_order_hash table</comment>
+
+        <createTable tableName="test_order_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1819">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="relationship_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding relationship_hash table</comment>
+
+        <createTable tableName="relationship_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1820">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="encounter_provider_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding encounter_provider_hash table</comment>
+
+        <createTable tableName="encounter_provider_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1821">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="order_group_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding order_group_hash table</comment>
+
+        <createTable tableName="order_group_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1822">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="patient_program_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding patient_program_attribute_hash table</comment>
+
+        <createTable tableName="patient_program_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1823">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="users_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding users_hash table</comment>
+
+        <createTable tableName="users_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211007-1824">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="provider_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding provider_hash table</comment>
+
+        <createTable tableName="provider_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <!-- TODO Add precondition to ensure we only add this hashmap if the module is installed -->
+    <changeSet author="wluyima" id="20211020-1400">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="datafilter_entity_basis_map_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding datafilter_entity_basis_map_hash table</comment>
+
+        <createTable tableName="datafilter_entity_basis_map_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20211027-1600">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="complex_obs_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding complex_obs_hash table</comment>
+
+        <createTable tableName="complex_obs_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="TIMESTAMP(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="TIMESTAMP(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220512-0900">
+        <preConditions onFail="HALT" onFailMessage="Found items in the sync queue">
+            <tableIsEmpty tableName="receiver_sync_msg" />
+        </preConditions>
+        <comment>Checking that receiver_sync_msg table is empty</comment>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220512-0901">
+        <preConditions onFail="HALT" onFailMessage="Found items in the error queue">
+            <tableIsEmpty tableName="receiver_retry_queue" />
+        </preConditions>
+        <comment>Checking that receiver_retry_queue table is empty</comment>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220512-0902">
+        <preConditions onFail="HALT" onFailMessage="Found unresolved items in the conflict queue">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM receiver_conflict_queue WHERE is_resolved = 0;
+            </sqlCheck>
+        </preConditions>
+        <comment>Checking that all rows in receiver_conflict_queue table are marked as resolved</comment>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220512-0903">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists columnName="dbsync_version" tableName="receiver_sync_msg" />
+            </not>
+        </preConditions>
+        <comment>Add dbsync_version column to receiver_sync_msg table</comment>
+
+        <addColumn tableName="receiver_sync_msg">
+            <column name="dbsync_version" type="VARCHAR(32)">
+                <constraints nullable="false" />
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220516-0900">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="diagnosis_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding diagnosis_attribute_hash table</comment>
+
+        <createTable tableName="diagnosis_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="DATETIME(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="DATETIME(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220518-0900">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="order_group_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding order_group_attribute_hash table</comment>
+
+        <createTable tableName="order_group_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="DATETIME(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="DATETIME(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220519-0900">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="order_attribute_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding order_attribute_hash table</comment>
+
+        <createTable tableName="order_attribute_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="DATETIME(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="DATETIME(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220520-0900">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="referral_order_hash" />
+            </not>
+        </preConditions>
+        <comment>Adding referral_order_hash table</comment>
+
+        <createTable tableName="referral_order_hash">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" />
+            </column>
+            <column name="hash" type="varchar(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="DATETIME(3)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_changed" type="DATETIME(3)" />
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20220722-1000">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="site_info"/>
+            </not>
+        </preConditions>
+        <comment>Adding site_info table</comment>
+
+        <createTable tableName="site_info">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="date_created" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20230308-1000">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="receiver_synced_msg" />
+            </not>
+        </preConditions>
+        <comment>Adding receiver_synced_msg table</comment>
+
+        <createTable tableName="receiver_synced_msg">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" />
+            </column>
+            <column name="model_class_name" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="identifier" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="entity_payload" type="TEXT">
+                <constraints nullable="false" />
+            </column>
+            <column name="dbsync_version" type="VARCHAR(32)">
+                <constraints nullable="false" />
+            </column>
+            <column name="operation" type="VARCHAR(1)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_sent" type="DATETIME">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_received" type="DATETIME(3)" />
+            <column name="is_cached" type="BOOLEAN">
+                <constraints nullable="false" />
+            </column>
+            <column name="evicted_from_cache" type="BOOLEAN">
+                <constraints nullable="false" />
+            </column>
+            <column name="is_indexed" type="BOOLEAN">
+                <constraints nullable="false" />
+            </column>
+            <column name="search_index_updated" type="BOOLEAN">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_created" type="DATETIME(3)">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="wluyima" id="20250612-1216" dbms="!h2">
+        <comment>
+            Changing date_created and date_changed column datatypes to datetime for all tables used to store hashes
+        </comment>
+        <customChange class="org.openmrs.eip.dbsync.receiver.management.ModifyDateDatatypeChangeSet" />
+    </changeSet>
+
+</databaseChangeLog>

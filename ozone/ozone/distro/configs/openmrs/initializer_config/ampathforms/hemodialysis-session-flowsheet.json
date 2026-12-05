@@ -1,0 +1,201 @@
+{
+  "name": "Hemodialysis Session Flowsheet",
+  "description": "Clinical flowsheet and session parameters for hemodialysis treatment",
+  "version": "1.0",
+  "published": true,
+  "retired": false,
+  "encounter": "Hemodialysis Session",
+  "pages": [
+    {
+      "label": "Session Flowsheet",
+      "sections": [
+        {
+          "label": "Pre-Dialysis Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Pre-Dialysis Weight (kg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c01"
+              },
+              "id": "preWeight"
+            },
+            {
+              "label": "Target Dry Weight (kg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c03"
+              },
+              "id": "dryWeight"
+            },
+            {
+              "label": "Target Ultrafiltration Volume (mL)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c04"
+              },
+              "id": "targetUf"
+            },
+            {
+              "label": "Vascular Access Type",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c06",
+                "answers": [
+                  { "concept": "123310AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Arteriovenous fistula" },
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c08", "label": "Arteriovenous graft" },
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c09", "label": "Central venous catheter" }
+                ]
+              },
+              "id": "accessType"
+            },
+            {
+              "label": "Vascular Access Bruit and Thrill Present",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c10",
+                "answers": [
+                  { "concept": "cf82933b-3f3f-45e7-a5ab-5d31aaee3da3", "label": "Yes" },
+                  { "concept": "488b58ff-64f5-4f8a-8979-fa79940b1594", "label": "No" }
+                ]
+              },
+              "id": "bruitThrill"
+            }
+          ]
+        },
+        {
+          "label": "Anticoagulation & Flow Parameters",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Heparin Bolus Dose (units)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c11"
+              },
+              "id": "heparinBolus"
+            },
+            {
+              "label": "Heparin Maintenance Rate (units/hr)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c12"
+              },
+              "id": "heparinRate"
+            },
+            {
+              "label": "Blood Flow Rate (mL/min)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c13"
+              },
+              "id": "bloodFlow"
+            },
+            {
+              "label": "Dialysate Flow Rate (mL/min)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c14"
+              },
+              "id": "dialysateFlow"
+            }
+          ]
+        },
+        {
+          "label": "Extracorporeal Circuit Pressures",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Arterial Line Pressure (mmHg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c16"
+              },
+              "id": "artPressure"
+            },
+            {
+              "label": "Venous Return Pressure (mmHg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c15"
+              },
+              "id": "venPressure"
+            },
+            {
+              "label": "Transmembrane Pressure TMP (mmHg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c17"
+              },
+              "id": "tmpPressure"
+            }
+          ]
+        },
+        {
+          "label": "Post-Dialysis & Procedure Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Post-Dialysis Weight (kg)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c02"
+              },
+              "id": "postWeight"
+            },
+            {
+              "label": "Actual Ultrafiltration Achieved (mL)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c05"
+              },
+              "id": "actualUf"
+            },
+            {
+              "label": "Procedure Outcome",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c18",
+                "answers": [
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c19", "label": "Completed uneventfully" },
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c20", "label": "Early termination due to hypotension" },
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c21", "label": "Early termination due to access clotting" },
+                  { "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c22", "label": "Early termination due to patient request" }
+                ]
+              },
+              "id": "procedureOutcome"
+            },
+            {
+              "label": "Clinical Progress & Complication Notes",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "f29a49e8-09b5-43a7-b8c1-89c2e0cf6c23",
+                "rows": 4
+              },
+              "id": "clinicalNotes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "processor": "EncounterFormProcessor",
+  "referencedForms": []
+}

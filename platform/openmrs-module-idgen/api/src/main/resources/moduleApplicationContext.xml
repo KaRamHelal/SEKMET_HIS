@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-2.5.xsd
+           http://www.springframework.org/schema/util
+           http://www.springframework.org/schema/util/spring-util-2.0.xsd">
+
+    <bean id="identifierSourceDAO" class="org.openmrs.module.idgen.service.db.HibernateIdentifierSourceDAO">
+        <property name="sessionFactory" ref="dbSessionFactory"/>
+    </bean>
+
+	<bean id="baseIdentifierSourceService" class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+		<property name="transactionManager" ref="transactionManager"/>
+		<property name="target">
+			<bean class="org.openmrs.module.idgen.service.BaseIdentifierSourceService">
+				<property name="dao" ref="identifierSourceDAO"/>
+			</bean>
+		</property>
+		<property name="preInterceptors" ref="serviceInterceptors"/>
+		<property name="transactionAttributeSource" ref="transactionAttributeSource"/>
+	</bean>
+		
+	<!--  Configure the Service -->
+	<!-- Services accessible via Context.getService() -->
+	<bean parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.module.idgen.service.IdentifierSourceService</value>
+				<ref bean="baseIdentifierSourceService"/>
+			</list>
+		</property>
+	</bean>
+
+	<!-- Not an autowire candidate: core's patientServiceTarget stays the single PatientService for by-type injection (HtmlFormEntry 7 tag handlers) -->
+	<bean parent="patientServiceTarget" autowire-candidate="false">
+		<property name="identifierValidators">
+			<map>
+				<entry key="org.openmrs.module.idgen.validator.LuhnMod10IdentifierValidator">
+					<bean class="org.openmrs.module.idgen.validator.LuhnMod10IdentifierValidator"/>
+				</entry>
+				<entry key="org.openmrs.module.idgen.validator.LuhnMod25IdentifierValidator">
+					<bean class="org.openmrs.module.idgen.validator.LuhnMod25IdentifierValidator"/>
+				</entry>
+				<entry key="org.openmrs.module.idgen.validator.LuhnMod30IdentifierValidator">
+					<bean class="org.openmrs.module.idgen.validator.LuhnMod30IdentifierValidator"/>
+				</entry>
+			</map>
+		</property>
+	</bean>
+
+    <bean id="idgenTimerFactory" class="org.springframework.scheduling.concurrent.ScheduledExecutorFactoryBean" lazy-init="true">
+        <property name="scheduledExecutorTasks">
+            <list>
+                <bean id="refillIdentifierPools" class="org.springframework.scheduling.concurrent.ScheduledExecutorTask">
+                    <property name="delay" value="10000" /> <!-- delay 10 seconds -->
+                    <property name="period" value="300000" /> <!-- run every 5 minutes -->
+                    <property name="runnable">
+                        <bean class="org.openmrs.module.idgen.task.RefillIdentifierPoolsTask"/>
+                    </property>
+                </bean>
+            </list>
+        </property>
+    </bean>
+
+	<!-- Add global property listeners -->
+	<bean id="idgen.globalPropertyListeners" parent="openmrsEventListeners">
+	    <property name="globalPropertyListeners">
+	        <list value-type="org.openmrs.api.GlobalPropertyListener" merge="true">
+	            <bean class="org.openmrs.module.idgen.prefixprovider.LocationBasedPrefixProvider" />
+	        </list>
+	    </property>
+	</bean>
+	
+</beans>

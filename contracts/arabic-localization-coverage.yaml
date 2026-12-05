@@ -1,0 +1,1717 @@
+{
+  "schema_version": 1,
+  "authority": "SEKMET Arabic localization standard",
+  "architecture_decision": "docs/architecture/arabic-localization.md",
+  "status": "in_progress",
+  "locale": "ar",
+  "canonical_selection": {
+    "key": "sekmet-language",
+    "values": [
+      "en",
+      "ar"
+    ],
+    "selector_path": "/login",
+    "authenticated_change": "coordinated_logout_then_login"
+  },
+  "review": {
+    "reviewer": "SEKMET Contributors",
+    "wording": "modern-clear-msa",
+    "maintainer_acceptance_required": true
+  },
+  "clinical_english_only": {
+    "rule": "OCL terms and all clinical concepts and terminology are English by nature",
+    "path_globs": [
+      "**/concepts/**/*.csv",
+      "**/*concept*.csv"
+    ],
+    "consultation_service_names": {
+      "authority": "docs/architecture/arabic-localization.md",
+      "rule": "Billable consultation service concepts are service names, not clinical terminology; each carries exactly one Arabic fully specified name and no other concept in the file carries Arabic",
+      "path": "ozone/ozone/distro/configs/openmrs/initializer_config/concepts/outpatient-specialty-consultations.csv",
+      "arabic_column": "Fully specified name:ar",
+      "concept_set_uuid": "2f4b9a7e-3c1d-4e58-9b6a-8d5c7e1a4f30"
+    }
+  },
+  "openmrs_location_names": {
+    "owner": "native-openmrs-location-and-location-attribute",
+    "canonical_english_field": "Location.name",
+    "arabic_attribute_type_uuid": "1d61cab9-ebec-453f-b825-972098ab4272",
+    "arabic_attribute_type_name": "Arabic location name",
+    "attribute_cardinality": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "initializer_attribute_types": "platform/openmrs-content-referenceapplication-demo/configuration/backend_configuration/attributetypes/attribute_types-core_demo.csv",
+    "initializer_locations": "ozone/ozone/distro/configs/openmrs/initializer_config/locations/sekmet-hospital.csv",
+    "fhir_global_properties": "platform/openmrs-content-referenceapplication-demo/configuration/backend_configuration/globalproperties/fhir-properties.xml",
+    "fhir_projection": "platform/openmrs-module-fhir2/api/src/main/java/org/openmrs/module/fhir2/api/translators/impl/LocationTranslatorImpl.java",
+    "legacy_attribute_tag": "platform/openmrs-module-legacyui/omod/src/main/webapp/tags/attributesForType.tag",
+    "seeded_locations": 175,
+    "login_locations": 21,
+    "stock_module_locations": {
+      "7f65d926-57d6-4402-ae10-a5b3bcbf7986": {
+        "canonical_name": "Main Pharmacy",
+        "native_tag": "Main Pharmacy"
+      },
+      "19dbe2c0-289d-11ed-bdcb-507b9dea1806": {
+        "canonical_name": "Main Store",
+        "native_tag": "Main Store"
+      }
+    },
+    "write_owner": "native-legacyui-location-form",
+    "arabic_fhir_writes": "rejected-to-preserve-canonical-english"
+  },
+  "native_domains": {
+    "portal": {
+      "loader": "deploy/branding/i18n.js",
+      "editable_sources": [
+        "deploy/branding/about/index.html",
+        "deploy/branding/login/index.html",
+        "deploy/branding/apps/index.html",
+        "deploy/branding/legal_sources/index.html",
+        "deploy/branding/errors/403.html",
+        "deploy/branding/errors/404.html",
+        "deploy/branding/errors/50x.html"
+      ],
+      "catalog_shape": "existing-bilingual-html"
+    },
+    "keycloak": {
+      "loader": "native-keycloak-theme-messages",
+      "editable_sources": [
+        "ozone/ozone/distro/configs/keycloak/themes/sekmet/login/messages/messages_ar.properties",
+        "ozone/ozone/distro/configs/keycloak/themes/sekmet/account/messages/messages_ar.properties"
+      ],
+      "theme_properties": [
+        "ozone/ozone/distro/configs/keycloak/themes/sekmet/login/theme.properties",
+        "ozone/ozone/distro/configs/keycloak/themes/sekmet/account/theme.properties"
+      ]
+    },
+    "openmrs_legacy": {
+      "loader": "native-openmrs-resource-bundles",
+      "message_source_chain": {
+        "initializer_activator": "platform/openmrs-module-initializer/api/src/main/java/org/openmrs/module/initializer/InitializerActivator.java",
+        "fallback": "existing-active-openmrs-message-source"
+      },
+      "required_attribute_validation": {
+        "validator": "platform/openmrs-core/api/src/main/java/org/openmrs/validator/BaseCustomizableValidator.java",
+        "error_summary": "platform/openmrs-module-legacyui/omod/src/main/webapp/tags/errorNotify.tag",
+        "metadata_message_pattern": "org.openmrs.<AttributeType>.<uuid>"
+      },
+      "document_shells": [
+        "platform/openmrs-module-legacyui/omod/src/main/webapp/template/headerFull.jsp",
+        "platform/openmrs-module-legacyui/omod/src/main/webapp/template/headerMinimal.jsp"
+      ],
+      "rtl_stylesheet": "platform/openmrs-module-legacyui/omod/src/main/webapp/resources/css/style.css",
+      "editable_sources": [
+        "platform/openmrs-core/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-patientdocuments/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-addresshierarchy/omod/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-bedmanagement/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-calculation/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-cohort/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-emrapi/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-idgen/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-legacyui/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-legacyui/omod/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-metadatamapping/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-openconceptlab/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-patientflags/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-reporting/api/src/main/resources/messages_ar.properties",
+        "platform/openmrs-module-webservices.rest/omod-common/src/main/resources/messages_ar.properties",
+        "reporting/openmrs-module-patientsummary/api/src/main/resources/messages_ar.properties"
+      ],
+      "scope": "reachable-administration-and-compatibility-chrome",
+      "assembly_lock": "deploy/application-component-lock.json#assemblies.openmrsOmods",
+      "openmrs_omods_sha256": "7f4850a8be9484b3afc36443dbf9d8811af529db035fc603d749ebaf14f76ccf",
+      "active_omod_owners": 35,
+      "active_message_bundles": 31,
+      "reachable_catalogs": 15,
+      "reachable_keys": 1671,
+      "reachable_key_identity_sha256": "a28690741c0f44e17db38d89f07255f4df82aa947e3f6c49efeeaa765046a944",
+      "reachable_key_digest_format": "sorted-arabic-catalog-tab-key-lines",
+      "compatibility_only_catalogs": [
+        "platform/openmrs-module-patientdocuments/api/src/main/resources/messages_ar.properties"
+      ],
+      "zero_reachable_message_sources": [
+        "platform/openmrs-module-appointments/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-attachments/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-authentication/api/src/main/resources/messages.properties",
+        "reporting/openmrs-module-commonreports/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-erp/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-event/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-fhir2/omod/src/main/resources/messages.properties",
+        "platform/openmrs-module-htmlwidgets/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-initializer/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-orderexpansion/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-ordertemplates/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-queue/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-serialization.xstream/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-tasks/api/src/main/resources/messages.properties",
+        "platform/openmrs-module-teleconsultation/api/src/main/resources/messages.properties"
+      ],
+      "no_message_bundle_omod_owners": [
+        "fhirproxy",
+        "o3forms",
+        "oauth2login",
+        "referencedemodata",
+        "reportingrest",
+        "sekmet-authority"
+      ],
+      "catalog_receipts": [
+        {
+          "catalog": "platform/openmrs-core/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-core/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 1139,
+          "active_assignments": 1219,
+          "sha256": "2eef9d85a7c5f860633e9c14debb4125fff3978af277b9ae78038ef8ac179935"
+        },
+        {
+          "catalog": "platform/openmrs-module-patientdocuments/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-patientdocuments/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 15,
+          "active_assignments": 44,
+          "sha256": "aa09e44879eb5e378411792829299bd07611924ef3b944c551ec1b6e28782533"
+        },
+        {
+          "catalog": "platform/openmrs-module-addresshierarchy/omod/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-addresshierarchy/omod/src/main/resources/messages.properties",
+          "required_reachable_keys": 29,
+          "active_assignments": 29,
+          "sha256": "070de3cecb3b62fab6cf7f38dd98b645a4e4f153d90928f7bdc377853f8ab5ca"
+        },
+        {
+          "catalog": "platform/openmrs-module-bedmanagement/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-bedmanagement/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 8,
+          "active_assignments": 8,
+          "sha256": "f4bef815abf95a2fa923f4a0260d100fdba1ac77243e7240b0c1204bc40af7c5"
+        },
+        {
+          "catalog": "platform/openmrs-module-calculation/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-calculation/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 36,
+          "active_assignments": 36,
+          "sha256": "0c9ec46e12e46c4957ea847c9b62023d75bbe19ab73db9f6eec84b9b531449ab"
+        },
+        {
+          "catalog": "platform/openmrs-module-cohort/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-cohort/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 24,
+          "active_assignments": 24,
+          "sha256": "7ae0ec05d37487adf2fdfc050a1910e962c03b341c84ce6dada2d1a10c978726"
+        },
+        {
+          "catalog": "platform/openmrs-module-emrapi/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-emrapi/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 3,
+          "active_assignments": 3,
+          "sha256": "3f9dd1dd70813cbcd584957c598d47b8e6458ae1189b0a1fb07acb697a5783c5"
+        },
+        {
+          "catalog": "platform/openmrs-module-idgen/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-idgen/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 56,
+          "active_assignments": 56,
+          "sha256": "8f8a521b923d205dca785dd20a73efadc4f493cd3b0bdc2c5a839b8e11f91f2b"
+        },
+        {
+          "catalog": "platform/openmrs-module-legacyui/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-legacyui/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 4,
+          "active_assignments": 4,
+          "sha256": "e66ac1bd3acc0843c7569a586069c7c0dac41b04e3df8a89f2d3d6322dcb510a"
+        },
+        {
+          "catalog": "platform/openmrs-module-legacyui/omod/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-legacyui/omod/src/main/resources/messages.properties",
+          "required_reachable_keys": 4,
+          "active_assignments": 4,
+          "sha256": "bea7c684b3270897d50a68b49daf1f022e8ef45475ee5ec7f87b287ce060c3ce"
+        },
+        {
+          "catalog": "platform/openmrs-module-metadatamapping/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-metadatamapping/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 9,
+          "active_assignments": 9,
+          "sha256": "f5d576080baf9a1f781de882a3f7f38cbf00da368ddfb5b87a697010c7ec03f8"
+        },
+        {
+          "catalog": "platform/openmrs-module-openconceptlab/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-openconceptlab/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 3,
+          "active_assignments": 3,
+          "sha256": "10d38211b355810c195a5534769977092861226e1ea912d77b3384eb1f993b6e"
+        },
+        {
+          "catalog": "platform/openmrs-module-patientflags/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-patientflags/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 3,
+          "active_assignments": 3,
+          "sha256": "949eb484246b0ffe8b06f6a7802dc0b65ae83492abc7645cb737fa8cfc205f38"
+        },
+        {
+          "catalog": "platform/openmrs-module-reporting/api/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-reporting/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 251,
+          "active_assignments": 251,
+          "sha256": "4892f4ea0e922f6300aa696fd6c9c003f37daa37eb7d63f8cd49ea89705f2a65"
+        },
+        {
+          "catalog": "platform/openmrs-module-webservices.rest/omod-common/src/main/resources/messages_ar.properties",
+          "english": "platform/openmrs-module-webservices.rest/omod-common/src/main/resources/messages.properties",
+          "required_reachable_keys": 28,
+          "active_assignments": 28,
+          "sha256": "6292240b1c7e43a635c3cc4150fe7dae6da009cadf186bd2691fc1210de911be"
+        },
+        {
+          "catalog": "reporting/openmrs-module-patientsummary/api/src/main/resources/messages_ar.properties",
+          "english": "reporting/openmrs-module-patientsummary/api/src/main/resources/messages.properties",
+          "required_reachable_keys": 59,
+          "active_assignments": 59,
+          "sha256": "ad2a6ec903526ef506a6d9a67cdb4ea8130fca293a08f92a3175146d2863a356"
+        }
+      ]
+    },
+    "odoo": {
+      "loader": "native-odoo-i18n",
+      "installed_module_manifest": "deploy/golden.env#ODOO_ADDONS",
+      "editable_source_rule": "one-i18n-ar-po-per-installed-addon",
+      "source_roots": [
+        "erp/odoo-core/addons",
+        "erp/odoo-core/odoo/addons",
+        "erp/oca",
+        "erp/srx-addons",
+        "erp/odoo-initializer",
+        "erp/odoo-sso-user-roles",
+        "ozone/ozone/distro/binaries/odoo/addons"
+      ]
+    },
+    "senaite": {
+      "loader": "native-zope-i18n-domains",
+      "editable_sources": [
+        "lab/senaite.core/src/senaite/core/locales/ar/LC_MESSAGES/plone.po",
+        "lab/senaite.core/src/senaite/core/locales/ar/LC_MESSAGES/senaite.core.po",
+        "lab/senaite.impress/src/senaite/impress/locales/ar/LC_MESSAGES/senaite.impress.po",
+        "lab/senaite.monkeypatches/src/senaite/monkeypatches/locales/ar/LC_MESSAGES/senaite.monkeypatches.po"
+      ],
+      "zero_message_domains": [
+        "lab/plone.initializer/src/plone/initializer/locales",
+        "lab/senaite.indexer/src/senaite/indexer/locales"
+      ]
+    },
+    "superset": {
+      "loader": "native-superset-get-language-pack-and-babel",
+      "editable_sources": [
+        "analytics/apache-superset/superset/translations/ar/LC_MESSAGES/messages.po"
+      ],
+      "generated_artifacts": [
+        "analytics/apache-superset/superset/translations/ar/LC_MESSAGES/messages.json",
+        "analytics/apache-superset/superset/translations/ar/LC_MESSAGES/messages.mo"
+      ],
+      "generator": "analytics/apache-superset/scripts/po2json.sh"
+    }
+  },
+  "o3_mfes": [
+    {
+      "package": "@mekomsolutions/esm-patient-billing-status-app",
+      "version": "1.0.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-billing-status-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@mekomsolutions/esm-patient-medical-supply-orders-app",
+      "version": "0.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-medical-supply-orders-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-active-visits-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-active-visits-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-appointments-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-appointments-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-bed-management-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-bed-management-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-cohort-builder-app",
+      "version": "4.0.6",
+      "catalog": "frontend-o3/openmrs-esm-cohortbuilder-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-devtools-app",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-devtools-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-dispensing-app",
+      "version": "1.11.1",
+      "catalog": "frontend-o3/openmrs-esm-dispensing-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-fast-data-entry-app",
+      "version": "1.5.0",
+      "catalog": "frontend-o3/openmrs-esm-fast-data-entry-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-form-builder-app",
+      "version": "3.5.1",
+      "catalog": "frontend-o3/openmrs-esm-form-builder/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-form-engine-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-form-engine-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-form-entry-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-form-entry-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-generic-patient-widgets-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-generic-patient-widgets-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-help-menu-app",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-help-menu-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-home-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-home-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-implementer-tools-app",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-implementer-tools-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-laboratory-app",
+      "version": "1.5.1",
+      "catalog": "frontend-o3/openmrs-esm-laboratory-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-login-app",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-login-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-openconceptlab-app",
+      "version": "4.4.0",
+      "catalog": "frontend-o3/openmrs-esm-admin-tools/packages/esm-admin-openconceptlab-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-allergies-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-allergies-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-attachments-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-attachments-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-banner-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-banner-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-chart-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-chart-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-conditions-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-conditions-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-flags-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-flags-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-forms-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-forms-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-immunizations-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-immunizations-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-label-printing-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-label-printing-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-list-management-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-patient-list-management-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-lists-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-lists-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-medications-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-medications-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-notes-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-notes-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-orders-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-orders-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-procedures-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-procedures-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-programs-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-programs-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-registration-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-patient-registration-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-search-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-patient-search-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-task-list-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-task-list-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-tests-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-tests-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-patient-vitals-app",
+      "version": "12.3.4",
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-vitals-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-primary-navigation-app",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-primary-navigation-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-reports-app",
+      "version": "4.4.0",
+      "catalog": "frontend-o3/openmrs-esm-admin-tools/packages/esm-reports-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-service-queues-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-service-queues-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-system-admin-app",
+      "version": "4.4.0",
+      "catalog": "frontend-o3/openmrs-esm-admin-tools/packages/esm-system-admin-app/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-user-onboarding-app",
+      "version": "4.1.0",
+      "catalog": "frontend-o3/openmrs-esm-user-onboarding/translations/ar.json",
+      "state": "present"
+    },
+    {
+      "package": "@openmrs/esm-ward-app",
+      "version": "11.1.0",
+      "catalog": "frontend-o3/openmrs-esm-patient-management/packages/esm-ward-app/translations/ar.json",
+      "state": "present"
+    }
+  ],
+  "o3_shared_catalogs": [
+    {
+      "package": "@openmrs/esm-translations",
+      "version": "10.0.0",
+      "catalog": "frontend-o3/openmrs-esm-core/packages/framework/esm-translations/translations/ar.json",
+      "state": "present"
+    }
+  ],
+  "upstream_imports": [
+    {
+      "domain": "superset",
+      "repository": "https://github.com/apache/superset.git",
+      "license": "Apache-2.0",
+      "revision": "3d91ba3fded56186ac539a41206b94d4cbd629a0",
+      "path": "superset/translations/ar/LC_MESSAGES/messages.po",
+      "sha256": "5ccccefaf84d5b61d43c97b989e2cd38a117d6c2db8b3653e5bb64b0e739a92d",
+      "imported_compatible_nonfuzzy_keys": 3261,
+      "excluded_fuzzy_keys": 39
+    },
+    {
+      "domain": "superset-historical-compatible-residuals",
+      "repository": "https://github.com/apache/superset.git",
+      "license": "Apache-2.0",
+      "compatibility": "exact-msgid-nonfuzzy-placeholder-and-markup-reviewed",
+      "searched_commits": 28,
+      "path": "superset/translations/ar/LC_MESSAGES/messages.po",
+      "sources": [
+        {
+          "revision": "c6c9114b40ee9711668008fa13a3ed947c5d0976",
+          "sha256": "5e6b319332b5e5d08b5281a921b623750f2b1883a6a6676795d4d43a880c3127",
+          "imported_keys": 216
+        },
+        {
+          "revision": "9ab0a0179d10a8c8fef65ce26608e0f91e5605bb",
+          "sha256": "21a5dd428856f110294ccea9903428ba8ec8663bf9b38e156ac4142a1060cdc0",
+          "imported_keys": 86
+        },
+        {
+          "revision": "31754a39c938523391b1c004eb418985632b72b5",
+          "sha256": "52d9f38689c4db25344ade8d079560c63c087abc6e06d41e8f5c043761132384",
+          "imported_keys": 33
+        },
+        {
+          "revision": "91f814abead216c1db3feb1a559eee8e404865ea",
+          "sha256": "22d2b4d0c189dca9ce77db2edb8dc3cf49e8e159464bab23b7e1f09c49a76ab6",
+          "imported_keys": 23
+        },
+        {
+          "revision": "1627fab741bfc7b5d47692c389f5dc5716ca8218",
+          "sha256": "c22e3b35862971276983eb345e5ff8528182709249983e59bbb2df0cb3239a68",
+          "imported_keys": 22
+        },
+        {
+          "revision": "b459601ceb57b4f9a4e96f4bacd74a65223ce28a",
+          "sha256": "ba20dc4251b81e04545bcbb44d8bbf21b62f19cd2f56c453653e9c96cf559163",
+          "imported_keys": 6
+        },
+        {
+          "revision": "a66b7e98e0681af2748a6ec4f252ea45b69d3a08",
+          "sha256": "e7f63de79742ed7d52c17099f73c25a654ccb73280d8e3a8332e0afca2b3b843",
+          "imported_keys": 4
+        },
+        {
+          "revision": "7c2ec4ca5f6bb4cc12c238f9d71440fed10d247e",
+          "sha256": "878005b2314ad05ba08ba3b31cf701180a64d4faf993cd14181c4902a6c8c2d6",
+          "imported_keys": 4
+        },
+        {
+          "revision": "4a556f4ac46cfcb8abaa49afe8c966f749842335",
+          "sha256": "850175e1e9b34c7581e90c277766d037ee5f62b42c340f7f7ff2312eadb6b20d",
+          "imported_keys": 4
+        },
+        {
+          "revision": "a5f986fec5ffc499b9d13276c993febc37c5f787",
+          "sha256": "5ffeeea65930dec2b9e981e2a68120780eb935c8c3099e75200d7c2264782558",
+          "imported_keys": 1
+        },
+        {
+          "revision": "4e346180e020afcdd755abea1df7e4fbb947530e",
+          "sha256": "c920e9835b3aab15256cd202290cf347fc48275dcaea438dfa6b7c397a4c18ea",
+          "imported_keys": 1
+        },
+        {
+          "revision": "bf1da0f91f85ef2e73ddad9068340da0eb2f378e",
+          "sha256": "6cf79e9eaef7c6e97bc270ad4f7fca7bf3ef59fdbc98124203e0fb742c660ab8",
+          "imported_keys": 1
+        }
+      ],
+      "imported_compatible_nonfuzzy_keys": 401
+    },
+    {
+      "domain": "odoo-core",
+      "repository": "https://github.com/odoo/odoo.git",
+      "license": "LGPL-3.0",
+      "assembled_revision": "b57873f13ec45685ec299616e7bdc457f8df29fc",
+      "revision": "14764eab0c715e7982fa12e5c16733770e4dde41",
+      "compatibility": "exact-msgid-nonfuzzy",
+      "sources": [
+        {
+          "path": "addons/account_edi_ubl_cii/i18n/ar.po",
+          "sha256": "d81122565474e59654115f248a5fd51aec90065da7f02d144955eca7ad1628c4",
+          "imported_keys": 2
+        },
+        {
+          "path": "addons/point_of_sale/i18n/ar.po",
+          "sha256": "65bc1616b6e96272b8197713cbb3b6bf4c16778e5a95658fbf5805e321900579",
+          "imported_keys": 1
+        },
+        {
+          "path": "addons/spreadsheet/i18n/ar.po",
+          "sha256": "84502611a287121292627549a34d4b037143a1cb47060ba20343a6e220b3d830",
+          "imported_keys": 2
+        },
+        {
+          "path": "addons/web_editor/i18n/ar.po",
+          "sha256": "dfeeeb3865679cdb514b83b7e5de194cb0d09b22a58457a2c23966c30e64dc9c",
+          "imported_keys": 2
+        }
+      ],
+      "imported_compatible_nonfuzzy_keys": 7
+    },
+    {
+      "domain": "odoo-core",
+      "repository": "https://github.com/odoo/odoo.git",
+      "license": "LGPL-3.0",
+      "revision": "6394ce4b7606228271a00ab7326d1a9cbc5bc7b3",
+      "compatibility": "exact-msgid-nonfuzzy",
+      "sources": [
+        {
+          "path": "addons/account_edi_ubl_cii/i18n/ar.po",
+          "sha256": "f2de284578bd1ac4dd68ddd56eca533e559b42acaa143345f7b3e2e139074407",
+          "imported_keys": 6
+        },
+        {
+          "path": "addons/analytic/i18n/ar.po",
+          "sha256": "27ea7967499ec5b27fafaf67a1fc641bb226705e89140dead48a2b9b8e8a9c09",
+          "imported_keys": 1
+        }
+      ],
+      "imported_compatible_nonfuzzy_keys": 7
+    },
+    {
+      "domain": "odoo-egypt-activity-codes",
+      "authority": "Egyptian Tax Authority eInvoicing SDK",
+      "license": "NOASSERTION",
+      "url": "https://sdk.invoicing.eta.gov.eg/files/ActivityCodes.json",
+      "retrieved_on": "2026-08-29",
+      "sha256": "660dcc09b0f5017c51552be4074f9cea535589e31406385d709ee58bf3ca8f09",
+      "compatibility": "exact-code-and-english-description",
+      "imported_keys": 432
+    },
+    {
+      "domain": "odoo-egypt-unit-codes",
+      "authority": "Egyptian Tax Authority eInvoicing SDK",
+      "license": "NOASSERTION",
+      "url": "https://sdk.invoicing.eta.gov.eg/files/UnitTypes.json",
+      "retrieved_on": "2026-08-29",
+      "sha256": "21faf7927ea77204529e437ff242134bc464ca23ae94fc0514fedbaeec90c772",
+      "compatibility": "exact-code-and-english-description",
+      "imported_keys": 8
+    },
+    {
+      "domain": "odoo-oca-account-financial-report",
+      "repository": "https://github.com/OCA/account-financial-reporting.git",
+      "license": "AGPL-3.0",
+      "assembled_revision": "d79f42b251a744be9f61ac33decbb9b104dff0de",
+      "revision": "720b7a5cfba1d2d6d0c2684b61541642968b566d",
+      "path": "account_financial_report/i18n/ar.po",
+      "sha256": "90fced5f50fb3ce42dec40d8677ab250237b1d8cd64c860e1f8b0646ad41c785",
+      "compatibility": "exact-msgid-nonfuzzy-with-placeholder-parity",
+      "imported_compatible_nonfuzzy_keys": 156,
+      "excluded_placeholder_mismatch_keys": 1
+    }
+  ],
+  "upstream_searches": [
+    {
+      "domain": "openmrs-legacy-complete-current-and-history-review",
+      "repositories_checked": 32,
+      "exact_message_bundle_paths_checked": 33,
+      "current_bundle_paths_absent": 31,
+      "local_history_catalog_revisions_found": 2,
+      "current_head_receipt_sha256": "d187988b6921eeae27f5a41e72da4e3c5026513126df0d02418899af0a582a66",
+      "current_head_digest_format": "sorted-repository-tab-current-revision-tab-relative-arabic-path-tab-result-lines",
+      "exact_history_receipt_sha256": "d0f88070b8720da6b74f770fb87d6e853bea20754c5385f6478e0bb544071f52",
+      "exact_history_digest_format": "sorted-repository-tab-exact-revision-tab-relative-arabic-path-tab-history-revision-count-lines",
+      "present_current_sources": [
+        {
+          "repository": "https://github.com/openmrs/openmrs-core.git",
+          "exact_revision": "ec7f4d4a59652b7700aa0cd551b79bfb1e99be9d",
+          "checked_revision": "71f68a5547c8ff603c37b5f934bd0cc25b4fc1d7",
+          "path": "api/src/main/resources/messages_ar.properties",
+          "sha256": "ce1d483d5cd5208883214c12df6139a21f7649f3a1d0efbb4a8995fd1655d36a",
+          "additional_compatible_values": 0
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-module-patientdocuments.git",
+          "exact_revision": "def6ec4dbd3b18373a6ac463ede9690a42538d08",
+          "checked_revision": "1a8cc251e2065036295358b7989e594d96574bd6",
+          "path": "api/src/main/resources/messages_ar.properties",
+          "sha256": "bb19006880378a951823c329a6395eeda04d7099fc229d06b071816c91bc64d2",
+          "additional_compatible_values": 0
+        }
+      ],
+      "imported_official_values": 0,
+      "result": "official-compatible-arabic-exhausted-before-residual-authorship"
+    },
+    {
+      "domain": "keycloak-26.4.5-native-parent-arabic-review",
+      "repository": "https://github.com/keycloak/keycloak.git",
+      "license": "Apache-2.0",
+      "revision": "26.4.5",
+      "sources": [
+        {
+          "path": "themes/src/main/resources-community/theme/base/login/messages/messages_ar.properties",
+          "active_assignments": 438,
+          "sha256": "cb92040f3ca88a31084d27ed4e49725d271ecc65178bebeb95276ab6c14aef22"
+        },
+        {
+          "path": "js/apps/account-ui/maven-resources-community/theme/keycloak.v3/account/messages/messages_ar.properties",
+          "active_assignments": 187,
+          "sha256": "a6d6cbcb445f8080fc1d05245ef6b82cfd743412de9783e958812f8378f44cfa"
+        }
+      ],
+      "result": "custom-theme-gaps-reviewed-against-exact-native-parent"
+    },
+    {
+      "repository": "https://github.com/openmrs/openmrs-esm-core.git",
+      "license": "MPL-2.0",
+      "exact_revision": "401e227eaf324ce8d2eb6332a411a6b8e5f86067",
+      "checked_revision": "da70f7fd6691df7db8c5739f073b08f271278381",
+      "paths": [
+        "packages/apps/esm-devtools-app/translations/ar.json",
+        "packages/apps/esm-help-menu-app/translations/ar.json"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/openmrs/openmrs-esm-patient-chart.git",
+      "license": "MPL-2.0",
+      "exact_revision": "14c02bf7d7e6ec41445141c813e595e2316746b6",
+      "checked_revision": "6620a6951510d5c399b2109136045bdb195a9c3b",
+      "paths": [
+        "packages/esm-patient-label-printing-app/translations/ar.json",
+        "packages/esm-patient-task-list-app/translations/ar.json"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/mekomsolutions/openmrs-esm-patient-billing-status-app.git",
+      "license": "MPL-2.0",
+      "exact_revision": "8e4646951e1b5705428e4c81496c8fbcbfa1f8cc",
+      "checked_revision": "8e4646951e1b5705428e4c81496c8fbcbfa1f8cc",
+      "paths": [
+        "translations/ar.json"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/mekomsolutions/openmrs-esm-patient-medical-supply-orders-app.git",
+      "license": "MPL-2.0",
+      "exact_revision": "5fb7be35e9ba699c0871850d759751b5a37287ff",
+      "checked_revision": "5fb7be35e9ba699c0871850d759751b5a37287ff",
+      "paths": [
+        "translations/ar.json"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/account-financial-reporting.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "d79f42b251a744be9f61ac33decbb9b104dff0de",
+      "checked_revision": "9d8dcf5885b928a347a8933f4065d7c099e122dc",
+      "paths": [
+        "account_tax_balance/i18n/ar.po",
+        "mis_builder_cash_flow/i18n/ar.po",
+        "mis_template_financial_report/i18n/ar.po",
+        "partner_statement/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/account-financial-tools.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "cf2dc6b6eb2d334447f994305e52bedada20c2b9",
+      "checked_revision": "d47d67624a2180d89cde84a74d8f51b3e755d668",
+      "paths": [
+        "account_payroll_sheet_import/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/account-payment.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "90d6887b5d6108c2069430ae1b3f0bcbffe478df",
+      "checked_revision": "90d6887b5d6108c2069430ae1b3f0bcbffe478df",
+      "paths": [
+        "account_due_list/i18n/ar.po",
+        "partner_aging/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/mis-builder.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "f988ae69e0f62d03d55fa2a5a670c109fc969047",
+      "checked_revision": "f988ae69e0f62d03d55fa2a5a670c109fc969047",
+      "paths": [
+        "mis_builder/i18n/ar.po",
+        "mis_builder_budget/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/reporting-engine.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "4bf45b2a2f4bc1dea028e85600a9555dc6fa87c2",
+      "checked_revision": "4bf45b2a2f4bc1dea028e85600a9555dc6fa87c2",
+      "paths": [
+        "report_xlsx/i18n/ar.po",
+        "report_xlsx_helper/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/server-auth.git",
+      "license": "AGPL-3.0",
+      "assembled_version": "Ozone R2 vendored OCA 14.0 artifact",
+      "checked_revision": "dede3d28904cbc23b87d4e9ad95683b63b77355f",
+      "paths": [
+        "auth_oauth_autologin/i18n/ar.po",
+        "auth_oidc/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/odoo/odoo.git",
+      "license": "LGPL-3.0",
+      "exact_revision": "b57873f13ec45685ec299616e7bdc457f8df29fc",
+      "checked_revision": "14764eab0c715e7982fa12e5c16733770e4dde41",
+      "paths": [
+        "addons/l10n_mt_pos/i18n/ar.po",
+        "addons/mail_bot_hr/i18n/ar.po",
+        "addons/sale_sms/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/mekomsolutions/odoo-initializer.git",
+      "license": "NOASSERTION",
+      "exact_revision": "5e82105305946caa948e01e1fd82c50c994faa45",
+      "checked_revision": "5e82105305946caa948e01e1fd82c50c994faa45",
+      "paths": [
+        "odoo_initializer/i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/ozone-his/odoo-sso-user-roles.git",
+      "license": "NOASSERTION",
+      "exact_revision": "e6da97ab4b54c2c9b5f77f70ed6bee88ec30fee2",
+      "checked_revision": "e6da97ab4b54c2c9b5f77f70ed6bee88ec30fee2",
+      "paths": [
+        "i18n/ar.po"
+      ],
+      "result": "absent"
+    },
+    {
+      "repository": "https://github.com/OCA/account-financial-tools.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "cf2dc6b6eb2d334447f994305e52bedada20c2b9",
+      "checked_revisions": [
+        "d47d67624a2180d89cde84a74d8f51b3e755d668",
+        "a5d3b6250af11e222922b8b2e00005423a259654",
+        "f2912bcb991ca83cf9ef871b15e9c3df2b4b2e7a"
+      ],
+      "paths": [
+        "account_asset_management/i18n/ar.po"
+      ],
+      "result": "no-additional-compatible-values"
+    },
+    {
+      "repository": "https://github.com/OCA/account-payment.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "90d6887b5d6108c2069430ae1b3f0bcbffe478df",
+      "checked_revisions": [
+        "90d6887b5d6108c2069430ae1b3f0bcbffe478df",
+        "bb0836e1cc02e2c40cf70fac10d1c53a7f2c28d2",
+        "5804fc18b27498854b53a8c80c2c749ebaeed250"
+      ],
+      "paths": [
+        "account_payment_return/i18n/ar.po"
+      ],
+      "result": "no-additional-compatible-values"
+    },
+    {
+      "repository": "https://github.com/OCA/server-ux.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "a2157c48f6e6866df2a82070391b583ccd7f1b96",
+      "checked_revisions": [
+        "a2157c48f6e6866df2a82070391b583ccd7f1b96",
+        "a71545a5efba4b44bd047a3e44db24403e7a82e9",
+        "8e5120600987969156c2a59c1ad86bec37318966"
+      ],
+      "paths": [
+        "date_range/i18n/ar.po"
+      ],
+      "result": "no-additional-compatible-values"
+    },
+    {
+      "repository": "https://github.com/OCA/credit-control.git",
+      "license": "AGPL-3.0",
+      "exact_revision": "d9748a0bccdad9c4868de3a50a4ecfdf2a6603ba",
+      "checked_revisions": [
+        "d9748a0bccdad9c4868de3a50a4ecfdf2a6603ba",
+        "711b7ff4cfe539a6655ede1ee0877329637d70d4",
+        "153ffd6aebbc799127dfb3d0cef3b9dd6f66164c"
+      ],
+      "paths": [
+        "account_credit_control/i18n/ar.po",
+        "account_financial_risk/i18n/ar.po",
+        "sale_financial_risk/i18n/ar.po"
+      ],
+      "result": "no-additional-compatible-values"
+    },
+    {
+      "repository": "https://github.com/senaite/senaite.core.git",
+      "license": "GPL-2.0",
+      "exact_revision": "7c83e5b1f70b762cc691837306d072f12666178a",
+      "exact_path": "src/senaite/core/locales/ar/LC_MESSAGES/senaite.core.po",
+      "exact_sha256": "ee104ad524ccfe81cb271ef02e5217b415aaab9597c2cf3b83cf4aed68438391",
+      "checked_revision": "2460cde3b6754ccfc46607444699d69cf97cc5b8",
+      "checked_sha256": "3cb3bf52e0f583715bf301be86a6010a04a7341ebc0c23556f3ef99ef4fb71d8",
+      "history_revisions_checked": 53,
+      "compatible_historical_candidates": 1,
+      "retained_keys": 0,
+      "rejected_keys": 1,
+      "rejected_reason": "literal-underscore-and-unclear-wording",
+      "result": "no-additional-compatible-values"
+    },
+    {
+      "repository": "https://pypi.org/project/plone.app.locales/5.1.27/",
+      "license": "GPL-2.0",
+      "exact_version": "5.1.27",
+      "source_distribution_sha256": "be47d3d51b43000c7b600ab5399deee07d860c97d05ddee604c9b709e828a572",
+      "path": "plone/app/locales/locales/ar/LC_MESSAGES/plone.po",
+      "path_sha256": "0c807e151684611fb0dbfd3270e936d219e1044c0c1284a580cecfc0d68c0725",
+      "exact_msgid_candidates": 112,
+      "retained_keys": 0,
+      "result": "reviewed-but-not-imported-dated-and-inconsistent-wording"
+    },
+    {
+      "repository": "https://github.com/senaite/senaite.impress.git",
+      "license": "GPL-2.0",
+      "exact_revision": "0b70b19b947098e1285787a7af957154af987aa5",
+      "checked_revision": "7fa41e7e996e535820c5ccb1a99c2ab8a96b06e8",
+      "checked_refs": 28,
+      "path": "src/senaite/impress/locales/ar/LC_MESSAGES/senaite.impress.po",
+      "result": "absent-across-official-refs"
+    },
+    {
+      "domain": "o3-complete-current-and-history-review",
+      "license": "MPL-2.0",
+      "repositories": [
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-admin-tools.git",
+          "exact_revision": "35ffc17cc72467912275819dec9459d5c085f721",
+          "checked_revision": "76e57ce2490e9dbe345b64f19a18efcceecdd327"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-billing-app.git",
+          "exact_revision": "f5f71c8aca7c6b3f29b92345d9533f4546d2da8f",
+          "checked_revision": "c9ccc8a13e86f3750d69c84dc6b835402d09ddbc"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-core.git",
+          "exact_revision": "401e227eaf324ce8d2eb6332a411a6b8e5f86067",
+          "checked_revision": "da70f7fd6691df7db8c5739f073b08f271278381"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-dispensing-app.git",
+          "exact_revision": "f60aa895d2acbc36866cd6c7d58b9edeffd78334",
+          "checked_revision": "f2d0aaad0a7e638cc12095d027961f26763e38ea"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-fast-data-entry-app.git",
+          "exact_revision": "7a1e996f090803082ded0b483bbddff5e3195148",
+          "checked_revision": "d8572c2f238d63ce71e731c2ef2801e291ad837b"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-form-builder.git",
+          "exact_revision": "e27c4170553d2d96c816ca2b8c89d3a9bb46fd6f",
+          "checked_revision": "2bc8f9e73e36db7f9a751327d14abb7f3defc065"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-laboratory-app.git",
+          "exact_revision": "286083134de97be5abb6faf6fb4190d57bc9b84e",
+          "checked_revision": "72ada75ba23257380e30764367e487ae6c34e231"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-patient-chart.git",
+          "exact_revision": "14c02bf7d7e6ec41445141c813e595e2316746b6",
+          "checked_revision": "6620a6951510d5c399b2109136045bdb195a9c3b"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-patient-management.git",
+          "exact_revision": "05d5c436c7ff8cacd6aeef391092512a0a023549",
+          "checked_revision": "fd5939f7f93804d30e0e2b01e936934e997c800c"
+        },
+        {
+          "repository": "https://github.com/openmrs/openmrs-esm-stock-management.git",
+          "exact_revision": "8bc1736d17fcbf1d67ce0a841a6491c6ddb9547b",
+          "checked_revision": "597ea8eae7561525fe5d7b6c0a104e62f981fc48"
+        }
+      ],
+      "current_compatible_values": 0,
+      "history_catalog_revisions_checked": 676,
+      "compatible_historical_candidates": 70,
+      "retained_official_keys": [
+        "@openmrs/esm-appointments-app:prev",
+        "@openmrs/esm-openconceptlab-app:advancedOptions",
+        "@openmrs/esm-openconceptlab-app:cancelButton",
+        "@openmrs/esm-openconceptlab-app:cancelledChanges",
+        "@openmrs/esm-openconceptlab-app:completedOn",
+        "@openmrs/esm-openconceptlab-app:conceptsAdded",
+        "@openmrs/esm-openconceptlab-app:conceptsUpdated",
+        "@openmrs/esm-openconceptlab-app:conceptsUpToDate",
+        "@openmrs/esm-openconceptlab-app:dateAndTime",
+        "@openmrs/esm-openconceptlab-app:errorDeletingSubscription",
+        "@openmrs/esm-openconceptlab-app:errorSavingSubscription",
+        "@openmrs/esm-openconceptlab-app:errorsFound",
+        "@openmrs/esm-openconceptlab-app:errorsIgnored",
+        "@openmrs/esm-openconceptlab-app:fileAdded",
+        "@openmrs/esm-openconceptlab-app:importConcepts",
+        "@openmrs/esm-openconceptlab-app:importFailed",
+        "@openmrs/esm-openconceptlab-app:importFromFile",
+        "@openmrs/esm-openconceptlab-app:importFromFileInfo",
+        "@openmrs/esm-openconceptlab-app:importFromSubscription",
+        "@openmrs/esm-openconceptlab-app:importItemsFetchError",
+        "@openmrs/esm-openconceptlab-app:importSuccess",
+        "@openmrs/esm-openconceptlab-app:manageConcepts",
+        "@openmrs/esm-openconceptlab-app:moduleTitle",
+        "@openmrs/esm-openconceptlab-app:noFileSelected",
+        "@openmrs/esm-openconceptlab-app:noSubscriptionError",
+        "@openmrs/esm-openconceptlab-app:result",
+        "@openmrs/esm-openconceptlab-app:setupSubscription",
+        "@openmrs/esm-openconceptlab-app:startedOn",
+        "@openmrs/esm-openconceptlab-app:subscribeButton",
+        "@openmrs/esm-openconceptlab-app:subscription",
+        "@openmrs/esm-openconceptlab-app:subscriptionDeleted",
+        "@openmrs/esm-openconceptlab-app:subscriptionError",
+        "@openmrs/esm-openconceptlab-app:subscriptionUrl",
+        "@openmrs/esm-openconceptlab-app:unsubscribe",
+        "@openmrs/esm-openconceptlab-app:unsubscribeButton",
+        "@openmrs/esm-patient-banner-app:activeVisit",
+        "@openmrs/esm-patient-banner-app:deceased",
+        "@openmrs/esm-patient-chart-app:noActiveVisitMessage",
+        "@openmrs/esm-patient-chart-app:fieldRequired",
+        "@openmrs/esm-patient-chart-app:timeFormat ",
+        "@openmrs/esm-patient-chart-app:visitTypeRequired",
+        "@openmrs/esm-patient-chart-app:endActiveVisit",
+        "@openmrs/esm-service-queues-app:waitTime",
+        "@openmrs/esm-system-admin-app:legacyAdmin"
+      ],
+      "rewritten_after_wording_review": 26,
+      "result": "44-compatible-historical-values-retained-in-native-catalogs"
+    }
+  ],
+  "native_extractions": [
+    {
+      "domain": "odoo",
+      "source_main_sha": "012f1aad4b24317160cfd50f33fd88db7d729d25",
+      "runtime": "Odoo 17.0 installed registry",
+      "database": "odoo",
+      "exported_on": "2026-08-29",
+      "combined_pot_sha256": "ba99dbf2a7823101a77f47131963f92a066b93f1e1d8c555a8b4c4496c78c049",
+      "module_pot_sha256": {
+        "l10n_mt_pos": "73ee2291dd5a3692d1491a31fe18de1d6cf46ae99b37f496265ff594298526e2",
+        "srx_hospital_claims": "be2a14ef0318509fb85bad07af2821ba86575b8be5c6423737201eb9c324d415",
+        "srx_hospital_finance": "b953ad9dd670cc6e2d898a38fc2f252fab825e62617fa649456b4bdb74b822e5",
+        "srx_l10n_eg_ereceipt": "fed1a2d4465726394c1902e11d37cad3ad60e34709d7f1abb3e38c3ae1f1ffd6",
+        "sso_user_roles": "7a3f04a9620a3c7d9c6737d07203dbc822a0774256e3ff3bf8b751428af32c6e"
+      },
+      "zero_message_modules": [
+        "mail_bot_hr",
+        "odoo_initializer",
+        "sale_sms"
+      ],
+      "editable_catalogs": [
+        "erp/odoo-core/addons/l10n_mt_pos/i18n/ar.po",
+        "erp/srx-addons/srx_hospital_claims/i18n/ar.po",
+        "erp/srx-addons/srx_hospital_finance/i18n/ar.po",
+        "erp/srx-addons/srx_l10n_eg_ereceipt/i18n/ar.po",
+        "erp/odoo-sso-user-roles/i18n/ar.po"
+      ]
+    }
+  ],
+  "review_receipts": [
+    {
+      "scope": "post-full-pass-bilingual-presentation-corrections",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-31",
+      "source_review_base_main_sha": "71b85fe18482dd18998c7571990355d71e899ae7",
+      "existing_native_owners_changed": [
+        "portal-bilingual-html-and-loader",
+        "keycloak-sekmet-login-and-account-themes",
+        "openmrs-core-arabic-and-legacyui-shell",
+        "o3-appointments-ar-json",
+        "odoo-addon-ar-po",
+        "senaite-core-message-factory-and-po",
+        "superset-po-and-native-frontend-i18n"
+      ],
+      "newly_reachable_o3_keys": [
+        "selectAllRows",
+        "selectRow"
+      ],
+      "normalized_existing_odoo_rows": 4,
+      "normalized_existing_superset_rows": 6,
+      "openmrs_native_rows_activated": 1,
+      "duplicate_language_controls_removed": 3,
+      "parallel_arabic_files_added": 0,
+      "api_backend_session_changes": 0,
+      "reported_only_findings": [
+        "clinical-api-403",
+        "legacyui-authenticated-route-fallback",
+        "cloudflare-telemetry-request"
+      ],
+      "remaining_in_scope_visual_findings_before_runtime_review": 0
+    },
+    {
+      "scope": "openmrs-legacy-location-name-error-localization",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-31",
+      "source_review_base_main_sha": "ed49ec082896c286afb24044dc87a7cabf82c3d1",
+      "catalog": "platform/openmrs-core/api/src/main/resources/messages_ar.properties",
+      "newly_reachable_keys": [
+        "error.name"
+      ],
+      "reviewed_visible_values": 1,
+      "authored_residual_rows": 1,
+      "remaining_missing_keys": 0
+    },
+    {
+      "scope": "openmrs-legacy-required-attribute-error-localization",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-31",
+      "source_review_base_main_sha": "da1d8178850a3089766a1704de56eeabe0383c61",
+      "catalog": "platform/openmrs-core/api/src/main/resources/messages_ar.properties",
+      "newly_reachable_keys": [
+        "error.required"
+      ],
+      "reviewed_visible_values": 1,
+      "authored_residual_rows": 1,
+      "remaining_missing_keys": 0
+    },
+    {
+      "scope": "openmrs-legacy-post-visual-address-label-correction",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-31",
+      "source_review_base_main_sha": "16704287b9f4c7cd0d916e368d8c5a3c3223b4b4",
+      "catalog": "platform/openmrs-core/api/src/main/resources/messages_ar.properties",
+      "newly_reachable_keys": [
+        "Location.country",
+        "Location.province",
+        "Location.village",
+        "impl.commune"
+      ],
+      "reviewed_visible_values": 5,
+      "authored_residual_rows": 4,
+      "normalized_existing_rows": 1,
+      "remaining_missing_keys": 0
+    },
+    {
+      "scope": "openmrs-legacy-reachable-administration-and-compatibility",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "source_review_base_main_sha": "6b8124a7babfb76e49763558bdd6577a0807b6d3",
+      "active_omod_owners": 35,
+      "active_message_bundles": 33,
+      "reachable_catalogs": 15,
+      "reachable_rows": 1717,
+      "shipped_rows": 73,
+      "reused_existing_native_rows": 351,
+      "authored_residual_rows": 1293,
+      "authored_unique_source_values": 1244,
+      "normalized_inherited_rows": 103,
+      "compatibility_only_catalogs": 1,
+      "zero_reachable_bundle_sources_without_new_catalog": 17,
+      "reviewed_non_arabic_exception_values": 3,
+      "reviewed_exception_sha256": "66c9e7fb5dfc7e8db6b55c8b8da7ea8e993a6ca94c58aaadd959487da85acb38",
+      "exception_digest_format": "sorted-catalog-tab-key-tab-value-lines",
+      "exception_categories": [
+        "structural-empty-plural-suffix",
+        "application-brands"
+      ],
+      "remaining_missing_keys": 0,
+      "duplicate_active_assignments": 0,
+      "placeholder_mismatches": 0
+    },
+    {
+      "scope": "portal-bilingual-source-parity",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "catalog_shape": "six-existing-bilingual-html-sources",
+      "text_nodes": {
+        "login": {
+          "en": 4,
+          "ar": 4
+        },
+        "apps": {
+          "en": 8,
+          "ar": 8
+        },
+        "legal_sources": {
+          "en": 182,
+          "ar": 182
+        },
+        "403": {
+          "en": 2,
+          "ar": 2
+        },
+        "404": {
+          "en": 2,
+          "ar": 2
+        },
+        "50x": {
+          "en": 2,
+          "ar": 2
+        }
+      },
+      "duplicate_application_selectors": 0,
+      "remaining_unexplained_english_jargon": 0
+    },
+    {
+      "scope": "keycloak-exact-native-parent-and-custom-theme",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "keycloak_version": "26.4.5",
+      "custom_login_assignments": 3,
+      "custom_account_assignments": 0,
+      "account_behavior": "inherits-keycloak-v3-native-arabic",
+      "login_catalog_sha256": "0c3dd51c65a77b6ac966c67446fb0f539e889610ecbe6d51f18603e5ea9a516f",
+      "account_catalog_sha256": "7d7ee22440127fce547c649680be354e16b90c22795f50f3474e54252cd1136b",
+      "additional_custom_values_required": 0
+    },
+    {
+      "scope": "all-o3-english-equal-and-non-arabic-residuals",
+      "catalogs": 50,
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "source_review_base_main_sha": "7f2468575a6ac58af641e462ec1fd583ca9f3821",
+      "messages": 4360,
+      "initial_english_equal_rows": 1989,
+      "changed_english_equal_rows": 1939,
+      "corrected_inherited_non_equal_english_rows": 9,
+      "normalized_existing_arabic_rows": 101,
+      "official_historical_keys": 44,
+      "authored_or_rewritten_rows": 2005,
+      "reviewed_non_arabic_exception_values": 50,
+      "reviewed_exception_sha256": "d2f9668b3786e3f48de11c67c0c1e242db0349154be942065d354fa86c59d0bf",
+      "exception_digest_format": "sorted-catalog-tab-key-tab-value-lines",
+      "exception_categories": [
+        "clinical-workflow-terminology",
+        "structural-empty-placeholder-and-format-values",
+        "brands-acronyms-units-and-time-markers"
+      ],
+      "remaining_missing_keys": 0,
+      "remaining_legacy_arabic_variants": 0,
+      "placeholder_mismatches": 0
+    },
+    {
+      "scope": "all-message-bearing-senaite-and-plone-domains",
+      "catalogs": [
+        "lab/senaite.core/src/senaite/core/locales/ar/LC_MESSAGES/senaite.core.po",
+        "lab/senaite.core/src/senaite/core/locales/ar/LC_MESSAGES/plone.po",
+        "lab/senaite.impress/src/senaite/impress/locales/ar/LC_MESSAGES/senaite.impress.po",
+        "lab/senaite.monkeypatches/src/senaite/monkeypatches/locales/ar/LC_MESSAGES/senaite.monkeypatches.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "source_review_base_main_sha": "134056bef2add3bdcad02594d917c51634b996d0",
+      "messages": 1991,
+      "senaite_core_messages": 1710,
+      "plone_messages": 200,
+      "senaite_impress_messages": 79,
+      "senaite_monkeypatches_messages": 2,
+      "original_empty_keys": 1960,
+      "reviewed_and_authored_keys": 1989,
+      "retained_complete_monkeypatch_keys": 2,
+      "official_upstream_keys_imported": 0,
+      "reviewed_non_arabic_exception_values": 15,
+      "reviewed_exception_sha256": "0b2ac07ee171ba543e36bfc9b70576877f5b097ee08a2be18998381b429a501f",
+      "exception_categories": [
+        "structural-placeholders-and-punctuation",
+        "identifiers-formats-brands-acronyms-and-technical-names"
+      ],
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0
+    },
+    {
+      "scope": "all-installed-odoo-non-arabic-and-structural-residuals",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "source_review_base_main_sha": "3a2bec6b85ef25c60c8460c8110d8825015e1303",
+      "installed_modules": 136,
+      "message_bearing_catalogs": 133,
+      "active_messages": 32953,
+      "initial_non_arabic_values": 1516,
+      "official_upstream_keys": 6,
+      "reused_existing_native_keys": 1,
+      "authored_residual_keys": 183,
+      "reviewed_non_arabic_exception_values": 1326,
+      "reviewed_exception_sha256": "b35b1d78d6b93ccc12dfe33dab96653f80dcb001b83c01eb69f4b4b5e525f02b",
+      "exception_categories": [
+        "uninstalled-module-metadata-outside-active-surface",
+        "clinical-concepts-and-terminology",
+        "user-and-demo-content",
+        "names-identifiers-codes",
+        "urls-filenames-brands-acronyms-units",
+        "registered-scheme-and-legal-entity-names",
+        "structural-markup-code-and-format-examples"
+      ],
+      "intentional_whitespace_suppressions": 4,
+      "corrected_markup_defects": 1,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "remaining_corrupt_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0
+    },
+    {
+      "scope": "three-installed-oca-credit-control-catalogs",
+      "catalogs": [
+        "erp/oca/credit-control/account_credit_control/i18n/ar.po",
+        "erp/oca/credit-control/account_financial_risk/i18n/ar.po",
+        "erp/oca/credit-control/sale_financial_risk/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 383,
+      "reused_existing_native_keys": 101,
+      "authored_residual_keys": 282,
+      "obsolete_blocks_removed": 6,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "remaining_corrupt_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0,
+      "approved_structural_non_arabic_values": 4
+    },
+    {
+      "scope": "superset-initial-native-merge",
+      "catalog": "analytics/apache-superset/superset/translations/ar/LC_MESSAGES/messages.po",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "official_nonfuzzy_keys": 3261,
+      "authored_residual_keys": 44,
+      "remaining_empty_keys_at_stage": 552
+    },
+    {
+      "scope": "superset-complete-native-catalog-review",
+      "catalog": "analytics/apache-superset/superset/translations/ar/LC_MESSAGES/messages.po",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-30",
+      "source_review_base_main_sha": "cc0f09cedd89e427a141308819388b91e33bc779",
+      "messages": 3845,
+      "original_remaining_blocks": 552,
+      "official_historical_keys": 401,
+      "authored_residual_keys": 151,
+      "reviewed_existing_nonempty_blocks": 120,
+      "explicit_manual_existing_blocks": 44,
+      "terminology_normalization_existing_blocks": 76,
+      "total_changed_blocks": 672,
+      "reviewed_non_arabic_exception_values": 24,
+      "reviewed_exception_sha256": "fdf235ce39d28d55e2992b76eef19b3260457b9f1b78c8e0212c8e895f5c032d",
+      "exception_categories": [
+        "structural-placeholders-and-punctuation",
+        "identifiers-formats-brands-and-technical-names"
+      ],
+      "reviewed_angle_bracket_labels": 5,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches_after_label_review": 0
+    },
+    {
+      "scope": "four-installed-oca-finance-catalogs",
+      "catalogs": [
+        "erp/oca/account-financial-tools/account_asset_management/i18n/ar.po",
+        "erp/oca/account-financial-reporting/account_financial_report/i18n/ar.po",
+        "erp/oca/account-payment/account_payment_return/i18n/ar.po",
+        "erp/oca/server-ux/date_range/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 602,
+      "reused_existing_native_keys": 205,
+      "official_upstream_keys": 156,
+      "authored_residual_keys": 241,
+      "obsolete_corrupt_blocks_removed": 82,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "remaining_corrupt_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0
+    },
+    {
+      "scope": "installed-egyptian-odoo-localization-catalogs",
+      "catalogs": [
+        "erp/odoo-core/addons/l10n_eg/i18n/ar.po",
+        "erp/odoo-core/addons/l10n_eg_edi_eta/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 656,
+      "official_eta_keys": 440,
+      "authored_residual_keys": 216,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "remaining_corrupt_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0,
+      "approved_english_identifiers": [
+        "ETA_INVOICE_DOC_%s"
+      ]
+    },
+    {
+      "scope": "25-installed-odoo-core-catalogs-with-residual-gaps",
+      "catalogs": [
+        "erp/odoo-core/addons/account/i18n/ar.po",
+        "erp/odoo-core/addons/account_audit_trail/i18n/ar.po",
+        "erp/odoo-core/addons/account_edi_ubl_cii/i18n/ar.po",
+        "erp/odoo-core/addons/analytic/i18n/ar.po",
+        "erp/odoo-core/addons/auth_signup/i18n/ar.po",
+        "erp/odoo-core/odoo/addons/base/i18n/ar.po",
+        "erp/odoo-core/addons/calendar/i18n/ar.po",
+        "erp/odoo-core/addons/hr/i18n/ar.po",
+        "erp/odoo-core/addons/hr_expense/i18n/ar.po",
+        "erp/odoo-core/addons/hr_holidays/i18n/ar.po",
+        "erp/odoo-core/addons/iap_mail/i18n/ar.po",
+        "erp/odoo-core/addons/mail/i18n/ar.po",
+        "erp/odoo-core/addons/mrp/i18n/ar.po",
+        "erp/odoo-core/addons/point_of_sale/i18n/ar.po",
+        "erp/odoo-core/addons/purchase_requisition/i18n/ar.po",
+        "erp/odoo-core/addons/sale/i18n/ar.po",
+        "erp/odoo-core/addons/sale_pdf_quote_builder/i18n/ar.po",
+        "erp/odoo-core/addons/sale_purchase/i18n/ar.po",
+        "erp/odoo-core/addons/snailmail/i18n/ar.po",
+        "erp/odoo-core/addons/spreadsheet/i18n/ar.po",
+        "erp/odoo-core/addons/stock/i18n/ar.po",
+        "erp/odoo-core/addons/stock_account/i18n/ar.po",
+        "erp/odoo-core/addons/uom/i18n/ar.po",
+        "erp/odoo-core/addons/web/i18n/ar.po",
+        "erp/odoo-core/addons/web_editor/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 131,
+      "official_upstream_keys": 8,
+      "authored_residual_keys": 123,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0,
+      "remaining_corrupt_keys": 0,
+      "placeholder_mismatches": 0,
+      "markup_mismatches": 0
+    },
+    {
+      "scope": "13-installed-odoo-addons-without-native-arabic",
+      "catalogs": [
+        "erp/oca/account-payment/account_due_list/i18n/ar.po",
+        "erp/oca/account-financial-tools/account_payroll_sheet_import/i18n/ar.po",
+        "erp/oca/account-financial-reporting/account_tax_balance/i18n/ar.po",
+        "ozone/ozone/distro/binaries/odoo/addons/auth_oauth_autologin/i18n/ar.po",
+        "ozone/ozone/distro/binaries/odoo/addons/auth_oidc/i18n/ar.po",
+        "erp/oca/mis-builder/mis_builder/i18n/ar.po",
+        "erp/oca/mis-builder/mis_builder_budget/i18n/ar.po",
+        "erp/oca/account-financial-reporting/mis_builder_cash_flow/i18n/ar.po",
+        "erp/oca/account-financial-reporting/mis_template_financial_report/i18n/ar.po",
+        "erp/oca/account-payment/partner_aging/i18n/ar.po",
+        "erp/oca/account-financial-reporting/partner_statement/i18n/ar.po",
+        "erp/oca/reporting-engine/report_xlsx/i18n/ar.po",
+        "erp/oca/reporting-engine/report_xlsx_helper/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 784,
+      "reused_existing_native_keys": 294,
+      "authored_residual_keys": 490,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0
+    },
+    {
+      "scope": "five-odoo-addons-with-native-extracted-messages",
+      "catalogs": [
+        "erp/odoo-core/addons/l10n_mt_pos/i18n/ar.po",
+        "erp/srx-addons/srx_hospital_claims/i18n/ar.po",
+        "erp/srx-addons/srx_hospital_finance/i18n/ar.po",
+        "erp/srx-addons/srx_l10n_eg_ereceipt/i18n/ar.po",
+        "erp/odoo-sso-user-roles/i18n/ar.po"
+      ],
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "messages": 369,
+      "reused_existing_native_keys": 178,
+      "authored_residual_keys": 191,
+      "remaining_empty_keys": 0,
+      "remaining_fuzzy_keys": 0
+    },
+    {
+      "scope": "o3-shipped-native-translation-memory",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "reused_keys": 434,
+      "source": "existing-native-ar-json"
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-patient-billing-status-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 7
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-patient-medical-supply-orders-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 43
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-devtools-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 17
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-core/packages/apps/esm-help-menu-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 4
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-label-printing-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 1
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-patient-chart/packages/esm-patient-task-list-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 65
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-cohortbuilder-app/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 123
+    },
+    {
+      "catalog": "frontend-o3/openmrs-esm-core/packages/framework/esm-translations/translations/ar.json",
+      "reviewer": "SEKMET Contributors",
+      "reviewed_on": "2026-08-29",
+      "authored_residual_keys": 5
+    }
+  ],
+  "approved_english_exceptions": [
+    "clinical-concepts-and-terminology",
+    "user-content",
+    "names-identifiers-codes",
+    "urls-filenames-brands-acronyms-units",
+    "legal-entity-names-and-postal-addresses"
+  ],
+  "consistency_groups": [
+    {
+      "concept": "standard-actions-and-progress-states",
+      "english_sources": [
+        "Add",
+        "Cancel",
+        "Discard",
+        "Back",
+        "Clear",
+        "Loading",
+        "Saving",
+        "Deleting",
+        "Searching",
+        "Submitting",
+        "Success"
+      ],
+      "review": "normalized-in-native-o3-catalogs"
+    },
+    {
+      "concept": "table-filter-and-search-controls",
+      "english_sources": [
+        "Actions",
+        "Filter table",
+        "Filter active visits",
+        "Search this list",
+        "Please try searching again"
+      ],
+      "review": "normalized-in-native-o3-catalogs"
+    },
+    {
+      "concept": "clinical-encounter-ui-labels",
+      "english_sources": [
+        "Encounter type",
+        "Encounter Type",
+        "Encounters",
+        "All encounters",
+        "All Encounters",
+        "No encounters found"
+      ],
+      "review": "normalized-ui-labels-with-dynamic-clinical-values-unchanged"
+    },
+    {
+      "concept": "medication-and-stock-ui-labels",
+      "english_sources": [
+        "Refills",
+        "Dispensing unit",
+        "Indication",
+        "Add stock item",
+        "Quantity"
+      ],
+      "review": "normalized-in-native-o3-catalogs"
+    }
+  ]
+}

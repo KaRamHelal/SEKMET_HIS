@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.openmrs.module</groupId>
+  <artifactId>sekmet-authority</artifactId>
+  <version>1.0.0.0.10-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>SEKMET Authority</name>
+  <description>Read-only validation of the manifest-owned native OpenMRS role catalogue.</description>
+
+  <organization>
+    <name>SEKMET HIS</name>
+    <url>https://sekmet-his.org</url>
+  </organization>
+
+  <licenses>
+    <license>
+      <name>Mozilla Public License 2.0 with Healthcare Disclaimer</name>
+      <url>https://openmrs.org/license/</url>
+    </license>
+  </licenses>
+
+  <modules>
+    <module>api</module>
+    <module>omod</module>
+  </modules>
+
+  <properties>
+    <openmrsPlatformVersion>2.8.8</openmrsPlatformVersion>
+    <initializerVersion>2.12.0</initializerVersion>
+    <emrApiVersion>3.4.0</emrApiVersion>
+    <junitVersion>4.13.2</junitVersion>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.openmrs.api</groupId>
+        <artifactId>openmrs-api</artifactId>
+        <version>${openmrsPlatformVersion}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>${junitVersion}</version>
+        <scope>test</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+          <configuration>
+            <release>8</release>
+            <encoding>UTF-8</encoding>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.openmrs.maven.plugins</groupId>
+          <artifactId>maven-openmrs-plugin</artifactId>
+          <version>1.0.1</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <repositories>
+    <repository>
+      <id>openmrs-repo</id>
+      <url>https://mavenrepo.openmrs.org/public</url>
+    </repository>
+  </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>openmrs-repo</id>
+      <url>https://mavenrepo.openmrs.org/public</url>
+    </pluginRepository>
+  </pluginRepositories>
+</project>

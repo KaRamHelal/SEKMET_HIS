@@ -1,0 +1,3 @@
+Uuid,Void/Retire,Entity name,Name,Description,Min occurs,Max occurs,Datatype classname,Datatype config,Preferred handler classname,Handler config,_order:2000
+0604a6de-75b4-58f9-ab99-170a740f2e4c,,Provider,primary_speciality,Native Appointments Speciality UUID projected from physician account,0,1,org.openmrs.customdatatype.datatype.RegexValidatedTextDatatype,[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12},,,
+e0e01dba-3722-5f6e-b240-4505946e2116,,Provider,additional_specialities,Native Appointments Speciality UUID projected from physician account,0,,org.openmrs.customdatatype.datatype.RegexValidatedTextDatatype,[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12},,,

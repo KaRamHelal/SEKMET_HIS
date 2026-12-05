@@ -1,0 +1,74 @@
+import React from 'react';
+import { vi, describe, expect, test } from 'vitest';
+import { screen, render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { type OrderBasketExtensionProps, type DrugOrderBasketItem } from '@openmrs/esm-patient-common-lib';
+import { ExtensionSlot } from '@openmrs/esm-framework';
+import { getByTextWithMarkup } from 'tools';
+import { mockDrugSearchResultApiData, mockFhirPatient, mockPatientDrugOrdersApiData } from '__mocks__';
+import { getTemplateOrderBasketItem } from '../add-drug-order/drug-search/drug-search.resource';
+import DrugOrderBasketPanel from './drug-order-basket-panel.extension';
+
+const mockUseOrderBasket = vi.fn();
+const mockExtensionSlot = vi.mocked(ExtensionSlot);
+
+vi.mock('@openmrs/esm-patient-common-lib', async () => ({
+  ...((await vi.importActual('@openmrs/esm-patient-common-lib')) as object),
+  useOrderBasket: () => mockUseOrderBasket(),
+}));
+
+const testProps: OrderBasketExtensionProps & { patientUuid: string; orderLocationUuid: string } = {
+  patient: mockFhirPatient,
+  patientUuid: 'ef11f797-075d-4afc-a31b-9c04ad83c163',
+  orderLocationUuid: '7f65d926-57d6-4402-ae10-a5b3bcbf7986',
+  launchDrugOrderForm: vi.fn(),
+  launchLabOrderForm: vi.fn(),
+  launchGeneralOrderForm: vi.fn(),
+};
+
+describe('OrderBasketPanel', () => {
+  test('renders an empty state when no items are selected in the order basket', () => {
+    mockUseOrderBasket.mockReturnValue({ orders: [] });
+    render(<DrugOrderBasketPanel {...testProps} />);
+    expect(screen.getByRole('heading', { name: /Drug orders \(0\)/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Add/i })).toBeInTheDocument();
+  });
+
+  test('renders a tile-based layout of orders, including new, renewing, modifying, and discontinuing', async () => {
+    const user = userEvent.setup();
+    const medications = [
+      getTemplateOrderBasketItem(mockDrugSearchResultApiData[0], null),
+      ...mockPatientDrugOrdersApiData.slice(0, 3),
+    ] as Array<DrugOrderBasketItem>;
+    medications[1].action = 'REVISE';
+    medications[2].action = 'RENEW';
+    medications[3].action = 'DISCONTINUE';
+    let orders = [...medications];
+    const mockSetOrders = vi.fn((newOrders: Array<DrugOrderBasketItem>) => {
+      orders = newOrders;
+    });
+    mockUseOrderBasket.mockImplementation(() => ({
+      orders: orders,
+      setOrders: mockSetOrders,
+    }));
+    const { rerender } = render(<DrugOrderBasketPanel {...testProps} />);
+    expect(screen.getByText(/Drug orders \(4\)/i)).toBeInTheDocument();
+    expect(getByTextWithMarkup(/New\s*Aspirin 81mg — 81mg — Tablet/i)).toBeVisible();
+    expect(getByTextWithMarkup(/Modify\s*Aspirin 162.5mg — 162.5mg — tablet/i)).toBeVisible();
+    expect(getByTextWithMarkup(/Renew\s*Sulfacetamide 0.1 — 10%/i)).toBeVisible();
+    expect(getByTextWithMarkup(/Discontinue\s*Acetaminophen 325 mg — 325mg — tablet/i)).toBeVisible();
+    expect(
+      mockExtensionSlot.mock.calls.some(
+        ([properties]) =>
+          properties.name === 'order-item-additional-info-slot' &&
+          properties.state?.patientUuid === testProps.patientUuid &&
+          properties.state?.orderLocationUuid === testProps.orderLocationUuid,
+      ),
+    ).toBe(true);
+    const removeAspirin81Button = screen.getAllByRole('button', { name: /remove from basket/i })[0];
+    expect(removeAspirin81Button).toBeVisible();
+    await user.click(removeAspirin81Button);
+    rerender(<DrugOrderBasketPanel {...testProps} />); // re-render because the mocked hook does not trigger a render
+    await expect(screen.getByText(/Drug Orders \(3\)/i)).toBeInTheDocument();
+  });
+});

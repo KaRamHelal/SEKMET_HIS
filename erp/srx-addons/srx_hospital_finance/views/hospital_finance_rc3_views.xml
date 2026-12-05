@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_srx_partner_doctor_fee" model="ir.ui.view">
+        <field name="name">res.partner.form.srx.doctor.fee</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']/group" position="inside">
+                <group string="Doctor Fee" name="srx_doctor_fee" groups="srx_hospital_finance.group_srx_finance_officer">
+                    <field name="srx_openmrs_provider_uuid"/>
+                    <field name="srx_doctor_fee_mode"/>
+                    <field name="srx_doctor_fee_value" invisible="srx_doctor_fee_mode not in ('fixed', 'percentage')"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_srx_company_doctor_fee" model="ir.ui.view">
+        <field name="name">res.company.form.srx.doctor.fee</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_info']/group" position="inside">
+                <group string="Doctor Fee Accounting" name="srx_doctor_fee_accounting" groups="srx_hospital_finance.group_srx_finance_officer">
+                    <field name="srx_doctor_fee_expense_account_id"/>
+                    <field name="srx_doctor_fee_journal_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_srx_sale_order_package_allocation" model="ir.ui.view">
+        <field name="name">sale.order.form.srx.package.allocation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="after">
+                <field name="srx_package_product_id" string="Care Package" domain="[('sale_ok', '=', True), ('detailed_type', '=', 'service'), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_package_total" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_doctor_fee_state" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_doctor_fee_reason" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_doctor_fee_move_ids" groups="srx_hospital_finance.group_srx_finance_officer"/>
+                <button name="action_retry_doctor_fee" type="object" string="Retry Doctor Fee" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer" invisible="srx_doctor_fee_state != 'pending'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="after">
+                <field name="srx_package_product_id" string="Care Package" domain="[('sale_ok', '=', True), ('detailed_type', '=', 'service'), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]" optional="hide" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_package_total" optional="hide" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_doctor_fee_state" optional="show" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_doctor_fee_reason" optional="hide" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_srx_discount_request_tree" model="ir.ui.view">
+        <field name="name">srx.discount.request.tree</field>
+        <field name="model">srx.discount.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="invoice_id" optional="show"/>
+                <field name="line_id"/>
+                <field name="invoice_line_id" optional="show"/>
+                <field name="requested_discount"/>
+                <field name="requester_id"/>
+                <field name="approver_id" optional="show"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_discount_request_form" model="ir.ui.view">
+        <field name="name">srx.discount.request.form</field>
+        <field name="model">srx.discount.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver" invisible="state != 'submitted'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="line_id" readonly="state != 'draft'"/>
+                            <field name="invoice_line_id" readonly="state != 'draft'"/>
+                            <field name="order_id"/>
+                            <field name="invoice_id"/>
+                            <field name="current_discount"/>
+                            <field name="requested_discount" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="requester_id"/>
+                            <field name="requested_at"/>
+                            <field name="approver_id"/>
+                            <field name="decided_at"/>
+                        </group>
+                    </group>
+                    <field name="reason" readonly="state != 'draft'"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_srx_discount_request" model="ir.actions.act_window">
+        <field name="name">Discount Requests</field>
+        <field name="res_model">srx.discount.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_srx_refund_request_tree" model="ir.ui.view">
+        <field name="name">srx.refund.request.tree</field>
+        <field name="model">srx.refund.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="invoice_id"/>
+                <field name="requester_id"/>
+                <field name="approver_id" optional="show"/>
+                <field name="credit_note_id" optional="show"/>
+                <field name="payment_id" optional="hide"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_refund_request_form" model="ir.ui.view">
+        <field name="name">srx.refund.request.form</field>
+        <field name="model">srx.refund.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve and Draft Credit Note" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver" invisible="state != 'submitted'"/>
+                    <button name="action_complete" type="object" string="Complete" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer" invisible="state != 'approved'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="invoice_id" readonly="state != 'draft'"/>
+                            <field name="credit_note_id"/>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="payment_id" readonly="state != 'approved'"/>
+                        </group>
+                        <group>
+                            <field name="requester_id"/>
+                            <field name="requested_at"/>
+                            <field name="approver_id"/>
+                            <field name="decided_at"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <tree editable="bottom">
+                            <field name="invoice_line_id" domain="[('move_id', '=', parent.invoice_id), ('display_type', '=', 'product')]"/>
+                            <field name="product_id"/>
+                            <field name="invoiced_quantity"/>
+                            <field name="quantity"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="amount" sum="Requested Refund"/>
+                        </tree>
+                    </field>
+                    <field name="reason" readonly="state != 'draft'"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_srx_refund_request" model="ir.actions.act_window">
+        <field name="name">Refund Requests</field>
+        <field name="res_model">srx.refund.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_srx_stock_requisition_tree" model="ir.ui.view">
+        <field name="name">srx.stock.requisition.tree</field>
+        <field name="model">srx.stock.requisition</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="source_location_id"/>
+                <field name="destination_location_id"/>
+                <field name="requester_id"/>
+                <field name="approver_id" optional="show"/>
+                <field name="picking_id" optional="show"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_stock_requisition_form" model="ir.ui.view">
+        <field name="name">srx.stock.requisition.form</field>
+        <field name="model">srx.stock.requisition</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state not in ('draft', 'returned')"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" groups="srx_hospital_finance.group_srx_inventory_manager" invisible="state != 'submitted'"/>
+                    <button name="action_return" type="object" string="Return for Revision" groups="srx_hospital_finance.group_srx_inventory_manager" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Reject" groups="srx_hospital_finance.group_srx_inventory_manager" invisible="state != 'submitted'"/>
+                    <button name="action_create_transfer" type="object" string="Create Internal Transfer" class="oe_highlight" groups="srx_hospital_finance.group_srx_storekeeper" invisible="state != 'approved' or picking_id"/>
+                    <button name="action_mark_fulfilled" type="object" string="Complete Requisition" class="oe_highlight" groups="srx_hospital_finance.group_srx_storekeeper" invisible="state != 'approved' or not picking_id"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'returned', 'submitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,returned,approved,fulfilled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="source_location_id" readonly="state not in ('draft', 'returned')"/>
+                            <field name="destination_location_id" readonly="state not in ('draft', 'returned')"/>
+                            <field name="picking_type_id" readonly="state not in ('draft', 'returned')"/>
+                            <field name="picking_id"/>
+                        </group>
+                        <group>
+                            <field name="requester_id"/>
+                            <field name="requested_at"/>
+                            <field name="approver_id"/>
+                            <field name="decided_at"/>
+                        </group>
+                    </group>
+                    <field name="decision_note" readonly="state != 'submitted'" groups="srx_hospital_finance.group_srx_inventory_manager"/>
+                    <field name="decision_note" readonly="1" groups="srx_hospital_finance.group_srx_pharmacist,srx_hospital_finance.group_srx_storekeeper,srx_hospital_finance.group_srx_procurement_officer"/>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="product_id" readonly="parent.state not in ('draft', 'returned')"/>
+                            <field name="requested_quantity" readonly="parent.state not in ('draft', 'returned')"/>
+                            <field name="approved_quantity" readonly="parent.state != 'submitted'"/>
+                            <field name="product_uom_id"/>
+                        </tree>
+                    </field>
+                    <field name="reason" readonly="state not in ('draft', 'returned')"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_srx_stock_requisition" model="ir.actions.act_window">
+        <field name="name">Stock Requisitions</field>
+        <field name="res_model">srx.stock.requisition</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_srx_clinical_fulfillment_event_tree" model="ir.ui.view">
+        <field name="name">srx.clinical.fulfillment.event.tree</field>
+        <field name="model">srx.clinical.fulfillment.event</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="event_id"/>
+                <field name="request_resource_type"/>
+                <field name="request_resource_uuid" optional="hide"/>
+                <field name="location_id"/>
+                <field name="desired_quantity"/>
+                <field name="effect_quantity"/>
+                <field name="state"/>
+                <field name="blocked_reason"/>
+                <field name="poisoned"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_clinical_dispensing_log_tree" model="ir.ui.view">
+        <field name="name">srx.clinical.dispensing.log.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="name"/>
+                <field name="date_done"/>
+                <field name="partner_id"/>
+                <field name="srx_clinical_location_id" string="Clinical Location"/>
+                <field name="srx_clinical_product_id" string="Product"/>
+                <field name="srx_clinical_effect"/>
+                <field name="srx_clinical_resource_type"/>
+                <field name="srx_clinical_resource_uuid" optional="hide"/>
+                <field name="srx_request_resource_type" optional="show"/>
+                <field name="srx_request_resource_uuid" optional="hide"/>
+                <field name="srx_source_event_id" optional="hide"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_clinical_prescription_tree" model="ir.ui.view">
+        <field name="name">srx.clinical.prescription.tree</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="create_date"/>
+                <field name="product_id"/>
+                <field name="srx_stock_location_id"/>
+                <field name="srx_requested_quantity"/>
+                <field name="srx_fulfilled_quantity"/>
+                <field name="product_uom"/>
+                <field name="srx_fulfillment_state"/>
+                <field name="srx_source_resource_uuid" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_clinical_dispensing_log_search" model="ir.ui.view">
+        <field name="name">srx.clinical.dispensing.log.search</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="srx_clinical_location_id"/>
+                <field name="srx_clinical_product_id"/>
+                <field name="srx_clinical_resource_type"/>
+                <field name="srx_clinical_resource_uuid"/>
+                <field name="date_done"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_location" string="Location" context="{'group_by': 'srx_clinical_location_id'}"/>
+                    <filter name="group_effect" string="Effect" context="{'group_by': 'srx_clinical_effect'}"/>
+                    <filter name="group_day" string="Date" context="{'group_by': 'date_done:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_srx_clinical_prescription_search" model="ir.ui.view">
+        <field name="name">srx.clinical.prescription.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="srx_stock_location_id"/>
+                <field name="srx_source_resource_uuid"/>
+                <field name="create_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_patient" string="Patient" context="{'group_by': 'order_partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_state" string="Fulfillment" context="{'group_by': 'srx_fulfillment_state'}"/>
+                    <filter name="group_day" string="Date" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_srx_clinical_fulfillment_event" model="ir.actions.act_window">
+        <field name="name">Clinical Fulfillment Events</field>
+        <field name="res_model">srx.clinical.fulfillment.event</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_dispensing_logs" model="ir.actions.act_window">
+        <field name="name">Dispensing Logs</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_clinical_dispensing_log_tree"/>
+        <field name="search_view_id" ref="view_srx_clinical_dispensing_log_search"/>
+        <field name="domain">[('srx_clinical_effect', 'in', ('issue', 'return'))]</field>
+    </record>
+    <record id="action_srx_prescribed_drugs" model="ir.actions.act_window">
+        <field name="name">Prescribed Drugs</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_clinical_prescription_tree"/>
+        <field name="search_view_id" ref="view_srx_clinical_prescription_search"/>
+        <field name="domain">[('srx_source_resource_type', '=', 'MedicationRequest')]</field>
+    </record>
+    <record id="action_srx_fulfilled_prescriptions" model="ir.actions.act_window">
+        <field name="name">Fulfilled Prescriptions</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_clinical_prescription_tree"/>
+        <field name="search_view_id" ref="view_srx_clinical_prescription_search"/>
+        <field name="domain">[('srx_source_resource_type', '=', 'MedicationRequest'), ('srx_fulfillment_state', 'in', ('partial', 'full'))]</field>
+    </record>
+    <record id="action_srx_non_fulfilled_prescriptions" model="ir.actions.act_window">
+        <field name="name">Non-Fulfilled Prescriptions</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_clinical_prescription_tree"/>
+        <field name="search_view_id" ref="view_srx_clinical_prescription_search"/>
+        <field name="domain">[('srx_source_resource_type', '=', 'MedicationRequest'), ('srx_fulfillment_state', '=', 'none')]</field>
+    </record>
+
+    <!--
+      S16 warehouse reports stay read-only views over native Odoo owners.  The
+      action domains are deliberately fixed so clearing a saved search never
+      turns a named outcome into a different report.
+    -->
+    <record id="view_srx_stock_move_line_report_tree" model="ir.ui.view">
+        <field name="name">srx.stock.move.line.report.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" default_order="date desc">
+                <field name="date"/>
+                <field name="reference"/>
+                <field name="picking_type_id"/>
+                <field name="product_id"/>
+                <field name="product_category_name" optional="hide"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <field name="expiration_date" groups="stock.group_production_lot" optional="show"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="quantity_product_uom" string="Quantity" sum="Total Quantity"/>
+                <field name="product_uom_id" string="Unit of Measure" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_stock_move_line_report_search" model="ir.ui.view">
+        <field name="name">srx.stock.move.line.report.search</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <search string="Warehouse Movements">
+                <field name="product_id"/>
+                <field name="product_category_name" string="Product Category"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <field name="location_id" string="Source Location"/>
+                <field name="location_dest_id" string="Destination Location"/>
+                <field name="picking_id" string="Transfer"/>
+                <field name="reference"/>
+                <filter name="movement_date" string="Movement Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_category" string="Product Category" context="{'group_by': 'product_category_name'}"/>
+                    <filter name="group_source" string="Source Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_destination" string="Destination Location" context="{'group_by': 'location_dest_id'}"/>
+                    <filter name="group_lot" string="Lot/Serial Number" context="{'group_by': 'lot_id'}" groups="stock.group_production_lot"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_srx_stock_quant_report_tree" model="ir.ui.view">
+        <field name="name">srx.stock.quant.report.tree</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" default_order="product_id, location_id, removal_date">
+                <field name="product_id"/>
+                <field name="product_categ_id" optional="hide"/>
+                <field name="location_id"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <field name="in_date" optional="show"/>
+                <field name="expiration_date" groups="stock.group_production_lot" optional="show"/>
+                <field name="removal_date" groups="stock.group_production_lot" optional="show"/>
+                <field name="quantity" string="On Hand" sum="Total On Hand"/>
+                <field name="reserved_quantity" string="Reserved" sum="Total Reserved"/>
+                <field name="available_quantity" string="Available" sum="Total Available"/>
+                <field name="product_uom_id" string="Unit of Measure" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_stock_expiry_report_search" model="ir.ui.view">
+        <field name="name">srx.stock.expiry.report.search</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <search string="Stock Expiry and Expiry Forecast">
+                <field name="product_id"/>
+                <field name="product_categ_id"/>
+                <field name="location_id"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <filter name="expired" string="Expired" domain="[('expiration_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="future_expiry" string="Upcoming Expiry" domain="[('expiration_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="expiration_date" string="Expiration Date" date="expiration_date"/>
+                <filter name="removal_date" string="Removal Date" date="removal_date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_category" string="Product Category" context="{'group_by': 'product_categ_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_expiration_month" string="Expiration Month" context="{'group_by': 'expiration_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_srx_stock_forecast_report_tree" model="ir.ui.view">
+        <field name="name">srx.stock.forecast.report.tree</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="display_name" string="Product"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="qty_available" string="On Hand" sum="Total On Hand"/>
+                <field name="free_qty" string="Free to Use" sum="Total Free to Use"/>
+                <field name="incoming_qty" string="Incoming" sum="Total Incoming"/>
+                <field name="outgoing_qty" string="Outgoing" sum="Total Outgoing"/>
+                <field name="virtual_available" string="Forecasted" sum="Total Forecasted"/>
+                <field name="uom_id" string="Unit of Measure" groups="uom.group_uom"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_stock_out_report_tree" model="ir.ui.view">
+        <field name="name">srx.stock.out.report.tree</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" default_order="location_id, product_id">
+                <field name="product_id"/>
+                <field name="product_category_id" optional="hide"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" optional="show"/>
+                <field name="location_id" groups="stock.group_stock_multi_locations"/>
+                <field name="qty_on_hand" string="On Hand"/>
+                <field name="qty_forecast" string="Forecasted"/>
+                <field name="product_min_qty" string="Minimum"/>
+                <field name="product_max_qty" string="Maximum"/>
+                <field name="qty_to_order" string="To Reorder"/>
+                <field name="product_uom_name" string="Unit of Measure" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_srx_stock_status_report" model="ir.actions.act_window">
+        <field name="name">Stock Status</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_quant_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_quant_pivot')}), (0, 0, {'view_mode': 'graph', 'view_id': ref('stock.stock_quant_view_graph')})]"/>
+        <field name="search_view_id" ref="stock.quant_search_view"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'search_default_productgroup': 1, 'search_default_locationgroup': 1}</field>
+    </record>
+    <record id="action_srx_stock_consumption_report" model="ir.actions.act_window">
+        <field name="name">Stock Consumption</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">pivot,tree</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')}), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '!=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['product_id', 'date:month'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+    <record id="action_srx_stock_receipt_report" model="ir.actions.act_window">
+        <field name="name">Stock Receipt</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '!=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['location_dest_id', 'date:month'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+    <record id="action_srx_stock_issue_report" model="ir.actions.act_window">
+        <field name="name">Stock Issue</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('picking_id.picking_type_id.code', '=', 'outgoing')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['location_id', 'date:month'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+    <record id="action_srx_stock_forecast_report" model="ir.actions.act_window">
+        <field name="name">Stock Forecast</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_stock_forecast_report_tree"/>
+        <field name="search_view_id" ref="stock.product_search_form_view_stock_report"/>
+        <field name="domain">[('detailed_type', '=', 'product')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'default_detailed_type': 'product'}</field>
+    </record>
+    <record id="action_srx_stock_expiry_report" model="ir.actions.act_window">
+        <field name="name">Stock Expiry and Expiry Forecast</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_quant_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_quant_pivot')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_expiry_report_search"/>
+        <field name="domain">[('location_id.usage', '=', 'internal'), ('quantity', '&gt;', 0), ('lot_id', '!=', False), ('expiration_date', '!=', False)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['location_id', 'expiration_date:month']}</field>
+    </record>
+    <record id="action_srx_stock_out_report" model="ir.actions.act_window">
+        <field name="name">Stock-Out</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_srx_stock_out_report_tree"/>
+        <field name="search_view_id" ref="stock.stock_reorder_report_search"/>
+        <field name="domain">[('qty_to_order', '&gt;', 0.0)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'search_default_groupby_location': 1}</field>
+    </record>
+    <record id="action_srx_stock_transfer_out_report" model="ir.actions.act_window">
+        <field name="name">Stock Transfer Out</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['location_id', 'date:month'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+    <record id="action_srx_stock_transfer_in_report" model="ir.actions.act_window">
+        <field name="name">Stock Transfer In</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['location_dest_id', 'date:month'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+    <record id="action_srx_most_least_moving_report" model="ir.actions.act_window">
+        <field name="name">Most/Least Moving Items</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">pivot,tree</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('stock.view_stock_move_line_pivot')}), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_srx_stock_move_line_report_tree')})]"/>
+        <field name="search_view_id" ref="view_srx_stock_move_line_report_search"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '!=', 'internal')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['product_id'], 'pivot_measures': ['quantity_product_uom', '__count__']}</field>
+    </record>
+
+    <record id="filter_srx_stock_status_report" model="ir.filters">
+        <field name="name">Stock Status</field>
+        <field name="model_id">stock.quant</field>
+        <field name="action_id" ref="action_srx_stock_status_report"/>
+        <field name="domain">[('location_id.usage', '=', 'internal')]</field>
+        <field name="context">{'group_by': ['product_id', 'location_id']}</field>
+        <field name="sort">["product_id", "location_id"]</field>
+    </record>
+    <record id="filter_srx_stock_consumption_report" model="ir.filters">
+        <field name="name">Stock Consumption</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_stock_consumption_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '!=', 'internal')]</field>
+        <field name="context">{'group_by': ['product_id', 'date:month']}</field>
+        <field name="sort">["date desc"]</field>
+    </record>
+    <record id="filter_srx_stock_receipt_report" model="ir.filters">
+        <field name="name">Stock Receipt</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_stock_receipt_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '!=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'group_by': ['location_dest_id', 'date:month']}</field>
+        <field name="sort">["date desc"]</field>
+    </record>
+    <record id="filter_srx_stock_issue_report" model="ir.filters">
+        <field name="name">Stock Issue</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_stock_issue_report"/>
+        <field name="domain">[('state', '=', 'done'), ('picking_id.picking_type_id.code', '=', 'outgoing')]</field>
+        <field name="context">{'group_by': ['location_id', 'date:month']}</field>
+        <field name="sort">["date desc"]</field>
+    </record>
+    <record id="filter_srx_stock_forecast_report" model="ir.filters">
+        <field name="name">Stock Forecast</field>
+        <field name="model_id">product.product</field>
+        <field name="action_id" ref="action_srx_stock_forecast_report"/>
+        <field name="domain">[('detailed_type', '=', 'product')]</field>
+        <field name="sort">[]</field>
+    </record>
+    <record id="filter_srx_stock_expiry_report" model="ir.filters">
+        <field name="name">Stock Expiry and Expiry Forecast</field>
+        <field name="model_id">stock.quant</field>
+        <field name="action_id" ref="action_srx_stock_expiry_report"/>
+        <field name="domain">[('location_id.usage', '=', 'internal'), ('quantity', '&gt;', 0), ('lot_id', '!=', False), ('expiration_date', '!=', False)]</field>
+        <field name="context">{'group_by': ['location_id', 'expiration_date:month']}</field>
+        <field name="sort">["expiration_date", "product_id"]</field>
+    </record>
+    <record id="filter_srx_stock_out_report" model="ir.filters">
+        <field name="name">Stock-Out</field>
+        <field name="model_id">stock.warehouse.orderpoint</field>
+        <field name="action_id" ref="action_srx_stock_out_report"/>
+        <field name="domain">[('qty_to_order', '&gt;', 0.0)]</field>
+        <field name="context">{'group_by': ['location_id']}</field>
+        <field name="sort">["location_id", "product_id"]</field>
+    </record>
+    <record id="filter_srx_stock_transfer_out_report" model="ir.filters">
+        <field name="name">Stock Transfer Out</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_stock_transfer_out_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'group_by': ['location_id', 'date:month']}</field>
+        <field name="sort">["date desc"]</field>
+    </record>
+    <record id="filter_srx_stock_transfer_in_report" model="ir.filters">
+        <field name="name">Stock Transfer In</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_stock_transfer_in_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '=', 'internal')]</field>
+        <field name="context">{'group_by': ['location_dest_id', 'date:month']}</field>
+        <field name="sort">["date desc"]</field>
+    </record>
+    <record id="filter_srx_most_moving_report" model="ir.filters">
+        <field name="name">Most Moving</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_most_least_moving_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '!=', 'internal')]</field>
+        <field name="context">{'group_by': ['product_id']}</field>
+        <field name="sort">["quantity_product_uom desc"]</field>
+    </record>
+    <record id="filter_srx_least_moving_report" model="ir.filters">
+        <field name="name">Least Moving</field>
+        <field name="model_id">stock.move.line</field>
+        <field name="action_id" ref="action_srx_most_least_moving_report"/>
+        <field name="domain">[('state', '=', 'done'), ('location_id.usage', '=', 'internal'), ('location_dest_id.usage', '!=', 'internal')]</field>
+        <field name="context">{'group_by': ['product_id']}</field>
+        <field name="sort">["quantity_product_uom"]</field>
+    </record>
+
+    <record id="view_stock_location_form_srx_clinical" model="ir.ui.view">
+        <field name="name">stock.location.form.srx.clinical</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='additional_info']" position="inside">
+                <field name="srx_openmrs_location_uuid" readonly="1" groups="base.group_system"/>
+                <field name="srx_dispense_excluded" groups="base.group_system,srx_hospital_finance.group_srx_inventory_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="menu_srx_hospital_finance_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('group_srx_general_manager_approver'))]"/>
+    </record>
+    <menuitem id="menu_srx_discount_request" name="Discount Requests" parent="menu_srx_hospital_finance_root" action="action_srx_discount_request" sequence="20" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver"/>
+    <menuitem id="menu_srx_refund_request" name="Refund Requests" parent="menu_srx_hospital_finance_root" action="action_srx_refund_request" sequence="30" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer,srx_hospital_finance.group_srx_general_manager_approver"/>
+    <menuitem id="menu_srx_finance_stock_valuation" name="Inventory Valuation" parent="menu_srx_hospital_finance_root" action="stock_account.stock_valuation_layer_action" sequence="40" groups="srx_hospital_finance.group_srx_finance_officer"/>
+
+    <record id="stock.menu_warehouse_report" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('group_srx_pharmacist')), (4, ref('group_srx_storekeeper')), (4, ref('base.group_system'))]"/>
+    </record>
+    <menuitem id="menu_srx_stock_requisition" name="Stock Requisitions" parent="stock.menu_stock_warehouse_mgmt" action="action_srx_stock_requisition" sequence="30" groups="srx_hospital_finance.group_srx_pharmacist,srx_hospital_finance.group_srx_storekeeper,srx_hospital_finance.group_srx_inventory_manager,srx_hospital_finance.group_srx_procurement_officer"/>
+    <menuitem id="menu_srx_clinical_reports" name="Clinical Reports" parent="stock.menu_warehouse_report" sequence="30" groups="srx_hospital_finance.group_srx_pharmacist,srx_hospital_finance.group_srx_storekeeper"/>
+    <menuitem id="menu_srx_dispensing_logs" name="Dispensing Logs" parent="menu_srx_clinical_reports" action="action_srx_dispensing_logs" sequence="10"/>
+    <menuitem id="menu_srx_prescribed_drugs" name="Prescribed Drugs" parent="menu_srx_clinical_reports" action="action_srx_prescribed_drugs" sequence="20"/>
+    <menuitem id="menu_srx_fulfilled_prescriptions" name="Fulfilled Prescriptions" parent="menu_srx_clinical_reports" action="action_srx_fulfilled_prescriptions" sequence="30"/>
+    <menuitem id="menu_srx_non_fulfilled_prescriptions" name="Non-Fulfilled Prescriptions" parent="menu_srx_clinical_reports" action="action_srx_non_fulfilled_prescriptions" sequence="40"/>
+    <menuitem id="menu_srx_warehouse_reports" name="Warehouse Reports" parent="stock.menu_warehouse_report" sequence="40" groups="srx_hospital_finance.group_srx_inventory_manager"/>
+    <menuitem id="menu_srx_stock_status_report" name="Stock Status" parent="menu_srx_warehouse_reports" action="action_srx_stock_status_report" sequence="10"/>
+    <menuitem id="menu_srx_stock_consumption_report" name="Stock Consumption" parent="menu_srx_warehouse_reports" action="action_srx_stock_consumption_report" sequence="20"/>
+    <menuitem id="menu_srx_stock_receipt_report" name="Stock Receipt" parent="menu_srx_warehouse_reports" action="action_srx_stock_receipt_report" sequence="30"/>
+    <menuitem id="menu_srx_stock_issue_report" name="Stock Issue" parent="menu_srx_warehouse_reports" action="action_srx_stock_issue_report" sequence="40"/>
+    <menuitem id="menu_srx_stock_forecast_report" name="Stock Forecast" parent="menu_srx_warehouse_reports" action="action_srx_stock_forecast_report" sequence="50"/>
+    <menuitem id="menu_srx_stock_expiry_report" name="Stock Expiry and Expiry Forecast" parent="menu_srx_warehouse_reports" action="action_srx_stock_expiry_report" sequence="60"/>
+    <menuitem id="menu_srx_stock_out_report" name="Stock-Out" parent="menu_srx_warehouse_reports" action="action_srx_stock_out_report" sequence="70"/>
+    <menuitem id="menu_srx_stock_transfer_out_report" name="Stock Transfer Out" parent="menu_srx_warehouse_reports" action="action_srx_stock_transfer_out_report" sequence="80"/>
+    <menuitem id="menu_srx_stock_transfer_in_report" name="Stock Transfer In" parent="menu_srx_warehouse_reports" action="action_srx_stock_transfer_in_report" sequence="90"/>
+    <menuitem id="menu_srx_most_least_moving_report" name="Most/Least Moving Items" parent="menu_srx_warehouse_reports" action="action_srx_most_least_moving_report" sequence="100"/>
+    <menuitem id="menu_srx_clinical_fulfillment_event" name="Clinical Fulfillment Events" parent="stock.menu_warehouse_report" action="action_srx_clinical_fulfillment_event" sequence="90" groups="base.group_system,srx_hospital_finance.group_srx_pharmacist,srx_hospital_finance.group_srx_storekeeper,srx_hospital_finance.group_srx_inventory_manager"/>
+</odoo>

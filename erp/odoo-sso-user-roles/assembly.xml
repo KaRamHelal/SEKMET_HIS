@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly>
+    <id>zip-odoo-addon</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <fileSet>
+            <outputDirectory>.</outputDirectory>
+            <directory>${project.build.directory}/${project.artifactId}-${project.version}</directory>
+            <includes>
+                <include>*.py</include>
+                <include>models/*.py</include>
+                <include>views/*.xml</include>
+                <include>i18n/*.po</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>

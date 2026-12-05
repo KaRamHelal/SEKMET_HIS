@@ -1,0 +1,164 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * account_due_list
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: account_due_list
+msgid "Account"
+msgstr "الحساب "
+
+#. module: account_due_list
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: account_due_list
+msgid "Date due"
+msgstr "تاريخ الاستحقاق"
+
+#. module: account_due_list
+msgid "Date invoice"
+msgstr "تاريخ الفاتورة"
+
+#. module: account_due_list
+msgid "From invoices"
+msgstr "من الفواتير"
+
+#. module: account_due_list
+msgid "Full reconciled"
+msgstr "مسوّى بالكامل"
+
+#. module: account_due_list
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: account_due_list
+msgid "Incoming"
+msgstr "واردة "
+
+#. module: account_due_list
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: account_due_list
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: account_due_list
+msgid "Invoice salesperson"
+msgstr "مندوب مبيعات الفاتورة"
+
+#. module: account_due_list
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: account_due_list
+msgid "Not Full Reconciled"
+msgstr "غير مسوّى بالكامل"
+
+#. module: account_due_list
+msgid "Outgoing"
+msgstr "الصادرة "
+
+#. module: account_due_list
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: account_due_list
+msgid "Partial reconciled"
+msgstr "مسوّى جزئياً"
+
+#. module: account_due_list
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: account_due_list
+msgid "Partner Ref"
+msgstr "مرجع جهة الاتصال"
+
+#. module: account_due_list
+msgid "Payable"
+msgstr "الدائن"
+
+#. module: account_due_list
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: account_due_list
+msgid "Payments and due list"
+msgstr "المدفوعات وقائمة المستحقات"
+
+#. module: account_due_list
+msgid "Posted"
+msgstr "مُرحّل "
+
+#. module: account_due_list
+msgid "Receivable"
+msgstr "المدين"
+
+#. module: account_due_list
+msgid "Reconciled"
+msgstr "تمت التسوية"
+
+#. module: account_due_list
+msgid "Salesperson"
+msgstr "مندوب المبيعات "
+
+#. module: account_due_list
+msgid "Search Payments"
+msgstr "البحث في المدفوعات"
+
+#. module: account_due_list
+msgid "Source Doc"
+msgstr "المستند المصدر"
+
+#. module: account_due_list
+msgid "The document(s) that generated the invoice."
+msgstr "المستند (المستندات) التي أنشأت الفاتورة. "
+
+#. module: account_due_list
+msgid "Total Balance"
+msgstr "الرصيد الكلي "
+
+#. module: account_due_list
+msgid "Total Credit"
+msgstr "إجمالي الائتمان"
+
+#. module: account_due_list
+msgid "Total Debit"
+msgstr "إجمالي الدين"
+
+#. module: account_due_list
+msgid "Total Residual"
+msgstr "إجمالي المتبقي "
+
+#. module: account_due_list
+msgid "Total Residual Currency"
+msgstr "إجمالي العملة المتبقية"
+
+#. module: account_due_list
+msgid "Total amount currency"
+msgstr "إجمالي المبلغ بالعملة"
+
+#. module: account_due_list
+msgid "Unposted"
+msgstr "غير مُرحل"
+
+#. module: account_due_list
+msgid "Unreconciled"
+msgstr "غير المسواة"
+

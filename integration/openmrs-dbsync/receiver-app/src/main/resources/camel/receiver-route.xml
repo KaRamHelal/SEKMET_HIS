@@ -1,0 +1,99 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+    <route id="receiver" errorHandlerRef="receiverShutdownErrorHandler">
+        <from uri="{{camel.input.endpoint}}" />
+
+        <log message="Received sync message" />
+
+        <when>
+            <simple>{{openmrs.eip.dbsync.encryption.enabled}} == true</simple>
+            <!--
+                TODO If we can't decrypt the message, put it in some error queue that blocks all future incoming
+                messages
+            -->
+            <log loggingLevel="TRACE" message="Received Raw message -> ${body}" />
+            <log loggingLevel="DEBUG" message="Decrypting message.." />
+
+            <process ref="pgpDecryptService" />
+
+            <log loggingLevel="DEBUG" message="Done decrypting message" />
+        </when>
+
+        <choice>
+            <when>
+                <method ref="isFilePredicate" />
+                <log message="Received complex obs data file: ${headers.CamelFileNameOnly}" />
+
+                <to uri="direct:receiver-complex-obs-sync" />
+
+                <log message="Successfully saved complex obs file: ${headers.CamelFileNameOnly}" />
+            </when>
+            <otherwise>
+                <log loggingLevel="DEBUG" message="Received entity-payload: ${body}" />
+
+                <setProperty name="entity-payload">
+                    <simple>${body}</simple>
+                </setProperty>
+                <setProperty name="model-class">
+                    <jsonpath>$.tableToSyncModelClass</jsonpath>
+                </setProperty>
+                <setProperty name="entity-id">
+                    <jsonpath>$.model.uuid</jsonpath>
+                </setProperty>
+                <setProperty name="dbOp">
+                    <jsonpath>$.metadata.operation</jsonpath>
+                </setProperty>
+                <setProperty name="sourceId">
+                    <jsonpath>$.metadata.sourceIdentifier</jsonpath>
+                </setProperty>
+                <setProperty name="version">
+                    <jsonpath>$.metadata.dbSyncVersion</jsonpath>
+                </setProperty>
+
+                <log message="Entity: ${exchangeProperty.model-class}, identifier=${exchangeProperty.entity-id}, source=${exchangeProperty.sourceId}" />
+
+                <choice>
+                    <when>
+                        <method beanType="org.openmrs.eip.dbsync.receiver.Utils" method="skipSync(${exchangeProperty.model-class}, ${exchangeProperty.entity-id})"></method>
+                        <log message="Skipping sync of entity: ${exchangeProperty.model-class}, identifier=${exchangeProperty.entity-id}" />
+                    </when>
+                    <when>
+                        <simple>${exchangeProperty.dbOp} == 'd' &amp;&amp; ${exchangeProperty.entity-id} == null</simple>
+                        <log message="Skipping sync of a deleted entity with no identifier, this usually happens for a deleted subclass row with no parent row" />
+                    </when>
+                    <otherwise>
+                        <setProperty name="messageToSave">
+                            <spel>
+                                #{new org.openmrs.eip.dbsync.receiver.management.entity.SyncMessage()}
+                            </spel>
+                        </setProperty>
+                        <script>
+                            <spel>
+                                #{getProperty('messageToSave').setIdentifier(getProperty('entity-id'))}
+                                #{getProperty('messageToSave').setModelClassName(getProperty('model-class'))}
+                                #{getProperty('messageToSave').setEntityPayload(getProperty('entity-payload'))}
+                                #{getProperty('messageToSave').setDateCreated(new java.util.Date())}
+                                #{getProperty('messageToSave').setDbSyncVersion(getProperty('version'))}
+                            </spel>
+                        </script>
+                        <setBody>
+                            <simple>${exchangeProperty.messageToSave}</simple>
+                        </setBody>
+
+                        <log loggingLevel="DEBUG" message="Saving received message" />
+
+                        <to uri="jpa:SyncMessage?usePersist=true" />
+
+                        <log message="Successfully saved received message" />
+                    </otherwise>
+                </choice>
+            </otherwise>
+        </choice>
+
+        <log loggingLevel="DEBUG" message="Enabling message acknowledgement" />
+
+        <script>
+            <method beanType="org.openmrs.eip.dbsync.receiver.CustomMessageListenerContainer" method="enableAcknowledgement()" />
+        </script>
+
+    </route>
+</routes>

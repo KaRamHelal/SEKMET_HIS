@@ -1,0 +1,25 @@
+@use '@carbon/type';
+@use '@carbon/layout';
+
+.stockDetailsContainer {
+  text-align: center;
+}
+
+.stockLabel {
+  @include type.type-style('heading-compact-01');
+  padding-inline-end: layout.$spacing-02;
+}
+
+.context,
+.unavailable {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary, #525252);
+}
+
+.context {
+  margin-top: layout.$spacing-01;
+}
+
+.unavailable {
+  text-align: center;
+}

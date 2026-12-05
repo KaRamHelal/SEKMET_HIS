@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module configVersion="1.2">
+
+	<!-- Module Properties -->
+	<id>${project.parent.artifactId}</id>
+	<name>${project.parent.name}</name>
+	<version>${project.parent.version}</version>
+	<package>${project.parent.groupId}.${project.parent.artifactId}</package>
+	<author>Mekom Solutions</author>
+	<description>${project.parent.description}</description>
+	<updateURL>https://modules.openmrs.org/modules/download/${project.parent.artifactId}/update.rdf</updateURL>
+	<require_version>${openmrsPlatformVersion}</require_version>
+	<require_modules>
+		<!-- The activator validates privileges after Initializer has created the release-owned rows. -->
+		<require_module version="${initializerVersion}">org.openmrs.module.initializer</require_module>
+	</require_modules>
+	<!-- Authentication declares awareness of this module. OpenMRS prepends
+	     filter mappings as modules load, so that reverse dependency is what
+	     places Authentication before this filter at request time. Requiring
+	     Authentication here would invert the filters and make bearer calls
+	     fall through unauthenticated to FHIR2. -->
+	<!-- / Module Properties -->
+	
+	<!-- Module Activator -->
+	<activator>${project.parent.groupId}.${project.parent.artifactId}.FhirProxyActivator</activator>
+    <aware_of_modules>
+        <aware_of_module>org.openmrs.module.fhir2</aware_of_module>
+    </aware_of_modules>
+
+    <filter>
+        <filter-name>FHIR Proxy</filter-name>
+        <filter-class>org.openmrs.module.fhirproxy.web.filter.FhirProxyFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>FHIR Proxy</filter-name>
+        <url-pattern>/ws/fhir2/R4/ChargeItemDefinition/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>FHIR Proxy</filter-name>
+        <url-pattern>/ws/fhir2/R4/InventoryItem/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>FHIR Proxy</filter-name>
+        <url-pattern>/ws/fhir2/R4/Invoice/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- Global properties -->
+    <globalProperty>
+        <property>${project.parent.artifactId}.charge.item.definition.privileges</property>
+        <description>
+            Comma separated list of privileges required to search the charge item definition FHIR resource when the
+            external API is enabled
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>${project.parent.artifactId}.inventory.item.privileges</property>
+        <description>
+            Comma separated list of privileges required to search the item inventory FHIR resource when the external
+            API is enabled
+        </description>
+    </globalProperty>
+    <globalProperty>
+        <property>${project.parent.artifactId}.invoice.privileges</property>
+        <description>
+            Comma separated list of privileges required to search the invoice FHIR resource when the external API is
+            enabled
+        </description>
+    </globalProperty>
+</module>

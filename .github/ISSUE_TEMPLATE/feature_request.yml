@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a clinical, hospital finance, localization, or engineering improvement for SEKMET HIS
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Hospital workflow or engineering problem
+      description: What real hospital or deployment problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work within native upstream owners (OpenMRS, Odoo, SENAITE, Orthanc, Keycloak, Superset)?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any trade-offs, upstream features, or localization considerations?

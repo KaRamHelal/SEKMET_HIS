@@ -1,0 +1,189 @@
+services:
+
+  # OpenMRS 3 Backend
+  openmrs:
+    depends_on:
+      mysql:
+        condition: service_started
+      env-substitution:
+        condition: service_completed_successfully
+    environment:
+      OMRS_CONFIG_MODULE_WEB_ADMIN: "true"
+      OMRS_CONFIG_AUTO_UPDATE_DATABASE: "true"
+      OMRS_CONFIG_CREATE_TABLES: "true"
+      OMRS_CONFIG_DATABASE: mariadb
+      OMRS_CONFIG_CONNECTION_SERVER: mysql
+      OMRS_CONFIG_CONNECTION_DATABASE: openmrs
+      OMRS_CONFIG_CONNECTION_USERNAME: ${OPENMRS_DB_USER:-openmrs}
+      OMRS_CONFIG_CONNECTION_PASSWORD: ${OPENMRS_DB_PASSWORD:-openmrs}
+      # build --skip-content (HIS-0020 D215) sets these through the wrapper;
+      # unset, every domain and file loads and any error is fatal.
+      OMRS_EXTRA_INITIALIZER_STARTUP_LOAD: "${SRX_INITIALIZER_STARTUP_LOAD:-fail_on_error}"
+      OMRS_EXTRA_INITIALIZER_DOMAINS: "${SRX_INITIALIZER_DOMAINS:-}"
+      OMRS_EXTRA_INITIALIZER_EXCLUDE_CONCEPTS: "${SRX_INITIALIZER_EXCLUDE_CONCEPTS:-}"
+      OMRS_EXTRA_INITIALIZER_EXCLUDE_DRUGS: "${SRX_INITIALIZER_EXCLUDE_DRUGS:-}"
+      # HIS-0028 D5: the SRX content layer owns the one disposition file
+      # (dispositions/sekmet-dispositions.json); the vendored demo file is excluded.
+      OMRS_EXTRA_INITIALIZER_EXCLUDE_DISPOSITIONS: dispositionConfig.json
+      # Hibernate Search's default write-sync makes every transaction wait for a
+      # Lucene disk commit; the first OCL import then saves ~205 items a minute
+      # and cannot finish inside the initialization wait. read-sync still waits
+      # until an indexed change is searchable and commits on the backend's
+      # interval; the index is rebuildable from the database (HIS-0020 D203).
+      OMRS_EXTRA_HIBERNATE_SEARCH_INDEXING_PLAN_SYNCHRONIZATION_STRATEGY: read-sync
+      # FHIR capability discovery is public by upstream design: the fhir2 module
+      # exempts /metadata and /.well-known from authentication in both its filter
+      # and its interceptor. OpenMRS core challenges first, though, so the
+      # Authentication OMOD's whitelist is what actually decides. Without these
+      # patterns a FHIR client cannot read the CapabilityStatement before
+      # authenticating, which is the order FHIR clients work in.
+      # The exact path is listed first and the glob second on purpose. matchesPath
+      # tests the pattern against getServletPath() and then, contextualised,
+      # against getRequestURI(); the exact form matches the request URI outright,
+      # so an AntPathMatcher wildcard subtlety cannot silently defeat the
+      # whitelist the way the config cache already did once.
+      # Raw rather than OMRS_EXTRA_, because that path lowercases the key and
+      # the property is camelCase.
+      # settings.cached defaults to true, which makes AuthenticationConfig hold a
+      # static Properties captured from Context.getRuntimeProperties() on first
+      # access. Measured 2026-09-22 on the 2.3.0.0.1 release: that Context copy
+      # carries no authentication.* keys at request time, so every whiteList
+      # entry is silently ignored although the property is present in
+      # openmrs-runtime.properties. Setting this false makes
+      # AuthenticationFilter reload from runtime properties per unauthenticated
+      # request, which binds late and cannot cache empty.
+      # Naming the scheme is required once the config above is readable, and is
+      # coupled to OAUTH2_ENABLED below. The Authentication OMOD is a framework:
+      # oauth2login contributes KeycloakOAuth2WebAuthenticationScheme, which
+      # implements org.openmrs.module.authentication.web.WebAuthenticationScheme
+      # and registers under the id in OAuth2LoginConstants.KEYCLOAK_AUTHENTICATION_SCHEME,
+      # "keycloak". While settings.cached left the config empty the framework
+      # never took over, so that scheme stayed the Context override and bearer
+      # tokens were validated. Making the config readable handed the override to
+      # the framework with no primary scheme named, which silently dropped bearer
+      # validation while basic auth still fell through to core.
+      # Measured 2026-09-21 on release git-260f949b761b: Keycloak issued the eip
+      # client_credentials token normally, OpenMRS answered 401 with
+      # {"authenticated":false}, eip-openmrs-orthanc logged 152 consecutive
+      # "OpenMRS order lookup failed with HTTP 401" and failed
+      # ORTHANC_EIP_FIRST_START, and eip-odoo-openmrs logged the same rejection.
+      # Basic-auth callers were unaffected throughout, which is why the whitelist
+      # gates and the SENAITE boundary kept passing and hid the regression.
+      # settings.cached is deliberately left at its default. Measured 2026-09-21
+      # on three releases: setting it false makes the Authentication OMOD's
+      # filter the single active gate, and DelegatingAuthenticationScheme
+      # resolves exactly one primary scheme, so bearer and basic callers cannot
+      # both authenticate.
+      #   cached default + no scheme  -> bearer 200, basic 200, metadata 401
+      #   cached=false, no scheme     -> bearer 401, basic 200, metadata 200
+      #   cached=false, scheme=keycloak -> bearer 200, basic 401, metadata 200
+      # eip-openmrs-senaite has no OAuth support and authenticates with basic
+      # only, and wait-openmrs-initialization.sh reads /ws/rest/v1 the same way,
+      # so no single-primary configuration serves every current caller.
+      # Authentication 2.3.0.0.3 therefore reads only authentication.whiteList
+      # from the runtime-properties file (the source the reload path uses),
+      # adding it to the oauth2login activator's own entries, while the scheme
+      # config stays as captured:
+      #   cached default + no scheme + file whitelist
+      #     -> bearer 200, basic 200, metadata 200
+      OMRS_RAW_PROPERTIES: "authentication.whiteList=/ws/fhir2/R4/metadata,/ws/fhir2/**/metadata,/.well-known/**\n"
+      HOST_URL: https://${O3_HOSTNAME}
+      OAUTH2_ENABLED: ${ENABLE_SSO}
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/openmrs/health/started" ]
+      interval: 10s
+      timeout: 5s
+      retries: 100
+      start_period: 120s
+    image: openmrs/openmrs-reference-application-3-backend:${O3_DOCKER_IMAGE_TAG:-nightly}
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.openmrs.rule: "Host(`${O3_HOSTNAME}`) && PathPrefix(`/openmrs`)"
+      traefik.http.routers.openmrs.entrypoints: "websecure"
+      traefik.http.services.openmrs.loadbalancer.server.port: 8080
+      traefik.http.routers.openmrs.middlewares: openmrs-spa-redirectregex
+      traefik.http.middlewares.openmrs-spa-redirectregex.redirectregex.regex: https://${O3_HOSTNAME}/openmrs/spa
+      traefik.http.middlewares.openmrs-spa-redirectregex.redirectregex.replacement: https://${O3_HOSTNAME}/openmrs/spa/home
+      #=====================================================backup================================================================
+      restic-compose-backup.volumes: true
+      restic-compose-backup.volumes.include: "${OPENMRS_CONFIG_CHECKSUMS_PATH:-openmrs-config-checksums},${OPENMRS_PERSON_IMAGES_PATH:-openmrs-person-images},${OPENMRS_COMPLEX_OBS_PATH:-openmrs-complex-obs}"
+    networks:
+      - ozone
+      - web
+    restart: unless-stopped
+    volumes:
+      - "openmrs-data:/openmrs/data"
+      - "${OPENMRS_OWAS_PATH:-openmrs-owas}:/openmrs/distribution/openmrs_owas/"
+      - "${OPENMRS_CORE_PATH:-openmrs-core}:/openmrs/distribution/openmrs_core/"
+      - "${OPENMRS_MODULES_PATH:-openmrs-modules}:/openmrs/distribution/openmrs_modules/"
+      - "${OPENMRS_CONFIG_PATH:-openmrs-config}:/openmrs/distribution/openmrs_config/"
+      - "${OPENMRS_CONFIG_CHECKSUMS_PATH:-openmrs-config-checksums}:/openmrs/data/configuration_checksums"
+      - "${OPENMRS_PROPERTIES_PATH}/erp.properties:/openmrs/data/erp.properties:ro"
+      - "${OPENMRS_PROPERTIES_PATH}/fhirproxy.properties:/openmrs/data/fhirproxy/config.properties"
+      - "${OPENMRS_PROPERTIES_PATH}/oauth2.properties:/openmrs/data/oauth2.properties"
+      - "${OPENMRS_PERSON_IMAGES_PATH:-openmrs-person-images}:/openmrs/data/person_images"
+      - "${OPENMRS_COMPLEX_OBS_PATH:-openmrs-complex-obs}:/openmrs/data/complex_obs"
+      - "./openmrs/log4j2.xml:/openmrs/data/log4j2.xml"
+
+  # OpenMRS 3 Frontend
+  frontend:
+    environment:
+      SPA_PATH: /openmrs/spa
+      API_URL: /openmrs
+      SPA_CONFIG_URLS: ${SPA_CONFIG_URLS}
+      SPA_DEFAULT_LOCALE: ${SPA_DEFAULT_LOCALE}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      timeout: 5s
+    image: openmrs/openmrs-reference-application-3-frontend:${O3_DOCKER_IMAGE_TAG:-nightly}
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.frontend.rule: "Host(`${O3_HOSTNAME}`) && PathPrefix(`/openmrs/spa/`)"
+      traefik.http.routers.frontend.entrypoints: "websecure"
+      traefik.http.routers.frontend.middlewares: frontend-stripprefix,gzip
+      traefik.http.services.frontend.loadbalancer.server.port: 80
+
+      traefik.http.routers.home.rule: "Host(`${O3_HOSTNAME}`) && PathPrefix(`/home`)"
+      traefik.http.routers.home.entrypoints: "websecure"
+      traefik.http.routers.home.middlewares: home-redirectregex
+
+      traefik.http.routers.root.rule: "Host(`${O3_HOSTNAME}`) && PathPrefix(`/`)"  
+      traefik.http.routers.root.entrypoints: "websecure"
+      traefik.http.routers.root.middlewares: root-redirectregex
+
+      traefik.http.middlewares.frontend-stripprefix.stripprefix.prefixes: /openmrs/spa
+      traefik.http.middlewares.frontend-stripprefix.stripprefix.forceslash: false
+      traefik.http.middlewares.home-redirectregex.redirectregex.regex: https://${O3_HOSTNAME}/home
+      traefik.http.middlewares.home-redirectregex.redirectregex.replacement: https://${O3_HOSTNAME}/openmrs/spa/home
+      traefik.http.middlewares.root-redirectregex.redirectregex.regex: https://${O3_HOSTNAME}
+      traefik.http.middlewares.root-redirectregex.redirectregex.replacement: https://${O3_HOSTNAME}/openmrs/spa/home
+      traefik.http.middlewares.gzip.compress: true
+    networks:
+      - ozone
+      - web
+    restart: unless-stopped
+    volumes:
+      - "${OPENMRS_FRONTEND_BINARY_PATH}:/usr/share/nginx/html"
+      - "${OPENMRS_FRONTEND_CONFIG_PATH}:/usr/share/nginx/html/configs"
+
+  mysql:
+    environment:
+      OPENMRS_DB_NAME: ${OPENMRS_DB_NAME}
+      OPENMRS_DB_USER: ${OPENMRS_DB_USER}
+      OPENMRS_DB_PASSWORD: ${OPENMRS_DB_PASSWORD}
+    volumes:
+      - "${SQL_SCRIPTS_PATH}/mysql/openmrs:/docker-entrypoint-initdb.d/db/openmrs"
+
+  env-substitution:
+    environment:
+      - OPENMRS_PUBLIC_URL=${SERVER_SCHEME}://${O3_HOSTNAME}
+
+volumes:  
+  openmrs-core: ~
+  openmrs-config: ~
+  openmrs-config-checksums: ~
+  openmrs-data: ~
+  openmrs-modules: ~
+  openmrs-owas: ~
+  openmrs-person-images: ~
+  openmrs-complex-obs: ~

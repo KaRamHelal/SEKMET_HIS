@@ -1,0 +1,2 @@
+id,name,default_code,categ_id/id,type,purchase_ok,sale_ok,invoice_policy,lst_price
+init.4193bcaa-7213-4349-bd6a-e230d2625aad,X-ray imaging,IMG-XRAY-01,init.categ_services_radiology_orders,service,FALSE,TRUE,Ordered quantities,0.00

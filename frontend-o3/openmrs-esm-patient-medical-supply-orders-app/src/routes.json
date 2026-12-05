@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.openmrs.org/routes.schema.json",
+  "backendDependencies": {
+    "fhir2": ">=1.2",
+    "orderexpansion": ">=1.0.1-0",
+    "webservices.rest": ">=2.24.0"
+  },
+  "extensions": [
+    {
+      "name": "medical-supply-order-panel",
+      "component": "medicalSupplyOrderPanel",
+      "slot": "order-basket-slot",
+      "order": 3
+    },
+    {
+      "name": "medicalsupplyorder-action-menu-item",
+      "component": "modifyMedicalSupplyOrderMenuItem",
+      "slot": "medicalsupplyorder-action-menu-items-slot",
+      "order": 0
+    },
+    {
+      "name": "medicalsupplyorder-detail-table",
+      "component": "medicalSupplyOrderDetailTable",
+      "slot": "medicalsupplyorder-detail-slot"
+    }
+  ],
+  "pages": [],
+  "workspaces2": [
+    {
+      "name": "medical-supply-orderable-concept-workspace",
+      "component": "searchMedicalSupplyOrderables",
+      "window": "patient-chart-order-basket"
+    },
+    {
+      "name": "medical-supply-dispense-workspace",
+      "component": "medicalSupplyDispenseWorkspace",
+      "window": "patient-chart-order-basket"
+    }
+  ]
+}

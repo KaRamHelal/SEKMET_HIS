@@ -1,0 +1,453 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.openmrs</groupId>
+    <artifactId>distro-emr</artifactId>
+    <version>3.7.1</version>
+  </parent>
+
+  <artifactId>distro-emr-configuration</artifactId>
+  <name>OpenMRS distro</name>
+  <packaging>pom</packaging>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <distro.baseDir>${project.build.directory}/${project.artifactId}</distro.baseDir>
+    <distro.openmrsConfigDir>${distro.baseDir}/openmrs_config</distro.openmrsConfigDir>
+    <distro.openmrsCoreDir>${distro.baseDir}/openmrs_core</distro.openmrsCoreDir>
+    <distro.openmrsModulesDir>${distro.baseDir}/openmrs_modules</distro.openmrsModulesDir>
+    <distro.spaDir>${distro.baseDir}/spa</distro.spaDir>
+    <distro.spaConfigDir>${distro.baseDir}/spa_config</distro.spaConfigDir>
+
+    <!-- track module versions
+         we do so here so that we can utilise Maven to track updates, etc. -->
+    <openmrs.version>2.8.8</openmrs.version>
+    <initializer.version>2.12.0.0.47-SNAPSHOT</initializer.version>
+    <fhir2.version>4.2.0.0.3-SNAPSHOT</fhir2.version>
+    <webservices.rest.version>3.5.0</webservices.rest.version>
+    <addresshierarchy.version>2.21.0.0.8</addresshierarchy.version>
+    <patientdocuments.version>1.1.0.0.42</patientdocuments.version>
+    <idgen.version>5.0.4.0.9</idgen.version>
+    <legacyui.version>2.1.0</legacyui.version>
+    <metadatamapping.version>2.0.0.0.1</metadatamapping.version>
+    <openconceptlab.version>3.1.0.0.1</openconceptlab.version>
+    <attachments.version>4.0.0</attachments.version>
+    <referencedemodata.version>2.6.1.0.49</referencedemodata.version>
+    <queue.version>3.0.0</queue.version>
+    <appointments.version>2.1.0.0.13</appointments.version>
+    <teleconsultation.version>2.0.0.0.2</teleconsultation.version>
+    <cohort.version>3.7.3.0.9</cohort.version>
+    <authentication.version>2.3.0.0.3</authentication.version>
+    <reporting.version>2.1.0</reporting.version>
+    <reportingrest.version>2.0.0.0.1</reportingrest.version>
+    <!-- the next three are required for reporting -->
+    <calculation.version>2.0.0</calculation.version>
+    <htmlwidgets.version>2.0.1</htmlwidgets.version>
+    <serialization-xstream.version>0.3.0.0.6</serialization-xstream.version>
+    <ordertemplates.version>2.2.0</ordertemplates.version>
+    <patientflags.version>3.0.10.0.9</patientflags.version>
+    <o3forms.version>2.3.0.0.4</o3forms.version>
+    <emrapi.version>3.4.0</emrapi.version>
+    <event.version>4.0.0</event.version>
+    <bedmanagement.version>7.2.0.0.3</bedmanagement.version>
+    <tasks.version>2.1.0</tasks.version>
+    <!-- Content Packages -->
+    <reference-content.version>1.4.0</reference-content.version>
+    <reference-demo-content.version>1.9.2.0.1</reference-demo-content.version>
+  </properties>
+
+  <dependencies>
+    <!-- The SDK resolves these coordinates from distro.properties, which does
+         not create Maven reactor ordering. Keep the native content packages as
+         explicit ZIP dependencies so this consumer cannot assemble a cached
+         same-version archive before the source-built producers complete. -->
+    <dependency>
+      <groupId>org.openmrs.content</groupId>
+      <artifactId>referenceapplication</artifactId>
+      <version>${reference-content.version}</version>
+      <type>zip</type>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.content</groupId>
+      <artifactId>referenceapplication-demo</artifactId>
+      <version>${reference-demo-content.version}</version>
+      <type>zip</type>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.openmrs.web</groupId>
+      <artifactId>openmrs-webapp</artifactId>
+      <version>${openmrs.version}</version>
+      <type>war</type>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Module dependencies -->
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>initializer-omod</artifactId>
+      <version>${initializer.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>authentication-omod</artifactId>
+      <version>${authentication.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>fhir2-omod</artifactId>
+      <version>${fhir2.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>webservices.rest-omod</artifactId>
+      <version>${webservices.rest.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>idgen-omod</artifactId>
+      <version>${idgen.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>legacyui-omod</artifactId>
+      <version>${legacyui.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>addresshierarchy-omod</artifactId>
+      <version>${addresshierarchy.version}</version>
+      <scope>provided</scope>
+    </dependency>
+      <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>patientdocuments-omod</artifactId>
+      <version>${patientdocuments.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>metadatamapping-omod</artifactId>
+      <version>${metadatamapping.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>openconceptlab-omod</artifactId>
+      <version>${openconceptlab.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>attachments-omod</artifactId>
+      <version>${attachments.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>referencedemodata-omod</artifactId>
+      <version>${referencedemodata.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>queue-omod</artifactId>
+      <version>${queue.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.bahmni.module</groupId>
+      <artifactId>appointments-omod</artifactId>
+      <version>${appointments.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.bahmni.module</groupId>
+      <artifactId>teleconsultation-omod</artifactId>
+      <version>${teleconsultation.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>cohort-omod</artifactId>
+      <version>${cohort.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>reporting-omod</artifactId>
+      <version>${reporting.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>reportingrest-omod</artifactId>
+      <version>${reportingrest.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>calculation-omod</artifactId>
+      <version>${calculation.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>htmlwidgets-omod</artifactId>
+      <version>${htmlwidgets.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>serialization.xstream-omod</artifactId>
+      <version>${serialization-xstream.version}</version>
+      <type>omod</type>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>ordertemplates-omod</artifactId>
+      <version>${ordertemplates.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>patientflags-omod</artifactId>
+      <version>${patientflags.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>o3forms-omod</artifactId>
+      <version>${o3forms.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>emrapi-omod</artifactId>
+      <version>${emrapi.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs</groupId>
+      <artifactId>event-omod</artifactId>
+      <version>${event.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>bedmanagement-omod</artifactId>
+      <version>${bedmanagement.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openmrs.module</groupId>
+      <artifactId>tasks-omod</artifactId>
+      <version>${tasks.version}</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>populate-distro-properties</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>
+                ${project.build.directory}
+              </outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}</directory>
+                  <includes>
+                    <include>distro.properties</include>
+                    <include>distro-no-demo.properties</include>
+                  </includes>
+                  <filtering>true</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.openmrs.maven.plugins</groupId>
+        <artifactId>openmrs-sdk-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>openmrs-sdk:build-distro</id>
+            <goals>
+              <goal>build-distro</goal>
+            </goals>
+            <phase>package</phase>
+            <configuration>
+              <distro>${project.build.directory}/distro.properties</distro>
+              <dir>${project.build.directory}/sdk-distro</dir>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- The SDK resolves distro.properties module coordinates independently
+           and can therefore select same-version published OMODs. The declared
+           dependencies retain reactor scheduling; copy runtime bytes from the
+           exact owning target outputs, never through Maven repository lookup. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>reset-generated-sdk-distro</id>
+            <phase>initialize</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <!-- The SDK output is a generated assembly, not a compiler or
+                     dependency cache. Same-version content updates can remain
+                     here across warm builds, so let the native SDK reconstruct
+                     only this directory from the ordered reactor artifacts. -->
+                <delete dir="${project.build.directory}/sdk-distro"/>
+              </target>
+            </configuration>
+          </execution>
+          <execution>
+            <id>overlay-reactor-omods</id>
+            <phase>package</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <!-- Remove the unused directory created by the earlier SRX overlay.
+                     OpenMRS SDK/Ozone's canonical runtime directory is
+                     web/openmrs_modules. -->
+                <delete dir="${project.build.directory}/sdk-distro/web/modules"/>
+                <copy todir="${project.build.directory}/sdk-distro/web/openmrs_modules"
+                      overwrite="true" flatten="true">
+                  <fileset dir="${maven.multiModuleProjectDirectory}/platform">
+                    <include name="openmrs-module-initializer/omod/target/initializer-${initializer.version}.omod"/>
+                    <include name="openmrs-module-authentication/omod/target/authentication-${authentication.version}.omod"/>
+                    <include name="openmrs-module-fhir2/omod/target/fhir2-${fhir2.version}.omod"/>
+                    <include name="openmrs-module-webservices.rest/omod/target/webservices.rest-${webservices.rest.version}.omod"/>
+                    <include name="openmrs-module-idgen/omod/target/idgen-${idgen.version}.omod"/>
+                    <include name="openmrs-module-legacyui/omod/target/legacyui-${legacyui.version}.omod"/>
+                    <include name="openmrs-module-addresshierarchy/omod/target/addresshierarchy-${addresshierarchy.version}.omod"/>
+                    <include name="openmrs-module-patientdocuments/omod/target/patientdocuments-${patientdocuments.version}.omod"/>
+                    <include name="openmrs-module-metadatamapping/omod/target/metadatamapping-${metadatamapping.version}.omod"/>
+                    <include name="openmrs-module-openconceptlab/omod/target/openconceptlab-${openconceptlab.version}.omod"/>
+                    <include name="openmrs-module-attachments/omod/target/attachments-${attachments.version}.omod"/>
+                    <include name="openmrs-module-referencedemodata/omod/target/referencedemodata-${referencedemodata.version}.omod"/>
+                    <include name="openmrs-module-queue/omod/target/queue-${queue.version}.omod"/>
+                    <include name="openmrs-module-appointments/omod/target/appointments-${appointments.version}.omod"/>
+                    <include name="openmrs-module-teleconsultation/omod/target/teleconsultation-${teleconsultation.version}.omod"/>
+                    <include name="openmrs-module-cohort/omod/target/cohort-${cohort.version}.omod"/>
+                    <include name="openmrs-module-reporting/omod/target/reporting-${reporting.version}.omod"/>
+                    <include name="openmrs-module-reportingrest/omod/target/reportingrest-${reportingrest.version}.omod"/>
+                    <include name="openmrs-module-calculation/omod/target/calculation-${calculation.version}.omod"/>
+                    <include name="openmrs-module-htmlwidgets/omod/target/htmlwidgets-${htmlwidgets.version}.omod"/>
+                    <include name="openmrs-module-serialization.xstream/omod/target/serialization.xstream-${serialization-xstream.version}.omod"/>
+                    <include name="openmrs-module-ordertemplates/omod/target/ordertemplates-${ordertemplates.version}.omod"/>
+                    <include name="openmrs-module-patientflags/omod/target/patientflags-${patientflags.version}.omod"/>
+                    <include name="openmrs-module-o3forms/omod/target/o3forms-${o3forms.version}.omod"/>
+                    <include name="openmrs-module-emrapi/omod/target/emrapi-${emrapi.version}.omod"/>
+                    <include name="openmrs-module-event/omod/target/event-${event.version}.omod"/>
+                    <include name="openmrs-module-bedmanagement/omod/target/bedmanagement-${bedmanagement.version}.omod"/>
+                    <include name="openmrs-module-tasks/omod/target/tasks-${tasks.version}.omod"/>
+                  </fileset>
+                </copy>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>package-distro-artifact</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <appendAssemblyId>false</appendAssemblyId>
+              <descriptors>
+                <descriptor>src/main/assembly/assembly.xml</descriptor>
+              </descriptors>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>no-demo</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.openmrs.maven.plugins</groupId>
+            <artifactId>openmrs-sdk-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>openmrs-sdk:build-distro</id>
+                <goals>
+                  <goal>build-distro</goal>
+                </goals>
+                <phase>package</phase>
+                <configuration>
+                  <distro>${project.build.directory}/distro-no-demo.properties</distro>
+                  <dir>${project.build.directory}/sdk-distro</dir>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>validator</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.openmrs.maven.plugins</groupId>
+            <artifactId>openmrs-packager-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>validate-configurations</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>validate-configurations</goal>
+                </goals>
+                <configuration>
+                  <sourceDir>${project.build.directory}/sdk-distro/web/openmrs_config</sourceDir>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

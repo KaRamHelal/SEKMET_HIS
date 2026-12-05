@@ -1,0 +1,20 @@
+CREATE TABLE `emrapi_procedure` (
+  `procedure_id` int,
+  `patient_id` int,
+  `procedure_type_id` int,
+  `encounter_id` int,
+  `procedure_coded` int,
+  `body_site_coded` int,
+  `start_date_time` TIMESTAMP,
+  `estimated_start_date` VARCHAR,
+  `end_date_time` TIMESTAMP,
+  `status_coded` int,
+  `uuid` VARCHAR,
+  `date_created` TIMESTAMP,
+  `date_changed` TIMESTAMP,
+  `voided` BOOLEAN,
+  `date_voided` TIMESTAMP,
+  `requested_order_id` int,
+  `performer_provider_id` int,
+  PRIMARY KEY (`procedure_id`) NOT ENFORCED
+)

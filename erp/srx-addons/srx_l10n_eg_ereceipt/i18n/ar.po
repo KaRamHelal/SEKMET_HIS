@@ -1,0 +1,178 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* srx_l10n_eg_ereceipt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 19:21+0000\n"
+"PO-Revision-Date: 2026-08-29 19:30+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5;\n"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.constraint,message:srx_l10n_eg_ereceipt.constraint_srx_eta_receipt_srx_eta_pos_order_unique
+msgid "A POS order may produce only one ETA receipt."
+msgstr "لا يجوز أن ينتج طلب نقاط البيع أكثر من إيصال ETA واحد."
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__attempts
+msgid "Attempts"
+msgstr "المحاولات"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__cancelled
+msgid "Cancelled"
+msgstr "تم الإلغاء "
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__company_id
+msgid "Company"
+msgstr "الشركة "
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__display_name
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: srx_l10n_eg_ereceipt
+#: model_terms:ir.ui.view,arch_db:srx_l10n_eg_ereceipt.view_srx_eta_receipt_form
+msgid "Download JSON"
+msgstr "تنزيل JSON"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.actions.act_window,name:srx_l10n_eg_ereceipt.action_srx_eta_receipt
+#: model:ir.ui.menu,name:srx_l10n_eg_ereceipt.menu_srx_eta_receipt
+msgid "ETA eReceipt Drafts"
+msgstr "مسودات إيصالات ETA الإلكترونية"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.constraint,message:srx_l10n_eg_ereceipt.constraint_srx_eta_receipt_srx_eta_receipt_uuid_unique
+msgid "ETA receipt UUIDs must be unique."
+msgstr "يجب أن تكون معرّفات UUID لإيصالات ETA فريدة."
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model,name:srx_l10n_eg_ereceipt.model_srx_eta_receipt
+msgid "Egypt ETA Electronic Receipt"
+msgstr "الإيصال الإلكتروني لمصلحة الضرائب المصرية ETA"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__eta_response
+msgid "Eta Response"
+msgstr "استجابة ETA"
+
+#. module: srx_l10n_eg_ereceipt
+#: model_terms:ir.ui.view,arch_db:srx_l10n_eg_ereceipt.view_srx_eta_receipt_form
+msgid "Historical ETA response"
+msgstr "استجابة ETA السابقة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__invalid
+msgid "Invalid"
+msgstr "غير صالح "
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__last_error
+msgid "Last Error"
+msgstr "آخر خطأ"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__next_attempt_at
+msgid "Next Attempt At"
+msgstr "موعد المحاولة التالية"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__payload
+msgid "Payload"
+msgstr "البيانات المرسلة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__payload_hash
+msgid "Payload Hash"
+msgstr "بصمة بيانات الإيصال"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model,name:srx_l10n_eg_ereceipt.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "طلبات نقطة البيع "
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__pos_order_id
+msgid "Pos Order"
+msgstr "طلب نقطة البيع"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__prepared
+msgid "Prepared"
+msgstr "مُجهز"
+
+#. module: srx_l10n_eg_ereceipt
+#: model_terms:ir.ui.view,arch_db:srx_l10n_eg_ereceipt.view_srx_eta_receipt_form
+msgid "Prepared payload"
+msgstr "بيانات الإيصال المُجهزة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__receipt_uuid
+msgid "Receipt Uuid"
+msgstr "معرّف UUID للإيصال"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__retry
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.actions.server,name:srx_l10n_eg_ereceipt.ir_cron_srx_eta_receipt_submit_ir_actions_server
+msgid "SRX: submit ETA eReceipts"
+msgstr "SRX: إرسال إيصالات ETA الإلكترونية"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__state
+msgid "State"
+msgstr "الولاية "
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields,field_description:srx_l10n_eg_ereceipt.field_srx_eta_receipt__submission_id
+msgid "Submission"
+msgstr "الإرسال"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__submitted
+msgid "Submitted"
+msgstr "تم الإرسال"
+
+#. module: srx_l10n_eg_ereceipt
+#: model:ir.model.fields.selection,name:srx_l10n_eg_ereceipt.selection__srx_eta_receipt__state__valid
+msgid "Valid"
+msgstr "صالح"

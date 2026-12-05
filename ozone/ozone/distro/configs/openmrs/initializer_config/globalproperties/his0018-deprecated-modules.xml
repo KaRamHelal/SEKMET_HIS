@@ -1,0 +1,14 @@
+<config>
+    <globalProperties>
+        <globalProperty>
+            <property>billing.started</property>
+            <value>false</value>
+            <description>Keep the deprecated OpenMRS Billing module stopped when a compatible predecessor is selected; it is absent from the final assembly and Odoo owns hospital finance.</description>
+        </globalProperty>
+        <globalProperty>
+            <property>stockmanagement.started</property>
+            <value>false</value>
+            <description>Keep the deprecated OpenMRS Stock Management module stopped when a compatible predecessor is selected; it is absent from the final assembly and Odoo owns inventory.</description>
+        </globalProperty>
+    </globalProperties>
+</config>

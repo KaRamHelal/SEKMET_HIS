@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2024-01-03 09:08+0000\n"
+"PO-Revision-Date: 2026-08-30 00:00+0200\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language-Team: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Language-Code: ar\n"
+"Language-Name: Arabic\n"
+"Preferred-Encodings: utf-8 latin1\n"
+"Domain: senaite.impress\n"
+"Language: ar\n"
+
+#: senaite/impress/controlpanel.py:51
+msgid "Active templates"
+msgstr "القوالب النشطة"
+
+#: senaite/impress/controlpanel.py:139
+msgid "Advanced"
+msgstr "متقدم"
+
+#: senaite/impress/browser/publish/content.py:112
+msgid "All"
+msgstr "الكل"
+
+#: senaite/impress/controlpanel.py:105
+msgid "Allow PDF download"
+msgstr "السماح بتنزيل PDF"
+
+#: senaite/impress/controlpanel.py:112
+msgid "Allow PDF email share"
+msgstr "السماح بمشاركة PDF بالبريد الإلكتروني"
+
+#: senaite/impress/controlpanel.py:106
+msgid "Allow direct download of the generated report"
+msgstr "السماح بتنزيل التقرير المنشأ مباشرةً"
+
+#: senaite/impress/controlpanel.py:113
+msgid "Allow to share the generated PDF directly via email"
+msgstr "السماح بمشاركة ملف PDF المنشأ مباشرةً عبر البريد الإلكتروني"
+
+#: senaite/impress/analysisrequest/templates/header.pt:14
+msgid "Analysis Report"
+msgstr "تقرير التحاليل"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:34
+msgid "Analysis results relate only to the samples tested."
+msgstr "تتعلق نتائج التحاليل بالعينات المختبرة فقط."
+
+#: senaite/impress/analysisrequest/templates/attachments.pt:29
+msgid "Attachment for"
+msgstr "مرفق لـ"
+
+#: senaite/impress/analysisrequest/templates/attachments.pt:13
+msgid "Attachments for ${DYNAMIC_CONTENT}"
+msgstr "مرفقات ${DYNAMIC_CONTENT}"
+
+#: senaite/impress/analysisrequest/templates/controls.pt:34
+msgid "Attachments per Row"
+msgstr "المرفقات في كل صف"
+
+#: senaite/impress/controlpanel.py:46
+msgid "Available Templates"
+msgstr "القوالب المتاحة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:37
+#: senaite/impress/browser/publish/content.py:96
+msgid "Batch ID"
+msgstr "معرّف الدفعة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:91
+msgid "Batch Labels"
+msgstr "ملصقات الدفعة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:49
+#: senaite/impress/browser/publish/content.py:84
+msgid "Client"
+msgstr "العميل"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:45
+msgid "Client Batch ID"
+msgstr "معرّف دفعة العميل"
+
+#: senaite/impress/browser/publish/content.py:88
+msgid "Client ID"
+msgstr "معرّف العميل"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:56
+msgid "Client SID"
+msgstr "معرّف عينة العميل"
+
+#: senaite/impress/browser/publish/content.py:92
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:76
+msgid "Date Published"
+msgstr "تاريخ النشر"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:68
+msgid "Date Received"
+msgstr "تاريخ الاستلام"
+
+#: senaite/impress/browser/publish/content.py:80
+msgid "Date Sampled"
+msgstr "تاريخ أخذ العينة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:72
+msgid "Date Verified"
+msgstr "تاريخ التحقق"
+
+#: senaite/impress/controlpanel.py:73
+msgid "Default Orientation"
+msgstr "اتجاه الصفحة الافتراضي"
+
+#: senaite/impress/controlpanel.py:65
+msgid "Default Paper Format"
+msgstr "حجم الورق الافتراضي"
+
+#: senaite/impress/controlpanel.py:57
+msgid "Default Template"
+msgstr "القالب الافتراضي"
+
+#: senaite/impress/controlpanel.py:98
+msgid "Developer Mode"
+msgstr "وضع المطور"
+
+#: senaite/impress/adapters.py:81
+msgid "Download the generated PDF to your computer"
+msgstr "تنزيل ملف PDF المنشأ إلى جهازك"
+
+#: senaite/impress/actions/providers.py:194
+msgid "Email sent"
+msgstr "تم إرسال البريد الإلكتروني"
+
+#: senaite/impress/actions/providers.py:190
+msgid "Failed to send Email"
+msgstr "تعذر إرسال البريد الإلكتروني"
+
+#: senaite/impress/analysisrequest/templates/attachments.pt:36
+msgid "Filename:"
+msgstr "اسم الملف:"
+
+#: senaite/impress/controlpanel.py:81
+msgid "Footer Text"
+msgstr "نص التذييل"
+
+#: senaite/impress/ajax.py:332
+msgid "Generated reports for: {}, "
+msgstr "التقارير المنشأة لـ: {}، "
+
+#: senaite/impress/configure.zcml:175
+msgid "HTML to PDF report engine for SENAITE"
+msgstr "محرك تقارير SENAITE لتحويل HTML إلى PDF"
+
+#: senaite/impress/browser/publish/content.py:60
+msgid "ID"
+msgstr "المعرّف"
+
+#: senaite/impress/profiles/default/actionicons.xml
+#: senaite/impress/profiles/default/controlpanel.xml
+msgid "Impress Settings"
+msgstr "إعدادات التقارير"
+
+#: senaite/impress/controlpanel.py:74
+msgid "Initially loaded orientation"
+msgstr "اتجاه الصفحة عند الفتح"
+
+#: senaite/impress/controlpanel.py:66
+msgid "Initially loaded paper format"
+msgstr "حجم الورق عند الفتح"
+
+#: senaite/impress/controlpanel.py:58
+msgid "Initially loaded report template"
+msgstr "قالب التقرير عند الفتح"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:29
+msgid "Methods included in the ${accreditation_body} schedule of Accreditation for this Laboratory. Analysis remarks are not accredited"
+msgstr "الطرق المدرجة في نطاق اعتماد ${accreditation_body} لهذا المختبر. ملاحظات التحاليل غير مشمولة بالاعتماد"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:16
+msgid "Not invoiced"
+msgstr "غير مفوتر"
+
+#: senaite/impress/analysisrequest/templates/controls.pt:44
+msgid "Number of attachments rendered within one row per Analysis Request"
+msgstr "عدد المرفقات المعروضة في صف واحد لكل طلب تحاليل"
+
+#: senaite/impress/actions/providers.py:170
+msgid "PDF attachment is missing"
+msgstr "مرفق PDF غير موجود"
+
+#: senaite/impress/controlpanel.py:47
+msgid "Please choose the templates that can be selected"
+msgstr "اختر القوالب التي يمكن تحديدها"
+
+#: senaite/impress/analysisrequest/templates/alerts.pt:20
+msgid "Provisional report"
+msgstr "تقرير مبدئي"
+
+#: senaite/impress/analysisrequest/templates/signatures.pt:31
+#: senaite/impress/analysisrequest/templates/summary.pt:80
+msgid "Published by"
+msgstr "نشره"
+
+#: senaite/impress/analysisrequest/templates/results.pt:47
+msgid "Range"
+msgstr "النطاق"
+
+#: senaite/impress/browser/publish/content.py:76
+msgid "Registered"
+msgstr "مسجل"
+
+#: senaite/impress/controlpanel.py:119
+msgid "Reload after reorder"
+msgstr "إعادة التحميل بعد تغيير الترتيب"
+
+#: senaite/impress/controlpanel.py:120
+msgid "Reload report automatically when items order changed"
+msgstr "إعادة تحميل التقرير تلقائياً عند تغيير ترتيب العناصر"
+
+#: senaite/impress/analysisrequest/templates/controls.pt:10
+msgid "Report Options"
+msgstr "خيارات التقرير"
+
+#: senaite/impress/controlpanel.py:130
+msgid "Report Settings"
+msgstr "إعدادات التقرير"
+
+#: senaite/impress/analysisrequest/templates/signatures.pt:7
+msgid "Responsibles"
+msgstr "المسؤولون"
+
+#: senaite/impress/analysisrequest/templates/results.pt:41
+msgid "Result"
+msgstr "النتيجة"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:14
+msgid "Result out of client specified range."
+msgstr "النتيجة خارج النطاق الذي حدده العميل."
+
+#: senaite/impress/analysisrequest/templates/results_transposed.pt:9
+msgid "Results"
+msgstr "النتائج"
+
+#: senaite/impress/controlpanel.py:99
+msgid "Returns the raw HTML in the report preview."
+msgstr "يعرض HTML الخام في معاينة التقرير."
+
+#: senaite/impress/configure.zcml:175
+#: senaite/impress/templates/publish.pt:9
+msgid "SENAITE IMPRESS"
+msgstr "تقارير SENAITE"
+
+#: senaite/impress/controlpanel.py:154
+msgid "SENAITE IMPRESS Settings"
+msgstr "إعدادات تقارير SENAITE"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:29
+msgid "Sample ID"
+msgstr "معرّف العينة"
+
+#: senaite/impress/browser/publish/content.py:72
+msgid "Sample Point"
+msgstr "نقطة أخذ العينة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:60
+#: senaite/impress/browser/publish/content.py:68
+msgid "Sample Type"
+msgstr "نوع العينة"
+
+#: senaite/impress/adapters.py:97
+msgid "Share PDF via email"
+msgstr "مشاركة PDF بالبريد الإلكتروني"
+
+#: senaite/impress/analysisrequest/templates/controls.pt:26
+msgid "Show Sample Remarks"
+msgstr "إظهار ملاحظات العينة"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:64
+msgid "Specification"
+msgstr "المواصفة"
+
+#: senaite/impress/controlpanel.py:89
+msgid "Store Multi-Report PDFs Individually"
+msgstr "حفظ ملفات PDF متعددة التقارير بصورة منفصلة"
+
+#: senaite/impress/controlpanel.py:90
+msgid "Store generated multi-report PDFs individually. Turn off to store the multi-report PDF only for the primary item of the report"
+msgstr "حفظ ملفات PDF المنشأة لكل تقرير بصورة منفصلة. عطّل هذا الخيار لحفظ ملف التقارير المتعددة للعنصر الرئيسي في التقرير فقط"
+
+#: senaite/impress/analysisrequest/templates/summary.pt:25
+msgid "Summary"
+msgstr "الملخص"
+
+#: senaite/impress/analysisrequest/templates/info.pt:59
+msgid "Supervisor"
+msgstr "المشرف"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:45
+msgid "Test results are at a ${lab_confidence}% confidence level"
+msgstr "نتائج الاختبارات عند مستوى ثقة ${lab_confidence}%"
+
+#: senaite/impress/controlpanel.py:82
+msgid "The footer text will be rendered on every PDF page and may contain arbitrary HTML"
+msgstr "سيظهر نص التذييل في كل صفحة PDF، ويمكن أن يتضمن HTML"
+
+#: senaite/impress/analysisrequest/templates/alerts.pt:9
+msgid "This Analysis Request has been invalidated due to erroneously published results"
+msgstr "أُلغي طلب التحاليل هذا بسبب نشر نتائج غير صحيحة"
+
+#: senaite/impress/analysisrequest/templates/alerts.pt:12
+msgid "This Analysis request has been replaced by"
+msgstr "استُبدل طلب التحاليل هذا بـ"
+
+#: senaite/impress/analysisrequest/templates/discreeter.pt:41
+msgid "This document shall not be reproduced except in full, without the written approval of ${name_lab}"
+msgstr "لا يجوز نسخ هذا المستند إلا كاملاً وبعد موافقة كتابية من ${name_lab}"
+
+#: senaite/impress/browser/publish/content.py:64
+msgid "Title"
+msgstr "العنوان"
+
+#: senaite/impress/analysisrequest/templates/results.pt:44
+msgid "Unit"
+msgstr "الوحدة"
+
+#: senaite/impress/browser/publish/content.py:104
+msgid "Workflow State"
+msgstr "حالة سير العمل"
+
+#: senaite/impress/browser/publish/content.py:100
+msgid "Workflow State ID"
+msgstr "معرّف حالة سير العمل"

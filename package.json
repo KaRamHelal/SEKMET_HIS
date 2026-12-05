@@ -1,0 +1,39 @@
+{
+  "name": "srx-his",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "yarn@4.10.3",
+  "description": "Workspace root and build authority for the SRX HIS O3 frontend.",
+  "workspaces": [
+    "frontend-o3/*",
+    "frontend-o3/openmrs-esm-admin-tools/packages/*",
+    "frontend-o3/openmrs-esm-core/packages/apps/*",
+    "frontend-o3/openmrs-esm-core/packages/framework/*",
+    "frontend-o3/openmrs-esm-core/packages/shell/*",
+    "frontend-o3/openmrs-esm-core/packages/tooling/*",
+    "frontend-o3/openmrs-esm-patient-chart/packages/*",
+    "frontend-o3/openmrs-esm-patient-management/packages/*"
+  ],
+  "scripts": {
+    "verify:workspaces": "node tools/check-workspaces.mjs",
+    "test:frontend": "node tools/run-frontend-tests.mjs",
+    "typecheck:frontend": "SRX_FRONTEND_TURBO_TASK=typescript node tools/run-frontend-tests.mjs",
+    "build:frontend": "turbo run build --filter=!@openmrs/esm-core --concurrency=5 --continue=dependencies-successful --cache=local:rw"
+  },
+  "devDependencies": {
+    "turbo": "2.9.14"
+  },
+  "resolutions": {
+    "sass": "^1.54.3",
+    "cheerio": "0.22.0",
+    "string-width": "4.2.3",
+    "strip-ansi": "6.0.1",
+    "wrap-ansi": "7.0.0",
+    "webpack": "^5.88.1",
+    "openmrs": "workspace:*",
+    "@openmrs/esm-framework": "workspace:*",
+    "@openmrs/esm-styleguide": "workspace:*",
+    "@openmrs/esm-form-engine-lib": "workspace:*",
+    "turbo": "2.9.14"
+  }
+}

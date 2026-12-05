@@ -1,0 +1,20 @@
+<config>
+    <globalProperties>
+        <globalProperty>
+            <property>fhir2.uriPrefix</property>
+            <value>${OPENMRS_PUBLIC_URL}/openmrs/ws/fhir2</value>
+            <description>Fixes the server base HAPI FHIR advertises in the
+            CapabilityStatement to the public URL, independent of which
+            caller first triggers HAPI's cached CapabilityStatement
+            generation. Without this, the EIP connector containers
+            (eip-odoo-openmrs, eip-openmrs-senaite, eip-openmrs-orthanc)
+            reach OpenMRS over the internal Docker network first at startup,
+            and their resolved internal host (openmrs:8080) gets baked into
+            the cached document's operation.definition URLs until the cache
+            expires and something else wins the next regeneration race. See
+            OpenmrsFhirAddressStrategy.determineServerBase(): this global
+            property is checked first, before any request header, so every
+            caller now converges on the same correct base.</description>
+        </globalProperty>
+    </globalProperties>
+</config>

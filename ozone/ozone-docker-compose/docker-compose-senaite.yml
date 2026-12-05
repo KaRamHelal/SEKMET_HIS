@@ -1,0 +1,71 @@
+services:
+
+  # SENAITE
+  senaite:
+    depends_on: 
+      env-substitution:
+        condition: service_completed_successfully
+      postgresql:
+        condition: service_healthy
+    environment: 
+      - SITE=${SITE}
+      - PASSWORD=${SENAITE_ADMIN_PASSWORD}
+      - RELSTORAGE_ADAPTER_OPTIONS=type postgresql,dsn dbname='${SENAITE_DB_NAME}' user='${SENAITE_DB_USER}' password='${SENAITE_DB_PASSWORD}' host='${SENAITE_DB_HOST}', driver pg8000
+      - RELSTORAGE_KEEP_HISTORY=false
+      - RELSTORAGE_BLOB_DIR=/home/senaite/senaitelims/blobstorage
+      - ADMIN_USER=${SENAITE_ADMIN_USER}
+      - ADMIN_PASSWORD=${SENAITE_ADMIN_PASSWORD}
+      # The image entrypoint applies envsubst to /data/oidc/client.json on every
+      # start, after the shared env-substitution service has rendered it. Keep
+      # the same canonical values available so that second pass is idempotent
+      # instead of replacing the OAuth configuration with empty strings.
+      - KEYCLOAK_URL=${SERVER_SCHEME}://${KEYCLOAK_HOSTNAME}
+      - KEYCLOAK_INTERNAL_HOST_URL=${KEYCLOAK_INTERNAL_HOST_URL}
+      - SENAITE_CLIENT_SECRET=${SENAITE_CLIENT_SECRET}
+      # Hospital wall-clock timezone. TIMEZONE is the canonical value defined in
+      # deploy/golden.env; persisted instants remain UTC.
+      - TZ=${TIMEZONE}
+    image: mekomsolutions/senaite
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8080), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 120
+      start_period: 5s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.senaite.loadbalancer.server.port=8080"
+      - "traefik.http.routers.senaite.rule=Host(`${SENAITE_HOSTNAME}`)"
+      - "traefik.http.routers.senaite.middlewares=senaite"
+      - "traefik.http.middlewares.senaite.addprefix.prefix=/VirtualHostBase/https/${SENAITE_HOSTNAME}/senaite/VirtualHostRoot"
+      - "restic-compose-backup.volumes=true"
+      - "restic-compose-backup.volumes.include=${SENAITE_BLOBSTORAGE_PATH:-senaite-blobstorage}"
+      # Stop after the EIP; resume before it.
+      - "restic-compose-backup.quiesce-order=20"
+    networks:
+      ozone:
+        aliases:
+          - senaite
+      web:
+    restart: unless-stopped
+    volumes:
+      - ${SENAITE_CONFIG_PATH}:/data/importdata/senaite
+      - ${SENAITE_BLOBSTORAGE_PATH:-senaite-blobstorage}:/home/senaite/senaitelims/blobstorage
+
+ 
+  postgresql:
+    environment:
+      SENAITE_DB_NAME: ${SENAITE_DB_NAME}
+      SENAITE_DB_USER: ${SENAITE_DB_USER}
+      SENAITE_DB_PASSWORD: ${SENAITE_DB_PASSWORD}
+    volumes:
+      - "${SQL_SCRIPTS_PATH}/postgresql/senaite:/docker-entrypoint-initdb.d/db/senaite"
+    
+  env-substitution:
+    environment:
+      - SENAITE_PUBLIC_URL=${SERVER_SCHEME}://${SENAITE_HOSTNAME}
+
+volumes:
+  eip-home-senaite: ~
+  senaite-blobstorage: ~
+  senaite-filestorage: ~

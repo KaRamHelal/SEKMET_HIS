@@ -1,0 +1,1897 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * account_credit_control
+#
+# Translators:
+# OCA Transbot <transbot@odoo-community.org>, 2018
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 11.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-11-26 12:28+0000\n"
+"PO-Revision-Date: 2018-03-30 02:39+0000\n"
+"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"Language-Team: Arabic (https://www.transifex.com/oca/teams/23907/ar/)\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,custom_text:account_credit_control.3_time_3
+msgid ""
+"\n"
+"Our records indicate that we still have not received the payment of the "
+"invoice mentioned below despite our two reminders.\n"
+"If payment have already been sent, please disregard this notice. If not, "
+"please proceed with payment.\n"
+"If your payment has not been received in the next 5 days, your file will be "
+"transferred to our debt collection agency.\n"
+"\n"
+"Should you need us to arrange a payment plan for you, please advise.\n"
+"A customer account statement is enclosed for you convenience.\n"
+"\n"
+"Thank you in advance for your anticipated cooperation in this matter.\n"
+"\n"
+"Best regards\n"
+"        "
+msgstr ""
+"\n"
+"تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفاتورة الموضحة أدناه، رغم إرسال تذكيرين.\n"
+"إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى إتمام السداد.\n"
+"إذا لم نتلق الدفعة خلال الأيام الخمسة المقبلة، فسيُحال ملفك إلى جهة تحصيل الديون.\n"
+"\n"
+"إذا كنت تحتاج إلى ترتيب خطة سداد، فأبلغنا بذلك.\n"
+"أرفقنا كشف حساب العميل لسهولة المراجعة.\n"
+"\n"
+"نشكرك مقدماً على تعاونك.\n"
+"\n"
+"مع خالص التحية\n"
+"        "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__credit_control_communication_count
+msgid "# of Credit Control Communications"
+msgstr "عدد مراسلات متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__credit_control_count
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__credit_control_count
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__credit_control_count
+msgid "# of Credit Control Lines"
+msgstr "عدد بنود متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,name:account_credit_control.3_time_3
+msgid "10 days last reminder"
+msgstr "التذكير الأخير بعد 10 أيام"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,name:account_credit_control.3_time_1
+msgid "10 days net"
+msgstr "الاستحقاق خلال 10 أيام"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,name:account_credit_control.2_time_1
+#: model:credit.control.policy.level,name:account_credit_control.3_time_2
+msgid "30 days end of month"
+msgstr "30 يوماً من نهاية الشهر"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,name:account_credit_control.2_time_2
+msgid "60 days last reminder"
+msgstr "التذكير الأخير بعد 60 يوماً"
+
+#. module: account_credit_control
+#: model:mail.template,body_html:account_credit_control.email_template_credit_control_base
+msgid ""
+"<p>Dear <t t-out=\"object.contact_address_id.name or '' \"></t>,</p>\n"
+"  <br>\n"
+"  <br>\n"
+"  <p><t t-out=\"object.policy_level_id.custom_mail_text or '' \"></t></p>\n"
+"        "
+msgstr ""
+"<p>السيد/السيدة <t t-out=\"object.contact_address_id.name or '' \"></t>،</p>\n"
+"  <br>\n"
+"  <br>\n"
+"  <p><t t-out=\"object.policy_level_id.custom_mail_text or '' \"></t></p>\n"
+"        "
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+msgid ""
+"<span class=\"o_form_label\">This wizard will let you set the overdue policy "
+"and level for selected invoices</span>"
+msgstr "<span class=\"o_form_label\">يتيح لك هذا المعالج تحديد سياسة ومستوى متابعة التأخر للفواتير المحددة.</span>"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+msgid ""
+"<span class=\"o_form_label\">Warning: you will maybe not be able to revert "
+"this operation.\n"
+"                </span>"
+msgstr ""
+"<span class=\"o_form_label\">تحذير: قد لا تتمكن من التراجع عن هذه العملية.\n"
+"                </span>"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "<strong>Total Due</strong>"
+msgstr "<strong>إجمالي المستحق</strong>"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "<strong>Total Invoiced</strong>"
+msgstr "<strong>إجمالي الفواتير</strong>"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_line
+msgid "A credit control line"
+msgstr "بند متابعة تحصيل"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid ""
+"A credit control line more recent than %(controlling_date)s exists at "
+"%(lines_date)s"
+msgstr "يوجد بند متابعة تحصيل أحدث من %(controlling_date)s بتاريخ %(lines_date)s."
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_policy_level
+msgid "A credit control policy level"
+msgstr "مستوى سياسة متابعة التحصيل"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid ""
+"A credit control run is already running in background, please try later."
+msgstr "توجد عملية متابعة تحصيل قيد التشغيل في الخلفية. حاول لاحقاً."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid "A run has already been executed more recently (%s)"
+msgstr "نُفذت عملية أحدث بالفعل (%s)."
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_account_account
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__account_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Account"
+msgstr "الحساب "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__account_ids
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_needaction
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__active
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_exception_decoration
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_state
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_type_icon
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.action_wizard_credit_policy_changer
+msgid "Allows to manually change credit level"
+msgstr "يسمح بتغيير مستوى المتابعة يدوياً"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#, python-format
+msgid "Amount Due"
+msgstr "المبلغ المستحق"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "An error has occured during the sending of the email."
+msgstr "حدث خطأ أثناء إرسال البريد الإلكتروني."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__apply_max_policy_level
+#: model:ir.model.fields,help:account_credit_control.field_res_config_settings__default_apply_max_policy_level
+msgid ""
+"Apply max policy lavel for one partner in a credit control run execution to "
+"have all credit control lines on same communication level"
+msgstr "تطبيق أعلى مستوى للسياسة على جهة الاتصال الواحدة أثناء تشغيل متابعة التحصيل، لتكون جميع البنود في مستوى المراسلة نفسه."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__apply_max_policy_level
+#: model:ir.model.fields,field_description:account_credit_control.field_res_config_settings__default_apply_max_policy_level
+msgid "Apply max policy level"
+msgstr "تطبيق أعلى مستوى للسياسة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+msgid ""
+"Apply max policy level for one partner in a "
+"credit                             control run execution to have all credit "
+"control lines on                             same communication level"
+msgstr "تطبيق أعلى مستوى للسياسة على جهة الاتصال الواحدة أثناء تشغيل متابعة التحصيل، لتكون جميع البنود في مستوى المراسلة نفسه."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_partner_payment_action_type_form_view
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Are you sure you want to run all ready lines channel action?"
+msgstr "هل تريد تنفيذ إجراء الإرسال لجميع البنود الجاهزة؟"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Are you sure you want to set all Draft lines as Ready To Send?"
+msgstr "هل تريد تعيين جميع البنود المسودة إلى جاهزة للإرسال؟"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_attachment_count
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_1
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_1
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_2
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_3
+msgid "Best regards"
+msgstr "مع خالص التحية"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_policy.py:0
+#, python-format
+msgid "Can not get function for computation mode: %s is not implemented"
+msgstr "لا تتوفر دالة لطريقة الحساب؛ الطريقة %s غير مطبقة."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_marker_wizard
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_marker_wizard_menu_action
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+msgid "Change Lines' State"
+msgstr "تغيير حالة البنود"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.action_wizard_credit_policy_changer
+#: model:ir.actions.act_window,name:account_credit_control.action_wizard_credit_policy_changer_menu_action
+msgid "Change current credit policy"
+msgstr "تغيير سياسة متابعة التحصيل الحالية"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+msgid "Change the overdue level of current invoice"
+msgstr "تغيير مستوى التأخر للفاتورة الحالية"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+msgid "Change the state of the selected lines"
+msgstr "تغيير حالة البنود المحددة"
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.open_credit_line_marker_wizard
+msgid "Change the state of the selected lines."
+msgstr "تغيير حالة البنود المحددة."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__channel
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__channel
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Channel"
+msgstr "القناة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "الكيان التجاري"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__communication_id
+msgid "Communication process"
+msgstr "عملية المراسلة"
+
+#. module: account_credit_control
+#: model:ir.ui.menu,name:account_credit_control.credit_control_communication_action_menu
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Communications"
+msgstr "معلومات التواصل "
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__company_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+msgid "Company"
+msgstr "الشركة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Compute Credit Control Lines"
+msgstr "حساب بنود متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__computation_mode
+msgid "Compute Mode"
+msgstr "طريقة الحساب"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات "
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__contact_address_id
+msgid "Contact Address"
+msgstr "عنوان المراسلة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_form_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+msgid "Control Credit Communications"
+msgstr "مراسلات متابعة التحصيل"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/wizard/credit_control_marker.py:0
+#, python-format
+msgid "Control Credit Line"
+msgstr "بند متابعة التحصيل"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Control Credit Lines"
+msgstr "بنود متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__date
+msgid "Controlling Date"
+msgstr "تاريخ المتابعة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date
+msgid "Controlling date"
+msgstr "تاريخ المتابعة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: account_credit_control
+#: model:ir.module.category,name:account_credit_control.category_credit_control
+#: model:ir.ui.menu,name:account_credit_control.base_credit_control_configuration_menu
+#: model:ir.ui.menu,name:account_credit_control.base_credit_control_menu
+#: model_terms:ir.ui.view,arch_db:account_credit_control.partner_followup_form_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.partner_view_buttons
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
+msgid "Credit Control"
+msgstr "متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.credit_control_analysis_act_window
+#: model:ir.model,name:account_credit_control.model_credit_control_analysis
+#: model:ir.ui.menu,name:account_credit_control.credit_control_analysis_menu
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_analysis_pivot_view
+msgid "Credit Control Analysis"
+msgstr "تحليل متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.credit_control_communication_action
+msgid "Credit Control Communications"
+msgstr "مراسلات متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:mail.template,name:account_credit_control.email_template_credit_control_base
+msgid "Credit Control Email"
+msgstr "بريد متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__credit_control_analysis_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__credit_control_analysis_ids
+msgid "Credit Control Levels"
+msgstr "مستويات متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.credit_control_line_action
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__line_ids
+msgid "Credit Control Lines"
+msgstr "بنود متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.credit_policy_configuration_action
+#: model:ir.ui.menu,name:account_credit_control.credit_policy_configuration_action_menu
+msgid "Credit Control Policies"
+msgstr "سياسات متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_account_bank_statement_line__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_account_move__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_account_payment__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_company__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_config_settings__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__credit_policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__credit_policy_id
+msgid "Credit Control Policy"
+msgstr "سياسة متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_policy_changer
+msgid "Credit Control Policy Changer"
+msgstr "تغيير سياسة متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.credit_control_run
+msgid "Credit Control Run"
+msgstr "تشغيل متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.actions.report,name:account_credit_control.credit_control_summary
+msgid "Credit Control Summary"
+msgstr "ملخص متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_company__credit_control_tolerance
+#: model:ir.model.fields,field_description:account_credit_control.field_res_config_settings__credit_control_tolerance
+msgid "Credit Control Tolerance"
+msgstr "هامش متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:mail.template,subject:account_credit_control.email_template_credit_control_base
+msgid "Credit Control: ({{object.policy_level_id.name or 'n/a'}})"
+msgstr "متابعة التحصيل: ({{object.policy_level_id.name or 'n/a'}})"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.act_account_credit_relation_relation
+#: model:ir.actions.act_window,name:account_credit_control.act_partner_credit_relation_relation
+#: model:ir.model.fields,field_description:account_credit_control.field_account_account__credit_control_line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_account_bank_statement_line__credit_control_line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_account_move__credit_control_line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_account_payment__credit_control_line_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__credit_control_line_ids
+msgid "Credit Lines"
+msgstr "بنود المتابعة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+msgid "Credit Tolerance Limit"
+msgstr "حد هامش الائتمان"
+
+#. module: account_credit_control
+#: model:mail.message.subtype,name:account_credit_control.mt_credit_control_new
+#: model:mail.message.subtype,name:account_credit_control.mt_request
+msgid "Credit control"
+msgstr "متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__communication_id
+msgid "Credit control communication process where this line belongs"
+msgstr "عملية مراسلة متابعة التحصيل التي ينتمي إليها هذا البند"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_run
+msgid "Credit control line generator"
+msgstr "إنشاء بنود متابعة التحصيل"
+
+#. module: account_credit_control
+#: model:mail.message.subtype,description:account_credit_control.mt_request
+msgid "Credit control notification"
+msgstr "إشعار متابعة التحصيل"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+msgid "Credit control policy"
+msgstr "سياسة متابعة التحصيل"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Credit control run"
+msgstr "تشغيل متابعة التحصيل"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Credit policy"
+msgstr "سياسة الائتمان"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Credit policy level"
+msgstr "مستوى سياسة الائتمان"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__currency_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__currency_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__custom_mail_text
+msgid "Custom Mail Message"
+msgstr "رسالة بريد مخصصة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__custom_text
+msgid "Custom Message"
+msgstr "رسالة مخصصة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__custom_text_after_details
+msgid "Custom Message after details"
+msgstr "رسالة مخصصة بعد التفاصيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__payment_note
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__payment_note
+msgid "Customer Payment Promise"
+msgstr "تعهد العميل بالسداد"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "Date due"
+msgstr "تاريخ الاستحقاق"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+msgid "Default credit control policy to partners"
+msgstr "سياسة متابعة التحصيل الافتراضية لجهات الاتصال"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_policy
+msgid "Define a reminder policy"
+msgstr "تحديد سياسة التذكير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__delay_days
+msgid "Delay (in days)"
+msgstr "التأخير (بالأيام)"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_mangement_policy_level_form
+msgid "Delay Setting"
+msgstr "إعداد التأخير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: account_credit_control
+#: model:ir.ui.menu,name:account_credit_control.credit_control_manual_action_menu
+msgid "Do Manual Follow-Ups"
+msgstr "إجراء متابعات يدوية"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__do_nothing
+msgid "Do Nothing"
+msgstr "عدم اتخاذ إجراء"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__sent
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__sent
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_run__state__done
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Done"
+msgstr "منتهي "
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__draft
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__draft
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_run__state__draft
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Draft lines have to be triaged."
+msgstr "يجب مراجعة البنود المسودة وتصنيفها."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__state
+msgid ""
+"Draft lines need to be triaged.\n"
+"Ignored lines are lines for which we do not want to send something.\n"
+"Draft and ignored lines will be generated again on the next run."
+msgstr ""
+"يجب مراجعة البنود المسودة وتصنيفها.\n"
+"البنود المتجاهلة هي البنود التي لا نريد إرسال مراسلات عنها.\n"
+"ستُنشأ البنود المسودة والمتجاهلة مرة أخرى في التشغيل التالي."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__amount_due
+msgid "Due Amount Tax incl."
+msgstr "المبلغ المستحق شاملاً الضريبة"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__computation_mode__net_days
+msgid "Due Date"
+msgstr "موعد إجراء المكالمة "
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__computation_mode__end_of_month
+msgid "Due Date, End Of Month"
+msgstr "تاريخ الاستحقاق، نهاية الشهر"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__balance_due
+msgid "Due balance"
+msgstr "الرصيد المستحق"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date_due
+#, python-format
+msgid "Due date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__email
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__channel__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__email_template_id
+msgid "Email Template"
+msgstr "قالب البريد الإلكتروني"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "معالج تأليف رسالة بريد إلكتروني"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__email_error
+msgid "Emailing Error"
+msgstr "خطأ في إرسال البريد"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date_entry
+msgid "Entry date"
+msgstr "تاريخ القيد"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__error
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Error"
+msgstr "خطأ"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Filters"
+msgstr "عوامل التصفية "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__payment_responsible_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__payment_responsible_id
+msgid "Follow-up Responsible"
+msgstr "مسؤول المتابعة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_follower_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_partner_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء) "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_type_icon
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثال: fa-tasks "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__do_nothing
+msgid "For policies which should not generate lines or are obsolete"
+msgstr "للسياسات التي لا ينبغي أن تنشئ بنوداً أو التي لم تعد مستخدمة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/wizard/credit_control_emailer.py:0
+#, python-format
+msgid "Generated communications"
+msgstr "المراسلات المنشأة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__line_ids
+msgid "Generated lines"
+msgstr "البنود المنشأة"
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.credit_control_communication_action
+msgid ""
+"Go to <i>Invoicing &gt; Credit Control &gt; Credit Control Run</i> to create "
+"a new credit control communication process."
+msgstr "انتقل إلى <i>الفوترة &gt; متابعة التحصيل &gt; تشغيل متابعة التحصيل</i> لإنشاء عملية مراسلة جديدة."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__has_message
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__hide_change_state_button
+msgid "Hide Change State Button"
+msgstr "إخفاء زر تغيير الحالة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_exception_icon
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_exception_icon
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى. "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_run__manual_ids
+msgid ""
+"If a credit control line has been generatedon a policy and the policy has "
+"been changed in the meantime, it has to be handled manually"
+msgstr "إذا أُنشئ بند متابعة تحصيل وفق سياسة ثم تغيرت السياسة، فيجب معالجة البند يدوياً."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_needaction
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها. "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_has_error
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
+msgid ""
+"If payment have already been sent, please disregard this notice. If not, "
+"please proceed with payment.<br>\n"
+"  If your payment has not been received in the next 5 days, your file will "
+"be transferred to our debt\n"
+"  collection agency."
+msgstr ""
+"إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى إتمام السداد.<br>\n"
+"  إذا لم نتلق الدفعة خلال الأيام الخمسة المقبلة، فسيُحال ملفك إلى جهة\n"
+"  تحصيل الديون."
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__ignored
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__ignored
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Ignored"
+msgstr "متجاهل"
+
+#. module: account_credit_control
+#: model:res.groups,name:account_credit_control.group_account_credit_control_info
+msgid "Info"
+msgstr "معلومات"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__invoice_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Invoice"
+msgstr "فاتورة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#, python-format
+msgid "Invoice amount"
+msgstr "مبلغ الفاتورة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+#, python-format
+msgid "Invoice date"
+msgstr "تاريخ الفاتورة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+#, python-format
+msgid "Invoice number"
+msgstr "رقم الفاتورة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "Invoiced amount"
+msgstr "المبلغ المفوتر"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#, python-format
+msgid "Invoices summary"
+msgstr "ملخص الفواتير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_is_follower
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
+msgid "Issued Lines"
+msgstr "البنود الصادرة"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__letter
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__channel__letter
+msgid "Letter"
+msgstr "رسالة "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__policy_level_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__level
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__level
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Level"
+msgstr "المستوى "
+
+#. module: account_credit_control
+#: model:ir.model.constraint,message:account_credit_control.constraint_credit_control_policy_level_unique_level
+msgid "Level must be unique per policy"
+msgstr "يجب أن يكون المستوى فريداً داخل السياسة."
+
+#. module: account_credit_control
+#: model:ir.ui.menu,name:account_credit_control.credit_control_line_action_menu
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Lines"
+msgstr "البنود"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Lines already done."
+msgstr "اكتملت البنود بالفعل."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+msgid "Lines marker"
+msgstr "تحديد البنود"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Lines report"
+msgstr "تقرير البنود"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__manual_ids
+msgid "Lines to handle manually"
+msgstr "بنود تحتاج إلى معالجة يدوية"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Lines which have been ignored from previous runs."
+msgstr "بنود جرى تجاهلها في عمليات تشغيل سابقة."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_mangement_policy_level_form
+msgid "Mail and reporting"
+msgstr "البريد والتقارير"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+msgid "Mailer"
+msgstr "إرسال البريد"
+
+#. module: account_credit_control
+#: model:res.groups,name:account_credit_control.group_account_credit_control_manager
+msgid "Manager"
+msgstr "المدير"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
+msgid "Manual Credit Control Policy"
+msgstr "سياسة متابعة تحصيل يدوية"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.action_customer_followup
+msgid "Manual Follow-Ups"
+msgstr "متابعات يدوية"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manual_followup
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__manual_followup
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__manual_followup
+msgid "Manual Followup"
+msgstr "متابعة يدوية"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Manual Lines"
+msgstr "بنود يدوية"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Manual change"
+msgstr "تغيير يدوي"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Manual followup"
+msgstr "متابعة يدوية"
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,custom_text:account_credit_control.no_follow_1
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.no_follow_1
+msgid "Manual no follow"
+msgstr "عدم متابعة يدوية"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manually_overridden
+msgid "Manually Overridden"
+msgstr "عُدّل يدوياً"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__name
+msgid "Mark as"
+msgstr "تعيين كـ"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__mark_as_sent
+msgid "Mark letter lines as done"
+msgstr "تعيين بنود الخطابات كمكتملة"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_emailer
+msgid "Mass credit line emailer"
+msgstr "إرسال بريد جماعي لبنود المتابعة"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_marker
+msgid "Mass marker"
+msgstr "تحديد جماعي"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_printer
+msgid "Mass printer"
+msgstr "طباعة جماعية"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__level
+msgid "Max Level"
+msgstr "أعلى مستوى"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_mail_message
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_has_error
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__move_line_id
+msgid "Move line"
+msgstr "بند الحركة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__move_line_ids
+msgid "Move line to change"
+msgstr "بند الحركة المطلوب تغييره"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+msgid "Move lines to affect"
+msgstr "بنود الحركة المطلوب تطبيق التغيير عليها"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__my_activity_date_deadline
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__new_policy_id
+msgid "New Policy to Apply"
+msgstr "السياسة الجديدة المطلوب تطبيقها"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__new_policy_level_id
+msgid "New level to apply"
+msgstr "المستوى الجديد المطلوب تطبيقه"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__payment_next_action
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__payment_next_action
+msgid "Next Action"
+msgstr "الإجراء التالي"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__payment_next_action_date
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__payment_next_action_date
+msgid "Next Action Date"
+msgstr "تاريخ الإجراء التالي"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__payment_next_action_type
+#: model:ir.model.fields,field_description:account_credit_control.field_res_users__payment_next_action_type
+msgid "Next Action Type"
+msgstr "نوع الإجراء التالي"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_date_deadline
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_summary
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_type_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/wizard/credit_control_emailer.py:0
+#: code:addons/account_credit_control/wizard/credit_control_marker.py:0
+#: code:addons/account_credit_control/wizard/credit_control_printer.py:0
+#, python-format
+msgid "No credit control lines selected."
+msgstr "لم تُحدد أي بنود لمتابعة التحصيل."
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,name:account_credit_control.no_follow_1
+msgid "No follow"
+msgstr "دون متابعة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__do_nothing
+msgid "No follow policy"
+msgstr "سياسة دون متابعة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/wizard/credit_control_marker.py:0
+#, python-format
+msgid "No lines will be changed. All the selected lines are already done."
+msgstr "لن تتغير أي بنود؛ جميع البنود المحددة مكتملة بالفعل."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid "Notifications"
+msgstr "الإشعارات "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_needaction_counter
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_has_error_counter
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_needaction_counter
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_has_error_counter
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_printer__mark_as_sent
+msgid "Only letter lines will be marked."
+msgstr "ستُحدد بنود الخطابات فقط."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "Open amount"
+msgstr "المبلغ المفتوح"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_analysis__open_balance
+msgid ""
+"Open balance on credit control linesof same partner, policy and currency"
+msgstr "الرصيد المفتوح لبنود متابعة التحصيل التي تخص جهة الاتصال والسياسة والعملة نفسها"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_responsible_id
+#: model:ir.model.fields,help:account_credit_control.field_res_users__payment_responsible_id
+msgid ""
+"Optionally you can assign a user to this field, which will make him "
+"responsible for the action."
+msgstr "يمكنك اختيار مستخدم في هذا الحقل ليصبح مسؤولاً عن الإجراء."
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,custom_text:account_credit_control.2_time_1
+#: model:credit.control.policy.level,custom_text:account_credit_control.3_time_1
+msgid ""
+"Our records indicate that we have not received the payment of the invoice "
+"mentioned below.\n"
+"If it has already been sent, please disregard this notice. If not, please "
+"proceed with payment within 10 days.\n"
+"\n"
+"Thank you in advance for your anticipated cooperation in this matter.\n"
+"\n"
+"Best regards\n"
+"        "
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق سداد الفاتورة الموضحة أدناه.\n"
+"إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى السداد خلال 10 أيام.\n"
+"\n"
+"نشكرك مقدماً على تعاونك.\n"
+"\n"
+"مع خالص التحية\n"
+"        "
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_1
+msgid ""
+"Our records indicate that we have not received the payment of the invoices "
+"mentioned in the attached document.\n"
+"  <br>\n"
+"  If it has already been sent, please disregard this notice. If not, please "
+"proceed with payment within 10 days."
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق سداد الفواتير الموضحة في المستند المرفق.\n"
+"  <br>\n"
+"  إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى السداد خلال 10 أيام."
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_1
+msgid ""
+"Our records indicate that we have not received the payment of the invoices "
+"mentioned in the attached document.<br>\n"
+"  If it has already been sent, please disregard this notice. If not, please "
+"proceed with payment within 10 days."
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق سداد الفواتير الموضحة في المستند المرفق.<br>\n"
+"  إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى السداد خلال 10 أيام."
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,custom_text:account_credit_control.3_time_2
+msgid ""
+"Our records indicate that we have not yet received the payment of the "
+"invoice mentioned below despite our first reminder.\n"
+"If it has already been sent, please disregard this notice. If not, please "
+"proceed with payment within 5 days.\n"
+"\n"
+"Thank you in advance for your anticipated cooperation in this matter.\n"
+"\n"
+"Best regards\n"
+"        "
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفاتورة الموضحة أدناه، رغم إرسال التذكير الأول.\n"
+"إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى السداد خلال 5 أيام.\n"
+"\n"
+"نشكرك مقدماً على تعاونك.\n"
+"\n"
+"مع خالص التحية\n"
+"        "
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_2
+msgid ""
+"Our records indicate that we have not yet received the payment of the "
+"invoices mentioned in the attached document despite our first reminder.<br>\n"
+"  If it has already been sent, please disregard this notice. If not, please "
+"proceed with payment within 5 days."
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفواتير الموضحة في المستند المرفق، رغم إرسال التذكير الأول.<br>\n"
+"  إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى السداد خلال 5 أيام."
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
+msgid ""
+"Our records indicate that we still have not received the payment of the "
+"invoices mentioned in the attached document despite our reminder."
+msgstr "تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفواتير الموضحة في المستند المرفق، رغم إرسال التذكير."
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_3
+msgid ""
+"Our records indicate that we still have not received the payment of the "
+"invoices mentioned in the attached document despite our two reminders.<br>\n"
+"  If payment have already been sent, please disregard this notice. If not, "
+"please proceed with payment.<br>\n"
+"  If your payment has not been received in the next 5 days, your file will "
+"be transferred to our debt collection agency."
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفواتير الموضحة في المستند المرفق، رغم إرسال تذكيرين.<br>\n"
+"  إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى إتمام السداد.<br>\n"
+"  إذا لم نتلق الدفعة خلال الأيام الخمسة المقبلة، فسيُحال ملفك إلى جهة تحصيل الديون."
+
+#. module: account_credit_control
+#: model:credit.control.policy.level,custom_text:account_credit_control.2_time_2
+msgid ""
+"Our records indicate that we still have not received the payment of the "
+"mentioned below invoice despite our reminder.\n"
+"\n"
+"If payment have already been sent, please disregard this notice. If not, "
+"please proceed with payment.\n"
+"If your payment has not been received in the next 5 days, your file will be "
+"transferred to our debt collection agency.\n"
+"\n"
+"Should you need us to arrange a payment plan for you, please advise.\n"
+"A customer account statement is enclosed for you convenience.\n"
+"\n"
+"Thank you in advance for your anticipated cooperation in this matter.\n"
+"\n"
+"Best regards\n"
+"        "
+msgstr ""
+"تشير سجلاتنا إلى أننا لم نتلق حتى الآن سداد الفاتورة الموضحة أدناه، رغم إرسال التذكير.\n"
+"\n"
+"إذا كنت قد أرسلت الدفعة بالفعل، فتجاهل هذا الإشعار. وإلا، يُرجى إتمام السداد.\n"
+"إذا لم نتلق الدفعة خلال الأيام الخمسة المقبلة، فسيُحال ملفك إلى جهة تحصيل الديون.\n"
+"\n"
+"إذا كنت تحتاج إلى ترتيب خطة سداد، فأبلغنا بذلك.\n"
+"أرفقنا كشف حساب العميل لسهولة المراجعة.\n"
+"\n"
+"نشكرك مقدماً على تعاونك.\n"
+"\n"
+"مع خالص التحية\n"
+"        "
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_mail_mail
+msgid "Outgoing Mails"
+msgstr "رسائل البريد الإلكتروني الصادرة "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__open_balance
+msgid "Overdue Balance"
+msgstr "الرصيد المتأخر"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__policy_level_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__policy_level_id
+msgid "Overdue Level"
+msgstr "مستوى التأخر"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__partner_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__partner_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__partner_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.res_partner_payment_action_type_act_window
+#: model:ir.model,name:account_credit_control.model_res_partner_payment_action_type
+#: model:ir.ui.menu,name:account_credit_control.res_partner_payment_action_type_menu
+msgid "Partner Payment Action Types"
+msgstr "أنواع إجراءات سداد جهة الاتصال"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__partner_ref
+msgid "Partner Ref"
+msgstr "مرجع جهة الاتصال"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__partner_ids
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_note
+#: model:ir.model.fields,help:account_credit_control.field_res_users__payment_note
+msgid "Payment Note"
+msgstr "ملاحظة الدفع"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#, python-format
+msgid "Payment Reference"
+msgstr "الرقم المرجعي للدفع "
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__phone
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__channel__phone
+msgid "Phone"
+msgstr "رقم الهاتف"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid "Please select a policy"
+msgstr "حدد سياسة."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/wizard/credit_control_policy_changer.py:0
+#, python-format
+msgid "Please use wizard on customer invoices"
+msgstr "استخدم المعالج من فواتير العملاء."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__policy_ids
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Policies"
+msgstr "السياسات"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__policy_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+msgid "Policy"
+msgstr "السياسة"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_policy.py:0
+#, python-format
+msgid ""
+"Policy \"<b>%(name)s</b>\" has generated <b>%(len_policy_lines_generated)d "
+"Credit Control Lines.</b><br/>"
+msgstr "أنشأت السياسة \"<b>%(name)s</b>\" عدد <b>%(len_policy_lines_generated)d من بنود متابعة التحصيل.</b><br/>"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_policy.py:0
+#, python-format
+msgid "Policy \"<b>%s</b>\" has not generated any Credit Control Lines.<br/>"
+msgstr "لم تنشئ السياسة \"<b>%s</b>\" أي بنود لمتابعة التحصيل.<br/>"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__level_ids
+msgid "Policy Levels"
+msgstr "مستويات السياسة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_mangement_policy_level_form
+msgid "Policy level"
+msgstr "مستوى السياسة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+msgid "Policy levels"
+msgstr "مستويات السياسة"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__computation_mode__previous_date
+msgid "Previous Reminder"
+msgstr "التذكير السابق"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_printer_wizard
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_printer_wizard_menu_action
+msgid "Print Lines"
+msgstr "طباعة البنود"
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.open_credit_line_printer_wizard
+msgid "Print selected lines"
+msgstr "طباعة البنود المحددة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Print the selected lines"
+msgstr "طباعة البنود المحددة"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__queued
+msgid "Queued"
+msgstr "في صف الانتظار "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__policy_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__policy_id
+msgid "Related Policy"
+msgstr "السياسة المرتبطة"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date_sent
+msgid "Reminded date"
+msgstr "تاريخ التذكير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__report
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Report"
+msgstr "التقرير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__report_date
+msgid "Report Date"
+msgstr "تاريخ التقرير"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_user_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Run channel action"
+msgstr "تنفيذ إجراء الإرسال"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Run date"
+msgstr "تاريخ التشغيل"
+
+#. module: account_credit_control
+#: model:ir.ui.menu,name:account_credit_control.credit_control_run_menu
+msgid "Runs"
+msgstr "عمليات التشغيل"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__partner_user_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Salesperson"
+msgstr "مندوب المبيعات "
+
+#. module: account_credit_control
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_emailer_wizard
+#: model:ir.actions.act_window,name:account_credit_control.open_credit_line_emailer_wizard_menu_action
+msgid "Send By Email"
+msgstr "الإرسال بالبريد الإلكتروني"
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.open_credit_line_emailer_wizard
+msgid "Send an email for the selected lines."
+msgstr "إرسال بريد إلكتروني للبنود المحددة."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+msgid "Send emails for the selected lines"
+msgstr "إرسال رسائل بريد للبنود المحددة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+msgid "Send the emails"
+msgstr "إرسال رسائل البريد"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__sequence
+msgid "Sequence"
+msgstr "تسلسل "
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+msgid "Set current credit level"
+msgstr "تعيين مستوى المتابعة الحالي"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+msgid "Set new policy"
+msgstr "تعيين سياسة جديدة"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Set to ready all"
+msgstr "تعيين الكل كجاهز"
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_3
+msgid ""
+"Should you need us to arrange a payment plan for you, please advise.<br>\n"
+"  A customer account statement is enclosed for you convenience."
+msgstr ""
+"إذا كنت تحتاج إلى ترتيب خطة سداد، فأبلغنا بذلك.<br>\n"
+"  أرفقنا كشف حساب العميل لسهولة المراجعة."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__mail_show_invoice_detail
+msgid "Show Invoice Details in mail"
+msgstr "إظهار تفاصيل الفاتورة في البريد"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__run_id
+msgid "Source"
+msgstr "المصدر"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__state
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__state
+msgid "State"
+msgstr "الولاية "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_state
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الأنشطة المعتمدة على الحالة\n"
+"المتأخرة: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"المخطط: الأنشطة المستقبلية."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: account_credit_control
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_1
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_1
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_2
+#: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.3_time_3
+msgid "Thank you in advance for your anticipated cooperation in this matter."
+msgstr "نشكرك مقدماً على تعاونك."
+
+#. module: account_credit_control
+#: model_terms:ir.actions.act_window,help:account_credit_control.credit_control_communication_action
+msgid ""
+"That's the most common way of creating these records. However, you can do it "
+"from here too if you want, by pressing <i>Create</i>."
+msgstr "هذه هي الطريقة المعتادة لإنشاء هذه السجلات. ويمكنك أيضاً إنشاؤها من هنا بالضغط على <i>إنشاء</i>."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_account_bank_statement_line__credit_policy_id
+#: model:ir.model.fields,help:account_credit_control.field_account_move__credit_policy_id
+#: model:ir.model.fields,help:account_credit_control.field_account_payment__credit_policy_id
+msgid ""
+"The Credit Control Policy used for this invoice. If nothing is defined, it "
+"will use the account setting or the partner setting."
+msgstr "سياسة متابعة التحصيل المستخدمة لهذه الفاتورة. إذا لم تُحدد، فسيُستخدم إعداد الحساب أو جهة الاتصال."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_partner__credit_policy_id
+#: model:ir.model.fields,help:account_credit_control.field_res_users__credit_policy_id
+msgid ""
+"The Credit Control Policy used for this partner. This setting can be forced "
+"on the invoice. If nothing is defined, it will use the company setting."
+msgstr "سياسة متابعة التحصيل المستخدمة لجهة الاتصال. يمكن فرض هذا الإعداد على الفاتورة. وإذا لم يُحدد، فسيُستخدم إعداد الشركة."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_company__credit_policy_id
+#: model:ir.model.fields,help:account_credit_control.field_res_config_settings__credit_policy_id
+msgid ""
+"The Credit Control Policy used on partners by default. This setting can be "
+"overridden on partners or invoices."
+msgstr "سياسة متابعة التحصيل الافتراضية لجهات الاتصال. يمكن تجاوزها في جهة الاتصال أو الفاتورة."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_run.py:0
+#, python-format
+msgid "The emails will be sent in the background"
+msgstr "ستُرسل رسائل البريد في الخلفية."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "The line was deprecated by a manual change of policy on invoice."
+msgstr "لم يعد البند مستخدماً بسبب تغيير سياسة الفاتورة يدوياً."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "The partner had a manual followup."
+msgstr "أُجريت متابعة يدوية لجهة الاتصال."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_policy.py:0
+#, python-format
+msgid "The smallest level can not be of type Previous Reminder"
+msgstr "لا يمكن أن يكون أدنى مستوى من نوع التذكير السابق."
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "These lines are to do using the Actions."
+msgstr "تُعالج هذه البنود من قائمة الإجراءات."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_next_action
+#: model:ir.model.fields,help:account_credit_control.field_res_users__payment_next_action
+msgid "This is the next action to be taken."
+msgstr "هذا هو الإجراء التالي المطلوب."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_next_action_date
+#: model:ir.model.fields,help:account_credit_control.field_res_users__payment_next_action_date
+msgid "This is when the manual follow-up is needed."
+msgstr "هذا هو موعد المتابعة اليدوية."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__account_ids
+msgid "This policy will be active only for the selected accounts"
+msgstr "ستكون هذه السياسة نشطة للحسابات المحددة فقط."
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__to_be_sent
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__to_be_sent
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "To Do"
+msgstr "المهام المراد تنفيذها"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_config_settings_view_form
+msgid "Tolerance"
+msgstr "الهامش المسموح"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__total_due
+msgid "Total Due"
+msgstr "الإجمالي المستحق"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__total_invoiced
+msgid "Total Invoiced"
+msgstr "الإجمالي المفوتر "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_exception_decoration
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل. "
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__user_id
+#: model:res.groups,name:account_credit_control.group_account_credit_control_user
+msgid "User"
+msgstr "المستخدم"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__website_message_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني "
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__website_message_ids
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني "
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_line.py:0
+#, python-format
+msgid ""
+"You are not allowed to delete a credit control line that is not in draft "
+"state."
+msgstr "لا يُسمح بحذف بند متابعة تحصيل ليس في حالة مسودة."
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_policy.py:0
+#, python-format
+msgid ""
+"You can only use a policy set on account %(account_name)s.\n"
+"Please choose one of the following policies:\n"
+" %(allowed_names)s"
+msgstr ""
+"لا يمكنك إلا استخدام سياسة معيّنة للحساب %(account_name)s.\n"
+"اختر إحدى السياسات التالية:\n"
+" %(allowed_names)s"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/account_move.py:0
+#, python-format
+msgid ""
+"You cannot cancel this invoice.\n"
+"A payment reminder has already been sent to the customer.\n"
+"You must create a credit note and issue a new invoice."
+msgstr ""
+"لا يمكنك إلغاء هذه الفاتورة.\n"
+"أُرسل تذكير بالسداد إلى العميل بالفعل.\n"
+"يجب إنشاء إشعار دائن وإصدار فاتورة جديدة."
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_credit_control_communication
+msgid "credit control communication"
+msgstr "مراسلة متابعة التحصيل"

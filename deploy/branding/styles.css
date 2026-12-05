@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Noto Sans Arabic", system-ui, sans-serif;
+  color: #071f45;
+  background: #f3efe6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(110deg, rgb(7 31 69 / 88%), rgb(7 31 69 / 58%)),
+    url("/__sekmet_branding/assets/sekmet_login_backdrop.webp") center / cover fixed,
+    #071f45;
+}
+
+main {
+  width: min(900px, calc(100% - 2rem));
+  margin: 4rem auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-top: 5px solid #c99018;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 1rem 3rem rgb(7 31 69 / 12%);
+}
+
+.facade {
+  width: min(720px, calc(100% - 2rem));
+  margin-block: clamp(2rem, 10vh, 7rem);
+}
+
+.eyebrow {
+  margin-block: 1.5rem 0.25rem;
+  color: #8b6414;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 { margin-block: 0.25rem 0.75rem; font-size: clamp(2rem, 6vw, 3.5rem); }
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.app-card {
+  display: block;
+  min-height: 10rem;
+  padding: 1.25rem;
+  border: 1px solid rgb(7 31 69 / 18%);
+  border-top: 4px solid #c99018;
+  border-radius: 0.4rem;
+  color: #071f45;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(7 31 69 / 8%);
+  text-decoration: none;
+}
+
+.app-card:hover, .app-card:focus-visible {
+  border-color: #c99018;
+  transform: translateY(-2px);
+}
+
+.app-card h2 { margin-block: 0 0.5rem; font-size: 1.2rem; }
+.app-card p { margin: 0; color: #4f5d70; }
+.attribution { margin-top: 2rem; font-size: 0.85rem; }
+
+.about-banner {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  margin-block: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgb(7 31 69 / 18%);
+  border-inline-start: 4px solid #c99018;
+  border-radius: 0.4rem;
+  color: #071f45;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(7 31 69 / 8%);
+  text-decoration: none;
+  text-align: start;
+}
+
+.about-banner:hover, .about-banner:focus-visible { border-color: #c99018; }
+
+.about-mark {
+  flex: 0 0 auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: #fff;
+  background: #071f45;
+  font-weight: 700;
+  line-height: 1.9rem;
+  text-align: center;
+}
+
+.about-text { display: flex; flex-direction: column; gap: 0.15rem; }
+.about-text strong { font-size: 1.05rem; }
+.about-text small { color: #4f5d70; }
+
+.workplaces { margin-block: 2.5rem 0; }
+.workplaces h2 { margin-block: 0 0.35rem; font-size: 1.15rem; }
+.workplaces-grid { margin-block: 1rem; }
+.workplace-card { min-height: 7rem; }
+.workplace-card h2 { font-size: 1.05rem; }
+
+
+@media (max-width: 640px) {
+  .apps-grid { grid-template-columns: 1fr; }
+  main { margin-block: 1rem; }
+}
+
+.brand { width: min(256px, 70vw); height: auto; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-block: 1.5rem; }
+button, a.button {
+  border: 1px solid #071f45;
+  border-radius: 0.25rem;
+  padding: 0.65rem 1rem;
+  color: #fff;
+  background: #071f45;
+  cursor: pointer;
+  text-decoration: none;
+}
+button[aria-pressed="true"] { border-color: #c99018; background: #c99018; }
+a { color: #071f45; }
+li { margin-block: 0.7rem; }
+.muted { color: #4f5d70; }
+[data-lang][hidden] { display: none; }
+[dir="rtl"] { text-align: right; }

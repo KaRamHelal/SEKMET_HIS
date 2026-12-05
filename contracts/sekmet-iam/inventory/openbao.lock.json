@@ -1,0 +1,1 @@
+{"schemaVersion":1,"applicationId":"openbao","capturedAt":"2026-08-30","sourcePaths":["docs/operations/openbao-deployment-secrets.md","deploy/stack-contract.json"],"nativeAccessModels":[],"assignable":false,"finding":"OpenBao owns deployment secrets only; it is not a staff IAM or password store."}

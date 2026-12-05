@@ -1,0 +1,33 @@
+services:
+  demo-data:
+    image: mekomsolutions/ozone-demo-data
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - OPENMRS_SERVER_URL=http://openmrs:8080/openmrs
+      - OPENMRS_USERNAME=${OPENMRS_USER}
+      - OPENMRS_PASSWORD=${OPENMRS_PASSWORD}
+      - OPENMRS_DEMO_DATA_ENABLED=${DEMO}
+      - OPENMRS_OAUTH_ENABLED=${ENABLE_SSO}
+      - OPENMRS_OAUTH_CLIENT_ID=${OAUTH_CLIENT_ID}
+      - OPENMRS_OAUTH_CLIENT_SECRET=${OAUTH_CLIENT_SECRET}
+      - KEYCLOAK_SERVER_URL=${KEYCLOAK_INTERNAL_HOST_URL}
+      - KEYCLOAK_DEMO_DATA_REALM=sekmet
+      - KEYCLOAK_USERS_JSON_PATH=/app/keycloak/users.json
+      # Demo clinical data and demo identity are independent tasks. This
+      # one-shot clinical seed never creates users; identity is reconciled by
+      # its separate explicit owner.
+      - KEYCLOAK_USER_CREATION_ENABLED=false
+      - KEYCLOAK_DEMO_DATA_CLIENT_ID=keycloak-admin-sa
+      - KEYCLOAK_DEMO_DATA_CLIENT_SECRET=${KEYCLOAK_ADMIN_SA_CLIENT_SECRET}
+      - KEYCLOAK_HEALTHCHECK_ENDPOINT=http://keycloak:9000/health/ready
+    restart: on-failure
+    networks:
+      ozone:
+      web:
+    volumes:
+      - ${KEYCLOAK_CONFIG_PATH}/demo:/app/keycloak
+
+networks:
+  ozone:
+  web:
+    external: true

@@ -1,0 +1,18 @@
+{
+  "uuid": "7c1284a1-5f21-49b2-8c11-9a45e0fa8001",
+  "form": "Nursing Admission Assessment",
+  "form_name_translation": "Nursing Admission Assessment",
+  "description": "English translations for Nursing Admission Assessment",
+  "language": "en",
+  "translations": {
+    "Admission Assessment": "Admission Assessment",
+    "Admission Safety & Risks": "Admission Safety & Risks",
+    "Allergies Reconciled": "Allergies Reconciled",
+    "Fall Risk Score": "Fall Risk Score",
+    "Pressure Ulcer Risk (Braden Score)": "Pressure Ulcer Risk (Braden Score)",
+    "Clinical Assessment Narrative": "Clinical Assessment Narrative",
+    "Nursing Admission Narrative Note": "Nursing Admission Narrative Note",
+    "Yes": "Yes",
+    "No": "No"
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "applicationId": "orthanc",
+  "availableLabels": [],
+  "containerKind": "Orthanc authorization role",
+  "containers": [
+    {
+      "authorizedLabels": [
+        "*"
+      ],
+      "directPrimitives": [
+        "all"
+      ],
+      "nativeId": "Admin"
+    },
+    {
+      "authorizedLabels": [
+        "*"
+      ],
+      "directPrimitives": [
+        "download",
+        "view"
+      ],
+      "nativeId": "Clinical Image Viewer"
+    },
+    {
+      "authorizedLabels": [
+        "*"
+      ],
+      "directPrimitives": [
+        "anonymize",
+        "delete",
+        "download",
+        "modify",
+        "q-r-remote-modalities",
+        "send",
+        "share",
+        "upload",
+        "view",
+        "worklists"
+      ],
+      "nativeId": "Hospital Administrator"
+    },
+    {
+      "authorizedLabels": [
+        "*"
+      ],
+      "directPrimitives": [
+        "admin-permissions",
+        "settings",
+        "view",
+        "worklists"
+      ],
+      "nativeId": "PACS Administrator"
+    },
+    {
+      "authorizedLabels": [
+        "*"
+      ],
+      "directPrimitives": [
+        "download",
+        "upload",
+        "view",
+        "worklists"
+      ],
+      "nativeId": "Radiology Technician"
+    }
+  ],
+  "counts": {
+    "permissions": 16,
+    "roles": 5,
+    "routeRules": 66
+  },
+  "enforcementConsumers": [
+    {
+      "anyOfPrimitives": [],
+      "method": "post",
+      "pattern": "^/auth/tokens/decode$"
+    },
+    {
+      "anyOfPrimitives": [],
+      "method": "post",
+      "pattern": "^/tools/lookup$"
+    },
+    {
+      "anyOfPrimitives": [],
+      "method": "get",
+      "pattern": "^/tools/generate-uid(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "post",
+      "pattern": "^/tools/find$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "post",
+      "pattern": "^/tools/count-resources$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/(patients|studies|series|instances)(|/)"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/statistics$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/tools/metrics-prometheus$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/changes$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/system$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/plugins$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/plugins/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view",
+        "worklists"
+      ],
+      "method": "get",
+      "pattern": "^/worklists$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view",
+        "worklists"
+      ],
+      "method": "get",
+      "pattern": "^/worklists/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "SINGLE_RESOURCE_PATTERNS"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "put",
+      "pattern": "^/auth/tokens/(viewer-instant-link|meddream-instant-link)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "download"
+      ],
+      "method": "put",
+      "pattern": "^/auth/tokens/(download-instant-link)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "share"
+      ],
+      "method": "put",
+      "pattern": "^/auth/tokens/(stone-viewer-publication|meddream-viewer-publication|osimis-viewer-publication|ohif-viewer-publication|volview-viewer-publication)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "create-inbox-links"
+      ],
+      "method": "put",
+      "pattern": "^/auth/tokens/inbox-link$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "create-inbox-links",
+        "share"
+      ],
+      "method": "get",
+      "pattern": "^/ui/api/emails/templates/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "create-inbox-links",
+        "share"
+      ],
+      "method": "post",
+      "pattern": "^/ui/api/emails/send$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/instances$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/DICOM_WEB_ROOT/studies$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/DICOM_WEB_ROOT/studies/([.0-9]+)"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/tools/create-dicom$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/stl/encode-rtstruct$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/stl/encode-nifti$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions",
+        "all",
+        "anonymize",
+        "modify",
+        "q-r-remote-modalities",
+        "send"
+      ],
+      "method": "get",
+      "pattern": "^/jobs/([a-f0-9-]+)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "send"
+      ],
+      "method": "post",
+      "pattern": "^/(peers|modalities)/(.*)/(store|store-straight)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities",
+        "send"
+      ],
+      "method": "get",
+      "pattern": "^/(peers|modalities)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities",
+        "send"
+      ],
+      "method": "get",
+      "pattern": "^/(peers|modalities)/(.*)/configuration$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities",
+        "send"
+      ],
+      "method": "post",
+      "pattern": "^/modalities/(.*)/echo$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "post",
+      "pattern": "^/modalities/(.*)/query$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "get",
+      "pattern": "^/queries/([a-f0-9-]+)/answers$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "get",
+      "pattern": "^/queries/([a-f0-9-]+)/answers/([0-9]+)/content$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "post",
+      "pattern": "^/queries/([a-f0-9-]+)/answers/([0-9]+)/retrieve$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "post",
+      "pattern": "^/modalities/(.*)/move$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities",
+        "send"
+      ],
+      "method": "get",
+      "pattern": "^/DICOM_WEB_ROOT/servers$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "post",
+      "pattern": "^/DICOM_WEB_ROOT/servers/(.*)/qido$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "q-r-remote-modalities"
+      ],
+      "method": "post",
+      "pattern": "^/DICOM_WEB_ROOT/servers/(.*)/retrieve$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "send"
+      ],
+      "method": "post",
+      "pattern": "^/DICOM_WEB_ROOT/servers/(.*)/stow$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/DICOM_WEB_ROOT/(studies|series|instances)(|/)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "modify"
+      ],
+      "method": "post",
+      "pattern": "^/(patients|studies|series|instances)/([a-f0-9-]+)/(modify|merge)(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "anonymize"
+      ],
+      "method": "post",
+      "pattern": "^/(patients|studies|series|instances)/([a-f0-9-]+)/anonymize(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "modify"
+      ],
+      "method": "post",
+      "pattern": "^/tools/bulk-modify$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "anonymize"
+      ],
+      "method": "post",
+      "pattern": "^/tools/bulk-anonymize$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "edit-labels",
+        "view"
+      ],
+      "method": "get",
+      "pattern": "^/tools/labels$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "edit-labels"
+      ],
+      "method": "put",
+      "pattern": "^/(patients|studies|series|instances)/([a-f0-9-]+)/labels/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "edit-labels"
+      ],
+      "method": "delete",
+      "pattern": "^/(patients|studies|series|instances)/([a-f0-9-]+)/labels/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "delete"
+      ],
+      "method": "delete",
+      "pattern": "^/(patients|studies|series|instances)/([a-f0-9-]+)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "delete"
+      ],
+      "method": "post",
+      "pattern": "^/tools/bulk-delete$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "settings"
+      ],
+      "method": "put",
+      "pattern": "^/tools/log-level$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "settings"
+      ],
+      "method": "get",
+      "pattern": "^/tools/log-level$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "put",
+      "pattern": "^/auth/settings/roles$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "get",
+      "pattern": "^/auth/settings/roles$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "get",
+      "pattern": "^/auth/settings/permissions$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions",
+        "audit-logs"
+      ],
+      "method": "get",
+      "pattern": "^/auth/audit-logs$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "put",
+      "pattern": "^/modalities/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "delete",
+      "pattern": "^/modalities/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "worklists"
+      ],
+      "method": "post",
+      "pattern": "^/worklists/create$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "worklists"
+      ],
+      "method": "put",
+      "pattern": "^/worklists/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "worklists"
+      ],
+      "method": "delete",
+      "pattern": "^/worklists/(.*)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "get",
+      "pattern": "^/jobs$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "post",
+      "pattern": "^/jobs/([a-f0-9-]+)/(pause|resume|resubmit|cancel)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "admin-permissions"
+      ],
+      "method": "delete",
+      "pattern": "^/jobs/([a-f0-9-]+)$"
+    },
+    {
+      "anyOfPrimitives": [
+        "all",
+        "upload"
+      ],
+      "method": "post",
+      "pattern": "^/my-plugin/do-something$"
+    }
+  ],
+  "lifecycle": "active",
+  "primitiveKind": "route permission",
+  "primitives": [
+    {
+      "nativeId": "admin-permissions"
+    },
+    {
+      "nativeId": "all"
+    },
+    {
+      "nativeId": "anonymize"
+    },
+    {
+      "nativeId": "audit-logs"
+    },
+    {
+      "nativeId": "create-inbox-links"
+    },
+    {
+      "nativeId": "delete"
+    },
+    {
+      "nativeId": "download"
+    },
+    {
+      "nativeId": "edit-labels"
+    },
+    {
+      "nativeId": "modify"
+    },
+    {
+      "nativeId": "q-r-remote-modalities"
+    },
+    {
+      "nativeId": "send"
+    },
+    {
+      "nativeId": "settings"
+    },
+    {
+      "nativeId": "share"
+    },
+    {
+      "nativeId": "upload"
+    },
+    {
+      "nativeId": "view"
+    },
+    {
+      "nativeId": "worklists"
+    }
+  ],
+  "runtime": {
+    "mode": "source-declared-active"
+  },
+  "schemaVersion": 2
+}

@@ -1,0 +1,10 @@
+# Exact runtime dependencies for repo-owned and pinned OCA Odoo 17 addons.
+# Odoo core's own requirements remain authoritative for requests/xlrd/XlsxWriter.
+asn1crypto==1.5.1
+et-xmlfile==1.1.0
+numpy==1.24.4
+openpyxl==3.1.5
+pandas==1.5.3
+# Latest pdfminer.six release compatible with Odoo's Python 3.10 cryptography==3.4.8 pin.
+pdfminer.six==20220319
+pytz==2024.2

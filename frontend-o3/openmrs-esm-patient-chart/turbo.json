@@ -1,0 +1,73 @@
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        "!src/**/*.test.*",
+        "!src/**/setup-tests.*",
+        "tsconfig.json",
+        "tsconfig.build.json",
+        "webpack.config.js",
+        "rspack.config.js",
+        "rspack.config.cjs",
+        "translations/**"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "inputs": [
+        "src/**",
+        "vitest.config.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/vitest.shared.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/setup-tests.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/test-utils.tsx",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/index.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/__mocks__/**"
+      ]
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "coverage": {
+      "inputs": [
+        "src/**",
+        "vitest.config.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/vitest.shared.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/setup-tests.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/test-utils.tsx",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/index.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/__mocks__/**"
+      ],
+      "outputs": ["coverage/**"]
+    },
+    "lint": {
+      "inputs": [
+        "src/**/*.{ts,tsx}",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/.eslintrc"
+      ]
+    },
+    "typescript": {
+      "dependsOn": ["^typescript"],
+      "inputs": [
+        "src/**",
+        "tsconfig.json"
+      ]
+    },
+    "extract-translations": {
+      "inputs": [
+        "src/**/*.component.tsx",
+        "src/**/*.extension.tsx",
+        "src/**/*.modal.tsx",
+        "src/**/*.workspace.tsx",
+        "src/**/*.hook.tsx",
+        "src/**/*.resource.ts",
+        "src/index.ts",
+        "$TURBO_ROOT$/frontend-o3/openmrs-esm-patient-chart/tools/i18next-parser.config.js"
+      ]
+    }
+  }
+}

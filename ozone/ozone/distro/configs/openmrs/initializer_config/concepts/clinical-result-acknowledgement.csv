@@ -1,0 +1,2 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Short name:en,Description:en,Data class,Data type,Answers,Members,_version:1,_order:3100
+8cde306c-9df3-5a90-85f2-e2d03d5d2565,,,Clinical result acknowledged,Result acknowledged,Boolean record that a clinician acknowledged the latest result for the linked order,Finding,Boolean,,,,

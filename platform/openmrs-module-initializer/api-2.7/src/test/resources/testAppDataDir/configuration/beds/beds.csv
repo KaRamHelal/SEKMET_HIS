@@ -1,0 +1,6 @@
+Uuid,Void/Retire,Bed number,Bed type,Location,Room,Row,Column
+7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9104,,NEW-1,7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9002,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0101,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0102,4,1
+7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9105,,NEW-2,Inpatient Bed,Test Ward,,5,1
+7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9101,,OCC-1,7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9001,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0101,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0102,1,1
+7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9102,,MOVE-1,7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9001,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0103,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0104,1,1
+7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9103,true,OCC-2,7a2f4f0e-2b1c-4d8e-9f3a-5c6d7e8f9001,5d1d7c7e-6f3e-4c55-9d47-1b8a3a3e0101,,3,1

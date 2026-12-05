@@ -1,0 +1,81 @@
+@use '@carbon/layout';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.content {
+  padding: layout.$spacing-05;
+}
+
+.timeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: layout.$spacing-05;
+}
+
+// One row per weekly slot, sized for the workspace panel: day and remove, then the times, then the provider.
+.scheduleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    'day day remove'
+    'from to to'
+    'provider provider provider';
+  gap: layout.$spacing-03;
+  align-items: end;
+  padding-bottom: layout.$spacing-05;
+  border-bottom: 1px solid $ui-03;
+}
+
+.day {
+  grid-area: day;
+}
+
+.from {
+  grid-area: from;
+}
+
+.to {
+  grid-area: to;
+}
+
+.provider {
+  grid-area: provider;
+}
+
+.removeButton {
+  grid-area: remove;
+  margin-bottom: 0;
+}
+
+.empty {
+  color: $text-02;
+}
+
+.buttonSet {
+  display: flex;
+  justify-content: space-between;
+
+  :global(.cds--btn) {
+    max-width: none;
+    flex: 1;
+  }
+}
+
+// A picker with its actions underneath, sized for the workspace panel.
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-02;
+}
+
+.pickerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: layout.$spacing-03;
+}

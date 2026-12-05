@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "keycloak",
+  "capturedAt": "2026-09-18T13:08:00Z",
+  "sourcePaths": [
+    "ozone/ozone/distro/configs/keycloak/realms/sekmet-realm.json",
+    "ozone/ozone-docker-compose/docker-compose-keycloak.yml",
+    "tools/reconcile-sekmet-identity.sh",
+    "tools/reconcile-sekmet-authority.py",
+    "tools/sekmet-access-profiles.sh"
+  ],
+  "realm": "sekmet",
+  "groups": [
+    "/sekmet/system-collections/doctor",
+    "/sekmet/system-collections/nurse",
+    "/sekmet/system-collections/pharmacist",
+    "/sekmet/system-collections/lab-manager",
+    "/sekmet/system-collections/lab-technician",
+    "/sekmet/system-collections/lab-reception-clerk",
+    "/sekmet/system-collections/registration-clerk",
+    "/sekmet/system-collections/finance-officer",
+    "/sekmet/system-collections/billing-cashier",
+    "/sekmet/system-collections/storekeeper",
+    "/sekmet/system-collections/inventory-manager",
+    "/sekmet/system-collections/procurement-officer",
+    "/sekmet/system-collections/analytics-viewer",
+    "/sekmet/system-collections/clinical-administrator",
+    "/sekmet/system-collections/radiology-technician",
+    "/sekmet/system-collections/hospital-it-clerk",
+    "/sekmet/system-collections/hospital-it-administrator",
+    "/sekmet/local-access-models",
+    "/sekmet/protected-profiles"
+  ],
+  "clients": [
+    {
+      "id": "clinical",
+      "status": "active",
+      "roles": [
+        "System Developer",
+        "Hospital Administrator",
+        "Prescribing Clinician"
+      ]
+    },
+    {
+      "id": "erp",
+      "status": "active",
+      "roles": [
+        "Administration / Settings",
+        "Sales / Administrator",
+        "Inventory / Administrator",
+        "Invoicing / Billing",
+        "Invoicing / Billing Administrator",
+        "Purchase / Administrator",
+        "Employees / Administrator",
+        "Attendances / Administrator",
+        "Expenses / Administrator",
+        "Recruitment / Administrator",
+        "Time Off / Administrator",
+        "Maintenance / Equipment Manager",
+        "Manufacturing / Administrator",
+        "Point of Sale / Administrator",
+        "Dashboard / Admin",
+        "Credit Control / Manager",
+        "Financial Risk / Manager",
+        "Bank / Validate bank account",
+        "Extra Rights / Contact Creation",
+        "Billing Cashier",
+        "Finance Officer",
+        "Pharmacist",
+        "Storekeeper",
+        "Inventory Manager",
+        "Procurement Officer"
+      ]
+    },
+    {
+      "id": "lab",
+      "status": "active",
+      "roles": [
+        "Manager",
+        "LabManager"
+      ]
+    },
+    {
+      "id": "analytics",
+      "status": "active",
+      "roles": [
+        "Admin",
+        "Hospital Administrator"
+      ]
+    },
+    {
+      "id": "pacs",
+      "status": "active",
+      "roles": [
+        "Admin",
+        "Hospital Administrator",
+        "Radiology Technician"
+      ]
+    },
+    {
+      "id": "authority",
+      "status": "active",
+      "roles": [
+        "Authority Clerk",
+        "Authority Administrator"
+      ]
+    }
+  ],
+  "adminPermissionsEnabled": true,
+  "authorityServiceAccountRealmManagementRoles": [
+    "query-users",
+    "query-groups",
+    "query-clients",
+    "view-events"
+  ],
+  "authorityFineGrainedScopes": {
+    "users": [
+      "view",
+      "manage",
+      "reset-password",
+      "manage-group-membership"
+    ],
+    "groups": [
+      "view",
+      "manage",
+      "view-members",
+      "manage-members",
+      "manage-membership"
+    ],
+    "roles": [
+      "map-role"
+    ],
+    "protectedProfiles": "explicit-negative"
+  },
+  "protectedDirectProfiles": [
+    "golden-test",
+    "hospital-admin"
+  ],
+  "finding": "The source declares the immutable supplied collection groups including least-privilege radiology staff, local-model and protected-profile branches, one confidential Authority client and Keycloak V2 fine-grained admin permissions. Cold import and retained identity convergence consume the same OpenBao-owned Authority UUID and secret. Existing protected direct profiles stay outside portal assignment.",
+  "nativeRoles": [
+    {
+      "nativeId": "2359af11-20ef-4149-9e3f-15140b2d8010",
+      "name": "offline_access",
+      "scope": "realm",
+      "clientId": null,
+      "description": "${role_offline-access}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "2359af11-20ef-4149-9e3f-15140b2d8010"
+      ]
+    },
+    {
+      "nativeId": "dbfb95f2-0555-459a-9278-d0d30e7b0837",
+      "name": "default-roles-sekmet",
+      "scope": "realm",
+      "clientId": null,
+      "description": "${role_default-roles}",
+      "directContainers": [
+        "0e63ce9b-a022-4005-afcd-b59311194616",
+        "2359af11-20ef-4149-9e3f-15140b2d8010",
+        "5b5e09c2-f3f3-48ad-9143-ce201fefbc31",
+        "6bdd69c0-c0e0-4ec1-9e93-af6b5dcaa8a2"
+      ],
+      "effectiveContainers": [
+        "0e63ce9b-a022-4005-afcd-b59311194616",
+        "2359af11-20ef-4149-9e3f-15140b2d8010",
+        "5b5e09c2-f3f3-48ad-9143-ce201fefbc31",
+        "6bdd69c0-c0e0-4ec1-9e93-af6b5dcaa8a2",
+        "88b5f4a0-5460-4eb5-bd08-ddf390c4637a",
+        "dbfb95f2-0555-459a-9278-d0d30e7b0837"
+      ]
+    },
+    {
+      "nativeId": "6bdd69c0-c0e0-4ec1-9e93-af6b5dcaa8a2",
+      "name": "uma_authorization",
+      "scope": "realm",
+      "clientId": null,
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "6bdd69c0-c0e0-4ec1-9e93-af6b5dcaa8a2"
+      ]
+    },
+    {
+      "nativeId": "f2a2baca-3d0d-4651-a85a-9a1d18008a34",
+      "name": "manage-consent",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_manage-consent}",
+      "directContainers": [
+        "921ce7a6-b310-4331-b083-0ba9ffc0ec4a"
+      ],
+      "effectiveContainers": [
+        "921ce7a6-b310-4331-b083-0ba9ffc0ec4a",
+        "f2a2baca-3d0d-4651-a85a-9a1d18008a34"
+      ]
+    },
+    {
+      "nativeId": "8a7827b7-f5ff-4caa-afa6-d5a403aa0f83",
+      "name": "delete-account",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_delete-account}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "8a7827b7-f5ff-4caa-afa6-d5a403aa0f83"
+      ]
+    },
+    {
+      "nativeId": "0e63ce9b-a022-4005-afcd-b59311194616",
+      "name": "manage-account",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_manage-account}",
+      "directContainers": [
+        "88b5f4a0-5460-4eb5-bd08-ddf390c4637a"
+      ],
+      "effectiveContainers": [
+        "0e63ce9b-a022-4005-afcd-b59311194616",
+        "88b5f4a0-5460-4eb5-bd08-ddf390c4637a"
+      ]
+    },
+    {
+      "nativeId": "921ce7a6-b310-4331-b083-0ba9ffc0ec4a",
+      "name": "view-consent",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_view-consent}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "921ce7a6-b310-4331-b083-0ba9ffc0ec4a"
+      ]
+    },
+    {
+      "nativeId": "96064869-83ff-468a-8982-fbaf67141d61",
+      "name": "view-groups",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_view-groups}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "96064869-83ff-468a-8982-fbaf67141d61"
+      ]
+    },
+    {
+      "nativeId": "88b5f4a0-5460-4eb5-bd08-ddf390c4637a",
+      "name": "manage-account-links",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_manage-account-links}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "88b5f4a0-5460-4eb5-bd08-ddf390c4637a"
+      ]
+    },
+    {
+      "nativeId": "1a8390a7-9e6c-4e80-86fb-5d1d7c9e0831",
+      "name": "view-applications",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_view-applications}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "1a8390a7-9e6c-4e80-86fb-5d1d7c9e0831"
+      ]
+    },
+    {
+      "nativeId": "5b5e09c2-f3f3-48ad-9143-ce201fefbc31",
+      "name": "view-profile",
+      "scope": "client",
+      "clientId": "account",
+      "description": "${role_view-profile}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "5b5e09c2-f3f3-48ad-9143-ce201fefbc31"
+      ]
+    },
+    {
+      "nativeId": "d9fc8c58-67f6-4456-a0bc-96be6604d84b",
+      "name": "read-token",
+      "scope": "client",
+      "clientId": "broker",
+      "description": "${role_read-token}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "d9fc8c58-67f6-4456-a0bc-96be6604d84b"
+      ]
+    },
+    {
+      "nativeId": "ebadfa35-8239-4f44-baf4-6b4d7706ac92",
+      "name": "oeg-Results-AllLabUnits",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Enter and review results.",
+      "directContainers": [],
+      "effectiveContainers": [
+        "ebadfa35-8239-4f44-baf4-6b4d7706ac92"
+      ]
+    },
+    {
+      "nativeId": "3b4d09d5-6d57-4a4e-8c79-cc4f36497f36",
+      "name": "oeg-Analyser Import",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Acces to Analyser Results Page",
+      "directContainers": [],
+      "effectiveContainers": [
+        "3b4d09d5-6d57-4a4e-8c79-cc4f36497f36"
+      ]
+    },
+    {
+      "nativeId": "e9f22d49-22b0-49b5-9489-55930cbf59d8",
+      "name": "oeg-Validation-AllLabUnits",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "A person who can validate results",
+      "directContainers": [],
+      "effectiveContainers": [
+        "e9f22d49-22b0-49b5-9489-55930cbf59d8"
+      ]
+    },
+    {
+      "nativeId": "abacee5f-3a5e-41d4-9d7e-9ba7004ea3cf",
+      "name": "oeg-Global Administrator",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Global Administrator",
+      "directContainers": [],
+      "effectiveContainers": [
+        "abacee5f-3a5e-41d4-9d7e-9ba7004ea3cf"
+      ]
+    },
+    {
+      "nativeId": "6de8e56f-1c62-4985-b627-9d891d55ab40",
+      "name": "oeg-Audit Trail",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Able to view the audit trail",
+      "directContainers": [],
+      "effectiveContainers": [
+        "6de8e56f-1c62-4985-b627-9d891d55ab40"
+      ]
+    },
+    {
+      "nativeId": "a7a8a248-1b67-44f8-8c69-44745a83c3a0",
+      "name": "oeg-Reports-AllLabUnits",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Generate reports.",
+      "directContainers": [],
+      "effectiveContainers": [
+        "a7a8a248-1b67-44f8-8c69-44745a83c3a0"
+      ]
+    },
+    {
+      "nativeId": "7987e3ea-88ed-4c36-bd9a-1aeea1fdd30d",
+      "name": "oeg-Cytopathologist",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Access to Cytology Page",
+      "directContainers": [],
+      "effectiveContainers": [
+        "7987e3ea-88ed-4c36-bd9a-1aeea1fdd30d"
+      ]
+    },
+    {
+      "nativeId": "f5d6db55-2d97-4ad3-9c49-1f967230b0df",
+      "name": "oeg-Reception-AllLabUnits",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Sample entry and patient management.",
+      "directContainers": [],
+      "effectiveContainers": [
+        "f5d6db55-2d97-4ad3-9c49-1f967230b0df"
+      ]
+    },
+    {
+      "nativeId": "27675f70-b2a2-4156-bbb2-29b306e32bf0",
+      "name": "oeg-Pathologist",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Access to Pathology Page",
+      "directContainers": [],
+      "effectiveContainers": [
+        "27675f70-b2a2-4156-bbb2-29b306e32bf0"
+      ]
+    },
+    {
+      "nativeId": "cfa1f26e-8d1f-4d64-9fd1-4e7f8b2f9d1a",
+      "name": "oeg-User Account Administrator",
+      "scope": "client",
+      "clientId": "openelis",
+      "description": "Add/remove users and assign roles.",
+      "directContainers": [],
+      "effectiveContainers": [
+        "cfa1f26e-8d1f-4d64-9fd1-4e7f8b2f9d1a"
+      ]
+    },
+    {
+      "nativeId": "5f6de476-4bfe-4f9d-9849-77bded6c354b",
+      "name": "impersonation",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "5f6de476-4bfe-4f9d-9849-77bded6c354b"
+      ]
+    },
+    {
+      "nativeId": "59c12db9-fd37-45b1-8cc3-f424ca370441",
+      "name": "view-users",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-users}",
+      "directContainers": [
+        "cb150024-d8f3-41ed-bc64-16624097f12d",
+        "ebef3726-f37b-4c0c-87eb-f89255d23681"
+      ],
+      "effectiveContainers": [
+        "59c12db9-fd37-45b1-8cc3-f424ca370441",
+        "cb150024-d8f3-41ed-bc64-16624097f12d",
+        "ebef3726-f37b-4c0c-87eb-f89255d23681"
+      ]
+    },
+    {
+      "nativeId": "ddf820f0-8235-4d3d-8887-e81353b3138a",
+      "name": "view-authorization",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-authorization}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "ddf820f0-8235-4d3d-8887-e81353b3138a"
+      ]
+    },
+    {
+      "nativeId": "29321aef-f00a-4991-8fbb-fe62aea8f5ba",
+      "name": "manage-events",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-events}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "29321aef-f00a-4991-8fbb-fe62aea8f5ba"
+      ]
+    },
+    {
+      "nativeId": "cb150024-d8f3-41ed-bc64-16624097f12d",
+      "name": "query-groups",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_query-groups}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "cb150024-d8f3-41ed-bc64-16624097f12d"
+      ]
+    },
+    {
+      "nativeId": "ebef3726-f37b-4c0c-87eb-f89255d23681",
+      "name": "query-users",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_query-users}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "ebef3726-f37b-4c0c-87eb-f89255d23681"
+      ]
+    },
+    {
+      "nativeId": "695cc4fe-5c07-4b9d-9e31-bb9709701a9a",
+      "name": "view-realm",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-realm}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "695cc4fe-5c07-4b9d-9e31-bb9709701a9a"
+      ]
+    },
+    {
+      "nativeId": "a572cbe6-08e9-4ce8-b4bc-3ae3d106705a",
+      "name": "manage-users",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-users}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "a572cbe6-08e9-4ce8-b4bc-3ae3d106705a"
+      ]
+    },
+    {
+      "nativeId": "6e9345fe-6fd3-4cca-9cdb-0df761d1890c",
+      "name": "query-realms",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_query-realms}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "6e9345fe-6fd3-4cca-9cdb-0df761d1890c"
+      ]
+    },
+    {
+      "nativeId": "dc4c6c0e-3ec3-47a1-8b2e-424f62035d41",
+      "name": "manage-clients",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-clients}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "dc4c6c0e-3ec3-47a1-8b2e-424f62035d41"
+      ]
+    },
+    {
+      "nativeId": "b024b06b-f34f-4396-9c83-f7c7bd2384e9",
+      "name": "manage-identity-providers",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-identity-providers}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "b024b06b-f34f-4396-9c83-f7c7bd2384e9"
+      ]
+    },
+    {
+      "nativeId": "0eba1c40-6821-472b-abfa-f00e52706bc6",
+      "name": "manage-realm",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-realm}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "0eba1c40-6821-472b-abfa-f00e52706bc6"
+      ]
+    },
+    {
+      "nativeId": "ef4485c0-820e-434d-8506-97544475fcfb",
+      "name": "create-client",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_create-client}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "ef4485c0-820e-434d-8506-97544475fcfb"
+      ]
+    },
+    {
+      "nativeId": "b602f602-cc26-4cf0-a642-402e9e63bdf5",
+      "name": "view-clients",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-clients}",
+      "directContainers": [
+        "760dea9e-b8f7-4083-a00c-ec10aed08933"
+      ],
+      "effectiveContainers": [
+        "760dea9e-b8f7-4083-a00c-ec10aed08933",
+        "b602f602-cc26-4cf0-a642-402e9e63bdf5"
+      ]
+    },
+    {
+      "nativeId": "760dea9e-b8f7-4083-a00c-ec10aed08933",
+      "name": "query-clients",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_query-clients}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "760dea9e-b8f7-4083-a00c-ec10aed08933"
+      ]
+    },
+    {
+      "nativeId": "9ddf0a30-d77d-4244-a3fb-c65e228b57ad",
+      "name": "view-events",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-events}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "9ddf0a30-d77d-4244-a3fb-c65e228b57ad"
+      ]
+    },
+    {
+      "nativeId": "434fe836-9548-48a1-8122-ac296259db44",
+      "name": "realm-admin",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_realm-admin}",
+      "directContainers": [
+        "0eba1c40-6821-472b-abfa-f00e52706bc6",
+        "133a1686-9760-4b7e-8cd9-b9246fa8bde1",
+        "29321aef-f00a-4991-8fbb-fe62aea8f5ba",
+        "59c12db9-fd37-45b1-8cc3-f424ca370441",
+        "5f6de476-4bfe-4f9d-9849-77bded6c354b",
+        "695cc4fe-5c07-4b9d-9e31-bb9709701a9a",
+        "6e9345fe-6fd3-4cca-9cdb-0df761d1890c",
+        "760dea9e-b8f7-4083-a00c-ec10aed08933",
+        "9ddf0a30-d77d-4244-a3fb-c65e228b57ad",
+        "a572cbe6-08e9-4ce8-b4bc-3ae3d106705a",
+        "a84f597c-21b3-45a6-af0d-2adc840972a1",
+        "b024b06b-f34f-4396-9c83-f7c7bd2384e9",
+        "b602f602-cc26-4cf0-a642-402e9e63bdf5",
+        "cb150024-d8f3-41ed-bc64-16624097f12d",
+        "dc4c6c0e-3ec3-47a1-8b2e-424f62035d41",
+        "ddf820f0-8235-4d3d-8887-e81353b3138a",
+        "ebef3726-f37b-4c0c-87eb-f89255d23681",
+        "ef4485c0-820e-434d-8506-97544475fcfb"
+      ],
+      "effectiveContainers": [
+        "0eba1c40-6821-472b-abfa-f00e52706bc6",
+        "133a1686-9760-4b7e-8cd9-b9246fa8bde1",
+        "29321aef-f00a-4991-8fbb-fe62aea8f5ba",
+        "434fe836-9548-48a1-8122-ac296259db44",
+        "59c12db9-fd37-45b1-8cc3-f424ca370441",
+        "5f6de476-4bfe-4f9d-9849-77bded6c354b",
+        "695cc4fe-5c07-4b9d-9e31-bb9709701a9a",
+        "6e9345fe-6fd3-4cca-9cdb-0df761d1890c",
+        "760dea9e-b8f7-4083-a00c-ec10aed08933",
+        "9ddf0a30-d77d-4244-a3fb-c65e228b57ad",
+        "a572cbe6-08e9-4ce8-b4bc-3ae3d106705a",
+        "a84f597c-21b3-45a6-af0d-2adc840972a1",
+        "b024b06b-f34f-4396-9c83-f7c7bd2384e9",
+        "b602f602-cc26-4cf0-a642-402e9e63bdf5",
+        "cb150024-d8f3-41ed-bc64-16624097f12d",
+        "dc4c6c0e-3ec3-47a1-8b2e-424f62035d41",
+        "ddf820f0-8235-4d3d-8887-e81353b3138a",
+        "ebef3726-f37b-4c0c-87eb-f89255d23681",
+        "ef4485c0-820e-434d-8506-97544475fcfb"
+      ]
+    },
+    {
+      "nativeId": "133a1686-9760-4b7e-8cd9-b9246fa8bde1",
+      "name": "manage-authorization",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_manage-authorization}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "133a1686-9760-4b7e-8cd9-b9246fa8bde1"
+      ]
+    },
+    {
+      "nativeId": "a84f597c-21b3-45a6-af0d-2adc840972a1",
+      "name": "view-identity-providers",
+      "scope": "client",
+      "clientId": "realm-management",
+      "description": "${role_view-identity-providers}",
+      "directContainers": [],
+      "effectiveContainers": [
+        "a84f597c-21b3-45a6-af0d-2adc840972a1"
+      ]
+    },
+    {
+      "nativeId": "b641134b-a231-41ab-89a9-85a990d994b2",
+      "name": "Admin",
+      "scope": "client",
+      "clientId": "sekmet-analytics",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "b641134b-a231-41ab-89a9-85a990d994b2"
+      ]
+    },
+    {
+      "nativeId": "903bcb3a-bb4b-475a-9eff-4235d31d505e",
+      "name": "Gamma",
+      "scope": "client",
+      "clientId": "sekmet-analytics",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "903bcb3a-bb4b-475a-9eff-4235d31d505e"
+      ]
+    },
+    {
+      "nativeId": "a0911038-a17b-4f7c-9e22-7ff256d16850",
+      "name": "Alpha",
+      "scope": "client",
+      "clientId": "sekmet-analytics",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "a0911038-a17b-4f7c-9e22-7ff256d16850"
+      ]
+    },
+    {
+      "nativeId": "6f63ed95-d52d-4c17-b2d3-c7a4c3ecb2c6",
+      "name": "sql_lab",
+      "scope": "client",
+      "clientId": "sekmet-analytics",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "6f63ed95-d52d-4c17-b2d3-c7a4c3ecb2c6"
+      ]
+    },
+    {
+      "nativeId": "89501751-150c-4e89-8e5b-57163e31ec6c",
+      "name": "Hospital Administrator",
+      "scope": "client",
+      "clientId": "sekmet-analytics",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "89501751-150c-4e89-8e5b-57163e31ec6c"
+      ]
+    },
+    {
+      "nativeId": "10129633-6702-4dfd-acb0-3d9a490212cb",
+      "name": "sekmet-authority-runtime",
+      "scope": "client",
+      "clientId": "sekmet-authority",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "10129633-6702-4dfd-acb0-3d9a490212cb"
+      ]
+    },
+    {
+      "nativeId": "f025ef45-a9e0-47d5-b7d3-a22eb7cd14aa",
+      "name": "Authority Clerk",
+      "scope": "client",
+      "clientId": "sekmet-authority",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "f025ef45-a9e0-47d5-b7d3-a22eb7cd14aa"
+      ]
+    },
+    {
+      "nativeId": "3e7d635a-2d6e-46d7-9203-f615b667d595",
+      "name": "Authority Administrator",
+      "scope": "client",
+      "clientId": "sekmet-authority",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "3e7d635a-2d6e-46d7-9203-f615b667d595"
+      ]
+    },
+    {
+      "nativeId": "1a4ed0ca-9559-4048-8a70-29876ff0567e",
+      "name": "Organizational: Pharmacist",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "1a4ed0ca-9559-4048-8a70-29876ff0567e"
+      ]
+    },
+    {
+      "nativeId": "4fa456ef-7b6e-4856-a9e8-b3ee8c111973",
+      "name": "Hospital Administrator",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "4fa456ef-7b6e-4856-a9e8-b3ee8c111973"
+      ]
+    },
+    {
+      "nativeId": "477b2139-53cf-5128-a3c6-e2cb8c485c6a",
+      "name": "Prescribing Clinician",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "477b2139-53cf-5128-a3c6-e2cb8c485c6a"
+      ]
+    },
+    {
+      "nativeId": "fc4d5b0b-06ea-49d1-b414-e5c02199d92c",
+      "name": "Organizational: Doctor",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "fc4d5b0b-06ea-49d1-b414-e5c02199d92c"
+      ]
+    },
+    {
+      "nativeId": "20f74507-d481-4da2-8c60-5d45e24ff0e7",
+      "name": "Organizational: Registration Clerk",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "20f74507-d481-4da2-8c60-5d45e24ff0e7"
+      ]
+    },
+    {
+      "nativeId": "560006d6-25c0-4b4f-964c-96cef2bb9930",
+      "name": "Organizational: Nurse",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "560006d6-25c0-4b4f-964c-96cef2bb9930"
+      ]
+    },
+    {
+      "nativeId": "f2482304-f430-42d9-942d-78ea57bcd205",
+      "name": "System Developer",
+      "scope": "client",
+      "clientId": "sekmet-clinical",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "f2482304-f430-42d9-942d-78ea57bcd205"
+      ]
+    },
+    {
+      "nativeId": "adac6edf-23b9-4ad5-b3c4-bd47d35a23bf",
+      "name": "Administration / Settings",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "adac6edf-23b9-4ad5-b3c4-bd47d35a23bf"
+      ]
+    },
+    {
+      "nativeId": "295f3a8b-19c1-4cae-90f4-62c7d7f73e22",
+      "name": "Inventory Manager",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "295f3a8b-19c1-4cae-90f4-62c7d7f73e22"
+      ]
+    },
+    {
+      "nativeId": "bf55ca1a-1bd4-40ee-8662-926f6efab437",
+      "name": "Billing Cashier",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "bf55ca1a-1bd4-40ee-8662-926f6efab437"
+      ]
+    },
+    {
+      "nativeId": "d8d18b5a-d30e-4216-829d-805bf36a7301",
+      "name": "Inventory / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "d8d18b5a-d30e-4216-829d-805bf36a7301"
+      ]
+    },
+    {
+      "nativeId": "a4d1cca2-f505-4f9f-b8c7-6d591c792afc",
+      "name": "Storekeeper",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "a4d1cca2-f505-4f9f-b8c7-6d591c792afc"
+      ]
+    },
+    {
+      "nativeId": "919e3f90-57bd-4639-8ad1-eb8203726280",
+      "name": "Bank / Validate bank account",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "919e3f90-57bd-4639-8ad1-eb8203726280"
+      ]
+    },
+    {
+      "nativeId": "afbb730b-105d-492b-8ab2-e6212034b206",
+      "name": "Credit Control / Manager",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "afbb730b-105d-492b-8ab2-e6212034b206"
+      ]
+    },
+    {
+      "nativeId": "84088d84-7447-4d1b-9982-75559309f324",
+      "name": "Sales / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "84088d84-7447-4d1b-9982-75559309f324"
+      ]
+    },
+    {
+      "nativeId": "e9b62d1c-df0c-4f87-9d86-3743181ba254",
+      "name": "Pharmacist",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "e9b62d1c-df0c-4f87-9d86-3743181ba254"
+      ]
+    },
+    {
+      "nativeId": "f40e7f10-9791-46fb-aab2-86274dc12687",
+      "name": "Invoicing / Billing Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "f40e7f10-9791-46fb-aab2-86274dc12687"
+      ]
+    },
+    {
+      "nativeId": "1d21220d-c6a7-4158-8f13-11eb081f3fe3",
+      "name": "Purchase / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "1d21220d-c6a7-4158-8f13-11eb081f3fe3"
+      ]
+    },
+    {
+      "nativeId": "60b3520a-3500-4197-9fd0-f7b75f08e7c6",
+      "name": "Expenses / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "60b3520a-3500-4197-9fd0-f7b75f08e7c6"
+      ]
+    },
+    {
+      "nativeId": "72a157fa-812a-4e7d-b2a1-0f79271679ee",
+      "name": "Recruitment / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "72a157fa-812a-4e7d-b2a1-0f79271679ee"
+      ]
+    },
+    {
+      "nativeId": "471e5ec7-8674-4884-9ad9-027c8d9b1f74",
+      "name": "Point of Sale / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "471e5ec7-8674-4884-9ad9-027c8d9b1f74"
+      ]
+    },
+    {
+      "nativeId": "bb5a3381-9f7d-4e66-bd23-ed0adcba5074",
+      "name": "Inventory / User",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "bb5a3381-9f7d-4e66-bd23-ed0adcba5074"
+      ]
+    },
+    {
+      "nativeId": "7e4dc793-1084-4a2e-bb25-2f00b7d71f44",
+      "name": "Employees / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "7e4dc793-1084-4a2e-bb25-2f00b7d71f44"
+      ]
+    },
+    {
+      "nativeId": "d8b64fef-e92b-43e1-9936-aaf740c16e42",
+      "name": "Maintenance / Equipment Manager",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "d8b64fef-e92b-43e1-9936-aaf740c16e42"
+      ]
+    },
+    {
+      "nativeId": "36ce2012-59b1-4b6c-8ef3-bb581ed3713a",
+      "name": "Attendances / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "36ce2012-59b1-4b6c-8ef3-bb581ed3713a"
+      ]
+    },
+    {
+      "nativeId": "c953885f-1046-4e68-a70c-ee93a6386030",
+      "name": "Invoicing / Billing",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "c953885f-1046-4e68-a70c-ee93a6386030"
+      ]
+    },
+    {
+      "nativeId": "77c9943c-da41-4ef3-8313-6e920cc8fe40",
+      "name": "Procurement Officer",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "77c9943c-da41-4ef3-8313-6e920cc8fe40"
+      ]
+    },
+    {
+      "nativeId": "485729b9-4936-4319-b33a-cb40f4aa893e",
+      "name": "Financial Risk / Manager",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "485729b9-4936-4319-b33a-cb40f4aa893e"
+      ]
+    },
+    {
+      "nativeId": "405e823a-58bb-4cb4-9153-341ce2c37b72",
+      "name": "Manufacturing / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "405e823a-58bb-4cb4-9153-341ce2c37b72"
+      ]
+    },
+    {
+      "nativeId": "d3202721-0324-4820-a8ed-804612c3b68c",
+      "name": "Dashboard / Admin",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "d3202721-0324-4820-a8ed-804612c3b68c"
+      ]
+    },
+    {
+      "nativeId": "e0add637-2b1a-4dc3-a2ac-034d4c01c53a",
+      "name": "Extra Rights / Contact Creation",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "e0add637-2b1a-4dc3-a2ac-034d4c01c53a"
+      ]
+    },
+    {
+      "nativeId": "4302c149-a01d-45db-aacf-691f893eb1e8",
+      "name": "Time Off / Administrator",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "4302c149-a01d-45db-aacf-691f893eb1e8"
+      ]
+    },
+    {
+      "nativeId": "ad50d9af-638a-435d-91c0-165170169af4",
+      "name": "Finance Officer",
+      "scope": "client",
+      "clientId": "sekmet-erp",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "ad50d9af-638a-435d-91c0-165170169af4"
+      ]
+    },
+    {
+      "nativeId": "d1d6955a-0119-43a9-8400-d901ccb6b239",
+      "name": "LabManager",
+      "scope": "client",
+      "clientId": "sekmet-laboratory",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "d1d6955a-0119-43a9-8400-d901ccb6b239"
+      ]
+    },
+    {
+      "nativeId": "8dba910d-ac15-41e4-9e1a-01f63c512f8f",
+      "name": "Manager",
+      "scope": "client",
+      "clientId": "sekmet-laboratory",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "8dba910d-ac15-41e4-9e1a-01f63c512f8f"
+      ]
+    },
+    {
+      "nativeId": "cfab1aaa-38f7-4860-ae1a-494b16812102",
+      "name": "LabClerk",
+      "scope": "client",
+      "clientId": "sekmet-laboratory",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "cfab1aaa-38f7-4860-ae1a-494b16812102"
+      ]
+    },
+    {
+      "nativeId": "41e5ad7a-96dd-453a-b537-2f7983e7e1dc",
+      "name": "Analyst",
+      "scope": "client",
+      "clientId": "sekmet-laboratory",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "41e5ad7a-96dd-453a-b537-2f7983e7e1dc"
+      ]
+    },
+    {
+      "nativeId": "e5801a54-7ba3-514e-a407-86ffd17ce639",
+      "name": "Admin",
+      "scope": "client",
+      "clientId": "sekmet-pacs",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "e5801a54-7ba3-514e-a407-86ffd17ce639"
+      ]
+    },
+    {
+      "nativeId": "108cb62e-f9c0-571f-a81a-efedcec0fab8",
+      "name": "Hospital Administrator",
+      "scope": "client",
+      "clientId": "sekmet-pacs",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "108cb62e-f9c0-571f-a81a-efedcec0fab8"
+      ]
+    },
+    {
+      "nativeId": "292eeb9f-fcee-4d87-b777-380be7a7b644",
+      "name": "Radiology Technician",
+      "scope": "client",
+      "clientId": "sekmet-pacs",
+      "description": "",
+      "directContainers": [],
+      "effectiveContainers": [
+        "292eeb9f-fcee-4d87-b777-380be7a7b644"
+      ]
+    }
+  ],
+  "runtime": {
+    "releaseId": "git-d92b373e61e8-20260918T065600Z-2100405",
+    "sourceRevision": "d92b373e61e8314e6126a261f31f72b7504c7489",
+    "capturedAt": "2026-09-18T13:08:00Z"
+  }
+}

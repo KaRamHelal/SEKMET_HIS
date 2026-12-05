@@ -1,0 +1,225 @@
+# D20-only deployment corrections that should not be hidden in imported Ozone
+# compose files.
+services:
+  keycloak-db-reconcile:
+    image: postgres@sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068
+    restart: "no"
+    environment:
+      POSTGRES_HOST: postgresql
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      KEYCLOAK_DB: ${KEYCLOAK_DB}
+      KEYCLOAK_DB_SCHEMA: ${KEYCLOAK_DB_SCHEMA}
+      KEYCLOAK_DB_USER: ${KEYCLOAK_DB_USER}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/deploy/keycloak-db-reconcile.sh:/usr/local/bin/keycloak-db-reconcile:ro
+    entrypoint: ["bash", "/usr/local/bin/keycloak-db-reconcile"]
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  eip-db-reconcile:
+    image: mariadb@sha256:8020e05c4c498d06c87f0a1db010eb79bd6f8fb30e9b763d4690c34ce1e61008
+    restart: "no"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      OPENMRS_DB_NAME: ${OPENMRS_DB_NAME}
+      OPENMRS_DB_USER: ${OPENMRS_DB_USER}
+      OPENMRS_DB_PASSWORD: ${OPENMRS_DB_PASSWORD}
+      EIP_DB_NAME_ODOO: ${EIP_DB_NAME_ODOO}
+      EIP_DB_USER_ODOO: ${EIP_DB_USER_ODOO}
+      EIP_DB_PASSWORD_ODOO: ${EIP_DB_PASSWORD_ODOO}
+      EIP_DB_NAME_SENAITE: ${EIP_DB_NAME_SENAITE}
+      EIP_DB_USER_SENAITE: ${EIP_DB_USER_SENAITE}
+      EIP_DB_PASSWORD_SENAITE: ${EIP_DB_PASSWORD_SENAITE}
+      EIP_DB_NAME_ORTHANC: ${EIP_DB_NAME_ORTHANC}
+      EIP_DB_USER_ORTHANC: ${EIP_DB_USER_ORTHANC}
+      EIP_DB_PASSWORD_ORTHANC: ${EIP_DB_PASSWORD_ORTHANC}
+      ENABLE_ORTHANC: ${ENABLE_ORTHANC:-false}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/deploy/eip-mysql-reconcile.sh:/usr/local/bin/eip-db-reconcile:ro
+    entrypoint: ["bash", "/usr/local/bin/eip-db-reconcile"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  keycloak:
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      keycloak-db-reconcile:
+        condition: service_completed_successfully
+      env-substitution:
+        condition: service_completed_successfully
+
+  eip-odoo-openmrs:
+    depends_on:
+      eip-db-reconcile:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    environment:
+      # These routes do not use JMS. Spring Boot otherwise contributes a
+      # permanently-DOWN broker check even when Camel, both databases and the
+      # route readiness checks are all UP.
+      MANAGEMENT_HEALTH_JMS_ENABLED: "false"
+
+  eip-openmrs-senaite:
+    depends_on:
+      eip-db-reconcile:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    environment:
+      MANAGEMENT_HEALTH_JMS_ENABLED: "false"
+
+  eip-openmrs-orthanc:
+    profiles: [orthanc]
+    depends_on:
+      eip-db-reconcile:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+      orthanc:
+        condition: service_healthy
+    environment:
+      MANAGEMENT_HEALTH_JMS_ENABLED: "false"
+
+  # Cleanup automation never prunes containers or volumes. These labels make
+  # the data boundary explicit and machine-verifiable for any future tooling.
+  mysql:
+    ports: !reset []
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: "database"
+
+  postgresql:
+    ports: !reset []
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: "database"
+
+  # Ozone interpolates generated volume names directly into service mounts but
+  # declares only the literal default names at top level. Use stable Compose
+  # keys whose engine-level names come from the OpenBao materialization.
+  # Public access belongs to the single TLS proxy introduced by W8, never a
+  # direct host port that bypasses Cloudflare and the origin certificate.
+  orthanc:
+    profiles: [orthanc]
+    ports: !reset []
+    depends_on:
+      orthanc-auth-service:
+        condition: service_healthy
+    healthcheck:
+      # Stone already requires /system to be anonymously reachable. Reuse that
+      # intended upstream path without opening a second readiness bypass.
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8042/system', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
+  # Orthanc Explorer 2 delegates browser authorization to this internal
+  # companion. It is built from the pinned in-tree Orthanc Team source and is
+  # never published directly by nginx or Cloudflare.
+  orthanc-auth-service:
+    profiles: [orthanc]
+    image: srx-his/orthanc-auth-service:${SRX_RELEASE_TAG:-development}
+    restart: unless-stopped
+    environment:
+      ENABLE_KEYCLOAK: "true"
+      KEYCLOAK_URI: http://keycloak:8080/realms/sekmet/
+      PERMISSIONS_FILE_PATH: /orthanc_auth_service/permissions.json
+      PUBLIC_ORTHANC_ROOT: ${SERVER_SCHEME}://${ORTHANC_HOSTNAME}/
+      PUBLIC_OHIF_ROOT: ${SERVER_SCHEME}://${ORTHANC_HOSTNAME}/ohif/
+      OHIF_DATA_SOURCE: "dicom-web"
+      PUBLIC_LANDING_ROOT: ${SERVER_SCHEME}://${ORTHANC_HOSTNAME}/ui/app/token-landing.html
+      SECRET_KEY: ${ORTHANC_AUTH_SERVICE_SECRET}
+      USERS: '{"orthanc":"${ORTHANC_AUTH_SERVICE_PASSWORD}"}'
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/orthanc/permissions.json:/orthanc_auth_service/permissions.json:ro
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 15s
+    networks:
+      - ozone
+
+  demo-data:
+    # Seed activation is an explicit operator action. Ordinary up/restart and
+    # cold initialization must never create or restart this one-shot service.
+    profiles: [manual-seed]
+    restart: "no"
+    environment:
+      OPENMRS_DEMO_DATA_ENABLED: ${DEMO}
+      OPENMRS_DEMO_PATIENTS: ${NUMBER_OF_DEMO_PATIENTS}
+
+  # Ozone's agent defaults to a host.docker.internal Loki endpoint, but this VPS
+  # has none. Keep logs inside the compose topology and pin the otherwise-moving
+  # `latest` image to the OCI index resolved on 2026-08-21.
+  grafana-agent:
+    image: grafana/agent@sha256:473928c1cace5a23fdb1c187dba4ec0fe733d4627ae65383861a7beb997db88c
+    environment:
+      LOKI_URL: http://loki:3100/loki/api/v1/push
+    volumes: !override
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/log:/var/log:ro
+      - /etc/machine-id:/etc/machine-id:ro
+      - ${DISTRO_PATH}/srx-runtime/logging/agent-config.yaml:/etc/grafana-agent/config.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - logging
+
+  # Backup state is a Compose-owned project volume so the exact live reset
+  # removes it. The inherited relative host directory was both worktree-coupled
+  # and outside Compose volume lifecycle.
+  backup:
+    environment:
+      TZ: ${TIMEZONE:-Africa/Cairo}
+      CRON_SCHEDULE: "0 4 * * *"
+    volumes: !override
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - /opt/srx-his-secrets-state/lifecycle.lock:/run/srx-his-locks/lifecycle.lock:ro
+      - backup-data:/restic_data
+      - restic_cache:/cache
+
+  # Loki is an internal log sink, not another public endpoint. Ozone publishes
+  # 3100 to the host; remove that exposure and leave only the logging network.
+  loki:
+    ports: !reset []
+    networks:
+      - logging
+
+  redis:
+    ports: !reset []
+
+  redis-insight:
+    ports: !reset []
+
+networks:
+  logging:
+
+volumes:
+  backup-data:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: "backup"
+  mysql-data:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: "database"
+  postgresql-data:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: "database"

@@ -1,0 +1,5 @@
+id,pricelist_id/id,applied_on,categ_id/id,base,base_pricelist_id/id,compute_price,min_quantity,percent_price,price_surcharge
+init.pricelist_rule_discounted_all,init.product_pricelist_discounted,All Products,,Other Pricelist,init.product_pricelist_hospital_tariff,Percentage,0,20,0
+init.pricelist_rule_insured_lab,init.product_pricelist_insured_patients,Product Category,init.categ_services_lab_test_orders,Other Pricelist,init.product_pricelist_hospital_tariff,Formula,0,0,5
+init.pricelist_rule_insured_drugs,init.product_pricelist_insured_patients,Product Category,init.categ_products_drug_orders,Other Pricelist,init.product_pricelist_hospital_tariff,Formula,0,0,0.12
+init.pricelist_rule_insured_all,init.product_pricelist_insured_patients,All Products,,Other Pricelist,init.product_pricelist_hospital_tariff,Formula,0,0,0

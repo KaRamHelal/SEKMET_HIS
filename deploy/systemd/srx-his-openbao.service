@@ -1,0 +1,28 @@
+[Unit]
+Description=SRX HIS automatic OpenBao unseal and deployment-secret materialization
+Documentation=file:/opt/srx-his/docs/operations/openbao-deployment-secrets.md
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/srx-his
+ExecStart=/usr/bin/bash /opt/srx-his/deploy/srx-compose.sh secrets boot
+Restart=on-failure
+RestartSec=10s
+TimeoutStartSec=2m
+User=root
+UMask=0077
+RuntimeDirectory=srx-his
+RuntimeDirectoryMode=0700
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/srx-his-secrets-state /run/srx-his
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

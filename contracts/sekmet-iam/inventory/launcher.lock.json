@@ -1,0 +1,1 @@
+{"schemaVersion":1,"applicationId":"launcher","capturedAt":"2026-08-30","sourcePaths":["deploy/branding/apps/index.html","docs/architecture/identity-edge-and-session.md"],"nativeAccessModels":[],"assignable":false,"finding":"The launcher may filter navigation from claims but never grants or enforces application authorization."}

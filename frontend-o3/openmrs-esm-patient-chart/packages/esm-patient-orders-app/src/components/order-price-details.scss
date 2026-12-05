@@ -1,0 +1,44 @@
+@use '@carbon/type';
+@use '@carbon/layout';
+
+.priceDetailsContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.priceLabel {
+  @include type.type-style('heading-compact-01');
+  padding-inline-end: layout.$spacing-02;
+}
+
+.priceToolTip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.priceToolTipTrigger {
+  display: flex;
+  padding: 0 0 0 layout.$spacing-02;
+  border: none;
+  outline: none;
+}
+
+.unit,
+.context {
+  color: var(--cds-text-secondary, #525252);
+}
+
+.context {
+  @include type.type-style('label-01');
+  margin-top: layout.$spacing-01;
+}
+
+.unavailable {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary, #525252);
+  text-align: center;
+}

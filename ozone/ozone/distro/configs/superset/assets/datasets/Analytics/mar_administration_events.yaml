@@ -1,0 +1,243 @@
+table_name: mar_administration_events
+main_dttm_col: obs_date_time
+description: Documented medication administration events from bedside MAR
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: public
+sql: |-
+  SELECT
+      o.obs_id,
+      o.obs_date_time,
+      o.patient_uuid,
+      o.encounter_uuid,
+      o.location,
+      o.question_label,
+      o.answer_coded AS administration_status,
+      o.obs_voided,
+      o.obs_void_reason,
+      o.date_created,
+      e.encounter_type,
+      e.encounter_type_uuid,
+      e.encounter_voided,
+      e.visit_uuid
+  FROM observations o
+  INNER JOIN encounters e ON o.encounter_uuid = e.encounter_uuid
+  WHERE e.encounter_type_uuid = '2fae9b3a-5f34-4b57-a3f8-6e5971a81201'
+    AND (o.question_label LIKE '%Medication administration status%' OR o.question_label = 'Medication administration status')
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: c4e51872-9b2f-48d6-a218-98e3b567a101
+version: 1.0.0
+database_uuid: 4e5f4045-a62d-4964-b719-58229a60e7fe
+metrics:
+- metric_name: count
+  verbose_name: COUNT(*)
+  metric_type: count
+  expression: COUNT(*)
+  description: Total administration records
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: completed_doses
+  verbose_name: Completed Doses
+  metric_type: count
+  expression: COUNT(CASE WHEN administration_status = 'Completed' AND NOT obs_voided AND NOT encounter_voided THEN 1 END)
+  description: Successfully administered medication doses
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: not_done_doses
+  verbose_name: Not Done Doses
+  metric_type: count
+  expression: COUNT(CASE WHEN administration_status = 'Not Done' AND NOT obs_voided AND NOT encounter_voided THEN 1 END)
+  description: Doses marked as Not Done with documented clinical rationale
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: voided_events
+  verbose_name: Voided Events
+  metric_type: count
+  expression: COUNT(CASE WHEN obs_voided OR encounter_voided THEN 1 END)
+  description: Retracted or voided administration events for quality audit
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: obs_id
+  verbose_name: Observation ID
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: obs_date_time
+  verbose_name: Administration Timestamp
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: patient_uuid
+  verbose_name: Patient UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encounter_uuid
+  verbose_name: Encounter UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: location
+  verbose_name: Ward / Location
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: question_label
+  verbose_name: Question Label
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: administration_status
+  verbose_name: Administration Status
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: obs_voided
+  verbose_name: Observation Voided
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: obs_void_reason
+  verbose_name: Void Reason
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: date_created
+  verbose_name: Date Created
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encounter_type
+  verbose_name: Encounter Type
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encounter_type_uuid
+  verbose_name: Encounter Type UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: encounter_voided
+  verbose_name: Encounter Voided
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: visit_uuid
+  verbose_name: Visit UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null

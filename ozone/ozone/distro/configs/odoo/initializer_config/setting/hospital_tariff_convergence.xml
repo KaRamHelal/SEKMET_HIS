@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      HIS-0020 D238: the Hospital tariff is the only service price owner.
+      The product loader keeps an existing product's list price (NO_UPDATE) and
+      a pricelist import only adds rules, so a database seeded before D238 keeps
+      service list prices and rules without a stable ID on the derived pricelists.
+      This converges that retained state once; on a new database both searches
+      are empty because services are created with a zero list price and the
+      derived pricelists only have the rules of derived-pricelists.csv.
+      Tariff rules price product templates; rules seeded before that priced
+      the variant, so both shapes are read.
+    -->
+    <function model="product.template" name="write">
+        <value model="product.template"
+               eval="obj().env['product.pricelist.item'].search([('pricelist_id', 'in', obj().env['ir.model.data'].search([('module', '=', 'init'), ('name', '=', 'product_pricelist_hospital_tariff'), ('model', '=', 'product.pricelist')]).mapped('res_id'))]).mapped(lambda item: item.product_tmpl_id or item.product_id.product_tmpl_id).ids"/>
+        <value eval="{'list_price': 0.0}"/>
+    </function>
+    <!-- Derived-pricelist rules are owned by hospital_tariff/derived-pricelists.csv
+         under stable init IDs; rules without one are legacy or duplicate imports. -->
+    <function model="product.pricelist.item" name="unlink">
+        <value model="product.pricelist.item"
+               eval="obj().search([('pricelist_id', 'in', obj().env['ir.model.data'].search([('module', '=', 'init'), ('name', 'in', ['product_pricelist_discounted', 'product_pricelist_insured_patients']), ('model', '=', 'product.pricelist')]).mapped('res_id')), ('id', 'not in', obj().env['ir.model.data'].search([('module', '=', 'init'), ('model', '=', 'product.pricelist.item')]).mapped('res_id'))]).ids"/>
+    </function>
+</odoo>

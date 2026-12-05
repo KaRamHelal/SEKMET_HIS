@@ -1,0 +1,57 @@
+# syntax=docker/dockerfile:1.7
+FROM tomcat:9-jdk17-corretto@sha256:c0656fe516321bd087473fe070911cd74175ab125243c94cee28edaa2c93729e
+
+RUN yum -y update \
+    && yum -y install curl mariadb \
+    && yum clean all \
+    && rm -rf /usr/local/tomcat/webapps/*
+
+# infrastructure: tini is a pinned process supervisor, not application source.
+ARG TARGETARCH
+ARG TINI_VERSION=v0.19.0
+ARG TINI_URL="https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini"
+ARG TINI_SHA="93dcc18adc78c65a028a84799ecf8ad40c936fdfc5f2a57b1acda5a8117fa82c"
+ARG TINI_SHA_ARM64="07952557df20bfd2a95f9bef198b445e006171969499a1d361bd9e6f8e5e0e81"
+RUN if [ "$TARGETARCH" = "arm64" ]; then TINI_URL="${TINI_URL}-arm64" TINI_SHA="$TINI_SHA_ARM64"; fi \
+    && curl -fsSL -o /usr/bin/tini "$TINI_URL" \
+    && echo "$TINI_SHA  /usr/bin/tini" | sha256sum -c \
+    && chmod g+rx /usr/bin/tini
+
+RUN sed -i '/Connector port="8080"/a URIEncoding="UTF-8" relaxedPathChars="[]|" relaxedQueryChars="[]|{}^&#x5c;&#x60;&quot;&lt;&gt;"' \
+      /usr/local/tomcat/conf/server.xml \
+    && chmod -R g+rx /usr/local/tomcat \
+    && touch /usr/local/tomcat/bin/setenv.sh \
+    && chmod g+w /usr/local/tomcat/bin/setenv.sh \
+    && chmod -R g+w /usr/local/tomcat/webapps /usr/local/tomcat/logs /usr/local/tomcat/work /usr/local/tomcat/temp \
+    && mkdir -p \
+      /usr/local/tomcat/conf/Catalina/localhost \
+      /openmrs/data/modules \
+      /openmrs/data/owa \
+      /openmrs/data/configuration \
+      /openmrs/data/configuration_checksums \
+      /openmrs/data/complex_obs \
+      /openmrs/distribution/openmrs_core \
+      /openmrs/distribution/openmrs_modules \
+    && chmod -R g+rw /usr/local/tomcat/conf/Catalina /openmrs \
+    && chown 1001:0 /openmrs \
+    && chown -R 1001:0 \
+      /usr/local/tomcat/conf/Catalina \
+      /usr/local/tomcat/webapps \
+      /usr/local/tomcat/logs \
+      /usr/local/tomcat/work \
+      /usr/local/tomcat/temp \
+      /openmrs/data
+
+COPY wait-for-it.sh startup-init.sh startup.sh /openmrs/
+COPY LICENSE /openmrs/LICENSE
+COPY --from=artifacts /openmrs/core/openmrs.war /openmrs/distribution/openmrs_core/openmrs.war
+COPY --from=artifacts /openmrs/modules/ /openmrs/distribution/openmrs_modules/
+COPY --from=artifacts /SOURCE_REVISION /openmrs/SOURCE_REVISION
+
+RUN chmod g+x /openmrs/wait-for-it.sh /openmrs/startup-init.sh /openmrs/startup.sh
+
+WORKDIR /openmrs
+EXPOSE 8080
+USER 1001
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["/openmrs/startup.sh"]

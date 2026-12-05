@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_occupancy_billing" model="ir.ui.view">
+        <field name="name">sale.order.occupancy.billing</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="after">
+                <field name="srx_billing_responsibility" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+                <field name="srx_coverage_id" domain="[('patient_id', '=', partner_id)]" invisible="srx_billing_responsibility != 'coverage'" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_srx_bed_occupancy_tree" model="ir.ui.view">
+        <field name="name">srx.bed.occupancy.tree</field>
+        <field name="model">srx.bed.occupancy</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="resource_uuid"/>
+                <field name="patient_id"/>
+                <field name="sale_order_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="quantity"/>
+                <field name="daily_rate"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="billing_responsibility"/>
+                <field name="state"/>
+                <field name="status_detail" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_bed_occupancy_form" model="ir.ui.view">
+        <field name="name">srx.bed.occupancy.form</field>
+        <field name="model">srx.bed.occupancy</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_reconcile" type="object" string="Reconcile Native Accounting" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer" invisible="state != 'reconciliation_required'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Clinical source">
+                            <field name="resource_uuid"/>
+                            <field name="revision"/>
+                            <field name="patient_uuid"/>
+                            <field name="encounter_uuid"/>
+                            <field name="visit_uuid"/>
+                            <field name="bed_uuid"/>
+                            <field name="bed_type_uuid"/>
+                            <field name="ward_location_uuid"/>
+                            <field name="room_location_uuid"/>
+                        </group>
+                        <group string="Interval">
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="effective_start_datetime"/>
+                            <field name="voided"/>
+                            <field name="quantity"/>
+                            <field name="company_location_uuid"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Frozen commercial context">
+                            <field name="product_id"/>
+                            <field name="pricelist_id"/>
+                            <field name="pricelist_item_id"/>
+                            <field name="currency_id"/>
+                            <field name="daily_rate"/>
+                            <field name="billing_responsibility"/>
+                            <field name="coverage_id"/>
+                            <field name="payer_plan_id"/>
+                            <field name="payer_id"/>
+                            <field name="coverage_percent"/>
+                            <field name="patient_percent"/>
+                        </group>
+                        <group string="Native lineage">
+                            <field name="patient_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="sale_line_id"/>
+                            <field name="reconciliation_move_id"/>
+                            <field name="adjustment_id"/>
+                            <field name="status_detail"/>
+                            <field name="digest"/>
+                            <field name="conflict_digest"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_payer_plan_tree" model="ir.ui.view">
+        <field name="name">srx.payer.plan.tree</field>
+        <field name="model">srx.payer.plan</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="payer_id"/>
+                <field name="payer_type"/>
+                <field name="coverage_percent"/>
+                <field name="patient_percent"/>
+                <field name="requires_eligibility" optional="hide"/>
+                <field name="requires_authorization" optional="hide"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_payer_plan_form" model="ir.ui.view">
+        <field name="name">srx.payer.plan.form</field>
+        <field name="model">srx.payer.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="payer_id"/>
+                            <field name="payer_type"/>
+                            <field name="external_identifier"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="coverage_percent"/>
+                            <field name="patient_percent"/>
+                            <field name="annual_limit"/>
+                            <field name="currency_id"/>
+                            <field name="requires_eligibility"/>
+                            <field name="requires_authorization"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_patient_coverage_tree" model="ir.ui.view">
+        <field name="name">srx.patient.coverage.tree</field>
+        <field name="model">srx.patient.coverage</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="plan_id"/>
+                <field name="member_identifier"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_patient_coverage_form" model="ir.ui.view">
+        <field name="name">srx.patient.coverage.form</field>
+        <field name="model">srx.patient.coverage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="openmrs_patient_uuid" readonly="1"/>
+                            <field name="plan_id"/>
+                            <field name="member_identifier"/>
+                        </group>
+                        <group>
+                            <field name="subscriber_name"/>
+                            <field name="relationship"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Recorded FHIR representation">
+                        <field name="fhir_coverage" widget="json"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_eligibility_check_tree" model="ir.ui.view">
+        <field name="name">srx.eligibility.check.tree</field>
+        <field name="model">srx.eligibility.check</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="request_identifier"/>
+                <field name="coverage_id"/>
+                <field name="openmrs_visit_uuid" optional="hide"/>
+                <field name="request_date"/>
+                <field name="response_date"/>
+                <field name="outcome"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_eligibility_check_form" model="ir.ui.view">
+        <field name="name">srx.eligibility.check.form</field>
+        <field name="model">srx.eligibility.check</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="request_identifier"/>
+                            <field name="coverage_id"/>
+                            <field name="openmrs_visit_uuid"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="response_date"/>
+                            <field name="outcome"/>
+                            <field name="error_message" invisible="outcome != 'error'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recorded request"><field name="request_fhir" widget="json"/></page>
+                        <page string="Recorded response"><field name="response_fhir" widget="json"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_prior_authorization_tree" model="ir.ui.view">
+        <field name="name">srx.prior.authorization.tree</field>
+        <field name="model">srx.prior.authorization</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="request_identifier"/>
+                <field name="authorization_identifier"/>
+                <field name="coverage_id"/>
+                <field name="openmrs_visit_uuid" optional="hide"/>
+                <field name="request_date"/>
+                <field name="approved_amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_prior_authorization_form" model="ir.ui.view">
+        <field name="name">srx.prior.authorization.form</field>
+        <field name="model">srx.prior.authorization</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar"/></header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="request_identifier"/>
+                            <field name="authorization_identifier"/>
+                            <field name="coverage_id"/>
+                            <field name="openmrs_visit_uuid"/>
+                        </group>
+                        <group>
+                            <field name="request_date"/>
+                            <field name="valid_to"/>
+                            <field name="approved_amount"/>
+                            <field name="currency_id"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recorded request"><field name="request_fhir" widget="json"/></page>
+                        <page string="Recorded response"><field name="response_fhir" widget="json"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_hospital_claim_tree" model="ir.ui.view">
+        <field name="name">srx.hospital.claim.tree</field>
+        <field name="model">srx.hospital.claim</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="claim_identifier"/>
+                <field name="patient_id"/>
+                <field name="coverage_id"/>
+                <field name="service_date"/>
+                <field name="claimed_amount" sum="Claimed"/>
+                <field name="approved_amount" sum="Approved"/>
+                <field name="paid_amount" sum="Paid"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_hospital_claim_form" model="ir.ui.view">
+        <field name="name">srx.hospital.claim.form</field>
+        <field name="model">srx.hospital.claim</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate_claim" type="object" string="Validate" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_finalize" type="object" string="Finalize Internally" class="oe_highlight" invisible="state != 'validated'"/>
+                    <button name="action_mark_accepted" type="object" string="Accept" invisible="state not in ['ready', 'partial']"/>
+                    <button name="action_mark_partial" type="object" string="Partial Approval" invisible="state not in ['ready', 'accepted']"/>
+                    <button name="action_mark_denied" type="object" string="Deny" invisible="state not in ['ready', 'accepted', 'partial']"/>
+                    <button name="action_mark_paid" type="object" string="Record Paid" invisible="state not in ['accepted', 'partial']"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ['paid', 'cancelled']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="claim_identifier"/>
+                            <field name="patient_id"/>
+                            <field name="openmrs_patient_uuid" readonly="1"/>
+                            <field name="openmrs_visit_uuid"/>
+                        </group>
+                        <group>
+                            <field name="coverage_id"/>
+                            <field name="authorization_id"/>
+                            <field name="service_date"/>
+                            <field name="finalized_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="product_id"/>
+                            <field name="source_resource_type" optional="hide"/>
+                            <field name="source_resource_uuid" optional="hide"/>
+                            <field name="quantity"/>
+                            <field name="unit_price"/>
+                            <field name="claimed_amount" sum="Claimed"/>
+                            <field name="approved_amount" sum="Approved"/>
+                            <field name="paid_amount" sum="Paid"/>
+                            <field name="patient_responsibility" sum="Patient"/>
+                            <field name="denial_code" optional="hide"/>
+                            <field name="denial_reason" optional="hide"/>
+                        </tree>
+                    </field>
+                    <notebook>
+                        <page string="FHIR Claim"><field name="claim_fhir" widget="json" readonly="1"/></page>
+                        <page string="Recorded response"><field name="response_fhir" widget="json"/></page>
+                        <page string="Appeals">
+                            <field name="appeal_ids">
+                                <tree>
+                                    <field name="appeal_identifier"/>
+                                    <field name="reason"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_claim_appeal_tree" model="ir.ui.view">
+        <field name="name">srx.claim.appeal.tree</field>
+        <field name="model">srx.claim.appeal</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="appeal_identifier"/>
+                <field name="claim_id"/>
+                <field name="reason"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_claim_appeal_form" model="ir.ui.view">
+        <field name="name">srx.claim.appeal.form</field>
+        <field name="model">srx.claim.appeal</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_finalize" type="object" string="Finalize Internally" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="appeal_identifier"/>
+                        <field name="claim_id"/>
+                        <field name="reason"/>
+                    </group>
+                    <notebook>
+                        <page string="Supporting information"><field name="supporting_information" widget="json"/></page>
+                        <page string="FHIR request"><field name="request_fhir" widget="json" readonly="1"/></page>
+                        <page string="Recorded response"><field name="response_fhir" widget="json"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_srx_remittance_tree" model="ir.ui.view">
+        <field name="name">srx.remittance.tree</field>
+        <field name="model">srx.remittance</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="payer_id"/>
+                <field name="external_identifier"/>
+                <field name="received_at"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_remittance_form" model="ir.ui.view">
+        <field name="name">srx.remittance.form</field>
+        <field name="model">srx.remittance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><field name="state" widget="statusbar"/></header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="payer_id"/>
+                            <field name="external_identifier"/>
+                            <field name="received_at"/>
+                        </group>
+                        <group>
+                            <field name="total_amount"/>
+                            <field name="currency_id"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="claim_id"/>
+                            <field name="claim_line_id"/>
+                            <field name="approved_amount"/>
+                            <field name="paid_amount"/>
+                            <field name="patient_responsibility"/>
+                            <field name="adjustment_code" optional="hide"/>
+                            <field name="denial_code" optional="hide"/>
+                            <field name="denial_reason" optional="hide"/>
+                        </tree>
+                    </field>
+                    <group string="Recorded explanation of benefit">
+                        <field name="fhir_explanation_of_benefit" widget="json"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_srx_payer_plan" model="ir.actions.act_window">
+        <field name="name">Payer Plans</field>
+        <field name="res_model">srx.payer.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_patient_coverage" model="ir.actions.act_window">
+        <field name="name">Patient Coverage</field>
+        <field name="res_model">srx.patient.coverage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_eligibility_check" model="ir.actions.act_window">
+        <field name="name">Eligibility Checks</field>
+        <field name="res_model">srx.eligibility.check</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_prior_authorization" model="ir.actions.act_window">
+        <field name="name">Prior Authorizations</field>
+        <field name="res_model">srx.prior.authorization</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_hospital_claim" model="ir.actions.act_window">
+        <field name="name">Claims</field>
+        <field name="res_model">srx.hospital.claim</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_claim_appeal" model="ir.actions.act_window">
+        <field name="name">Appeals</field>
+        <field name="res_model">srx.claim.appeal</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_remittance" model="ir.actions.act_window">
+        <field name="name">Remittances</field>
+        <field name="res_model">srx.remittance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_srx_bed_occupancy" model="ir.actions.act_window">
+        <field name="name">Bed Occupancy</field>
+        <field name="res_model">srx.bed.occupancy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_srx_payer_plan" name="Payer Plans" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_payer_plan" sequence="20"/>
+    <menuitem id="menu_srx_patient_coverage" name="Coverage" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_patient_coverage" sequence="30"/>
+    <menuitem id="menu_srx_eligibility_check" name="Eligibility" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_eligibility_check" sequence="40"/>
+    <menuitem id="menu_srx_prior_authorization" name="Prior Authorizations" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_prior_authorization" sequence="50"/>
+    <menuitem id="menu_srx_hospital_claim" name="Claims" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_hospital_claim" sequence="60"/>
+    <menuitem id="menu_srx_claim_appeal" name="Appeals" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_claim_appeal" sequence="70"/>
+    <menuitem id="menu_srx_remittance" name="Remittances" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_remittance" sequence="80"/>
+    <menuitem id="menu_srx_bed_occupancy" name="Bed Occupancy" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_bed_occupancy" sequence="90" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+</odoo>

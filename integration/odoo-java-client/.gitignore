@@ -1,0 +1,24 @@
+/doc
+/dist
+/bin/
+/target/
+
+# IDE stuff
+.vscode
+.project
+.classpath
+.settings/
+
+# properties file holding connection data for integration test
+demodb.properties
+
+# Intellij IDEA stuff
+.idea/*
+*.iml
+
+# Netbeans stuff
+nbactions.xml
+nbproject/
+
+# OS stuff
+.directory

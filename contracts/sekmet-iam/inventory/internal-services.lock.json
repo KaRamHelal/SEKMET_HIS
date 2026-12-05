@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "applicationId": "internal-services",
+  "capturedAt": "2026-09-05",
+  "sourcePaths": [
+    "deploy/application-component-lock.json",
+    "ozone/ozone/distro/configs/keycloak/realms/sekmet-realm.json",
+    "tools/reconcile-sekmet-identity.sh"
+  ],
+  "machinePrincipals": [
+    {
+      "id": "eip",
+      "clientId": "eip",
+      "serviceAccountClientId": "eip",
+      "serviceAccountUsername": "service-account-eip",
+      "status": "active",
+      "assignable": false,
+      "portalVisible": false,
+      "enabledBy": "orthanc",
+      "grants": [
+        "orthanc.role.radiology-technician"
+      ],
+      "tokenRoleSourceClientId": "sekmet-pacs",
+      "tokenClaim": "realm_access.roles",
+      "touchpoints": [
+        "TP14"
+      ]
+    }
+  ],
+  "otherMachineIdentityClasses": [
+    "keycloak-admin-sa",
+    "analytics internal services",
+    "sekmet-partner external FHIR verifier (HIS-0031): client_credentials only, no Keycloak role projection; OpenMRS authorization comes from the FHIR Partner Read role on service-account-sekmet-partner"
+  ],
+  "assignable": false,
+  "finding": "Machine principals are release-reconciled IAM desired state, never hospital staff collections. The existing shared eip principal conditionally receives only the existing Orthanc Radiology Technician client role; no application role or behavior changes."
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json.openmrs.org/routes.schema.json",
+  "backendDependencies": {
+    "fhir2": ">=1.2",
+    "webservices.rest": ">=2.2.0 <4.0.0",
+    "erp": ">=2.2.0-0"
+  },
+  "extensions": [
+    {
+      "name": "patient-billing-status-overview-widget",
+      "component": "patientBillingStatusOverview",
+      "slot": "patient-chart-summary-dashboard-slot"
+    },
+    {
+      "name": "queue-row-cash-collection",
+      "component": "queueRowCashCollection",
+      "slot": "queue-table-cash-slot"
+    },
+    {
+      "name": "cashier-desk-dashboard-link",
+      "component": "cashierDeskDashboardLink",
+      "slot": "homepage-dashboard-slot",
+      "meta": {
+        "name": "cashier-desk",
+        "slot": "cashier-desk-dashboard-slot",
+        "title": "Cashier desk"
+      },
+      "privileges": [
+        "Collect Outpatient Cash"
+      ]
+    },
+    {
+      "name": "cashier-desk-dashboard",
+      "component": "cashierDesk",
+      "slot": "cashier-desk-dashboard-slot"
+    }
+  ],
+  "modals": [
+    {
+      "name": "cashier-tender-modal",
+      "component": "cashTenderModal"
+    },
+    {
+      "name": "cashier-receipt-modal",
+      "component": "receiptModal"
+    },
+    {
+      "name": "cashier-discount-modal",
+      "component": "requestDiscountModal"
+    },
+    {
+      "name": "cashier-refund-modal",
+      "component": "requestRefundModal"
+    },
+    {
+      "name": "cashier-deposit-modal",
+      "component": "recordDepositModal"
+    }
+  ]
+}

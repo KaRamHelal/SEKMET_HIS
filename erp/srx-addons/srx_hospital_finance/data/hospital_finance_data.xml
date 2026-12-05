@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_srx_discount_request" model="ir.sequence">
+        <field name="name">Hospital Discount Request</field>
+        <field name="code">srx.discount.request</field>
+        <field name="prefix">DISC/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_srx_refund_request" model="ir.sequence">
+        <field name="name">Hospital Refund Request</field>
+        <field name="code">srx.refund.request</field>
+        <field name="prefix">REF/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_srx_outpatient_payment_attempt" model="ir.sequence">
+        <field name="name">Outpatient Payment Attempt</field>
+        <field name="code">srx.outpatient.payment.attempt</field>
+        <field name="prefix">OPAY/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_srx_stock_requisition" model="ir.sequence">
+        <field name="name">Hospital Stock Requisition</field>
+        <field name="code">srx.stock.requisition</field>
+        <field name="prefix">REQ/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

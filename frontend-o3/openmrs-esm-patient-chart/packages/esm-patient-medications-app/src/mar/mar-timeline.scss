@@ -1,0 +1,342 @@
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+
+.marContainer {
+  margin-block: $spacing-05;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-06;
+}
+
+.marHeaderBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-04;
+  padding: $spacing-05;
+  background-color: $layer-01;
+  border-inline-start: 4px solid $interactive;
+  border-radius: 4px;
+}
+
+.marTitleSection {
+  h3 {
+    @include type-style('heading-03');
+    margin: 0;
+  }
+  p {
+    @include type-style('body-compact-01');
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.marStatsRow {
+  display: flex;
+  gap: $spacing-04;
+  flex-wrap: wrap;
+}
+
+.marStatCard {
+  background-color: $layer-02;
+  padding: $spacing-04 $spacing-05;
+  border-radius: 4px;
+  min-width: 140px;
+  border: 1px solid $border-subtle-01;
+
+  .statNumber {
+    @include type-style('heading-04');
+    display: block;
+    margin-bottom: $spacing-02;
+  }
+
+  .statLabel {
+    @include type-style('label-01');
+    color: $text-secondary;
+    text-transform: uppercase;
+  }
+}
+
+.statOverdue {
+  border-color: $support-error;
+  .statNumber {
+    color: $support-error;
+  }
+}
+
+.statDue {
+  border-color: $interactive;
+  .statNumber {
+    color: $interactive;
+  }
+}
+
+.statCompleted {
+  border-color: $support-success;
+  .statNumber {
+    color: $support-success;
+  }
+}
+
+.marSection {
+  background-color: $background;
+  border: 1px solid $border-subtle-01;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.marSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-04 $spacing-05;
+  background-color: $layer-01;
+  border-bottom: 1px solid $border-subtle-01;
+
+  h4 {
+    @include type-style('heading-02');
+    margin: 0;
+  }
+}
+
+.marTable {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: $spacing-04 $spacing-05;
+    text-align: start;
+    border-bottom: 1px solid $border-subtle-01;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: $layer-accent-01;
+    color: $text-secondary;
+    @include type-style('label-01');
+    text-transform: uppercase;
+  }
+}
+
+.medicationCell {
+  min-width: 240px;
+
+  .drugTitle {
+    @include type-style('heading-compact-01');
+    display: block;
+    color: $text-primary;
+  }
+
+  .dosageInstructions {
+    @include type-style('body-compact-01');
+    color: $text-secondary;
+    margin-top: $spacing-02;
+  }
+
+  .orderMeta {
+    @include type-style('helper-text-01');
+    color: $text-placeholder;
+    margin-top: $spacing-02;
+  }
+}
+
+.roundsCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+  align-items: center;
+}
+
+.roundTile {
+  padding: $spacing-03 $spacing-04;
+  border-radius: 4px;
+  border: 1px solid $border-subtle-01;
+  min-width: 90px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  background-color: $layer-01;
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .roundTime {
+    @include type-style('heading-compact-01');
+    display: block;
+  }
+
+  .roundStatusLabel {
+    @include type-style('helper-text-01');
+    display: block;
+    margin-top: $spacing-01;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .roundSubtext {
+    @include type-style('helper-text-01');
+    display: block;
+    margin-top: $spacing-01;
+    font-size: 0.75rem;
+  }
+}
+
+.roundTileCompleted {
+  background-color: #defbe6;
+  border-color: #24a148;
+  color: #0e6027;
+
+  .roundStatusLabel {
+    color: #0e6027;
+  }
+}
+
+.roundTileNotDone {
+  background-color: #fff1f1;
+  border-color: #da1e28;
+  color: #750e13;
+
+  .roundStatusLabel {
+    color: #da1e28;
+  }
+}
+
+.roundTileDue {
+  background-color: #edf5ff;
+  border-color: #0f62fe;
+  color: #0043ce;
+
+  .roundStatusLabel {
+    color: #0043ce;
+  }
+}
+
+.roundTileOverdue {
+  background-color: #fff8e1;
+  border-color: #da1e28;
+  color: #da1e28;
+  font-weight: bold;
+
+  .roundStatusLabel {
+    color: #da1e28;
+  }
+}
+
+.roundTileScheduled {
+  background-color: #f4f4f4;
+  border-color: #e0e0e0;
+  color: #525252;
+
+  .roundStatusLabel {
+    color: #6f6f6f;
+  }
+}
+
+.actionsCell {
+  white-space: nowrap;
+  display: flex;
+  gap: $spacing-03;
+  align-items: center;
+}
+
+.prnSection {
+  margin-top: $spacing-05;
+}
+
+.emptyStateContainer {
+  padding: $spacing-07;
+  text-align: center;
+  color: $text-secondary;
+}
+
+/* Modals */
+.marModal {
+  :global(.cds--modal-container) {
+    max-width: 580px;
+  }
+}
+
+.fiveRightsCard {
+  background-color: $layer-01;
+  padding: $spacing-05;
+  border-radius: 4px;
+  border: 1px solid $border-subtle-01;
+  margin-bottom: $spacing-05;
+}
+
+.fiveRightsTitle {
+  @include type-style('heading-compact-01');
+  margin-top: 0;
+  margin-bottom: $spacing-04;
+  color: $interactive;
+}
+
+.rightsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-03 $spacing-05;
+}
+
+.rightItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.rightLabel {
+  @include type-style('label-01');
+  color: $text-secondary;
+}
+
+.rightValue {
+  @include type-style('body-compact-01');
+  color: $text-primary;
+  margin-top: $spacing-01;
+}
+
+.doseInputRow {
+  display: flex;
+  gap: $spacing-04;
+  align-items: flex-end;
+}
+
+.doseField {
+  flex: 2;
+}
+
+.unitField {
+  flex: 1;
+}
+
+.omissionSummaryCard {
+  background-color: $layer-01;
+  padding: $spacing-04;
+  border-radius: 4px;
+  margin-bottom: $spacing-05;
+
+  p {
+    margin: $spacing-01 0;
+    @include type-style('body-compact-01');
+  }
+}
+
+.reasonSelect {
+  margin-bottom: $spacing-05;
+}
+
+.commentTextArea {
+  margin-bottom: $spacing-04;
+}
+
+.voidWarningText {
+  color: $support-error;
+  @include type-style('body-compact-01');
+  margin-bottom: $spacing-04;
+}
+
+.formNotification {
+  margin-bottom: $spacing-04;
+}

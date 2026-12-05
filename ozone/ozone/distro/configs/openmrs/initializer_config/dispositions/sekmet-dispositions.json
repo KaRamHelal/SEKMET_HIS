@@ -1,0 +1,58 @@
+[
+  {
+    "uuid": "66de7f60-b73a-11e2-9e96-0800200c9a66",
+    "name": "disposition.admit",
+    "type": "ADMIT",
+    "conceptCode": "CIEL:168619",
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "8297651b-4046-11ef-ba6a-0242ac120002",
+    "name": "disposition.transfer",
+    "type": "TRANSFER",
+    "conceptCode": "CIEL:167731",
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "12129630-b698-11e2-9e96-0800200c9a66",
+    "name": "disposition.discharge",
+    "type": "DISCHARGE",
+    "conceptCode": "CIEL:169401",
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "903856fa-d158-4f96-b5b5-e7a0154a91d7",
+    "name": "disposition.transferOutside",
+    "conceptCode": "CIEL:167732",
+    "keepsVisitOpen": false,
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "41ce6529-9a47-45fc-85e8-3edbb81d5b71",
+    "name": "disposition.death",
+    "conceptCode": "CIEL:159",
+    "keepsVisitOpen": false,
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "158bca45-f270-4c64-8b18-fa9bd5c26892",
+    "name": "disposition.leftWithoutBeingSeen",
+    "conceptCode": "1e60e105-5d0e-4695-9508-8f4872ac011f",
+    "keepsVisitOpen": false,
+    "actions": [],
+    "additionalObs": []
+  },
+  {
+    "uuid": "94d1d6d3-501c-4563-ba49-b4de0596a8ac",
+    "name": "disposition.leftAgainstMedicalAdvice",
+    "conceptCode": "213e5419-02fe-4964-8bbd-314736343744",
+    "keepsVisitOpen": false,
+    "actions": [],
+    "additionalObs": []
+  }
+]

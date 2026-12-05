@@ -1,0 +1,14 @@
+{
+  "schemaVersion":2,
+  "applicationId":"senaite",
+  "capturedAt":"2026-08-30",
+  "sourcePaths":["lab/ftw.oidcauth/ftw/oidcauth/plugin.py","lab/ftw.oidcauth/ftw/oidcauth/tests/test_user_handler.py","lab/senaite.core/src/bika/lims/profiles/default/rolemap.xml","lab/senaite.core/src/senaite/core/profiles/default/rolemap.xml","lab/senaite.core/src/senaite/core/profiles/default/workflows","lab/senaite.monkeypatches/src/senaite/monkeypatches/security.py"],
+  "nativeCatalogue":"inventory/senaite-native.lock.json",
+  "nativeAccessModels":[
+    {"id":"senaite.role.manager","name":"Manager","status":"active","assignable":false},
+    {"id":"senaite.role.lab-manager","name":"LabManager","status":"active","assignable":true,"nativeContainerId":"LabManager","projection":{"clientId":"sekmet-laboratory","roleName":"LabManager"}},
+    {"id":"senaite.role.analyst","name":"Analyst","status":"active","assignable":true,"nativeContainerId":"Analyst","projection":{"clientId":"sekmet-laboratory","roleName":"Analyst"}},
+    {"id":"senaite.role.lab-clerk","name":"LabClerk","status":"active","assignable":true,"nativeContainerId":"LabClerk","projection":{"clientId":"sekmet-laboratory","roleName":"LabClerk"}}
+  ],
+  "finding":"OIDC admits the exact native role name. The catalogue binds the complete assembled Plone/SENAITE runtime role-permission map to one exact release while retaining source rolemaps, acquisition, workflow guards and the identity/FTP override as provenance; runtime equality is required before projection."
+}

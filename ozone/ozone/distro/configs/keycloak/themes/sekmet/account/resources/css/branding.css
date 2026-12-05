@@ -1,0 +1,25 @@
+:root {
+  --pf-v5-global--primary-color--100: #071f45;
+  --pf-v5-global--link--Color: #071f45;
+  --pf-v5-global--link--Color--hover: #c99018;
+}
+
+html[lang^="ar"],
+html[lang^="ar"] body,
+html[lang^="ar"] .pf-v5-c-page {
+  direction: rtl;
+}
+
+/* Language is fixed at the shared SEKMET login. Keep Keycloak's native locale
+   field available to its own loader, but do not present a second selector. */
+.pf-v5-c-form__group:has(label[for="attributes.locale"]) {
+  display: none;
+}
+
+/* The parent account theme supplies its own product artwork. Reuse the one
+   repository-owned SEKMET asset already served on the authentication host. */
+.pf-v5-c-masthead__brand img {
+  content: url("/__sekmet_branding/assets/sekmet_logo.svg");
+  width: 10rem;
+  height: auto;
+}

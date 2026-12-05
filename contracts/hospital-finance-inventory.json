@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "contract": "srx-hospital-finance-inventory",
+  "boundaryContract": "contracts/hospital-finance.yaml",
+  "rule": "Additive route and model inventories for the hospital finance boundary. Boundary semantics, ownership and prohibitions remain in the protected contract. Every entry here is enforced by generic invariants in tools/check-hospital-finance-contract.py; adding an entry never relaxes the boundary.",
+  "currentFinancialReadFacade": {
+    "endpoints": [
+      "/ws/rest/v1/erp/patients/{patientUuid}/financial-summary",
+      "/ws/rest/v1/erp/visits/{visitUuid}/financial-details"
+    ],
+    "cashCommand": {
+      "endpoint": "/ws/rest/v1/erp/outpatient-payments/collect-cash",
+      "requestFields": ["commandId", "serviceRequestUuid"],
+      "clinicalIdentity": "check-in-owned ReferralOrder projected as Consultation ServiceRequest",
+      "serverDerived": ["patient", "visit", "orderable", "display", "quantity", "company", "actor"],
+      "odooModel": "srx.outpatient.payment.attempt",
+      "odooMethods": ["srx_prepare_charge", "srx_begin_payment", "srx_finalize_payment"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "tender": "cash-only"
+    },
+    "statusQuery": {
+      "endpoint": "/ws/rest/v1/erp/outpatient-payments/status",
+      "requestParameters": ["patientUuid"],
+      "serverDerived": ["consultations", "orderable", "company"],
+      "odooModel": "srx.outpatient.payment.attempt",
+      "odooMethod": "srx_payment_status",
+      "financialWriter": "Odoo",
+      "mutates": false,
+      "browserCallsOdoo": false
+    },
+    "cashierSession": {
+      "endpoint": "/ws/rest/v1/erp/cashier/session",
+      "odooModel": "pos.session",
+      "odooMethods": ["srx_cashier_session_status", "srx_cashier_session_open", "srx_cashier_session_close"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "mutates": true,
+      "actor": "conveyed signed-in person (HIS-0020 D218)"
+    },
+    "cashierReceipt": {
+      "endpoint": "/ws/rest/v1/erp/cashier/receipt",
+      "odooModel": "srx.outpatient.payment.attempt",
+      "odooMethods": ["srx_payment_receipt"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "mutates": false,
+      "actor": "conveyed signed-in person (HIS-0020 D218)"
+    },
+    "cashierDiscountRequests": {
+      "endpoint": "/ws/rest/v1/erp/cashier/discount-requests",
+      "odooModel": "srx.discount.request",
+      "odooMethods": ["srx_cashier_request_discount", "srx_cashier_discount_requests", "srx_cashier_decide_discount"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "mutates": true,
+      "actor": "conveyed signed-in person (HIS-0020 D218)"
+    },
+    "cashierRefundRequests": {
+      "endpoint": "/ws/rest/v1/erp/cashier/refund-requests",
+      "odooModel": "srx.refund.request",
+      "odooMethods": ["srx_cashier_request_refund", "srx_cashier_refund_requests", "srx_cashier_decide_refund"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "mutates": true,
+      "actor": "conveyed signed-in person (HIS-0020 D218)"
+    },
+    "cashierDeposits": {
+      "endpoint": "/ws/rest/v1/erp/cashier/deposits",
+      "odooModel": "srx.patient.deposit",
+      "odooMethods": ["srx_cashier_record_deposit", "srx_cashier_deposits"],
+      "financialWriter": "Odoo",
+      "browserCallsOdoo": false,
+      "mutates": true,
+      "actor": "conveyed signed-in person (HIS-0020 D218)"
+    }
+  },
+  "odooAddons": {
+    "srx_hospital_finance": {
+      "models": {
+        "res.partner": ["srx_openmrs_patient_uuid", "srx_patient_identifier", "srx_is_payer"],
+        "sale.order": ["srx_openmrs_patient_uuid", "srx_openmrs_visit_uuid", "srx_openmrs_encounter_uuid", "srx_charge_state"],
+        "sale.order.line": ["srx_source_resource_type", "srx_source_resource_uuid", "srx_source_resource_version", "srx_source_event_id", "srx_fulfillment_resource_type", "srx_fulfillment_resource_uuid", "srx_charge_state"],
+        "account.move": ["srx_openmrs_patient_uuid", "srx_openmrs_visit_uuid", "srx_payer_responsibility", "srx_payer_id"],
+        "account.payment": ["srx_openmrs_patient_uuid", "srx_openmrs_visit_uuid", "srx_tender_type", "srx_external_reference"],
+        "pos.order": ["srx_openmrs_patient_uuid", "srx_openmrs_visit_uuid", "srx_source_resource_type", "srx_source_resource_uuid", "srx_command_id"],
+        "srx.outpatient.payment.attempt": ["command_id", "resource_type", "resource_uuid", "patient_uuid", "visit_uuid", "orderable_uuid", "company_id", "sale_line_id", "actor_id", "claim_user_id", "claim_until", "tender_type", "frozen_price_unit", "remaining", "external_reference", "pos_order_id", "state", "retry_forbidden"],
+        "srx.patient.deposit": ["patient_id", "openmrs_patient_uuid", "openmrs_visit_uuid", "payment_id", "amount", "allocated_amount", "available_amount", "state"],
+        "srx.integration.outbox": ["event_type", "aggregate_type", "aggregate_id", "idempotency_key", "payload", "state", "attempts", "next_attempt_at", "last_error", "sent_at"]
+      },
+      "targetExtensions": ["discount approval", "refund approval", "stock location scope", "internal requisition", "clinical fulfillment application and reporting", "bounded hint methods", "synchronous outpatient payment command", "read-only outpatient payment status", "O3 cashier desk commands"]
+    },
+    "srx_hospital_claims": {
+      "models": ["srx.payer.plan", "srx.patient.coverage", "srx.eligibility.check", "srx.prior.authorization", "srx.hospital.claim", "srx.hospital.claim.line", "srx.claim.appeal", "srx.remittance", "srx.remittance.line", "srx.bed.occupancy"]
+    }
+  }
+}

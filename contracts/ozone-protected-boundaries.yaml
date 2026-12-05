@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "authority": "Project maintainers",
+  "purpose": "Fail-closed change control for Ozone EIPs and assembled persistent-data boundaries",
+  "required_analysis": [
+    "current and proposed ownership",
+    "database or persistent-state shape and mechanics",
+    "writers, direct readers, CDC consumers and public projections",
+    "initializers, reconcilers, seed/reset owners and migrators including Liquibase",
+    "complete upstream and downstream propagation",
+    "idempotency, retry, ordering, offset and failure consequences",
+    "retained-state migration, rollback, recovery and empty-state behavior",
+    "bounded verification and acceptance evidence"
+  ],
+  "protected_classes": {
+    "eip_boundary": {
+      "description": "Shared EIP host, pair routes, boundary facades, route assembly, CDC state and EIP management stores",
+      "patterns": [
+        "integration/eip-*/**",
+        "integration/fhir-*/**",
+        "integration/camel-*/**",
+        "ozone/ozone-docker-compose/docker-compose-eip-*.yml",
+        "ozone/ozone/distro/data/mysql/eip-*/**",
+        "deploy/eip-mysql-reconcile.sh",
+        "tools/check-eip-commons.sh",
+        "tools/collect-runtime-artifacts.sh",
+        "tools/reset-egypt-v2-data.sh",
+        "tools/seed-egypt-v2.sh",
+        "tools/verify-egypt-v2-runtime.sh"
+      ]
+    },
+    "persistent_data": {
+      "description": "Schema, model, storage, reader, writer, CDC, initialization, reconciliation, migration and recovery mechanics for assembled stores",
+      "patterns": [
+        "**/migrations/**",
+        "**/migrate/**",
+        "**/migration/**",
+        "**/liquibase/**",
+        "**/*changelog*.xml",
+        "**/*.sql",
+        "platform/**/api/db/**",
+        "platform/**/*Dao*.java",
+        "platform/**/*Repository*.java",
+        "platform/**/*hibernate*.xml",
+        "erp/srx-addons/*/models/**",
+        "lab/senaite.core/src/senaite/core/schema/**",
+        "lab/senaite.core/src/senaite/core/migration/**",
+        "analytics/ozone-analytics-queries/**",
+        "analytics/ozone-flink-jobs/development/**",
+        "deploy/compose/docker-compose-*.yml",
+        "deploy/**/*reconcile*",
+        "ozone/ozone-docker-compose/mysql/**",
+        "ozone/ozone-docker-compose/postgresql/**",
+        "ozone/ozone/distro/configs/**/liquibase/**",
+        "tools/reconcile-*.sh",
+        "tools/reset-*.sh",
+        "tools/seed-*.sh",
+        "tools/verify-*-runtime.sh",
+        "platform/sekmet-keycloak-audit/**",
+        "contracts/deployment-secrets.yaml",
+        "contracts/hospital-finance.yaml"
+      ]
+    }
+  },
+  "assembled_stores": {
+    "openmrs-mysql": {
+      "status": "active",
+      "owner": "OpenMRS",
+      "shape": [
+        "OpenMRS Liquibase",
+        "Initializer Liquibase and metadata"
+      ],
+      "writers": [
+        "OpenMRS services"
+      ],
+      "readers": [
+        "OpenMRS services",
+        "Debezium",
+        "approved reporting and ERP facades"
+      ],
+      "migrators": [
+        "OpenMRS Liquibase",
+        "Initializer",
+        "manual Egyptian V2 reset owner"
+      ],
+      "propagates_to": [
+        "eip-odoo-openmrs",
+        "eip-openmrs-senaite",
+        "Kafka Connect",
+        "Analytics"
+      ]
+    },
+    "eip-management-and-home": {
+      "status": "active",
+      "owner": "each application-pair EIP route",
+      "shape": [
+        "debezium_event_queue",
+        "sender_retry_queue",
+        "/eip-home/.offsets.txt",
+        "/eip-home/.history.txt",
+        "/eip-home/.orthanc-changes-cursor"
+      ],
+      "writers": [
+        "shared eip-client and mounted pair route"
+      ],
+      "readers": [
+        "owning route",
+        "read-only verification and backup tooling"
+      ],
+      "migrators": [
+        "eip-db-reconcile",
+        "explicit cold reset only"
+      ],
+      "propagates_to": [
+        "Odoo",
+        "SENAITE",
+        "optional pair owners"
+      ]
+    },
+    "odoo-postgresql": {
+      "status": "active",
+      "owner": "Odoo",
+      "shape": [
+        "native Odoo ORM",
+        "installed SRX addon models and constraints"
+      ],
+      "writers": [
+        "Odoo",
+        "eip-odoo-openmrs through XML-RPC"
+      ],
+      "readers": [
+        "Odoo",
+        "OpenMRS ERP read facade",
+        "Debezium",
+        "Superset projections"
+      ],
+      "migrators": [
+        "native Odoo module install and upgrade",
+        "addon migrations"
+      ],
+      "propagates_to": [
+        "OpenMRS read facade",
+        "O3 billing status",
+        "Analytics"
+      ]
+    },
+    "senaite-zodb": {
+      "status": "active",
+      "owner": "SENAITE",
+      "shape": [
+        "Plone/ZODB objects",
+        "catalog indexes",
+        "blob storage"
+      ],
+      "writers": [
+        "SENAITE",
+        "eip-openmrs-senaite through SENAITE APIs"
+      ],
+      "readers": [
+        "SENAITE",
+        "eip-openmrs-senaite",
+        "verification and backup tooling"
+      ],
+      "migrators": [
+        "SENAITE upgrade steps",
+        "GenericSetup",
+        "manual Egyptian V2 reset owner"
+      ],
+      "propagates_to": [
+        "OpenMRS results",
+        "Analytics"
+      ]
+    },
+    "identity-and-analytics-postgresql": {
+      "status": "active",
+      "owner": "Keycloak, Superset and Ozone Analytics by database",
+      "shape": [
+        "native application migrations",
+        "analytics Liquibase",
+        "Flink projections"
+      ],
+      "writers": [
+        "Keycloak",
+        "Superset",
+        "Flink",
+        "reconciliation helpers"
+      ],
+      "readers": [
+        "identity services",
+        "Superset",
+        "verification tooling"
+      ],
+      "migrators": [
+        "native migrations",
+        "analytics Liquibase",
+        "analytics reconciliation"
+      ],
+      "propagates_to": [
+        "authenticated applications",
+        "Superset dashboards"
+      ]
+    },
+    "stream-and-cache-state": {
+      "status": "active",
+      "owner": "Kafka, Kafka Connect, ZooKeeper, Flink and Redis by service",
+      "shape": [
+        "topics",
+        "connector offsets",
+        "coordination state",
+        "job state",
+        "cache persistence"
+      ],
+      "writers": [
+        "Debezium connectors",
+        "Flink jobs",
+        "owning runtime services"
+      ],
+      "readers": [
+        "Flink jobs",
+        "Analytics",
+        "runtime verification"
+      ],
+      "migrators": [
+        "connector setup",
+        "Kafka setup",
+        "Flink and Redis native mechanics"
+      ],
+      "propagates_to": [
+        "Analytics PostgreSQL",
+        "Superset"
+      ]
+    },
+    "default-off-families": {
+      "status": "assembled-selectable",
+      "owner": "Orthanc",
+      "shape": [
+        "Orthanc database and object state"
+      ],
+      "writers": [
+        "Orthanc and its explicitly activated pair EIP"
+      ],
+      "readers": [
+        "Orthanc and explicitly authorized integrations"
+      ],
+      "migrators": [
+        "native Orthanc lifecycle and activation-specific reconciliation"
+      ],
+      "propagates_to": [
+        "the explicitly activated OpenMRS-Orthanc pair"
+      ]
+    }
+  },
+  "authorizations": {}
+}

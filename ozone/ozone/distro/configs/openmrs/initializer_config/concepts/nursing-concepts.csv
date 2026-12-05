@@ -1,0 +1,6 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Short name:en,Description:en,Data class,Data type,Answers,Members,_version:1,_order:3480
+d38b58f9-18c4-42b8-99d2-77a3d8be5a01,,,Nursing admission assessment note,Admission note,Comprehensive narrative note recorded upon inpatient ward admission,Question,Text,,,,
+d38b58f9-18c4-42b8-99d2-77a3d8be5a02,,,Daily nursing progress note,Shift note,Nursing shift evaluation of patient clinical status and plan of care,Question,Text,,,,
+d38b58f9-18c4-42b8-99d2-77a3d8be5a03,,,Allergies reconciled at admission,Allergies checked,Confirmation that patient allergies were verified and reconciled at admission,Question,Boolean,,,,
+d38b58f9-18c4-42b8-99d2-77a3d8be5a04,,,Fall risk score,Fall risk,Morse or Hendrich inpatient fall risk assessment numeric score,Question,Numeric,,,,
+d38b58f9-18c4-42b8-99d2-77a3d8be5a05,,,Pressure ulcer risk score,Braden score,Braden scale numeric score for predicting pressure sore risk,Question,Numeric,,,,

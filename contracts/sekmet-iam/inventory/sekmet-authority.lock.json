@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "applicationId": "sekmet-authority",
+  "capturedAt": "2026-08-31",
+  "sourcePaths": [
+    "platform/sekmet-authority-portal/authority.py",
+    "platform/sekmet-authority-portal/Dockerfile",
+    "platform/sekmet-authority-portal/test_authority.py",
+    "tools/reconcile-sekmet-authority.py",
+    "tools/verify-sekmet-authority.py",
+    "deploy/compose/docker-compose-authority-sso.yml",
+    "deploy/local-source-images.txt",
+    "ozone/ozone/distro/configs/keycloak/realms/sekmet-realm.json"
+  ],
+  "nativeAccessModels": [
+    {
+      "id": "authority.role.clerk",
+      "name": "Authority Clerk",
+      "status": "active",
+      "assignable": true,
+      "nativeContainerId": "Authority Clerk",
+      "projection": {
+        "clientId": "sekmet-authority",
+        "roleName": "Authority Clerk"
+      }
+    },
+    {
+      "id": "authority.role.administrator",
+      "name": "Authority Administrator",
+      "status": "active",
+      "assignable": true,
+      "nativeContainerId": "Authority Administrator",
+      "projection": {
+        "clientId": "sekmet-authority",
+        "roleName": "Authority Administrator"
+      }
+    }
+  ],
+  "finding": "One source-built server-rendered service delegates durable identity credential group role and audit ownership to Keycloak; its operator roles remain separate from ordinary hospital application collections."
+}

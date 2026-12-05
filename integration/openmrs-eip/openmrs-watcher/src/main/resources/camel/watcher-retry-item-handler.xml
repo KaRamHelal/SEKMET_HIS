@@ -1,0 +1,91 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+
+    <route id="watcher-retry-item-handler" errorHandlerRef="watcherErrorHandler">
+        <from uri="direct:watcher-retry-item-handler" />
+
+        <log loggingLevel="DEBUG" message="Start: ${routeId}" />
+
+        <setProperty name="retry-item-id">
+            <simple>${body}</simple>
+        </setProperty>
+        
+        <log message="Loading event retry item with id: ${body}" />
+
+        <toD uri="jpa:SenderRetryQueueItem?query=SELECT r FROM SenderRetryQueueItem r WHERE r.id = ${body}" />
+
+        <setProperty name="retry-item">
+            <simple>${body[0]}</simple>
+        </setProperty>
+
+        <log message="Updating attempt count for retry item -> ${exchangeProperty.retry-item.event.tableName}-${exchangeProperty.retry-item.event.primaryKeyId}" />
+
+        <script>
+            <spel>
+                #{getProperty('retry-item').setAttemptCount(getProperty('retry-item').getAttemptCount() + 1)}
+            </spel>
+        </script>
+
+        <when>
+            <simple>${exchangeProperty.event-destinations.contains(${exchangeProperty.retry-item.route.trim()})} == false</simple>
+            <throwException exceptionType="org.openmrs.eip.EIPException" message="No listener destination found with name ${exchangeProperty.retry-item.route.trim()}" />
+        </when>
+
+        <choice>
+            <when>
+                <simple>${exchangeProperty.route-failed-entities.contains(${exchangeProperty.retry-item.event.tableName}#${exchangeProperty.retry-item.event.primaryKeyId}#${exchangeProperty.retry-item.route})} == true</simple>
+                <log message="Skipping retry item with id: ${exchangeProperty.retry-item-id} for ${exchangeProperty.retry-item.event.tableName}#${exchangeProperty.retry-item.event.primaryKeyId} because it still has older failed event(s) in the queue for destination: ${exchangeProperty.retry-item.route}" />
+                <throwException exceptionType="org.openmrs.eip.EIPException" message="Skipped because the entity had older failed event(s) in the queue" />
+            </when>
+            <otherwise>
+                <!-- For an order make sure we don't process one where previousOrder or previousOrder is not null and is in
+                    the route-failed-entities to preserve data integrity -->
+                <when>
+                    <simple>${properties:ignore.previous.order.in.error.queue:false} != true</simple>
+                    <when>
+                        <spel>#{T(org.openmrs.eip.Utils).isOrderTable(getProperty('retry-item').event.tableName)}</spel>
+                        <!-- TODO After https://issues.openmrs.org/browse/EIP-89 is done, for a deleted orders event get the
+                            previousOrderId from the previousState  -->
+                        <toD uri="sql:SELECT previous_order_id FROM orders WHERE order_id = ${exchangeProperty.retry-item.event.primaryKeyId}?dataSource=#openmrsDataSource" />
+
+                        <when>
+                            <simple>${body.size()} == 1</simple>
+                            <setProperty name="previousOrderId">
+                                <simple>${body[0].get('previous_order_id')}</simple>
+                            </setProperty>
+                        </when>
+
+                        <log loggingLevel="DEBUG" message="Previous order id -> ${exchangeProperty.previousOrderId}" />
+
+                        <when>
+                            <simple>${exchangeProperty.previousOrderId} != null</simple>
+                            <log message="Has previous entity with id -> ${exchangeProperty.previousOrderId}, checking if previous order has older failed event(s) in the queue for destination:" />
+
+                            <when>
+                                <simple>${exchangeProperty.route-failed-entities.contains(${exchangeProperty.retry-item.event.tableName}#${exchangeProperty.previousOrderId}#${exchangeProperty.retry-item.route})} == true</simple>
+                                <log message="Moving order event to the failure queue because its previous order still has older failed event(s) in the queue for destination: ${exchangeProperty.retry-item.route}" />
+                                <throwException exceptionType="org.openmrs.eip.EIPException" message="Skipped because its previous order had older failed event(s) in the queue" />
+                            </when>
+                        </when>
+                    </when>
+                </when>
+
+                <log message="Re-processing: ${exchangeProperty.retry-item}" />
+                
+                <setProperty name="event">
+                    <simple>${exchangeProperty.retry-item.event}</simple>
+                </setProperty>
+                <setProperty name="db-event-destinations">
+                    <simple>${exchangeProperty.retry-item.route}</simple>
+                </setProperty>
+                <setBody>
+                    <simple>${exchangeProperty.event}</simple>
+                </setBody>
+
+                <to uri="{{watcher.uri.event.processor}}" />
+            </otherwise>
+        </choice>
+
+        <log loggingLevel="DEBUG" message="End: ${routeId}" />
+    </route>
+
+</routes>

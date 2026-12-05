@@ -1,0 +1,10 @@
+<config>
+    <globalProperties>
+        <!-- HIS-0028 D16: O3 mark-deceased and the deceased banner read the coded
+             Cause of death question from the OCL DeathCause content. -->
+        <globalProperty>
+            <property>concept.causeOfDeath</property>
+            <value>9272a14b-7260-4353-9e5b-5787b5dead9d</value>
+        </globalProperty>
+    </globalProperties>
+</config>

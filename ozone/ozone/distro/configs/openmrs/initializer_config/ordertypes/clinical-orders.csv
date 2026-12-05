@@ -1,0 +1,4 @@
+Uuid,Void/Retire,Name,Description,Java class name,Parent,Concept Classes,Display:en,Display:ar,_order:900
+4237a01f-29c5-4167-9d8e-96d6e590aa33,,Procedure Order,An order for a clinical procedure,org.openmrs.module.orderexpansion.api.model.ProcedureOrder,,Procedure,Procedure Order,طلب إجراء,
+f1b63696-2b6c-11ec-8d3d-0242ac130003,,Referral Order,An order to refer a patient for care,org.openmrs.ReferralOrder,,Referral,Referral Order,طلب إحالة,
+80a9242f-bf45-4f7d-9654-8b7fd7412532,,Imaging Order,An order for diagnostic imaging,org.openmrs.module.orderexpansion.api.model.ProcedureOrder,,Radiology/Imaging Procedure,Imaging Order,طلب تصوير طبي,

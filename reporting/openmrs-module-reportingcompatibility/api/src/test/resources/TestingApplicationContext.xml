@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context-3.0.xsd
+		http://www.springframework.org/schema/util
+		http://www.springframework.org/schema/util/spring-util-3.0.xsd">
+	
+	<!-- 
+	From applicationContext-service.xml in openmrs-api
+	Needed to override and add hibernate mappings to the classpath since omod is not packaged yet 
+	-->
+	<bean id="sessionFactory" class="org.openmrs.api.db.hibernate.HibernateSessionFactoryBean">
+		<property name="configLocations">
+			<list>
+				<value>classpath:hibernate.cfg.xml</value>
+				<value>classpath:test-hibernate.cfg.xml</value>
+			</list>
+		</property>
+		<property name="mappingJarLocations">
+			<ref bean="mappingJarResources" />
+		</property>
+		<property name="packagesToScan">
+			<list>
+				<value>org.openmrs</value>
+			</list>
+		</property>
+		<!--  default properties must be set in the hibernate.default.properties -->
+	</bean>
+
+	<bean id="reportService" parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.module.reportingcompatibility.service.ReportService</value>
+				<bean class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+					<property name="transactionManager"><ref bean="transactionManager"/></property>
+					<property name="target">
+						<bean class="org.openmrs.report.impl.ReportServiceImpl">
+							<property name="reportDAO">
+								<bean class="org.openmrs.report.db.hibernate.HibernateReportDAO">
+									<property name="sessionFactory"><ref bean="sessionFactory"/></property>
+								</bean>
+							</property>
+							<property name="renderers">
+								<map>
+									<entry>
+										<key><value>org.openmrs.report.impl.TsvReportRenderer</value></key>
+										<bean class="org.openmrs.report.impl.TsvReportRenderer"/>
+									</entry>
+									<entry>
+										<key><value>org.openmrs.report.impl.CsvReportRenderer</value></key>
+										<bean class="org.openmrs.report.impl.CsvReportRenderer"/>
+									</entry>
+								</map>
+							</property>
+						</bean>
+					</property>
+					<property name="preInterceptors">
+						<ref bean="serviceInterceptors" />
+					</property>
+					<property name="transactionAttributeSource">
+						<bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+					</property>
+				</bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="reportObjectService" parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.reporting.ReportObjectService</value>
+				<bean class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+					<property name="transactionManager"><ref bean="transactionManager"/></property>
+					<property name="target">
+						<bean class="org.openmrs.reporting.impl.ReportObjectServiceImpl">
+							<property name="reportObjectDAO">
+								<bean class="org.openmrs.reporting.db.hibernate.HibernateReportObjectDAO">
+									<property name="sessionFactory"><ref bean="sessionFactory"/></property>
+								</bean>
+							</property>
+						</bean>
+					</property>
+					<property name="preInterceptors">
+						<ref bean="serviceInterceptors" />
+					</property>
+					<property name="transactionAttributeSource">
+						<bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+					</property>
+				</bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="dataSetService" parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.module.reportingcompatibility.service.DataSetService</value>
+				<bean class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+					<property name="transactionManager"><ref bean="transactionManager"/></property>
+					<property name="target">
+						<bean class="org.openmrs.report.impl.DataSetServiceImpl">
+							<property name="providers">
+								<list>
+									<bean class="org.openmrs.report.CohortDataSetProvider"/>
+									<bean class="org.openmrs.report.RowPerObsDataSetProvider"/>
+									<bean class="org.openmrs.report.RowPerProgramEnrollmentDataSetProvider"/>
+								</list>
+							</property>
+						</bean>
+					</property>
+					<property name="preInterceptors">
+						<ref bean="serviceInterceptors" />
+					</property>
+					<property name="transactionAttributeSource">
+						<bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+					</property>
+				</bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.module.reportingcompatibility.service.CohortService</value>
+				<bean class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+					<property name="transactionManager"><ref bean="transactionManager"/></property>
+					<property name="target">
+						<bean class="org.openmrs.module.reportingcompatibility.service.CohortServiceImpl">
+							<property name="cohortDefinitionProviders">
+								<map>
+									<entry>
+										<key><value>org.openmrs.reporting.PatientSearch</value></key>
+										<bean class="org.openmrs.cohort.impl.PatientSearchCohortDefinitionProvider"/>
+									</entry>
+									<entry>
+										<key><value>org.openmrs.cohort.StaticCohortDefinition</value></key>
+										<bean class="org.openmrs.cohort.impl.StaticCohortDefinitionProvider"/>
+									</entry>
+								</map>
+							</property>
+						</bean>
+					</property>
+					<property name="preInterceptors">
+						<ref bean="serviceInterceptors" />
+					</property>
+					<property name="transactionAttributeSource">
+						<bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+					</property>
+				</bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean parent="serviceContext">
+		<property name="moduleService">
+			<list merge="true">
+				<value>org.openmrs.module.reportingcompatibility.service.ReportingCompatibilityService</value>
+				<bean class="org.springframework.transaction.interceptor.TransactionProxyFactoryBean">
+					<property name="transactionManager"><ref bean="transactionManager"/></property>
+					<property name="target">
+						<bean class="org.openmrs.module.reportingcompatibility.service.ReportingCompatibilityServiceImpl">
+							<property name="dao">
+								<bean class="org.openmrs.module.reportingcompatibility.service.db.HibernateReportingCompatibilityDAO">
+									<property name="sessionFactory"><ref bean="sessionFactory"/></property>
+								</bean>
+							</property>
+						</bean>
+					</property>
+					<property name="preInterceptors">
+						<ref bean="serviceInterceptors" />
+					</property>
+					<property name="transactionAttributeSource">
+						<bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+					</property>
+				</bean>
+			</list>
+		</property>
+	</bean>
+
+</beans>

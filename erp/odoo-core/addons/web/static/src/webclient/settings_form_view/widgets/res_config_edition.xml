@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template>
+    <div t-name='res_config_edition'>
+        <Setting addLabel="false">
+                <div class="user-heading">
+                    <h3 class="px-0">
+                        SEKMET Financials <t t-esc="serverVersion"/>
+                    </h3>
+                </div>
+                <div>
+                    <div class="tab-content">
+                        <div role="tabpanel" id="settings" class="tab-pane active text-muted o_web_settings_compact_subtitle">
+                            <small>Powered by <a target="_blank" rel="noopener noreferrer" href="https://www.odoo.com">Odoo Community Edition</a> (LGPL-3.0) · <a href="/legal_sources">Licenses &amp; Legal sources</a></small>
+                        </div>
+                    </div>
+                </div>
+        </Setting>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+# Applies to the `reporoot` additional_context (docker-compose-build.yml) -
+# frontend and openmrs builds COPY the whole repo in; keep that transfer to
+# what a build actually needs. Yarn/Maven re-populate node_modules/target
+# inside the build stage itself, so copying host-side output is both wasted
+# transfer and a source of host-vs-container platform mismatches (native
+# binaries built for the host arch, not the container's).
+.git/
+node_modules/
+**/node_modules/
+target/
+**/target/
+.yarn/cache/
+.yarn/install-state.gz
+.m2-distro-repo/
+deploy/distro/
+# Superset has its own build target and npm/pip caches. It is not a Maven input;
+# including its 5,000+ files in the root reactor context caused unrelated SSO or
+# branding edits to invalidate the complete Java artifact layer.
+analytics/apache-superset/
+analytics/superset-sso/

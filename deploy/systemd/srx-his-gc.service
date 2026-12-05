@@ -1,0 +1,27 @@
+[Unit]
+Description=SRX HIS bounded build and release garbage collection
+Documentation=file:/opt/srx-his/docs/operations/vps-build-release-deploy.md
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/srx-his
+ExecStart=/opt/srx-his/tools/srx-gc.sh periodic --wait
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+StandardOutput=journal
+StandardError=journal
+
+# Docker access requires root; restrict everything unrelated to the explicit
+# repository, state, worktree and daemon paths used by the collector.
+User=root
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/srx-his /opt/srx-his-state /opt/srx-his-build-worktrees /root/.docker
+
+[Install]
+WantedBy=multi-user.target

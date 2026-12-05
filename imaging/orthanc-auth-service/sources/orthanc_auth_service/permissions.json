@@ -1,0 +1,51 @@
+// "SPDX-FileCopyrightText: 2022 - 2026 Orthanc Team SRL <info@orthanc.team>"Add commentMore actions
+// SPDX-License-Identifier: CC0-1.0
+{
+  "roles": {
+    "admin-role": {
+      "authorized-labels": [
+        "*"
+      ],
+      "permissions": [
+        "anonymize",
+        "audit-logs",
+        "create-inbox-links",
+        "delete",
+        "download",
+        "modify",
+        "send",
+        "share",
+        "view",
+        "worklists",
+        "settings",
+        "edit-labels",
+        "admin-permissions",
+        "upload",
+        "q-r-remote-modalities"
+      ]
+    },
+    "doctor-role": {
+      "authorized-labels": [
+        "*"
+      ],
+      "permissions": [
+        "view",
+        "download",
+        "share",
+        "send",
+        "upload"
+      ]
+    },
+    "external-role": {
+      "authorized-labels": [
+        "external"
+      ],
+      "permissions": [
+        "view",
+        "download",
+        "upload"
+      ]
+    }
+  },
+  "available-labels": []
+}

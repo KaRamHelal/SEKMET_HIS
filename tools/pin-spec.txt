@@ -1,0 +1,187 @@
+# target_path|org|repo|pin_type|pin_value|rule
+#
+# pin_type: tag = git tag matching pin_value ; sha = exact commit ; head = default-branch HEAD
+#
+# PIN SELECTION RULE — applied in order, every row carries the rule that decided it.
+#   R1  O3 3.7.1's distro declares it -> take that exact version (co-validated set;
+#       never bump a single component, only the whole distro).
+#   R2  Ozone builds it from main as -SNAPSHOT -> pin main's SHA at freeze date.
+#       This IS what Ozone runs; the published release is BEHIND main, so taking the
+#       release would be older than the validated state, not safer.
+#   R3  Ozone consumes it as a prebuilt image -> pin the source tag matching the exact
+#       image tag Ozone pulls.
+#   R4  No validated set declares it, but upstream publishes releases -> newest release
+#       ("newest when possible").
+#   R5  Upstream publishes no usable release at all -> HEAD at freeze date, reason recorded.
+#
+# FREEZE DATE: 2026-08-19. Every row resolves to an exact commit SHA in
+# import-manifest.csv. Nothing is deferred to import time.
+#
+# ---- platform/ : R1 — the complete O3 3.7.1 backend (distro.properties + distro/pom.xml @ 3.7.1)
+platform/openmrs-core|openmrs|openmrs-core|tag|2.8.8|R1
+platform/openmrs-distro-referenceapplication|openmrs|openmrs-distro-referenceapplication|tag|3.7.1|R1
+platform/openmrs-content-referenceapplication|openmrs|openmrs-content-referenceapplication|sha|55581167668283a15f3449c057ebbc871b40d40f|R1
+platform/openmrs-content-referenceapplication-demo|openmrs|openmrs-content-referenceapplication-demo|sha|199711118da1b6ebab46252f1533bab48d318241|R1
+platform/openmrs-module-initializer|mekomsolutions|openmrs-module-initializer|tag|2.12.0|R1
+platform/openmrs-module-fhir2|openmrs|openmrs-module-fhir2|tag|4.2.0|R1
+platform/openmrs-module-webservices.rest|openmrs|openmrs-module-webservices.rest|tag|3.5.0|R1
+platform/openmrs-module-idgen|openmrs|openmrs-module-idgen|tag|5.0.4|R1
+platform/openmrs-module-legacyui|openmrs|openmrs-module-legacyui|tag|2.1.0|R1
+platform/openmrs-module-addresshierarchy|openmrs|openmrs-module-addresshierarchy|tag|2.21.0|R1
+platform/openmrs-module-patientdocuments|openmrs|openmrs-module-patientdocuments|tag|1.1.0|R1
+platform/openmrs-module-metadatamapping|openmrs|openmrs-module-metadatamapping|tag|2.0.0|R1
+platform/openmrs-module-openconceptlab|openmrs|openmrs-module-openconceptlab|tag|3.1.0|R1
+platform/openmrs-module-referencedemodata|openmrs|openmrs-module-referencedemodata|tag|2.6.1|R1
+platform/openmrs-module-attachments|openmrs|openmrs-module-attachments|tag|4.0.0|R1
+platform/openmrs-module-queue|openmrs|openmrs-module-queue|tag|3.0.0|R1
+platform/openmrs-module-appointments|Bahmni|openmrs-module-appointments|tag|2.1.0|R1
+platform/openmrs-module-teleconsultation|Bahmni|openmrs-module-teleconsultation|tag|2.0.0|R1
+platform/openmrs-module-oauth2login|openmrs|openmrs-module-oauth2login|head||R2
+platform/openmrs-module-cohort|openmrs|openmrs-module-cohort|tag|3.7.3|R1
+platform/openmrs-module-reporting|openmrs|openmrs-module-reporting|tag|2.1.0|R1
+platform/openmrs-module-reportingrest|openmrs|openmrs-module-reportingrest|tag|2.0.0|R1
+platform/openmrs-module-calculation|openmrs|openmrs-module-calculation|tag|2.0.0|R1
+platform/openmrs-module-htmlwidgets|openmrs|openmrs-module-htmlwidgets|tag|2.0.1|R1
+platform/openmrs-module-serialization.xstream|openmrs|openmrs-module-serialization.xstream|tag|0.3.0|R1
+platform/openmrs-module-ordertemplates|openmrs|openmrs-module-ordertemplates|tag|2.2.0|R1
+platform/openmrs-module-patientflags|openmrs|openmrs-module-patientflags|tag|3.0.10|R1
+platform/openmrs-module-o3forms|openmrs|openmrs-module-o3forms|tag|2.3.0|R1
+platform/openmrs-module-authentication|openmrs|openmrs-module-authentication|tag|2.3.0|R1
+platform/openmrs-module-emrapi|openmrs|openmrs-module-emrapi|tag|3.4.0|R1
+platform/openmrs-module-event|openmrs|openmrs-module-event|tag|4.0.0|R1
+platform/openmrs-module-bedmanagement|openmrs|openmrs-module-bedmanagement|tag|7.2.0|R1
+platform/openmrs-module-stockmanagement|openmrs|openmrs-module-stockmanagement|tag|3.0.0|R1
+platform/openmrs-module-billing|openmrs|openmrs-module-billing|tag|2.3.0|R1
+platform/openmrs-module-tasks|openmrs|openmrs-module-tasks|tag|2.1.0|R1
+platform/openmrs-module-orderexpansion|mekomsolutions|openmrs-module-orderexpansion|sha|b28c9a2054b8d37467999258e13c83b497b211cc|R5
+platform/openmrs-module-erp|mekomsolutions|openmrs-module-erp|head|master|R5
+#
+# ---- frontend-o3/ : R1 versions from spa-assemble-config.json @ 3.7.1
+frontend-o3/openmrs-esm-core|openmrs|openmrs-esm-core|tag|10.0.0|R1
+frontend-o3/openmrs-esm-patient-chart|openmrs|openmrs-esm-patient-chart|tag|12.3.4|R1
+frontend-o3/openmrs-esm-patient-management|openmrs|openmrs-esm-patient-management|tag|11.1.0|R1
+frontend-o3/openmrs-esm-admin-tools|openmrs|openmrs-esm-admin-tools|tag|4.4.0|R1
+frontend-o3/openmrs-esm-form-builder|openmrs|openmrs-esm-form-builder|tag|3.5.1|R1
+frontend-o3/openmrs-esm-billing-app|openmrs|openmrs-esm-billing-app|tag|1.3.1|R1
+frontend-o3/openmrs-esm-stock-management|openmrs|openmrs-esm-stock-management|tag|3.2.1|R1
+frontend-o3/openmrs-esm-dispensing-app|openmrs|openmrs-esm-dispensing-app|tag|1.11.1|R1
+frontend-o3/openmrs-esm-laboratory-app|openmrs|openmrs-esm-laboratory-app|tag|1.5.1|R1
+frontend-o3/openmrs-esm-cohortbuilder-app|openmrs|openmrs-esm-cohortbuilder-app|tag|4.0.6|R1
+frontend-o3/openmrs-esm-form-engine-lib|openmrs|openmrs-esm-form-engine-lib|tag|v4.2.1|R4
+frontend-o3/openmrs-esm-chartsearchai|openmrs|openmrs-esm-chartsearchai|head||R5
+frontend-o3/openmrs-esm-patient-billing-status-app|mekomsolutions|openmrs-esm-patient-billing-status-app|head||R5
+frontend-o3/openmrs-esm-patient-medical-supply-orders-app|mekomsolutions|openmrs-esm-patient-medical-supply-orders-app|head||R5
+#
+# ---- frontend-legacy/ : reference only, off the build path (see plan). Still pinned, not loose.
+#
+# ---- erp/odoo-core : C-override — Odoo application core, vendored
+# Decision D16: take upstream odoo/odoo 17.0
+# and carry the seven-line post_startup_hook patch ourselves rather than depend on the
+# mekomsolutions fork. That doc left vendoring as the remaining step - the Dockerfile
+# still fetched this SHA from github.com at image-build time, so the ERP application
+# core, the largest body of code in the running system, was the one input not held in
+# our tree. Now imported like everything else.
+erp/odoo-core|odoo|odoo|sha|b57873f13ec45685ec299616e7bdc457f8df29fc|C-override
+
+# ---- lab/ : R3 for the SENAITE image Ozone pulls (mekomsolutions/senaite:latest == 2.5.0-1.0.0)
+lab/senaite-docker|mekomsolutions|senaite-docker|tag|2.5.0-1.0.0|R3
+lab/senaite.core|senaite|senaite.core|sha|7c83e5b1f70b762cc691837306d072f12666178a|R3
+lab/senaite.lims|senaite|senaite.lims|sha|830b3e8697a6745cc8896ee7fd02b0c5c7f20fcb|R3
+lab/senaite.app.listing|senaite|senaite.app.listing|sha|fa0330e9581e12393ed27486bef2a5e4cf957f62|R3
+lab/senaite.app.spotlight|senaite|senaite.app.spotlight|sha|1c95c7b6e8de65a79a802e811bb555e71ed1897a|R3
+lab/senaite.app.supermodel|senaite|senaite.app.supermodel|sha|a20b293b6aaea128f131fd71bf2bb30ea42cc43d|R3
+lab/senaite.impress|senaite|senaite.impress|sha|0b70b19b947098e1285787a7af957154af987aa5|R3
+lab/senaite.jsonapi|senaite|senaite.jsonapi|sha|dbc957dcde24895df65a1785d68da5249a83eecf|R3
+lab/senaite.monkeypatches|mekomsolutions|senaite.monkeypatches|head||R5
+lab/senaite.indexer|mekomsolutions|senaite.indexer|head||R5
+lab/plone.initializer|mekomsolutions|plone.initializer|head||R5
+#
+# ---- imaging/ : source-built Orthanc 1.13 family
+imaging/orthanc-builder|orthanc-server|orthanc-builder|sha|ad1605f40f30c3f8577e88526ab973c916fc0e08|C-override
+imaging/orthanc-wasm-builder|jodogne|OrthancDocker|sha|f55c8f8cf51bee99f13211891ee6dccecfacfd0c|C-override
+imaging/orthanc-core|orthanc-mirrors|orthanc|sha|b36046cb4d3ec9fbac36a02c6c8959e02da88d27|C-override
+imaging/orthanc-authorization|orthanc-mirrors|orthanc-authorization|sha|121d89eec59144110c112a6848a28caf2b6e7326|C-override
+imaging/orthanc-dicomweb|orthanc-mirrors|orthanc-dicomweb|sha|224313c6c5da2103bbe98fe2955f6dc92e69c14c|C-override
+imaging/orthanc-gdcm|orthanc-mirrors|orthanc-gdcm|sha|b15ff195a779cbe123eba8b4689176adec81ff08|C-override
+imaging/orthanc-neuro|orthanc-mirrors|orthanc-neuro|sha|10dd63ac633f3a02a606c3de4ef9257ecbc8eea3|C-override
+imaging/orthanc-explorer-2|orthanc-server|orthanc-explorer-2|sha|48c5be52eed6a31246a5800a381b0cd227274929|C-override
+imaging/orthanc-ohif|orthanc-mirrors|orthanc-ohif|sha|94f24c3ceec8583d9cfcd13ca8baa07054262ede|C-override
+imaging/orthanc-stl|orthanc-mirrors|orthanc-stl|sha|2fa2c04ce1ac233ecf107ceb963e693fe5a9040a|C-override
+imaging/orthanc-stone-web-viewer|orthanc-mirrors|orthanc-stone|sha|e27c6103f9c09c980b89109f8acc982cb9137327|C-override
+imaging/orthanc-volview|orthanc-mirrors|orthanc-volview|sha|4a952f17f6012cfb7a8d46469f8fa56143d81ddf|C-override
+imaging/orthanc-wsi|orthanc-mirrors|orthanc-wsi|sha|0f6e1a37cf877decfe59b34c6497268bbe0495da|C-override
+imaging/orthanc-worklists|orthanc-server|orthanc-worklists|sha|631eba1590e20959ebc2ea82d696373e0e72af09|C-override
+imaging/orthanc-auth-service|orthanc-team|orthanc-auth-service|sha|cb1368fc8f5f1dd38e23abdafe5c9f0a9aa31518|C-override
+#
+# ---- erp/ : R3 for the Odoo image Ozone pulls (mekomsolutions/odoo:latest == 17-1.0.0)
+erp/odoo-docker|mekomsolutions|odoo-docker|tag|17-1.0.0|R3
+erp/odoo-initializer|mekomsolutions|odoo-initializer|head||R2
+erp/odoo-sso-user-roles|ozone-his|odoo-sso-user-roles|head||R2
+erp/odoo-auto-rounding|mekomsolutions|odoo-auto-rounding|tag|1.0.0|R4
+erp/odoo-fix-warehouse-creation|mekomsolutions|odoo-fix-warehouse-creation|tag|1.0.0|R4
+erp/odoo-sale_order_price_recalculation|mekomsolutions|odoo-sale_order_price_recalculation|head||R5
+erp/odoo-archive-lot-numbers|mekomsolutions|odoo-archive-lot-numbers|head||R5
+erp/bulk-cancel-orders|mekomsolutions|bulk-cancel-orders|head||R5
+# Hospital finance surface: exact OCA 17.0 commits selected and reviewed on
+# 2026-08-21. C-finance means the SHA, not the moving branch, is authoritative.
+erp/oca/account-financial-reporting|OCA|account-financial-reporting|sha|d79f42b251a744be9f61ac33decbb9b104dff0de|C-finance
+erp/oca/account-financial-tools|OCA|account-financial-tools|sha|cf2dc6b6eb2d334447f994305e52bedada20c2b9|C-finance
+erp/oca/mis-builder|OCA|mis-builder|sha|f988ae69e0f62d03d55fa2a5a670c109fc969047|C-finance
+erp/oca/account-payment|OCA|account-payment|sha|90d6887b5d6108c2069430ae1b3f0bcbffe478df|C-finance
+erp/oca/credit-control|OCA|credit-control|sha|d9748a0bccdad9c4868de3a50a4ecfdf2a6603ba|C-finance
+erp/oca/server-ux|OCA|server-ux|sha|a2157c48f6e6866df2a82070391b583ccd7f1b96|C-finance
+erp/oca/reporting-engine|OCA|reporting-engine|sha|4bf45b2a2f4bc1dea028e85600a9555dc6fa87c2|C-finance
+#
+# ---- integration/ : R2 — Ozone declares every eip-* as -SNAPSHOT and builds from main.
+#      Released tags are BEHIND main (eip-odoo-openmrs 2.2.0 vs 2.3.0-SNAPSHOT,
+# C-eip-runtime freezes the exact upstream source that produced the otherwise
+# mutable 4.3.0-SNAPSHOT watcher/FHIR runtime consumed by every relevant route.
+integration/eip-client|ozone-his|eip-client|head||R2
+integration/openmrs-eip|openmrs|openmrs-eip|sha|403fd1baa3015e69643496f81aef758a7f47a150|C-eip-runtime
+integration/eip-odoo-openmrs|ozone-his|eip-odoo-openmrs|head||R2
+integration/eip-openmrs-senaite|ozone-his|eip-openmrs-senaite|head||R2
+integration/eip-openmrs-orthanc|ozone-his|eip-openmrs-orthanc|head||R2
+integration/eip-hcwathome-openmrs|ozone-his|eip-hcwathome-openmrs|head||R2
+integration/eip-analytics-dhis2|ozone-his|eip-analytics-dhis2|head||R2
+integration/odoo-java-client|odoo-java|odoo-java-api|tag|3.3.5|C-fhir-read-runtime
+integration/openmrs-dbsync|mekomsolutions|openmrs-dbsync|tag|4.0.0|R4
+integration/fhir-odoo|ozone-his|fhir-odoo|tag|1.0.0|R4
+#
+# ---- analytics/ : analytics-queries is declared 1.4.0-SNAPSHOT by Ozone -> R2
+analytics/ozone-analytics-queries|ozone-his|ozone-analytics-queries|head||R2
+analytics/ozone-analytics|ozone-his|ozone-analytics|tag|2.6.2|R4
+analytics/ozone-flink-jobs|ozone-his|ozone-flink-jobs|tag|2.6.1|R4
+analytics/apache-superset|apache|superset|tag|4.0.1|R4
+analytics/debezium-timestamp-converter|oryanmoshe|debezium-timestamp-converter|tag|v1.2.4|R4
+#
+# ---- reporting/ : additive, beyond the O3 reference distro
+reporting/openmrs-module-reportingui|openmrs|openmrs-module-reportingui|tag|1.14.0|R4
+reporting/openmrs-module-reportingcompatibility|openmrs|openmrs-module-reportingcompatibility|tag|2.11.0|R4
+reporting/openmrs-module-patientsummary|openmrs|openmrs-module-patientsummary|tag|2.2.0|R1
+#
+# ---- mobile/
+mobile/openmrs-contrib-android-client|openmrs|openmrs-contrib-android-client|tag|v3.1.1|R4
+#
+# ---- ozone/ : R2 — main is our AUTHORITY. Every version in this plan was read from
+#      ozone@main; the 1.0.0-alpha.15 tag is stale relative to it, so pinning the tag
+#      would contradict the data the plan is built on.
+ozone/ozone|ozone-his|ozone|head||R2
+ozone/ozone-docker-compose|ozone-his|ozone-docker-compose|head||R2
+ozone/ozone-docker-embedded|ozone-his|ozone-docker-embedded|head||R5
+ozone/keycloak-user-migration-helper|mekomsolutions|keycloak-user-migration-helper|head||R5
+ozone/ozone-docs|ozone-his|ozone-docs|head||R5
+ozone/ozone-demo-data|ozone-his|ozone-demo-data|tag|1.1.0|R4
+#
+# ---- deploy/ , testing/ : e2e/it track ozone@main, so they follow R2 with it
+testing/ozone-e2e|ozone-his|ozone-e2e|head||R2
+testing/ozone-it|ozone-his|ozone-it|head||R2
+deploy/env-substitution|mekomsolutions|env-substitution|head|main|R5
+deploy/restic-compose-backup|mekomsolutions|restic-compose-backup|tag|0.17.1-1.0.0|R4
+reporting/openmrs-module-commonreports|mekomsolutions|openmrs-module-commonreports|head|master|R2
+platform/openmrs-module-fhirproxy|mekomsolutions|openmrs-module-fhirproxy|head|main|R2
+lab/ftw.oidcauth|mekomsolutions|ftw.oidcauth|head|custom|R5
+imaging/ohif-viewers|OHIF|Viewers|sha|f6367c03c59ce2c70f159e99d6036b7f65def74a|C-override
+imaging/volview|Kitware|VolView|sha|6c6cead61efea4fcc2305af3284304e6ae84ce26|C-override
+imaging/online3dviewer|kovacsv|Online3DViewer|sha|0473d9befb60975ad1fd3b08e89c9649e647c8ea|C-override
+imaging/threejs|mrdoob|three.js|sha|148ef33ecb6d2502ff796d4554abd1549c95d519|C-override
+imaging/emsdk|emscripten-core|emsdk|sha|a2b92777574c2feda07994cd4f1079a3dfc151f8|C-override

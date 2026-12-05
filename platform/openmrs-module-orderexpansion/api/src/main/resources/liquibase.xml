@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext 
+    	http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+		http://www.liquibase.org/xml/ns/dbchangelog 
+		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+
+    <changeSet id="${project.parent.artifactId}-202403101900" author="jecihjoy">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="procedure_order"/>
+            </not>
+        </preConditions>
+        <comment>Create procedure_order table</comment>
+        <createTable tableName="procedure_order">
+            <column name="order_id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="body_site" type="int"/>
+            <column name="specimen_source" type="int"/>
+            <column name="specimen_type" type="int"/>
+            <column name="laterality" type="varchar(20)"/>
+            <column name="clinical_history" type="text"/>
+            <column name="frequency" type="int"/>
+            <column name="number_of_repeats" type="int"/>
+            <column name="location" type="int"/>
+            <column name="related_procedure_id" type="int"/>
+        </createTable>
+
+        <addForeignKeyConstraint constraintName="procedure_order_order_id_fk"
+                                 baseTableName="procedure_order" baseColumnNames="order_id"
+                                 referencedTableName="orders" referencedColumnNames="order_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_body_site_fk"
+                                 baseTableName="procedure_order" baseColumnNames="body_site"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_specimen_source_fk"
+                                 baseTableName="procedure_order" baseColumnNames="specimen_source"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_specimen_type_fk"
+                                 baseTableName="procedure_order" baseColumnNames="specimen_type"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_frequency_fk"
+                                 baseTableName="procedure_order" baseColumnNames="frequency"
+                                 referencedTableName="order_frequency" referencedColumnNames="order_frequency_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_location_fk"
+                                 baseTableName="procedure_order" baseColumnNames="location"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+        <addForeignKeyConstraint constraintName="procedure_order_related_procedure_fk"
+                                 baseTableName="procedure_order" baseColumnNames="related_procedure_id"
+                                 referencedTableName="procedure_order" referencedColumnNames="order_id"/>
+        <createIndex indexName="procedure_order_frequency_index" tableName="procedure_order">
+            <column name="frequency"/>
+        </createIndex>
+        <createIndex indexName="procedure_order_specimen_source_index" tableName="procedure_order">
+            <column name="specimen_source"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-202403121901" author="jecihjoy">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="procedures"/>
+            </not>
+        </preConditions>
+        <createTable tableName="procedures">
+            <column name="procedure_id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="patient_id" type="int"/>
+            <column name="encounter_id" type="int"/>
+            <column name="procedure_order_id" type="int"/>
+            <column name="concept" type="int"/>
+            <column name="procedure_reason" type="int"/>
+            <column name="category" type="int"/>
+            <column name="body_site" type="int"/>
+            <column name="part_of" type="int"/>
+            <column name="start_datetime" type="datetime"/>
+            <column name="end_datetime" type="datetime"/>
+            <column name="status" type="varchar(20)"/>
+            <column name="status_reason" type="int"/>
+            <column name="outcome" type="varchar(20)"/>
+            <column name="location_id" type="int"/>
+            <column name="report" type="text"/>
+            <column name="form_namespace_and_path" type="VARCHAR(255)"/>
+            <column name="uuid" type="char(38)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="creator" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="changed_by" type="int"/>
+            <column name="date_changed" type="datetime"/>
+            <column name="voided" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="voided_by" type="int"/>
+            <column name="date_voided" type="datetime"/>
+            <column name="void_reason" type="varchar(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-2024031419999" author="jecihjoy">
+       <preConditions onFail="MARK_RAN">
+        <and>
+            <tableExists tableName="procedures"/>
+            <not>
+                <columnExists tableName="procedures" columnName="modality"/>
+            </not>
+        </and>
+    </preConditions>
+        <addColumn tableName="procedures">
+            <column name="modality" type="int"/>
+        </addColumn>
+        <addForeignKeyConstraint constraintName="procedure__modality_fk"
+                                 baseTableName="procedures" baseColumnNames="modality"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-1024032111880101" author="jecihjoy">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="encounter_procedures"/>
+            </not>
+        </preConditions>
+        <createTable tableName="encounter_procedures">
+            <column name="procedure_id" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="encounter_id" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint constraintName="encounter_procedures_procedure_id_fk"
+                                 baseTableName="encounter_procedures" baseColumnNames="procedure_id"
+                                 referencedTableName="procedures" referencedColumnNames="procedure_id"/>
+        <addForeignKeyConstraint constraintName="encounter_procedures_encounter_id_fk"
+                                 baseTableName="encounter_procedures" baseColumnNames="encounter_id"
+                                 referencedTableName="encounter" referencedColumnNames="encounter_id"/>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-202410021940" author="makombe">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="medical_supplies_order"/>
+            </not>
+        </preConditions>
+        <comment>Create medical_supplies_order table</comment>
+        <createTable tableName="medical_supplies_order">
+            <column name="order_id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="medical_supplies_inventory_id" type="int"/>
+            <column name="quantity" type="int"/>
+			<column name="quantity_units" type="int" />
+            <column name="brand_name" type="varchar(100)"/>
+        </createTable>
+
+        <addForeignKeyConstraint constraintName="medical_supplies_order_order_id_fk"
+                                 baseTableName="medical_supplies_order" baseColumnNames="order_id"
+                                 referencedTableName="orders" referencedColumnNames="order_id"/>
+        <addForeignKeyConstraint constraintName="medical_supplies_order_quantity_units_fk"
+                                 baseTableName="medical_supplies_order" baseColumnNames="quantity_units"
+                                 referencedTableName="concept" referencedColumnNames="concept_id"/>
+    
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20241105-change-quantity-column-type" author="corneliouzbett">
+        <preConditions>
+            <and>
+                <tableExists tableName="medical_supplies_order"/>
+                <columnExists tableName="medical_supplies_order" columnName="quantity"/>
+            </and>
+        </preConditions>
+        <comment>Change quantity column type to double</comment>
+        <modifyDataType tableName="medical_supplies_order" columnName="quantity" newDataType="double"/>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-202410090917" author="makombe">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="medical_supply_dispense"/>
+            </not>
+        </preConditions>
+         <comment>Create medical_supply_dispense table</comment>
+        <createTable tableName="medical_supply_dispense">
+            <column name="medical_supply_dispense_id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="patient_id" type="int"/>
+            <column name="encounter_id" type="int"/>
+            <column name="medical_supply_order_id" type="int"/>
+            <column name="concept" type="int"/>
+            <column name="status" type="varchar(20)"/>
+            <column name="status_reason" type="int"/>
+            <column name="location_id" type="int"/>
+            <column name="quantity" type="int"/>
+            <column name="quantity_units" type="int"/>
+            <column name="dispenser" type="int"/>
+            <column name="date_dispensed" type="datetime"/>
+            <column name="form_namespace_and_path" type="VARCHAR(255)"/>
+            <column name="uuid" type="char(38)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="creator" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_created" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="changed_by" type="int"/>
+            <column name="date_changed" type="datetime"/>
+            <column name="voided" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="voided_by" type="int"/>
+            <column name="date_voided" type="datetime"/>
+            <column name="void_reason" type="varchar(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="${project.parent.artifactId}-20241106-change-quantity-column-type-dispense" author="makombe">
+        <preConditions onError="WARN" onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="medical_supply_dispense"/>
+                <columnExists tableName="medical_supply_dispense" columnName="quantity"/>
+            </and>
+        </preConditions>
+        <comment>Change quantity column type to double for dispense</comment>
+        <modifyDataType tableName="medical_supply_dispense" columnName="quantity" newDataType="double"/>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260902-add-medical-supply-dispense-revision" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="medical_supply_dispense"/>
+                <not>
+                    <columnExists tableName="medical_supply_dispense" columnName="revision"/>
+                </not>
+            </and>
+        </preConditions>
+        <comment>Add the monotonic semantic revision consumed by the existing Odoo EIP pair</comment>
+        <addColumn tableName="medical_supply_dispense">
+            <column name="revision" type="bigint" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20250701-add-column-category" author="makombe">
+        <preConditions onError="WARN" onFail="MARK_RAN">
+            <tableExists tableName="procedure_order"/>
+            <not>
+               <columnExists columnName="category" tableName="procedure_order"/>
+            </not>
+        </preConditions>
+        <comment>
+         adding column category on table procedure_order
+        </comment>
+        <addColumn tableName="procedure_order">
+        <column  name="category" type="int">
+            <constraints nullable="true" />
+        </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20250101-add-impressions-column" author="Donald Kibet">
+        <preConditions onError="WARN" onFail="MARK_RAN">
+            <tableExists tableName="procedures"/>
+            <not>
+               <columnExists columnName="impressions" tableName="procedures"/>
+            </not>
+        </preConditions>
+        <comment>
+         adding impressions column to procedures table for capturing procedure impressions
+        </comment>
+        <addColumn tableName="procedures">
+        <column name="impressions" type="text">
+            <constraints nullable="true" />
+        </column>
+        </addColumn>
+    </changeSet>
+
+
+    <changeSet id="${project.parent.artifactId}-20260911-fulfillment-policy-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM concept_attribute_type WHERE uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the native concept-level service fulfillment policy attribute type</comment>
+        <insert tableName="concept_attribute_type">
+            <column name="name" value="allowedFulfillmentDestinations"/>
+            <column name="description" value="Canonical destinations allowed when ordering this service"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="7c3a3235-1588-413b-90dc-ff31ea97c7c3"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-fulfillment-destination-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = '9e949566-a448-40c2-a7eb-e10378abb074'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the signed fulfillment destination Order attribute type</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="fulfillmentDestination"/>
+            <column name="description" value="Signed internal or external service destination"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="9e949566-a448-40c2-a7eb-e10378abb074"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-operating-organization-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = 'c8822d27-7482-49e6-8b64-a773886d08fa'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the signed external operating organization Order attribute type</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="operatingOrganization"/>
+            <column name="description" value="Positive decimal Odoo res.partner identifier for the external performer"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="c8822d27-7482-49e6-8b64-a773886d08fa"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-service-location-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = '75734900-5d9e-4a29-90ec-b3752bc01bf5'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the signed on-site or off-site service location Order attribute type</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="serviceLocation"/>
+            <column name="description" value="Canonical on-site Location UUID or off-site description"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="75734900-5d9e-4a29-90ec-b3752bc01bf5"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-billing-responsibility-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = '9bfe1876-5abf-4d32-9f9e-3999ec777fbc'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the signed billing responsibility Order attribute type</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="billingResponsibility"/>
+            <column name="description" value="Hospital or direct patient-to-provider billing responsibility"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="9bfe1876-5abf-4d32-9f9e-3999ec777fbc"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-specimen-location-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = '64a4a9c3-88ec-4582-80d4-56729d05e6cd'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the optional local specimen custody Location Order attribute type</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="specimenCollectionLocation"/>
+            <column name="description" value="OpenMRS Location that accepted local specimen custody"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.LocationDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="64a4a9c3-88ec-4582-80d4-56729d05e6cd"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260911-seed-orderable-fulfillment-policy" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <and>
+                <dbms type="mysql,mariadb"/>
+                <tableExists tableName="order_type_class_map"/>
+            </and>
+        </preConditions>
+        <comment>Give existing orderable concepts the Director-approved internal and external default exactly once</comment>
+        <sql><![CDATA[
+            INSERT INTO concept_attribute
+                (concept_id, attribute_type_id, value_reference, uuid, creator, date_created, voided)
+            SELECT DISTINCT c.concept_id, cat.concept_attribute_type_id, 'internal,external', UUID(), 1,
+                   CURRENT_TIMESTAMP, 0
+              FROM concept c
+              JOIN order_type_class_map otcm ON otcm.concept_class_id = c.class_id
+              JOIN concept_attribute_type cat ON cat.uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3'
+             WHERE c.retired = 0
+               AND NOT EXISTS (
+                   SELECT 1
+                     FROM concept_attribute ca
+                    WHERE ca.concept_id = c.concept_id
+                      AND ca.attribute_type_id = cat.concept_attribute_type_id
+                      AND ca.voided = 0
+               )
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260916-seed-native-test-drug-fulfillment-policy" author="srx" dbms="mysql,mariadb">
+        <preConditions onError="HALT" onFail="HALT">
+            <and>
+                <tableExists tableName="order_type_class_map"/>
+                <tableExists tableName="drug"/>
+            </and>
+        </preConditions>
+        <comment>Seed the missing policy for current mapped, native Test and active Drug orderables</comment>
+        <sql><![CDATA[
+            INSERT INTO concept_attribute
+                (concept_id, attribute_type_id, value_reference, uuid, creator, date_created, voided)
+            SELECT DISTINCT c.concept_id, cat.concept_attribute_type_id, 'internal,external', UUID(), 1,
+                   CURRENT_TIMESTAMP, 0
+              FROM concept c
+              JOIN concept_attribute_type cat
+                ON cat.uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3'
+             WHERE c.retired = 0
+               AND (
+                    EXISTS (
+                        SELECT 1
+                          FROM order_type_class_map otcm
+                         WHERE otcm.concept_class_id = c.class_id
+                    )
+                    OR EXISTS (
+                        SELECT 1
+                          FROM concept_class cc
+                         WHERE cc.concept_class_id = c.class_id
+                           AND cc.name = 'Test'
+                           AND cc.retired = 0
+                    )
+                    OR EXISTS (
+                        SELECT 1
+                          FROM drug d
+                         WHERE d.concept_id = c.concept_id
+                           AND d.retired = 0
+                    )
+               )
+               AND NOT EXISTS (
+                   SELECT 1
+                     FROM concept_attribute ca
+                    WHERE ca.concept_id = c.concept_id
+                      AND ca.attribute_type_id = cat.concept_attribute_type_id
+                      AND ca.voided = 0
+               )
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260916-seed-o3-test-set-fulfillment-policy" author="srx" dbms="mysql,mariadb">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <and>
+                <tableExists tableName="concept_set"/>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM concept WHERE uuid = '1748a953-d12e-4be1-914c-f6b096c6cdef' AND retired = 0</sqlCheck>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM concept_attribute_type WHERE uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3' AND retired = 0</sqlCheck>
+            </and>
+        </preConditions>
+        <comment>Seed the one-time default policy for every direct test concept exposed by the canonical O3 Tests Orderability set</comment>
+        <sql><![CDATA[
+            INSERT INTO concept_attribute
+                (concept_id, attribute_type_id, value_reference, uuid, creator, date_created, voided)
+            SELECT DISTINCT member.concept_id, attribute_type.concept_attribute_type_id,
+                   'internal,external', UUID(), 1, CURRENT_TIMESTAMP, 0
+            FROM concept_set membership
+            JOIN concept container ON container.concept_id = membership.concept_set
+            JOIN concept member ON member.concept_id = membership.concept_id AND member.retired = 0
+            JOIN concept_attribute_type attribute_type
+              ON attribute_type.uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3'
+             AND attribute_type.retired = 0
+            WHERE container.uuid = '1748a953-d12e-4be1-914c-f6b096c6cdef'
+              AND container.retired = 0
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM concept_attribute existing
+                  WHERE existing.concept_id = member.concept_id
+                    AND existing.attribute_type_id = attribute_type.concept_attribute_type_id
+                    AND existing.voided = 0
+              )
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260917-consultation-context-attribute" author="srx">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <not>
+                <sqlCheck expectedResult="1">SELECT COUNT(*) FROM order_attribute_type WHERE uuid = '5461e57d-f7cd-4b1e-b7e3-8acee1145441'</sqlCheck>
+            </not>
+        </preConditions>
+        <comment>Create the canonical queue-entry identity for one Consultation ServiceRequest</comment>
+        <insert tableName="order_attribute_type">
+            <column name="name" value="consultationContext"/>
+            <column name="description" value="Queue entry UUID that owns an outpatient Consultation ServiceRequest"/>
+            <column name="datatype" value="org.openmrs.customdatatype.datatype.FreeTextDatatype"/>
+            <column name="min_occurs" valueNumeric="0"/>
+            <column name="max_occurs" valueNumeric="1"/>
+            <column name="creator" valueNumeric="1"/>
+            <column name="date_created" valueDate="now()"/>
+            <column name="retired" valueBoolean="false"/>
+            <column name="uuid" value="5461e57d-f7cd-4b1e-b7e3-8acee1145441"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="${project.parent.artifactId}-20260917-consultation-fulfillment-policy" author="srx" dbms="mysql,mariadb">
+        <preConditions onError="HALT" onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">SELECT COUNT(*) FROM concept WHERE uuid = 'e96e2ce6-e326-46f2-8015-17572689c401' AND retired = 0</sqlCheck>
+            <sqlCheck expectedResult="1">SELECT COUNT(*) FROM concept_attribute_type WHERE uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3' AND retired = 0</sqlCheck>
+        </preConditions>
+        <comment>Bind the canonical Outpatient Consultation queue service to internal hospital fulfillment</comment>
+        <sql><![CDATA[
+            INSERT INTO concept_attribute
+                (concept_id, attribute_type_id, value_reference, uuid, creator, date_created, voided)
+            SELECT concept.concept_id, attribute_type.concept_attribute_type_id,
+                   'internal', UUID(), 1, CURRENT_TIMESTAMP, 0
+              FROM concept
+              JOIN concept_attribute_type attribute_type
+                ON attribute_type.uuid = '7c3a3235-1588-413b-90dc-ff31ea97c7c3'
+             WHERE concept.uuid = 'e96e2ce6-e326-46f2-8015-17572689c401'
+               AND NOT EXISTS (
+                   SELECT 1
+                     FROM concept_attribute existing
+                    WHERE existing.concept_id = concept.concept_id
+                      AND existing.attribute_type_id = attribute_type.concept_attribute_type_id
+                      AND existing.voided = 0
+               )
+        ]]></sql>
+    </changeSet>
+
+</databaseChangeLog>

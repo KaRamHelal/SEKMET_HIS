@@ -1,0 +1,440 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public License,
+ * v. 2.0. If a copy of the MPL was not distributed with this file, You can
+ * obtain one at http://mozilla.org/MPL/2.0/. OpenMRS is also distributed under
+ * the terms of the Healthcare Disclaimer located at http://openmrs.org/license.
+ *
+ * Copyright (C) OpenMRS Inc. OpenMRS is a registered trademark and the OpenMRS
+ * graphic logo is a trademark of OpenMRS Inc.
+ */
+package org.openmrs.module.fhir2.api.impl;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasProperty;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.notNullValue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+
+import ca.uhn.fhir.model.api.Include;
+import ca.uhn.fhir.rest.api.server.IBundleProvider;
+import ca.uhn.fhir.rest.param.ReferenceAndListParam;
+import ca.uhn.fhir.rest.param.ReferenceOrListParam;
+import ca.uhn.fhir.rest.param.ReferenceParam;
+import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
+import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
+import org.hl7.fhir.instance.model.api.IBaseResource;
+import org.hl7.fhir.r4.model.DiagnosticReport;
+import org.hl7.fhir.r4.model.Patient;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.openmrs.Concept;
+import org.openmrs.Encounter;
+import org.openmrs.Obs;
+import org.openmrs.Order;
+import org.openmrs.OrderType;
+import org.openmrs.Provider;
+import org.openmrs.module.fhir2.FhirConstants;
+import org.openmrs.module.fhir2.api.FhirGlobalPropertyService;
+import org.openmrs.module.fhir2.api.dao.FhirDiagnosticReportDao;
+import org.openmrs.module.fhir2.api.search.SearchQuery;
+import org.openmrs.module.fhir2.api.search.SearchQueryBundleProvider;
+import org.openmrs.module.fhir2.api.search.SearchQueryInclude;
+import org.openmrs.module.fhir2.api.search.param.DiagnosticReportSearchParams;
+import org.openmrs.module.fhir2.api.search.param.SearchParameterMap;
+import org.openmrs.module.fhir2.api.translators.DiagnosticReportTranslator;
+import org.openmrs.module.fhir2.api.validators.DiagnosticReportValidator;
+import org.openmrs.module.fhir2.model.FhirDiagnosticReport;
+import org.springframework.validation.BindException;
+import org.springframework.validation.Errors;
+
+@RunWith(MockitoJUnitRunner.class)
+public class FhirDiagnosticReportServiceImplTest {
+	
+	private static final Integer ID = 123;
+	
+	private static final String UUID = "249b9094-b812-4b0c-a204-0052a05c657f";
+	
+	private static final String CHILD_UUID = "07b76ea1-f1b1-4d2c-9958-bf1f6856cf9c";
+	
+	private static final String WRONG_UUID = "dd0649b4-efa1-4288-a317-e4c141d89859";
+	
+	private static final int START_INDEX = 0;
+	
+	private static final int END_INDEX = 10;
+	
+	@Mock
+	private FhirDiagnosticReportDao dao;
+	
+	@Mock
+	private DiagnosticReportTranslator translator;
+	
+	@Mock
+	private FhirGlobalPropertyService globalPropertyService;
+	
+	@Mock
+	private SearchQuery<FhirDiagnosticReport, DiagnosticReport, FhirDiagnosticReportDao, DiagnosticReportTranslator, SearchQueryInclude<DiagnosticReport>> searchQuery;
+	
+	@Mock
+	private SearchQueryInclude<DiagnosticReport> searchQueryInclude;
+	
+	private FhirDiagnosticReportServiceImpl service;
+	
+	@Before
+	public void setUp() {
+		service = new FhirDiagnosticReportServiceImpl() {
+			
+			@Override
+			protected void validateObject(FhirDiagnosticReport object) {
+			}
+		};
+		
+		service.setTranslator(translator);
+		service.setDao(dao);
+		service.setSearchQuery(searchQuery);
+		service.setSearchQueryInclude(searchQueryInclude);
+	}
+	
+	private List<IBaseResource> get(IBundleProvider results) {
+		return results.getResources(START_INDEX, END_INDEX);
+	}
+	
+	@Test
+	public void getDiagnosticReportByUuid_shouldRetrieveDiagnosticReportByUuid() {
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		
+		fhirDiagnosticReport.setUuid(UUID);
+		diagnosticReport.setId(UUID);
+		
+		when(dao.get(UUID)).thenReturn(fhirDiagnosticReport);
+		when(translator.toFhirResource(fhirDiagnosticReport)).thenReturn(diagnosticReport);
+		
+		DiagnosticReport result = service.get(UUID);
+		
+		assertThat(result, notNullValue());
+		assertThat(result, equalTo(diagnosticReport));
+		
+	}
+	
+	@Test
+	public void createDiagnosticReport_shouldCreateNewDiagnosticReport() {
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		Obs obsResult = new Obs();
+		obsResult.setUuid(CHILD_UUID);
+		fhirDiagnosticReport.getResults().add(obsResult);
+		fhirDiagnosticReport.setUuid(UUID);
+		
+		when(translator.toOpenmrsType(diagnosticReport)).thenReturn(fhirDiagnosticReport);
+		when(dao.createOrUpdate(fhirDiagnosticReport)).thenReturn(fhirDiagnosticReport);
+		when(translator.toFhirResource(fhirDiagnosticReport)).thenReturn(diagnosticReport);
+		
+		DiagnosticReport result = service.create(diagnosticReport);
+		
+		assertThat(result, notNullValue());
+		assertThat(result, equalTo(diagnosticReport));
+	}
+	
+	@Test
+	public void updateDiagnosticReport_shouldUpdateExistingDiagnosticReport() {
+		Date currentDate = new Date();
+		
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		FhirDiagnosticReport updatedFhirDiagnosticReport = new FhirDiagnosticReport();
+		Obs obsResult = new Obs();
+		obsResult.setUuid(CHILD_UUID);
+		fhirDiagnosticReport.setUuid(UUID);
+		updatedFhirDiagnosticReport.setUuid(UUID);
+		updatedFhirDiagnosticReport.setDateCreated(currentDate);
+		
+		fhirDiagnosticReport.getResults().add(obsResult);
+		updatedFhirDiagnosticReport.getResults().add(obsResult);
+		
+		when(translator.toOpenmrsType(fhirDiagnosticReport, diagnosticReport)).thenReturn(updatedFhirDiagnosticReport);
+		when(dao.createOrUpdate(updatedFhirDiagnosticReport)).thenReturn(updatedFhirDiagnosticReport);
+		when(dao.get(UUID)).thenReturn(fhirDiagnosticReport);
+		when(translator.toFhirResource(updatedFhirDiagnosticReport)).thenReturn(diagnosticReport);
+		
+		DiagnosticReport result = service.update(UUID, diagnosticReport);
+		
+		assertThat(result, notNullValue());
+		assertThat(result, equalTo(diagnosticReport));
+	}
+	
+	@Test(expected = InvalidRequestException.class)
+	public void updateTask_shouldThrowInvalidRequestForUuidMismatch() {
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		service.update(WRONG_UUID, diagnosticReport);
+	}
+	
+	@Test(expected = InvalidRequestException.class)
+	public void updateTask_shouldThrowInvalidRequestForMissingUuid() {
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		
+		service.update(UUID, diagnosticReport);
+	}
+	
+	@Test(expected = ResourceNotFoundException.class)
+	public void updateTask_shouldThrowResourceNotFoundIfTaskDoesNotExist() {
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(WRONG_UUID);
+		
+		when(dao.get(WRONG_UUID)).thenReturn(null);
+		
+		service.update(WRONG_UUID, diagnosticReport);
+	}
+	
+	@Test
+	public void validateImagingReport_shouldRequireExactNativeOrderContent() {
+		FhirDiagnosticReport report = imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.PRELIMINARY);
+		Errors errors = new BindException(report, "diagnosticReport");
+		new DiagnosticReportValidator().validate(report, errors);
+		assertThat(errors.hasErrors(), is(false));
+		
+		report = imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.FINAL);
+		report.setId(null);
+		errors = new BindException(report, "diagnosticReport");
+		new DiagnosticReportValidator().validate(report, errors);
+		assertThat(errors.hasFieldErrors("status"), is(true));
+		
+		report.setUuid(WRONG_UUID);
+		errors = new BindException(report, "diagnosticReport");
+		new DiagnosticReportValidator().validate(report, errors);
+		assertThat(errors.hasFieldErrors("uuid"), is(true));
+	}
+	
+	@Test
+	public void validateImagingReport_shouldRejectMissingAcquiredStudyOrNarrativeStatusMismatch() {
+		FhirDiagnosticReport report = imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.FINAL);
+		report.getResults().removeIf(obs -> FhirConstants.ATTACHMENT_CONCEPT_UUID.equals(obs.getConcept().getUuid()));
+		Errors errors = new BindException(report, "diagnosticReport");
+		new DiagnosticReportValidator().validate(report, errors);
+		assertThat(errors.hasFieldErrors("results"), is(true));
+		
+		report = imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.FINAL);
+		for (Obs result : report.getResults()) {
+			if (report.getUuid().equals(result.getUuid())) {
+				result.setStatus(Obs.Status.PRELIMINARY);
+			}
+		}
+		errors = new BindException(report, "diagnosticReport");
+		new DiagnosticReportValidator().validate(report, errors);
+		assertThat(errors.hasFieldErrors("results"), is(true));
+	}
+	
+	@Test(expected = InvalidRequestException.class)
+	public void updateDiagnosticReport_shouldRejectMutationAfterFinalImagingReport() {
+		FhirDiagnosticReport existing = imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.FINAL);
+		DiagnosticReport update = new DiagnosticReport();
+		update.setId(UUID);
+		update.setStatus(DiagnosticReport.DiagnosticReportStatus.PRELIMINARY);
+		when(dao.get(UUID)).thenReturn(existing);
+		service.update(UUID, update);
+	}
+	
+	@Test(expected = InvalidRequestException.class)
+	public void deleteDiagnosticReport_shouldRejectFinalImagingReport() {
+		when(dao.get(UUID)).thenReturn(imagingReport(FhirDiagnosticReport.DiagnosticReportStatus.FINAL));
+		service.delete(UUID);
+	}
+	
+	@Test
+	public void searchForDiagnosticReports_shouldReturnCollectionOfDiagnosticReportsByParameters() {
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		fhirDiagnosticReport.setUuid(UUID);
+		
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		List<FhirDiagnosticReport> fhirDiagnosticReports = new ArrayList<>();
+		fhirDiagnosticReports.add(fhirDiagnosticReport);
+		
+		SearchParameterMap theParams = new SearchParameterMap();
+		
+		when(dao.getSearchResults(any())).thenReturn(fhirDiagnosticReports);
+		when(translator.toFhirResource(fhirDiagnosticReport)).thenReturn(diagnosticReport);
+		when(translator.toFhirResources(anyCollection())).thenCallRealMethod();
+		when(searchQuery.getQueryResults(any(), any(), any(), any())).thenReturn(
+		    new SearchQueryBundleProvider<>(theParams, dao, translator, globalPropertyService, searchQueryInclude));
+		when(searchQueryInclude.getIncludedResources(any(), any())).thenReturn(Collections.emptySet());
+		
+		IBundleProvider results = service.searchForDiagnosticReports(
+		    new DiagnosticReportSearchParams(null, null, null, null, null, null, null, null, null));
+		
+		List<IBaseResource> resultList = get(results);
+		
+		assertThat(results, notNullValue());
+		assertThat(resultList, not(empty()));
+		assertThat(resultList, hasItem(hasProperty("id", equalTo(UUID))));
+	}
+	
+	@Test
+	public void searchForDiagnosticReports_shouldCarryBasedOnToExistingSearch() throws Exception {
+		ReferenceAndListParam basedOn = new ReferenceAndListParam()
+		        .addAnd(new ReferenceOrListParam().add(new ReferenceParam(FhirConstants.SERVICE_REQUEST, null, UUID)));
+		DiagnosticReportSearchParams params = new DiagnosticReportSearchParams();
+		Field field = DiagnosticReportSearchParams.class.getDeclaredField("basedOnReference");
+		field.setAccessible(true);
+		field.set(params, basedOn);
+		
+		service.searchForDiagnosticReports(params);
+		
+		ArgumentCaptor<SearchParameterMap> captor = ArgumentCaptor.forClass(SearchParameterMap.class);
+		verify(searchQuery).getQueryResults(captor.capture(), any(), any(), any());
+		assertThat(captor.getValue().getParameters(FhirConstants.BASED_ON_REFERENCE_SEARCH_HANDLER).size(), equalTo(1));
+		assertThat(captor.getValue().getParameters(FhirConstants.BASED_ON_REFERENCE_SEARCH_HANDLER).get(0).getParam(),
+		    equalTo(basedOn));
+	}
+	
+	@Test
+	public void searchForDiagnosticReports_shouldAddRelatedResourcesWhenIncluded() {
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		fhirDiagnosticReport.setUuid(UUID);
+		
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		List<FhirDiagnosticReport> diagnosticReportList = new ArrayList<>();
+		diagnosticReportList.add(fhirDiagnosticReport);
+		
+		HashSet<Include> includes = new HashSet<>();
+		includes.add(new Include("DiagnosticReport:patient"));
+		
+		SearchParameterMap theParams = new SearchParameterMap().addParameter(FhirConstants.INCLUDE_SEARCH_HANDLER, includes);
+		
+		when(dao.getSearchResults(any())).thenReturn(diagnosticReportList);
+		when(translator.toFhirResource(fhirDiagnosticReport)).thenReturn(diagnosticReport);
+		when(translator.toFhirResources(anyCollection())).thenCallRealMethod();
+		when(searchQuery.getQueryResults(any(), any(), any(), any())).thenReturn(
+		    new SearchQueryBundleProvider<>(theParams, dao, translator, globalPropertyService, searchQueryInclude));
+		when(searchQueryInclude.getIncludedResources(any(), any())).thenReturn(Collections.singleton(new Patient()));
+		
+		IBundleProvider results = service.searchForDiagnosticReports(
+		    new DiagnosticReportSearchParams(null, null, null, null, null, null, null, null, includes));
+		
+		List<IBaseResource> resultList = get(results);
+		
+		assertThat(results, notNullValue());
+		assertThat(resultList, not(empty()));
+		assertThat(resultList.size(), equalTo(2));
+		assertThat(resultList, hasItem(is(instanceOf(Patient.class))));
+		assertThat(resultList, hasItem(hasProperty("id", equalTo(UUID))));
+	}
+	
+	@Test
+	public void searchForDiagnosticReports_shouldNotAddRelatedResourcesForEmptyInclude() {
+		FhirDiagnosticReport fhirDiagnosticReport = new FhirDiagnosticReport();
+		fhirDiagnosticReport.setUuid(UUID);
+		
+		DiagnosticReport diagnosticReport = new DiagnosticReport();
+		diagnosticReport.setId(UUID);
+		
+		List<FhirDiagnosticReport> diagnosticReportList = new ArrayList<>();
+		diagnosticReportList.add(fhirDiagnosticReport);
+		
+		HashSet<Include> includes = new HashSet<>();
+		
+		SearchParameterMap theParams = new SearchParameterMap().addParameter(FhirConstants.INCLUDE_SEARCH_HANDLER, includes);
+		
+		when(dao.getSearchResults(any())).thenReturn(diagnosticReportList);
+		when(translator.toFhirResource(fhirDiagnosticReport)).thenReturn(diagnosticReport);
+		when(translator.toFhirResources(anyCollection())).thenCallRealMethod();
+		when(searchQuery.getQueryResults(any(), any(), any(), any())).thenReturn(
+		    new SearchQueryBundleProvider<>(theParams, dao, translator, globalPropertyService, searchQueryInclude));
+		when(searchQueryInclude.getIncludedResources(any(), any())).thenReturn(Collections.emptySet());
+		
+		IBundleProvider results = service.searchForDiagnosticReports(
+		    new DiagnosticReportSearchParams(null, null, null, null, null, null, null, null, includes));
+		
+		List<IBaseResource> resultList = get(results);
+		
+		assertThat(results, notNullValue());
+		assertThat(resultList, not(empty()));
+		assertThat(resultList.size(), equalTo(1));
+		assertThat(resultList, hasItem(hasProperty("id", equalTo(UUID))));
+	}
+	
+	private FhirDiagnosticReport imagingReport(FhirDiagnosticReport.DiagnosticReportStatus status) {
+		org.openmrs.Patient patient = new org.openmrs.Patient();
+		patient.setUuid("imaging-patient-uuid");
+		Encounter encounter = new Encounter();
+		encounter.setUuid("imaging-encounter-uuid");
+		encounter.setPatient(patient);
+		Concept orderedConcept = concept("imaging-procedure-concept");
+		OrderType orderType = new OrderType();
+		orderType.setUuid(FhirConstants.IMAGING_ORDER_TYPE_UUID);
+		Order order = new Order();
+		order.setUuid(UUID);
+		order.setOrderType(orderType);
+		order.setPatient(patient);
+		order.setEncounter(encounter);
+		order.setConcept(orderedConcept);
+		
+		Obs narrative = new Obs();
+		narrative.setUuid(UUID);
+		narrative.setPerson(patient);
+		narrative.setEncounter(encounter);
+		narrative.setOrder(order);
+		narrative.setConcept(concept(FhirConstants.RADIOLOGY_RESULTS_CONCEPT_UUID));
+		narrative.setValueText("No acute cardiopulmonary abnormality.");
+		narrative.setStatus(
+		    status == FhirDiagnosticReport.DiagnosticReportStatus.FINAL ? Obs.Status.FINAL : Obs.Status.PRELIMINARY);
+		
+		Obs attachment = new Obs();
+		attachment.setUuid(CHILD_UUID);
+		attachment.setPerson(patient);
+		attachment.setEncounter(encounter);
+		attachment.setOrder(order);
+		attachment.setConcept(concept(FhirConstants.ATTACHMENT_CONCEPT_UUID));
+		attachment.setValueComplex("radiology-image.png");
+		attachment.setComment("https://pacs.example/stone-webviewer/index.html?study=1.2.840.1");
+		
+		Provider performer = new Provider();
+		performer.setUuid("imaging-provider-uuid");
+		FhirDiagnosticReport report = new FhirDiagnosticReport();
+		report.setId(1);
+		report.setUuid(UUID);
+		report.setStatus(status);
+		report.setCode(orderedConcept);
+		report.setSubject(patient);
+		report.setEncounter(encounter);
+		report.setIssued(new Date());
+		report.setOrders(Collections.singleton(order));
+		report.setPerformers(Collections.singleton(performer));
+		report.setResults(new HashSet<>(java.util.Arrays.asList(narrative, attachment)));
+		return report;
+	}
+	
+	private Concept concept(String uuid) {
+		Concept concept = new Concept();
+		concept.setUuid(uuid);
+		return concept;
+	}
+	
+}

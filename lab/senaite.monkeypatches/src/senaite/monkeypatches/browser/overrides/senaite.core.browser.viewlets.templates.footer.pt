@@ -1,0 +1,19 @@
+<footer xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        xmlns:tal="http://xml.zope.org/namespaces/tal"
+        i18n:domain="senaite.monkeypatches"
+        id="senaite-footer">
+  <div class="row">
+    <div class="col-md-12">
+      <hr/>
+      <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
+      <div class="text-center text-muted">
+        <span i18n:translate="label_powered_by_senaite">Powered by</span>
+        <a href="https://www.senaite.com" target="_blank" rel="noopener noreferrer">SENAITE</a>
+        <span> &amp; </span>
+        <a href="https://plone.org" target="_blank" rel="noopener noreferrer">Plone</a>
+        <span aria-hidden="true"> · </span>
+        <a href="/legal_sources" i18n:translate="label_legal_sources">Legal sources</a>
+      </div>
+    </div>
+  </div>
+</footer>

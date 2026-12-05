@@ -1,0 +1,3 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Short name:en,Description:en,Data class,Data type,Answers,Members,_version:1,_order:3200
+4193bcaa-7213-4349-bd6a-e230d2625aad,,,X-ray imaging,X-ray imaging,Generic diagnostic X-ray imaging service,Radiology/Imaging Procedure,N/A,,,,
+32f8bd5e-f8d4-4707-805c-79face17ec5a,,,Imaging orderables,Imaging orderables,Diagnostic imaging services available for clinical ordering,ConvSet,N/A,,4193bcaa-7213-4349-bd6a-e230d2625aad,,

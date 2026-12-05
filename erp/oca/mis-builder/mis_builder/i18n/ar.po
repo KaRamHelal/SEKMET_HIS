@@ -1,0 +1,1599 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mis_builder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: mis_builder
+msgid ""
+"\n"
+"        Context used when adding annotation\n"
+"        "
+msgstr ""
+"\n"
+"        السياق المستخدم عند إضافة الملاحظة\n"
+"        "
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "%s (copy)"
+msgstr "%s (نسخة)"
+
+#. module: mis_builder
+msgid ""
+"<code>\n"
+"                                            balp[('user_type_id', '=',\n"
+"                                            ref('account.\n"
+"                                            data_account_type_receivable').id)][]\n"
+"                                        </code>\n"
+"                                        : variation of the balance of all receivable "
+"accounts over\n"
+"                                        the period."
+msgstr ""
+"<code>\n"
+"                                            balp[('user_type_id', '=',\n"
+"                                            ref('account.\n"
+"                                            data_account_type_receivable').id)][]\n"
+"                                        </code>\n"
+"                                        : تغير رصيد جميع حسابات القبض خلال\n"
+"                                        الفترة."
+
+#. module: mis_builder
+msgid ""
+"<code>\n"
+"                                            balp[][('tax_line_id.tag_ids', '=', "
+"ref('l10n_be.tax_tag_56').id)]\n"
+"                                        </code>\n"
+"                                        : balance of move lines related to tax grid "
+"56."
+msgstr ""
+"<code>\n"
+"                                            balp[][('tax_line_id.tag_ids', '=', "
+"ref('l10n_be.tax_tag_56').id)]\n"
+"                                        </code>\n"
+"                                        : رصيد بنود القيود المرتبطة بخانة الضريبة 56."
+
+#. module: mis_builder
+msgid ""
+"<code>\n"
+"                                            debp[55%][('journal_id.code', '=',\n"
+"                                            'BNK1')]\n"
+"                                        </code>\n"
+"                                        : sum of all debits on accounts 55 and "
+"journal BNK1 during\n"
+"                                        the period."
+msgstr ""
+"<code>\n"
+"                                            debp[55%][('journal_id.code', '=',\n"
+"                                            'BNK1')]\n"
+"                                        </code>\n"
+"                                        : مجموع المبالغ المدينة في الحسابات 55 "
+"واليومية BNK1 خلال\n"
+"                                        الفترة."
+
+#. module: mis_builder
+msgid ""
+"<code>AccountingNone</code> : a null value that behaves as 0 in\n"
+"                                        arithmetic operations."
+msgstr ""
+"<code>AccountingNone</code>: قيمة فارغة تتصرف كالصفر في\n"
+"                                        العمليات الحسابية."
+
+#. module: mis_builder
+msgid ""
+"<code>bal</code>, <code>crd</code>, <code>deb</code>, <code>\n"
+"                                        pbal</code>, <code>nbal</code>, "
+"<code>fld</code> : balance, debit, credit,\n"
+"                                        positive balance, negative balance,\n"
+"                                        other numerical field."
+msgstr ""
+"<code>bal</code> و<code>crd</code> و<code>deb</code> و<code>\n"
+"                                        pbal</code> و<code>nbal</code> "
+"و<code>fld</code>: الرصيد والدائن والمدين\n"
+"                                        والرصيد الموجب والرصيد السالب\n"
+"                                        وحقل رقمي آخر."
+
+#. module: mis_builder
+msgid ""
+"<code>bal[70]</code> : variation of the balance of account 70 over\n"
+"                                        the period (it is the same as "
+"<code>balp[70]</code>."
+msgstr ""
+"<code>bal[70]</code>: تغير رصيد الحساب 70 خلال\n"
+"                                        الفترة (وهو نفسه <code>balp[70]</code>."
+
+#. module: mis_builder
+msgid ""
+"<code>bale[1%]</code> : balance of accounts starting with 1 at\n"
+"                                        end of period."
+msgstr ""
+"<code>bale[1%]</code>: رصيد الحسابات التي تبدأ بالرقم 1\n"
+"                                        في نهاية الفترة."
+
+#. module: mis_builder
+msgid "<code>bali[70,60]</code> : initial balance of accounts 70 and 60."
+msgstr "<code>bali[70,60]</code>: الرصيد الافتتاحي للحسابين 70 و60."
+
+#. module: mis_builder
+msgid ""
+"<code>balu[]</code> : (<code>u</code> for unallocated) is a special expression\n"
+"                                        that shows the unallocated profit/loss of "
+"previous fiscal\n"
+"                                        years."
+msgstr ""
+"<code>balu[]</code>: الحرف <code>u</code> يعني غير موزع، وهي صيغة خاصة\n"
+"                                        تعرض الأرباح أو الخسائر غير الموزعة من "
+"السنوات المالية\n"
+"                                        السابقة."
+
+#. module: mis_builder
+msgid ""
+"<code>crdp[40%]</code> : sum of all credits on accounts starting\n"
+"                                        with 40 during the period."
+msgstr ""
+"<code>crdp[40%]</code>: مجموع المبالغ الدائنة في الحسابات التي تبدأ\n"
+"                                        بالرقم 40 خلال الفترة."
+
+#. module: mis_builder
+msgid ""
+"<code>date_from</code>, <code>date_to</code> : beginning and end date of the\n"
+"                                        period."
+msgstr ""
+"<code>date_from</code> و<code>date_to</code>: تاريخ بداية\n"
+"                                        الفترة ونهايتها."
+
+#. module: mis_builder
+msgid ""
+"<code>datetime</code>, <code>datetime</code>, <code>dateutil</code> : the python "
+"modules."
+msgstr "<code>datetime</code> و<code>datetime</code> و<code>dateutil</code>: وحدات Python."
+
+#. module: mis_builder
+msgid ""
+"<code>p</code>, <code>i</code>, <code>e</code> : respectively variation over the "
+"period,\n"
+"                                        initial balance, ending balance"
+msgstr ""
+"<code>p</code> و<code>i</code> و<code>e</code>: على الترتيب، التغير خلال الفترة\n"
+"                                        والرصيد الافتتاحي والرصيد الختامي"
+
+#. module: mis_builder
+msgid ""
+"<code>pbale[55%]</code> : sum of all ending balances of accounts\n"
+"                                        starting with 55 whose ending balance is "
+"positive."
+msgstr ""
+"<code>pbale[55%]</code>: مجموع الأرصدة الختامية الموجبة للحسابات\n"
+"                                        التي تبدأ بالرقم 55."
+
+#. module: mis_builder
+msgid ""
+"<code>sum</code>, <code>min</code>,\n"
+"                                        <code>max</code>, <code>len</code>,\n"
+"                                        <code>avg</code> : behave as expected, very\n"
+"                                        similar to the python builtins."
+msgstr ""
+"تعمل <code>sum</code> و<code>min</code> و\n"
+"                                        <code>max</code> و<code>len</code> و\n"
+"                                        <code>avg</code> بالطريقة المتوقعة، وبشكل\n"
+"                                        مشابه جداً لدوال Python المدمجة."
+
+#. module: mis_builder
+msgid "<span>-</span>"
+msgstr "<span>-</span>"
+
+#. module: mis_builder
+msgid ""
+"A 'move line like' model, ie having at least debit, credit, date, account_id and "
+"company_id fields."
+msgstr ""
+"نموذج يشبه بنود القيود، أي يحتوي على الأقل على الحقول debit وcredit وdate وaccount_id"
+" وcompany_id."
+
+#. module: mis_builder
+msgid ""
+"A 'move line like' model, ie having at least debit, credit, date, account_id and "
+"company_id fields. This model is the data source for column Actuals."
+msgstr ""
+"نموذج يشبه بنود القيود، أي يحتوي على الأقل على الحقول debit وcredit وdate وaccount_id"
+" وcompany_id. هذا النموذج هو مصدر بيانات عمود القيم الفعلية."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "A date filter is mandatory for this source in column %s."
+msgstr "مرشح التاريخ مطلوب لهذا المصدر في العمود %s."
+
+#. module: mis_builder
+msgid "A domain to additionally filter move lines considered in this column."
+msgstr "نطاق إضافي لتصفية بنود القيود التي يأخذها هذا العمود في الحسبان."
+
+#. module: mis_builder
+msgid ""
+"A domain to additionally filter move lines considered in this report. Caution: when "
+"using different move line sources in different columns, such as budgets by account, "
+"make sure to use only fields that are available in all move line sources."
+msgstr ""
+"نطاق إضافي لتصفية بنود القيود التي يأخذها هذا التقرير في الحسبان. تنبيه: عند استخدام "
+"مصادر مختلفة لبنود القيود في أعمدة مختلفة، مثل الموازنات حسب الحساب، استخدم فقط "
+"الحقول المتاحة في جميع المصادر."
+
+#. module: mis_builder
+msgid "Account Model"
+msgstr "نموذج الحساب"
+
+#. module: mis_builder
+msgid "Accumulation Method"
+msgstr "طريقة التجميع"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid ""
+"Actual (alternative) models used in columns must have the same account model in the "
+"Account field and must be the same defined in the report template: %s"
+msgstr ""
+"يجب أن تستخدم نماذج القيم الفعلية البديلة في الأعمدة نموذج الحساب نفسه في حقل الحساب،"
+" وأن يطابق النموذج المحدد في قالب التقرير: %s"
+
+#. module: mis_builder
+msgid "Actuals"
+msgstr "القيم الفعلية"
+
+#. module: mis_builder
+msgid "Actuals (alternative)"
+msgstr "القيم الفعلية (مصدر بديل)"
+
+#. module: mis_builder
+msgid ""
+"Actuals: current data, from accounting and other queries.\n"
+"Actuals (alternative): current data from an alternative source (eg a database view "
+"providing look-alike account move lines).\n"
+"Sum columns: summation (+/-) of other columns.\n"
+"Compare to column: compare to other column.\n"
+msgstr ""
+"القيم الفعلية: البيانات الحالية من المحاسبة والاستعلامات الأخرى.\n"
+"القيم الفعلية (مصدر بديل): البيانات الحالية من مصدر بديل، مثل عرض قاعدة بيانات يوفر "
+"بنوداً مماثلة لقيود الحسابات.\n"
+"أعمدة المجموع: جمع (+/-) الأعمدة الأخرى.\n"
+"المقارنة بعمود: مقارنة بعمود آخر.\n"
+
+#. module: mis_builder
+msgid "Adapt model with date_from/date_to for pro-rata temporis read_group"
+msgstr "تكييف النموذج ذي date_from وdate_to للقراءة المجمعة بنسبة المدة الزمنية"
+
+#. module: mis_builder
+msgid "Add to dashboard"
+msgstr "إضافة إلى لوحة المعلومات"
+
+#. module: mis_builder
+msgid ""
+"Additionally following variables are available\n"
+"                                    in the evaluation context:"
+msgstr ""
+"تتوفر أيضاً المتغيرات التالية\n"
+"                                    في سياق التقييم:"
+
+#. module: mis_builder
+msgid "Aggregate"
+msgstr "الإجمالي "
+
+#. module: mis_builder
+msgid "All Entries"
+msgstr "كل القيود"
+
+#. module: mis_builder
+msgid "All Kpi"
+msgstr "كل مؤشرات الأداء"
+
+#. module: mis_builder
+msgid "All Posted Entries"
+msgstr "كل القيود المُرحّلة"
+
+#. module: mis_builder
+msgid "Allowed Cmpcol"
+msgstr "أعمدة المقارنة المسموح بها"
+
+#. module: mis_builder
+msgid "Allowed companies"
+msgstr "الشركات المسموح بها"
+
+#. module: mis_builder
+msgid "Allowed company"
+msgstr "الشركة المسموح بها"
+
+#. module: mis_builder
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: mis_builder
+msgid ""
+"An expression that returns a style depending on the KPI value. Such style is applied "
+"on top of the row style."
+msgstr "صيغة تعيد نمطاً حسب قيمة مؤشر الأداء. يُطبّق هذا النمط فوق نمط الصف."
+
+#. module: mis_builder
+msgid "Analytic Domain"
+msgstr "نطاق التحليل"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/components/mis_report_widget.esm.js
+#: code:addons/mis_builder/static/src/components/mis_report_widget.xml
+msgid "Annotate"
+msgstr "إضافة ملاحظة"
+
+#. module: mis_builder
+msgid "Annotation Context"
+msgstr "سياق الملاحظة"
+
+#. module: mis_builder
+msgid "Auto expand"
+msgstr "التوسيع تلقائياً"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Average"
+msgstr "متوسط"
+
+#. module: mis_builder
+msgid "Background Color"
+msgstr "لون الخلفية"
+
+#. module: mis_builder
+msgid "Background Color Inherit"
+msgstr "وراثة لون الخلفية"
+
+#. module: mis_builder
+msgid "Background color in valid RGB code (from #000000 to #FFFFFF)"
+msgstr "لون الخلفية برمز RGB صالح (من #000000 إلى #FFFFFF)"
+
+#. module: mis_builder
+msgid "Base date"
+msgstr "التاريخ الأساسي"
+
+#. module: mis_builder
+msgid "Bold"
+msgstr "عريض"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/annotation_dialog/annotation_dialog.xml
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: mis_builder
+msgid "Check if you wish to specify several companies to be searched for data."
+msgstr "حدّد هذا الخيار إذا أردت البحث عن البيانات في عدة شركات."
+
+#. module: mis_builder
+msgid "Color"
+msgstr "اللون"
+
+#. module: mis_builder
+msgid "Color Inherit"
+msgstr "وراثة اللون"
+
+#. module: mis_builder
+msgid "Column"
+msgstr "العمود"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "Column %s cannot be compared to itrec."
+msgstr "لا يمكن مقارنة العمود %s بـ itrec."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "Column %s with move lines source must have from/to dates."
+msgstr "يجب أن يحتوي العمود %s الذي يستخدم مصدر بنود القيود على تاريخ بداية ونهاية."
+
+#. module: mis_builder
+msgid "Columns"
+msgstr "الأعمدة"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/kpimatrix.py
+#, python-format
+msgid "Columns %(descr)s and %(base_descr)s are not comparable"
+msgstr "لا يمكن مقارنة العمودين %(descr)s و%(base_descr)s"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "Columns to compare must belong to the same report in %s"
+msgstr "يجب أن تنتمي الأعمدة المراد مقارنتها إلى التقرير نفسه في %s"
+
+#. module: mis_builder
+msgid "Columns to sum"
+msgstr "الأعمدة المطلوب جمعها"
+
+#. module: mis_builder
+msgid "Companies for which data will be searched."
+msgstr "الشركات التي سيُبحث عن البيانات فيها."
+
+#. module: mis_builder
+msgid "Company Field"
+msgstr "حقل الشركة"
+
+#. module: mis_builder
+msgid "Compare"
+msgstr "المقارنة"
+
+#. module: mis_builder
+msgid "Compare columns"
+msgstr "مقارنة الأعمدة"
+
+#. module: mis_builder
+msgid "Comparison Method"
+msgstr "طريقة المقارنة"
+
+#. module: mis_builder
+msgid "Comparison Mode"
+msgstr "وضع المقارنة"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/annotation_dialog/annotation_dialog.xml
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: mis_builder
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: mis_builder
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: mis_builder
+msgid "Currency"
+msgstr "العملة"
+
+#. module: mis_builder
+msgid "Dashboard"
+msgstr "لوحة البيانات "
+
+#. module: mis_builder
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mis_builder
+msgid "Date Field"
+msgstr "حقل البيانات"
+
+#. module: mis_builder
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Date Range"
+msgstr "نطاق التاريخ "
+
+#. module: mis_builder
+msgid "Date Range Type"
+msgstr "نوع الفترة الزمنية"
+
+#. module: mis_builder
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: mis_builder
+msgid "Dates"
+msgstr "التواريخ"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Day"
+msgstr "اليوم"
+
+#. module: mis_builder
+msgid "Description"
+msgstr "الوصف"
+
+#. module: mis_builder
+msgid ""
+"Determines how values of this kpi spanning over a time period are transformed to "
+"match the reporting period. Sum: values of shorter period are added, values of "
+"longest or partially overlapping periods are adjusted pro-rata temporis.\n"
+"Average: values of included period are averaged with a pro-rata temporis weight."
+msgstr ""
+"يحدد كيفية تحويل قيم مؤشر الأداء الممتدة عبر فترة زمنية لتطابق فترة التقرير. المجموع:"
+" تُجمع قيم الفترات الأقصر، وتُضبط قيم الفترات الأطول أو المتداخلة جزئياً بنسبة المدة "
+"الزمنية.\n"
+"المتوسط: يُحسب متوسط قيم الفترات المشمولة بوزن يتناسب مع المدة الزمنية."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: mis_builder
+msgid "Disable account details expansion"
+msgstr "تعطيل توسيع تفاصيل الحساب"
+
+#. module: mis_builder
+msgid "Display Columns Description"
+msgstr "عرض وصف الأعمدة"
+
+#. module: mis_builder
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: mis_builder
+msgid "Display details by account"
+msgstr "عرض التفاصيل حسب الحساب"
+
+#. module: mis_builder
+msgid "Display the date range details in the column headers."
+msgstr "عرض تفاصيل النطاق الزمني في عناوين الأعمدة."
+
+#. module: mis_builder
+msgid "Divider Inherit"
+msgstr "وراثة الفاصل"
+
+#. module: mis_builder
+msgid "Domain"
+msgstr "النطاق"
+
+#. module: mis_builder
+msgid "Dp Inherit"
+msgstr "وراثة المنازل العشرية"
+
+#. module: mis_builder
+msgid "Dummy field that adapts searches on date to searches on date_from/date_to."
+msgstr "حقل تقني يحوّل البحث بالتاريخ إلى بحث في date_from وdate_to."
+
+#. module: mis_builder
+msgid "Duration"
+msgstr "المدة"
+
+#. module: mis_builder
+msgid "Effective companies"
+msgstr "الشركات الفعلية"
+
+#. module: mis_builder
+msgid "Enter expression here, for example balp[70%]. See also help tab."
+msgstr "أدخل الصيغة هنا، مثل balp[70%]. راجع أيضاً علامة تبويب المساعدة."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/aep.py
+#, python-format
+msgid ""
+"Error while querying move line source \"%(model_name)s\". This is likely due to a "
+"filter or expression referencing a field that does not exist in the model.\n"
+"\n"
+"The technical error message is: %(exception)s. "
+msgstr ""
+"حدث خطأ أثناء الاستعلام من مصدر بنود القيود \"%(model_name)s\". يرجح أن مرشحاً أو "
+"صيغة تشير إلى حقل غير موجود في النموذج.\n"
+"\n"
+"رسالة الخطأ التقنية: %(exception)s. "
+
+#. module: mis_builder
+msgid "Examples:"
+msgstr "أمثلة:"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/components/mis_report_widget.xml
+msgid "Export"
+msgstr "تصدير"
+
+#. module: mis_builder
+msgid "Export XLS"
+msgstr "تصدير XLS"
+
+#. module: mis_builder
+msgid "Expression"
+msgstr "التعبير"
+
+#. module: mis_builder
+msgid "Expressions"
+msgstr "التعابير "
+
+#. module: mis_builder
+msgid "Expressions can be any valid python expressions."
+msgstr "يمكن أن تكون الصيغ أي تعبيرات Python صالحة."
+
+#. module: mis_builder
+msgid ""
+"Expressions can involve other KPI, sub KPI and\n"
+"                                    query results by name (eg <code>kpi1 + "
+"kpi2</code>,\n"
+"                                    <code>kpi2.subkpi1</code>, "
+"<code>query1.field1</code>)."
+msgstr ""
+"يمكن أن تتضمن الصيغ مؤشرات أداء أخرى ومؤشرات فرعية و\n"
+"                                    نتائج استعلامات بالاسم، مثل <code>kpi1 + "
+"kpi2</code> و\n"
+"                                    <code>kpi2.subkpi1</code> "
+"و<code>query1.field1</code>."
+
+#. module: mis_builder
+msgid "Factor"
+msgstr "عامل "
+
+#. module: mis_builder
+msgid "Factor inherit"
+msgstr "وراثة المعامل"
+
+#. module: mis_builder
+msgid "Factor to use to normalize the period (used in comparison"
+msgstr "المعامل المستخدم لتوحيد الفترة (يُستخدم في المقارنة"
+
+#. module: mis_builder
+msgid "Fetched fields name"
+msgstr "أسماء الحقول المسترجعة"
+
+#. module: mis_builder
+msgid ""
+"Field that defines company on related model.When set, it will be automatically be "
+"added in search domain of query."
+msgstr ""
+"الحقل الذي يحدد الشركة في النموذج المرتبط. عند ضبطه، يُضاف تلقائياً إلى نطاق بحث "
+"الاستعلام."
+
+#. module: mis_builder
+msgid "Fields to fetch"
+msgstr "الحقول المطلوب جلبها"
+
+#. module: mis_builder
+msgid "Filter box search view"
+msgstr "واجهة البحث لمربع المرشحات"
+
+#. module: mis_builder
+msgid "Filters"
+msgstr "عوامل التصفية "
+
+#. module: mis_builder
+msgid "Fixed dates"
+msgstr "تواريخ ثابتة"
+
+#. module: mis_builder
+msgid "Font"
+msgstr "الخط "
+
+#. module: mis_builder
+msgid "Font Size"
+msgstr "حجم الخط"
+
+#. module: mis_builder
+msgid "Font Size Inherit"
+msgstr "وراثة حجم الخط"
+
+#. module: mis_builder
+msgid "Font Style"
+msgstr "نمط الخط"
+
+#. module: mis_builder
+msgid "Font Style Inherit"
+msgstr "وراثة نمط الخط"
+
+#. module: mis_builder
+msgid "Font Weight"
+msgstr "سُمك الخط"
+
+#. module: mis_builder
+msgid "Font Weight Inherit"
+msgstr "وراثة سُمك الخط"
+
+#. module: mis_builder
+msgid "Forces the start date to Jan 1st of the relevant year"
+msgstr "فرض تاريخ البدء على 1 يناير من السنة المعنية"
+
+#. module: mis_builder
+msgid "From"
+msgstr "من"
+
+#. module: mis_builder
+msgid "From (computed)"
+msgstr "من (محسوب)"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/report/mis_report_instance_xlsx.py
+#, python-format
+msgid "Generated on %(gen_date)s at %(gen_time)s"
+msgstr "أُنشئ في %(gen_date)s الساعة %(gen_time)s"
+
+#. module: mis_builder
+msgid "Help (for KPI expressions)"
+msgstr "مساعدة صيغ مؤشرات الأداء"
+
+#. module: mis_builder
+msgid "Hide Always"
+msgstr "إخفاء دائماً"
+
+#. module: mis_builder
+msgid "Hide Always Inherit"
+msgstr "وراثة خيار الإخفاء دائماً"
+
+#. module: mis_builder
+msgid "Hide Empty"
+msgstr "إخفاء الفارغ"
+
+#. module: mis_builder
+msgid "Hide Empty Inherit"
+msgstr "وراثة خيار إخفاء الفارغ"
+
+#. module: mis_builder
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/aep.py
+msgid "If currency_id is not provided, all companies must have the same currency."
+msgstr "إذا لم تُحدد currency_id، فيجب أن تستخدم جميع الشركات العملة نفسها."
+
+#. module: mis_builder
+msgid "Indent"
+msgstr "المسافة البادئة"
+
+#. module: mis_builder
+msgid "Indent Level"
+msgstr "مستوى المسافة البادئة"
+
+#. module: mis_builder
+msgid "Indent Level Inherit"
+msgstr "وراثة مستوى المسافة البادئة"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "Indent level must be greater than or equal to 0"
+msgstr "يجب أن يكون مستوى المسافة البادئة صفراً أو أكبر"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/annotation_dialog/annotation_dialog.xml
+msgid "Insert note here"
+msgstr "أدخل الملاحظة هنا"
+
+#. module: mis_builder
+msgid "Italic"
+msgstr "مائل"
+
+#. module: mis_builder
+msgid "KPI"
+msgstr "المؤشرات الرئيسية للأداء "
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+#, python-format
+msgid ""
+"KPI \"%(kpi)s\" has type %(type)s while a tuple was expected.\n"
+"\n"
+"This can be fixed by either:\n"
+"\t- Changing the KPI value to a tuple of length %(length)s\n"
+"or\n"
+"\t- Changing the KPI to `multi` mode and giving an explicit value for each sub-KPI."
+msgstr ""
+"نوع مؤشر الأداء \"%(kpi)s\" هو %(type)s بينما المطلوب مجموعة مرتبة.\n"
+"\n"
+"يمكن إصلاح ذلك بإحدى الطريقتين:\n"
+"\t- تغيير قيمة مؤشر الأداء إلى مجموعة مرتبة طولها %(length)s\n"
+"أو\n"
+"\t- تغيير مؤشر الأداء إلى وضع `multi` وإدخال قيمة صريحة لكل مؤشر أداء فرعي."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+#, python-format
+msgid ""
+"KPI \"%(kpi)s\" is valued as a tuple of length %(length)s while a tuple of "
+"length%(expected_length)s is expected."
+msgstr ""
+"قيمة مؤشر الأداء \"%(kpi)s\" مجموعة مرتبة طولها %(length)s بينما المطلوب مجموعة طولها"
+" %(expected_length)s."
+
+#. module: mis_builder
+msgid "KPI Sequence"
+msgstr "ترتيب مؤشر الأداء"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "KPI name ({}) must be a valid python identifier"
+msgstr "يجب أن يكون اسم مؤشر الأداء ({}) معرّف Python صالحاً"
+
+#. module: mis_builder
+msgid "KPI's"
+msgstr "مؤشرات الأداء"
+
+#. module: mis_builder
+msgid "KPIs of this report and subreports."
+msgstr "مؤشرات أداء هذا التقرير وتقاريره الفرعية."
+
+#. module: mis_builder
+msgid "Kpi"
+msgstr "مؤشر الأداء"
+
+#. module: mis_builder
+msgid "Label"
+msgstr "بطاقة عنوان"
+
+#. module: mis_builder
+msgid "Landscape PDF"
+msgstr "ملف PDF أفقي"
+
+#. module: mis_builder
+msgid "Last Reports Generated"
+msgstr "آخر التقارير المنشأة"
+
+#. module: mis_builder
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mis_builder
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: mis_builder
+msgid "Layout"
+msgstr "مخطط"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "M"
+msgstr "M"
+
+#. module: mis_builder
+msgid "MIS Builder XLSX report"
+msgstr "تقرير منشئ التقارير الإدارية بصيغة XLSX"
+
+#. module: mis_builder
+msgid "MIS Kpi Data Abtract class"
+msgstr "فئة بيانات مؤشر أداء التقارير الإدارية المجردة"
+
+#. module: mis_builder
+msgid "MIS Report"
+msgstr "تقرير إداري"
+
+#. module: mis_builder
+msgid "MIS Report - Sub Reports Relation"
+msgstr "علاقة التقرير الإداري بالتقارير الفرعية"
+
+#. module: mis_builder
+msgid "MIS Report Add to Dashboard Wizard"
+msgstr "معالج إضافة التقرير الإداري إلى لوحة المعلومات"
+
+#. module: mis_builder
+msgid "MIS Report Instance"
+msgstr "نسخة التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Instance Period"
+msgstr "فترة نسخة التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Instance Period Sum"
+msgstr "مجموع فترات نسخة التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report KPI"
+msgstr "مؤشر أداء التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report KPI Expression"
+msgstr "صيغة مؤشر أداء التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Preview"
+msgstr "معاينة التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Query"
+msgstr "استعلام التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Style"
+msgstr "نمط التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Styles"
+msgstr "أنماط التقارير الإدارية"
+
+#. module: mis_builder
+msgid "MIS Report Sub-KPI"
+msgstr "مؤشر الأداء الفرعي للتقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Template"
+msgstr "قالب التقرير الإداري"
+
+#. module: mis_builder
+msgid "MIS Report Templates"
+msgstr "قوالب التقارير الإدارية"
+
+#. module: mis_builder
+msgid "MIS Report: add annotations"
+msgstr "التقرير الإداري: إضافة ملاحظات"
+
+#. module: mis_builder
+msgid "MIS Report: view annotations"
+msgstr "التقرير الإداري: عرض الملاحظات"
+
+#. module: mis_builder
+msgid "MIS Reporting"
+msgstr "التقارير الإدارية"
+
+#. module: mis_builder
+msgid "MIS Reports"
+msgstr "التقارير الإدارية"
+
+#. module: mis_builder
+msgid "MIS report instance QWEB PDF report"
+msgstr "تقرير PDF لنسخة التقرير الإداري بصيغة QWEB"
+
+#. module: mis_builder
+msgid "MIS report instance XLS report"
+msgstr "تقرير XLS لنسخة التقرير الإداري"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Max"
+msgstr "القصوى "
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Min"
+msgstr "الدنيا "
+
+#. module: mis_builder
+msgid "Mis Report Instance Annotation"
+msgstr "ملاحظة على نسخة التقرير الإداري"
+
+#. module: mis_builder
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: mis_builder
+msgid "Model"
+msgstr "النموذج "
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Month"
+msgstr "الشهر"
+
+#. module: mis_builder
+msgid "Move Lines Source"
+msgstr "مصدر بنود القيود"
+
+#. module: mis_builder
+msgid "Move lines source"
+msgstr "مصدر بنود القيود"
+
+#. module: mis_builder
+msgid "Move lines source model name"
+msgstr "اسم نموذج مصدر بنود القيود"
+
+#. module: mis_builder
+msgid "Multi"
+msgstr "متعدد"
+
+#. module: mis_builder
+msgid "Multiple companies"
+msgstr "عدة شركات"
+
+#. module: mis_builder
+msgid "Name"
+msgstr "الاسم"
+
+#. module: mis_builder
+msgid "No date filter"
+msgstr "بلا مرشح تاريخ"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "No date filter is allowed for this source in column %s."
+msgstr "لا يُسمح بمرشح تاريخ لهذا المصدر في العمود %s."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "None"
+msgstr "لا شيء"
+
+#. module: mis_builder
+msgid "Normal"
+msgstr "عادي"
+
+#. module: mis_builder
+msgid "Note"
+msgstr "الملاحظات"
+
+#. module: mis_builder
+msgid "Number"
+msgstr "عدد "
+
+#. module: mis_builder
+msgid "Number of periods"
+msgstr "عدد الفترات"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Numeric"
+msgstr "رقمي"
+
+#. module: mis_builder
+msgid "Offset"
+msgstr "الإزاحة"
+
+#. module: mis_builder
+msgid "Offset from current period"
+msgstr "الإزاحة عن الفترة الحالية"
+
+#. module: mis_builder
+msgid "Parent column"
+msgstr "العمود الأصلي"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Percentage"
+msgstr "النسبة"
+
+#. module: mis_builder
+msgid "Period"
+msgstr "الفترة"
+
+#. module: mis_builder
+msgid "Period name should be unique by report"
+msgstr "يجب أن يكون اسم الفترة فريداً داخل التقرير"
+
+#. module: mis_builder
+msgid "Period type"
+msgstr "نوع الفترة"
+
+#. module: mis_builder
+msgid "Periods"
+msgstr "الفترات"
+
+#. module: mis_builder
+msgid "Pivot Date"
+msgstr "التاريخ المرجعي"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "Please provide both columns to compare in %s."
+msgstr "يُرجى تحديد عمودي المقارنة في %s."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Please select a report template and/or save the report before adding columns."
+msgstr "يُرجى اختيار قالب تقرير و/أو حفظ التقرير قبل إضافة الأعمدة."
+
+#. module: mis_builder
+msgid "Prefix"
+msgstr "بادئة "
+
+#. module: mis_builder
+msgid "Prefix Inherit"
+msgstr "وراثة البادئة"
+
+#. module: mis_builder
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/components/mis_report_widget.xml
+msgid "Print"
+msgstr "طباعة"
+
+#. module: mis_builder
+msgid "Queries"
+msgstr "الاستعلامات"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Query name ({}) must be valid python identifier"
+msgstr "يجب أن يكون اسم الاستعلام ({}) معرّف Python صالحاً"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/components/mis_report_widget.xml
+msgid "Refresh"
+msgstr "تحديث "
+
+#. module: mis_builder
+msgid "Relative to report base date"
+msgstr "بالنسبة إلى التاريخ الأساسي للتقرير"
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/annotation_dialog/annotation_dialog.xml
+msgid "Remove"
+msgstr "إزالة"
+
+#. module: mis_builder
+msgid "Report"
+msgstr "التقرير"
+
+#. module: mis_builder
+msgid "Report Action"
+msgstr "إجراء التقرير"
+
+#. module: mis_builder
+msgid "Report Instance"
+msgstr "نسخة التقرير"
+
+#. module: mis_builder
+msgid "Report base date (leave empty to use current date)"
+msgstr "التاريخ الأساسي للتقرير (اتركه فارغاً لاستخدام التاريخ الحالي)"
+
+#. module: mis_builder
+msgid "Rounding"
+msgstr "التقريب "
+
+#. module: mis_builder
+msgid "Rounding inherit"
+msgstr "وراثة التقريب"
+
+#. module: mis_builder
+msgid "Save"
+msgstr "حفظ"
+
+#. module: mis_builder
+msgid "Search view to customize the filter box in the report widget."
+msgstr "واجهة البحث المستخدمة لتخصيص مربع المرشحات في أداة التقرير."
+
+#. module: mis_builder
+msgid "Select companies for which data will be searched."
+msgstr "اختر الشركات التي سيُبحث عن البيانات فيها."
+
+#. module: mis_builder
+msgid ""
+"Select target currency for the report. Required if companies have different "
+"currencies."
+msgstr "اختر العملة المستهدفة للتقرير. هذا مطلوب إذا كانت الشركات تستخدم عملات مختلفة."
+
+#. module: mis_builder
+msgid "Sequence"
+msgstr "تسلسل "
+
+#. module: mis_builder
+#. odoo-javascript
+#: code:addons/mis_builder/static/src/components/mis_report_widget.xml
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: mis_builder
+msgid "Should not include the same report more than once as sub report of a given report"
+msgstr "يجب ألا يتكرر التقرير نفسه كتقرير فرعي داخل تقرير واحد"
+
+#. module: mis_builder
+msgid "Show Pivot Date"
+msgstr "عرض التاريخ المرجعي"
+
+#. module: mis_builder
+msgid "Show filters box"
+msgstr "عرض مربع المرشحات"
+
+#. module: mis_builder
+msgid "Show settings button"
+msgstr "عرض زر الإعدادات"
+
+#. module: mis_builder
+msgid "Show the Pivot Date in the report widget filter bar."
+msgstr "عرض التاريخ المرجعي في شريط مرشحات أداة التقرير."
+
+#. module: mis_builder
+msgid "Show the filter bar in the report widget."
+msgstr "عرض شريط المرشحات في أداة التقرير."
+
+#. module: mis_builder
+msgid "Show the settings button in the report widget."
+msgstr "عرض زر الإعدادات في أداة التقرير."
+
+#. module: mis_builder
+msgid "Sign"
+msgstr "توقيع"
+
+#. module: mis_builder
+msgid "Source"
+msgstr "المصدر"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "String"
+msgstr "نص"
+
+#. module: mis_builder
+msgid "Style"
+msgstr "الشكل "
+
+#. module: mis_builder
+msgid "Style Expression"
+msgstr "صيغة النمط"
+
+#. module: mis_builder
+msgid "Style for account detail rows"
+msgstr "نمط صفوف تفاصيل الحساب"
+
+#. module: mis_builder
+msgid "Style name"
+msgstr "اسم النمط"
+
+#. module: mis_builder
+msgid "Style name should be unique"
+msgstr "يجب أن يكون اسم النمط فريداً"
+
+#. module: mis_builder
+msgid "Sub KPI"
+msgstr "مؤشر أداء فرعي"
+
+#. module: mis_builder
+msgid "Sub KPI Filter"
+msgstr "مرشح مؤشر الأداء الفرعي"
+
+#. module: mis_builder
+msgid "Sub KPI must be used once and only once for each KPI"
+msgstr "يجب استخدام مؤشر الأداء الفرعي مرة واحدة فقط لكل مؤشر أداء"
+
+#. module: mis_builder
+msgid "Sub KPI's"
+msgstr "مؤشرات الأداء الفرعية"
+
+#. module: mis_builder
+msgid "Sub Reports"
+msgstr "التقارير الفرعية"
+
+#. module: mis_builder
+msgid "Sub reports"
+msgstr "التقارير الفرعية"
+
+#. module: mis_builder
+msgid "Sub-KPI Sequence"
+msgstr "ترتيب مؤشر الأداء الفرعي"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Sub-KPI name ({}) must be a valid python identifier"
+msgstr "يجب أن يكون اسم مؤشر الأداء الفرعي ({}) معرّف Python صالحاً"
+
+#. module: mis_builder
+msgid "Subkpi"
+msgstr "مؤشر أداء فرعي"
+
+#. module: mis_builder
+msgid "Subreport"
+msgstr "تقرير فرعي"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_subreport.py
+msgid "Subreport loop detected"
+msgstr "تم اكتشاف حلقة متكررة بين التقارير الفرعية"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_subreport.py
+msgid "Subreport name ({}) must be a valid python identifier"
+msgstr "يجب أن يكون اسم التقرير الفرعي ({}) معرّف Python صالحاً"
+
+#. module: mis_builder
+msgid "Subreport name should be unique by report"
+msgstr "يجب أن يكون اسم التقرير الفرعي فريداً داخل التقرير"
+
+#. module: mis_builder
+msgid "Suffix"
+msgstr "اللاحقة"
+
+#. module: mis_builder
+msgid "Suffix Inherit"
+msgstr "وراثة اللاحقة"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+msgid "Sum"
+msgstr "المجموع"
+
+#. module: mis_builder
+msgid "Sum account details"
+msgstr "جمع تفاصيل الحساب"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/kpimatrix.py
+msgid "Sum cannot be computed in column {} because the columns to sum have no common subkpis"
+msgstr ""
+"لا يمكن حساب المجموع في العمود {} لأن الأعمدة المراد جمعها لا تشترك في مؤشرات أداء "
+"فرعية"
+
+#. module: mis_builder
+msgid "Sum columns"
+msgstr "جمع الأعمدة"
+
+#. module: mis_builder
+msgid "Target Moves"
+msgstr "القيود المستهدفة"
+
+#. module: mis_builder
+msgid "Template"
+msgstr "القالب "
+
+#. module: mis_builder
+msgid "Temporary"
+msgstr "مؤقت"
+
+#. module: mis_builder
+msgid "Text color"
+msgstr "لون النص"
+
+#. module: mis_builder
+msgid "Text color in valid RGB code (from #000000 to #FFFFFF)"
+msgstr "لون النص برمز RGB صالح (من #000000 إلى #FFFFFF)"
+
+#. module: mis_builder
+msgid ""
+"The <b>account selector</b> is a like expression on the\n"
+"                                        account code (eg <code>70%</code>, etc), or a"
+" domain over accounts\n"
+"                                        (eg <code>[('code', 'like', '60%')]</code>)."
+msgstr ""
+"<b>محدد الحساب</b> هو صيغة مطابقة على\n"
+"                                        رمز الحساب، مثل <code>70%</code>، أو نطاق على"
+" الحسابات،\n"
+"                                        مثل <code>[('code', 'like', '60%')]</code>."
+
+#. module: mis_builder
+msgid ""
+"The <b>journal items domain</b> is an Odoo domain filter on\n"
+"                                        journal items."
+msgstr ""
+"<b>نطاق بنود اليومية</b> هو مرشح نطاق من Odoo يُطبّق على\n"
+"                                        بنود اليومية."
+
+#. module: mis_builder
+msgid ""
+"The following special elements are recognized in the expressions\n"
+"                                    to compute accounting data: "
+"<code>{bal|crd|deb|pbal|nbal|fld}{pieu}(.fieldname)[account\n"
+"                                    selector][journal items domain]</code>."
+msgstr ""
+"يتم التعرف على العناصر الخاصة التالية في صيغ\n"
+"                                    حساب البيانات المحاسبية: "
+"<code>{bal|crd|deb|pbal|nbal|fld}{pieu}(.fieldname)[account\n"
+"                                    selector][journal items domain]</code>."
+
+#. module: mis_builder
+msgid "To"
+msgstr "إلى"
+
+#. module: mis_builder
+msgid "To (computed)"
+msgstr "إلى (محسوب)"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_kpi_data.py
+#, python-format
+msgid "Unexpected accumulation method %(method)s for %(name)s."
+msgstr "طريقة التجميع %(method)s غير متوقعة في %(name)s."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report.py
+#, python-format
+msgid "Unexpected value %s for target_move."
+msgstr "القيمة %s غير متوقعة في target_move."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/prorata_read_group_mixin.py
+#, python-format
+msgid "Unsupported operator %s for searching on date"
+msgstr "المعامل %s غير مدعوم عند البحث بالتاريخ"
+
+#. module: mis_builder
+msgid "User Can Edit Annotation"
+msgstr "يمكن للمستخدم تعديل الملاحظة"
+
+#. module: mis_builder
+msgid "User Can Read Annotation"
+msgstr "يمكن للمستخدم قراءة الملاحظة"
+
+#. module: mis_builder
+msgid "Vacuum temporary reports"
+msgstr "تنظيف التقارير المؤقتة"
+
+#. module: mis_builder
+msgid "Valid"
+msgstr "صالح"
+
+#. module: mis_builder
+msgid "Value type"
+msgstr "نوع القيمة"
+
+#. module: mis_builder
+msgid "Visibility"
+msgstr "الظهور"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Week"
+msgstr "الأسبوع"
+
+#. module: mis_builder
+msgid "Widget"
+msgstr "أداة ذكية "
+
+#. module: mis_builder
+msgid "Wrong duration, it must be positive!"
+msgstr "المدة غير صحيحة؛ يجب أن تكون موجبة."
+
+#. module: mis_builder
+msgid "Wrong normalize factor, it must be positive!"
+msgstr "معامل التوحيد غير صحيح؛ يجب أن يكون موجباً."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+msgid "Year"
+msgstr "السنة"
+
+#. module: mis_builder
+msgid "Year to date"
+msgstr "منذ بداية السنة"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "You cannot sum period %s with itself."
+msgstr "لا يمكنك جمع الفترة %s مع نفسها."
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance_annotation.py
+msgid "You do not have the rights to edit annotations"
+msgstr "ليست لديك صلاحية تعديل الملاحظات"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/aep.py
+#, python-format
+msgid "`%(field)s` cannot have a field name in expression %(expr)s"
+msgstr "لا يمكن أن يحتوي `%(field)s` على اسم حقل في الصيغة %(expr)s"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/aep.py
+#, python-format
+msgid "`fld` can only be used with mode `p` (variation) in expression %s"
+msgstr "لا يمكن استخدام `fld` إلا مع الوضع `p` (التغير) في الصيغة %s"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/aep.py
+#, python-format
+msgid "`fld` must have a field name in exression %s"
+msgstr "يجب أن يحتوي `fld` على اسم حقل في الصيغة %s"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_instance.py
+#, python-format
+msgid "from %(date_from)s to %(date_to)s"
+msgstr "من %(date_from)s إلى %(date_to)s"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "k"
+msgstr "k"
+
+#. module: mis_builder
+msgid "large"
+msgstr "كبير "
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "m"
+msgstr "m"
+
+#. module: mis_builder
+msgid "medium"
+msgstr "وسط "
+
+#. module: mis_builder
+msgid "or"
+msgstr "أو"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "pp"
+msgstr "pp"
+
+#. module: mis_builder
+msgid "small"
+msgstr "صغير "
+
+#. module: mis_builder
+msgid "versus"
+msgstr "ضد "
+
+#. module: mis_builder
+msgid ""
+"when <code>fld</code> is used : a field name specifier\n"
+"                                        must be provided (e.g. "
+"<code>fldp.quantity</code>"
+msgstr ""
+"عند استخدام <code>fld</code>: يجب إدخال اسم حقل،\n"
+"                                        مثل <code>fldp.quantity</code>"
+
+#. module: mis_builder
+msgid "x-large"
+msgstr "x-large"
+
+#. module: mis_builder
+msgid "x-small"
+msgstr "x-small"
+
+#. module: mis_builder
+msgid "xx-large"
+msgstr "xx-large"
+
+#. module: mis_builder
+msgid "xx-small"
+msgstr "xx-small"
+
+#. module: mis_builder
+#. odoo-python
+#: code:addons/mis_builder/models/mis_report_style.py
+msgid "µ"
+msgstr "µ"
+

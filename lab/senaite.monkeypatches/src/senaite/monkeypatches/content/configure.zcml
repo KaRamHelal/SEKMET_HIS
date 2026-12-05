@@ -1,0 +1,20 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:monkey="http://namespaces.plone.org/monkey"
+    i18n_domain="senaite.monkeypatches">
+
+  <adapter
+      name="srx-external-report-restore"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      provides="bika.lims.interfaces.IGuardAdapter"
+      factory=".analysisrequest.ExternalReportRestoreGuard"
+      />
+
+  <adapter
+      name="AnalysisRequest"
+      for="bika.lims.interfaces.IClient"
+      provides="senaite.jsonapi.interfaces.ICreate"
+      factory=".analysisrequest.AnalysisRequestCreateAdapter"
+      />
+
+</configure>

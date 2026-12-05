@@ -1,0 +1,215 @@
+table_name: inpatient_bed_census
+main_dttm_col: date_started
+description: Inpatient admission bed census and length of stay intervals
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: public
+sql: |-
+  SELECT
+      v.visit_id,
+      v.visit_uuid,
+      v.patient_uuid,
+      v.type AS visit_type,
+      v.location AS ward_location,
+      v.date_started,
+      v.date_stopped,
+      CASE WHEN v.date_stopped IS NULL THEN TRUE ELSE FALSE END AS is_currently_admitted,
+      ROUND(EXTRACT(EPOCH FROM (COALESCE(v.date_stopped, CURRENT_TIMESTAMP) - v.date_started)) / 86400.0, 2) AS length_of_stay_days,
+      v.patient_gender,
+      v.patient_age_at_visit,
+      v.visit_voided
+  FROM visits v
+  WHERE v.type LIKE '%IPD%' OR v.type LIKE '%Hospital%' OR v.type LIKE '%Inpatient%'
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: e3a9812b-348f-41dc-b992-6718a245d801
+version: 1.0.0
+database_uuid: 4e5f4045-a62d-4964-b719-58229a60e7fe
+metrics:
+- metric_name: total_admissions
+  verbose_name: Total Admissions
+  metric_type: count
+  expression: COUNT(CASE WHEN NOT visit_voided THEN 1 END)
+  description: Total inpatient admission stays
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: current_admitted_census
+  verbose_name: Current Bed Census
+  metric_type: count
+  expression: COUNT(CASE WHEN date_stopped IS NULL AND NOT visit_voided THEN 1 END)
+  description: Currently admitted patients occupying beds
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: discharged_count
+  verbose_name: Discharged Patients
+  metric_type: count
+  expression: COUNT(CASE WHEN date_stopped IS NOT NULL AND NOT visit_voided THEN 1 END)
+  description: Total completed inpatient discharges
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: avg_length_of_stay_days
+  verbose_name: Average Length of Stay (Days)
+  metric_type: avg
+  expression: AVG(CASE WHEN NOT visit_voided THEN ROUND(EXTRACT(EPOCH FROM (COALESCE(date_stopped, CURRENT_TIMESTAMP) - date_started)) / 86400.0, 2) END)
+  description: Average length of inpatient hospitalization
+  d3format: '.1f'
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: visit_id
+  verbose_name: Visit ID
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: visit_uuid
+  verbose_name: Visit UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: patient_uuid
+  verbose_name: Patient UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: visit_type
+  verbose_name: Visit Type
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: ward_location
+  verbose_name: Ward Location
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: date_started
+  verbose_name: Admission Date
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: date_stopped
+  verbose_name: Discharge Date
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: is_currently_admitted
+  verbose_name: Currently Admitted
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: length_of_stay_days
+  verbose_name: Length of Stay (Days)
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: patient_gender
+  verbose_name: Gender
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: patient_age_at_visit
+  verbose_name: Age at Admission
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: visit_voided
+  verbose_name: Voided
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_srx_patient_deposit_tree" model="ir.ui.view">
+        <field name="name">srx.patient.deposit.tree</field>
+        <field name="model">srx.patient.deposit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="openmrs_visit_uuid" optional="hide"/>
+                <field name="date"/>
+                <field name="amount" sum="Total"/>
+                <field name="allocated_amount" sum="Allocated"/>
+                <field name="available_amount" sum="Available"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_patient_deposit_form" model="ir.ui.view">
+        <field name="name">srx.patient.deposit.form</field>
+        <field name="model">srx.patient.deposit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_post" type="object" string="Post" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="patient_id"/>
+                        <field name="openmrs_visit_uuid"/>
+                        <field name="payment_id"/>
+                        <field name="date"/>
+                        <field name="amount"/>
+                        <field name="allocated_amount" readonly="1"/>
+                        <field name="available_amount" readonly="1"/>
+                    </group>
+                    <field name="allocation_ids">
+                        <tree editable="bottom">
+                            <field name="move_id"/>
+                            <field name="amount"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_srx_patient_deposit" model="ir.actions.act_window">
+        <field name="name">Patient Deposits</field>
+        <field name="res_model">srx.patient.deposit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="view_srx_clinical_request_tree" model="ir.ui.view">
+        <field name="name">srx.clinical.request.tree</field>
+        <field name="model">srx.clinical.request</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0">
+                <field name="display"/>
+                <field name="patient_id"/>
+                <field name="resource_type"/>
+                <field name="fulfillment_destination"/>
+                <field name="operating_organization_id" optional="show"/>
+                <field name="state"/>
+                <field name="source_version" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_srx_clinical_request_form" model="ir.ui.view">
+        <field name="name">srx.clinical.request.form</field>
+        <field name="model">srx.clinical.request</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_reconcile" type="object" string="Reconcile" class="oe_highlight" groups="srx_hospital_finance.group_srx_finance_officer" invisible="state not in ('mapping_pending', 'unpriced', 'poisoned', 'reconciliation_required')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="display"/>
+                            <field name="patient_id"/>
+                            <field name="patient_uuid"/>
+                            <field name="visit_uuid"/>
+                            <field name="resource_type"/>
+                            <field name="resource_uuid"/>
+                            <field name="source_version"/>
+                        </group>
+                        <group>
+                            <field name="fulfillment_destination"/>
+                            <field name="operating_organization_id"/>
+                            <field name="service_location_kind"/>
+                            <field name="service_location"/>
+                            <field name="billing_responsibility"/>
+                            <field name="specimen_collection_location"/>
+                            <field name="status_detail"/>
+                        </group>
+                    </group>
+                    <group string="Native Commercial Effects">
+                        <field name="sale_order_id"/>
+                        <field name="sale_order_line_id"/>
+                        <field name="purchase_order_line_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_srx_clinical_request" model="ir.actions.act_window">
+        <field name="name">Clinical Requests</field>
+        <field name="res_model">srx.clinical.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_srx_hospital_finance_root" name="Hospital Finance" sequence="35" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer,account.group_account_user"/>
+    <menuitem id="menu_srx_patient_deposit" name="Patient Deposits" parent="menu_srx_hospital_finance_root" action="action_srx_patient_deposit" sequence="10"/>
+    <menuitem id="menu_srx_clinical_request" name="Clinical Requests" parent="menu_srx_hospital_finance_root" action="action_srx_clinical_request" sequence="15" groups="srx_hospital_finance.group_srx_billing_cashier,srx_hospital_finance.group_srx_finance_officer"/>
+</odoo>

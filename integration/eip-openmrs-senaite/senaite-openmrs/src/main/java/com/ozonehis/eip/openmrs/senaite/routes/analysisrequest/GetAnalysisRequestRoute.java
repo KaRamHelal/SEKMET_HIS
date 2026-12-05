@@ -1,0 +1,88 @@
+/*
+ * Copyright © 2021, Ozone HIS <info@ozone-his.com>
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+package com.ozonehis.eip.openmrs.senaite.routes.analysisrequest;
+
+import com.ozonehis.eip.openmrs.senaite.Constants;
+import com.ozonehis.eip.openmrs.senaite.config.SenaiteConfig;
+import lombok.AllArgsConstructor;
+import org.apache.camel.LoggingLevel;
+import org.apache.camel.builder.RouteBuilder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@AllArgsConstructor
+@Component
+public class GetAnalysisRequestRoute extends RouteBuilder {
+
+    @Autowired
+    private SenaiteConfig senaiteConfig;
+
+    private static final String GET_ANALYSIS_REQUEST_ENDPOINT =
+            "/@@API/senaite/v1/AnalysisRequest?getClientSampleID=%s&getClientID=%s&catalog=senaite_catalog_sample&complete=true";
+
+    private static final String GET_MODIFIED_ANALYSIS_REQUESTS_ENDPOINT =
+            "/@@API/senaite/v1/AnalysisRequest?catalog=senaite_catalog_sample&sort_on=modified"
+                    + "&sort_order=descending&limit=100&b_start=%s&complete=true";
+
+    private static final String GET_ANALYSIS_REQUEST_BY_UID_ENDPOINT =
+            "/@@API/senaite/v1/AnalysisRequest/%s?complete=true&workflow=true";
+
+    private static final String GET_ATTACHMENT_BY_UID_ENDPOINT =
+            "/@@API/senaite/v1/attachment/%s?complete=true&filedata=true";
+
+    @Override
+    public void configure() {
+        // spotless:off
+        from("direct:senaite-get-analysis-request-route")
+                .log(LoggingLevel.INFO, "Fetching AnalysisRequest in SENAITE...")
+                .routeId("senaite-get-analysis-request-route")
+                .setHeader(Constants.CAMEL_HTTP_METHOD, constant(Constants.GET))
+                .setHeader(Constants.CONTENT_TYPE, constant(Constants.APPLICATION_JSON))
+                .setHeader(Constants.AUTHORIZATION, constant(senaiteConfig.authHeader()))
+                .toD(senaiteConfig.getSenaiteBaseUrl()
+                        + String.format(
+                                GET_ANALYSIS_REQUEST_ENDPOINT,
+                                "${header." + Constants.HEADER_CLIENT_SAMPLE_ID + "}",
+                                "${header." + Constants.HEADER_CLIENT_ID + "}"))
+                .end();
+
+        from("direct:senaite-get-modified-analysis-requests-route")
+                .routeId("senaite-get-modified-analysis-requests-route")
+                .setHeader(Constants.CAMEL_HTTP_METHOD, constant(Constants.GET))
+                .setHeader(Constants.CONTENT_TYPE, constant(Constants.APPLICATION_JSON))
+                .setHeader(Constants.AUTHORIZATION, constant(senaiteConfig.authHeader()))
+                .toD(senaiteConfig.getSenaiteBaseUrl()
+                        + String.format(
+                                GET_MODIFIED_ANALYSIS_REQUESTS_ENDPOINT,
+                                "${header." + Constants.HEADER_BATCH_START + "}"))
+                .end();
+
+        from("direct:senaite-get-analysis-request-by-uid-route")
+                .routeId("senaite-get-analysis-request-by-uid-route")
+                .setHeader(Constants.CAMEL_HTTP_METHOD, constant(Constants.GET))
+                .setHeader(Constants.CONTENT_TYPE, constant(Constants.APPLICATION_JSON))
+                .setHeader(Constants.AUTHORIZATION, constant(senaiteConfig.authHeader()))
+                .toD(senaiteConfig.getSenaiteBaseUrl()
+                        + String.format(
+                                GET_ANALYSIS_REQUEST_BY_UID_ENDPOINT,
+                                "${header." + Constants.HEADER_ANALYSIS_REQUEST_UID + "}"))
+                .end();
+
+        from("direct:senaite-get-attachment-by-uid-route")
+                .routeId("senaite-get-attachment-by-uid-route")
+                .setHeader(Constants.CAMEL_HTTP_METHOD, constant(Constants.GET))
+                .setHeader(Constants.CONTENT_TYPE, constant(Constants.APPLICATION_JSON))
+                .setHeader(Constants.AUTHORIZATION, constant(senaiteConfig.authHeader()))
+                .toD(senaiteConfig.getSenaiteBaseUrl()
+                        + String.format(
+                                GET_ATTACHMENT_BY_UID_ENDPOINT,
+                                "${header." + Constants.HEADER_ATTACHMENT_UID + "}"))
+                .end();
+        // spotless:on
+    }
+}

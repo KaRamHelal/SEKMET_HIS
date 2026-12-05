@@ -1,0 +1,2 @@
+id,name,default_code,categ_id/id,type,purchase_ok,sale_ok,available_in_pos,invoice_policy,lst_price
+init.cdbd81a7-7ba0-400e-99ff-e517657a0fcb,Clinical referral,REF-01,init.categ_services_others_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00

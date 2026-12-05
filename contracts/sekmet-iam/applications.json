@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "applications": [
+    {
+      "id": "keycloak",
+      "lifecycle": "active",
+      "owner": "Keycloak realm sekmet",
+      "publicClient": null,
+      "keycloakClientId": null,
+      "inventory": "inventory/keycloak.lock.json",
+      "projection": "native groups and client-role composites"
+    },
+    {
+      "id": "openmrs",
+      "lifecycle": "active",
+      "owner": "OpenMRS roles, privileges and provider roles",
+      "publicClient": "clinical",
+      "keycloakClientId": "sekmet-clinical",
+      "inventory": "inventory/openmrs.lock.json",
+      "projection": "Keycloak clinical client roles resolved by oauth2login",
+      "launcher": {
+        "title": "SEKMET Clinical",
+        "hostEnv": "O3_HOSTNAME",
+        "path": "/",
+        "order": 1,
+        "description": {
+          "en": "Patient care, orders, records and clinical workflows.",
+          "ar": "رعاية المرضى والطلبات والسجلات ومسارات العمل السريرية."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "service-queues",
+          "label": {
+            "en": "Service queues",
+            "ar": "طوابير الخدمة"
+          },
+          "path": "/openmrs/spa/home/service-queues",
+          "requires": [
+            "Get Queues",
+            "Get Queue Entries",
+            "Manage Queue Entries"
+          ]
+        },
+        {
+          "id": "appointments",
+          "label": {
+            "en": "Appointments",
+            "ar": "المواعيد"
+          },
+          "path": "/openmrs/spa/home/appointments",
+          "requires": [
+            "View Appointments",
+            "Get Providers",
+            "Get Locations"
+          ]
+        },
+        {
+          "id": "home",
+          "label": {
+            "en": "Clinical home",
+            "ar": "الصفحة السريرية"
+          },
+          "path": "/openmrs/spa/home",
+          "requires": [
+            "Get Visits"
+          ]
+        },
+        {
+          "id": "dispensing",
+          "label": {
+            "en": "Dispensing",
+            "ar": "صرف الأدوية"
+          },
+          "path": "/openmrs/spa/dispensing",
+          "requires": [
+            "Task: dispensing.create.dispense",
+            "Get Medication Dispense"
+          ]
+        },
+        {
+          "id": "ward",
+          "label": {
+            "en": "Ward",
+            "ar": "العنبر"
+          },
+          "path": "/openmrs/spa/home/ward",
+          "requires": [
+            "Get Admission Locations",
+            "Get Beds",
+            "Get Concept Map Types",
+            "Get Concept Reference Terms",
+            "View Metadata Via Mapping"
+          ]
+        },
+        {
+          "id": "bed-management",
+          "label": {
+            "en": "Bed management",
+            "ar": "إدارة الأسرّة"
+          },
+          "path": "/openmrs/spa/bed-management"
+        },
+        {
+          "id": "reports",
+          "label": {
+            "en": "Reports",
+            "ar": "التقارير"
+          },
+          "path": "/openmrs/spa/home/reports"
+        },
+        {
+          "id": "patient-search",
+          "label": {
+            "en": "Patient search",
+            "ar": "البحث عن مريض"
+          },
+          "path": "/openmrs/spa/search",
+          "requires": [
+            "Get Patients",
+            "Get People"
+          ]
+        },
+        {
+          "id": "cashier-desk",
+          "label": {
+            "en": "Cashier desk",
+            "ar": "مكتب الصندوق"
+          },
+          "path": "/openmrs/spa/home/cashier-desk",
+          "requires": [
+            "Collect Outpatient Cash",
+            "View Patient Financial Status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odoo",
+      "lifecycle": "active",
+      "owner": "Odoo res.groups",
+      "publicClient": "erp",
+      "keycloakClientId": "sekmet-erp",
+      "inventory": "inventory/odoo.lock.json",
+      "projection": "Keycloak erp client roles resolved by odoo-sso-user-roles",
+      "launcher": {
+        "title": "SEKMET ERP",
+        "hostEnv": "ODOO_HOSTNAME",
+        "path": "",
+        "order": 2,
+        "description": {
+          "en": "Finance, purchasing, inventory and hospital operations.",
+          "ar": "المالية والمشتريات والمخزون وتشغيل المستشفى."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "patient-deposits",
+          "label": {
+            "en": "Patient deposits",
+            "ar": "عربون المرضى"
+          },
+          "path": "/web#action=srx_hospital_finance.action_srx_patient_deposit",
+          "requires": [
+            "Billing Cashier"
+          ]
+        },
+        {
+          "id": "clinical-requests",
+          "label": {
+            "en": "Clinical requests",
+            "ar": "الطلبات السريرية"
+          },
+          "path": "/web#action=srx_hospital_finance.action_srx_clinical_request"
+        },
+        {
+          "id": "accounting",
+          "label": {
+            "en": "Accounting",
+            "ar": "المحاسبة"
+          },
+          "path": "/web#action=account.open_account_journal_dashboard_kanban",
+          "requires": [
+            "Finance Officer"
+          ]
+        },
+        {
+          "id": "point-of-sale",
+          "label": {
+            "en": "Point of sale",
+            "ar": "نقطة البيع"
+          },
+          "path": "/web#action=point_of_sale.action_pos_config_kanban",
+          "requires": [
+            "Pharmacist",
+            "Billing Cashier"
+          ]
+        },
+        {
+          "id": "transfers",
+          "label": {
+            "en": "Stock transfers",
+            "ar": "تحويلات المخزون"
+          },
+          "path": "/web#action=stock.action_picking_tree_all",
+          "requires": [
+            "Storekeeper",
+            "Pharmacist"
+          ]
+        },
+        {
+          "id": "inventory-overview",
+          "label": {
+            "en": "Inventory overview",
+            "ar": "نظرة عامة على المخزون"
+          },
+          "path": "/web#action=stock.stock_picking_type_action",
+          "requires": [
+            "Inventory Manager"
+          ]
+        },
+        {
+          "id": "purchase-rfq",
+          "label": {
+            "en": "Purchase requests",
+            "ar": "طلبات الشراء"
+          },
+          "path": "/web#action=purchase.purchase_rfq",
+          "requires": [
+            "Procurement Officer"
+          ]
+        },
+        {
+          "id": "sales",
+          "label": {
+            "en": "Sales",
+            "ar": "المبيعات"
+          },
+          "path": "/web#action=sale.action_orders"
+        },
+        {
+          "id": "employees",
+          "label": {
+            "en": "Employees",
+            "ar": "الموظفون"
+          },
+          "path": "/web#action=hr.open_view_employee_list_my",
+          "requires": [
+            "Employees / Administrator"
+          ]
+        },
+        {
+          "id": "maintenance",
+          "label": {
+            "en": "Maintenance",
+            "ar": "الصيانة"
+          },
+          "path": "/web#action=maintenance.hr_equipment_request_action_cal"
+        },
+        {
+          "id": "discuss",
+          "label": {
+            "en": "Messages",
+            "ar": "الرسائل"
+          },
+          "path": "/web#action=mail.action_discuss"
+        },
+        {
+          "id": "approvals",
+          "label": {
+            "en": "Executive approvals",
+            "ar": "الاعتمادات التنفيذية"
+          },
+          "path": "/web#action=srx_hospital_finance.action_srx_discount_request",
+          "requires": [
+            "General Manager Approver"
+          ]
+        },
+        {
+          "id": "refund-approvals",
+          "label": {
+            "en": "Refund approvals",
+            "ar": "اعتماد المبالغ المستردة"
+          },
+          "path": "/web#action=srx_hospital_finance.action_srx_refund_request",
+          "requires": [
+            "General Manager Approver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "senaite",
+      "lifecycle": "active",
+      "owner": "SENAITE/Plone roles",
+      "publicClient": "lab",
+      "keycloakClientId": "sekmet-laboratory",
+      "inventory": "inventory/senaite.lock.json",
+      "projection": "Keycloak lab client roles resolved by ftw.oidcauth",
+      "launcher": {
+        "title": "SEKMET Laboratory",
+        "hostEnv": "SENAITE_HOSTNAME",
+        "path": "",
+        "order": 3,
+        "description": {
+          "en": "SENAITE laboratory orders, samples and results.",
+          "ar": "طلبات المختبر عبر معمل سيكمت."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "dashboard",
+          "label": {
+            "en": "Laboratory dashboard",
+            "ar": "لوحة المختبر"
+          },
+          "path": "/senaite-dashboard",
+          "requires": [
+            "LabManager"
+          ]
+        },
+        {
+          "id": "samples",
+          "label": {
+            "en": "Samples",
+            "ar": "العينات"
+          },
+          "path": "/samples",
+          "requires": [
+            "LabClerk"
+          ]
+        },
+        {
+          "id": "worksheets",
+          "label": {
+            "en": "Worksheets",
+            "ar": "أوراق العمل"
+          },
+          "path": "/worksheets",
+          "requires": [
+            "Analyst"
+          ]
+        },
+        {
+          "id": "clients",
+          "label": {
+            "en": "Clients",
+            "ar": "العملاء"
+          },
+          "path": "/clients"
+        },
+        {
+          "id": "batches",
+          "label": {
+            "en": "Batches",
+            "ar": "الدفعات"
+          },
+          "path": "/batches"
+        },
+        {
+          "id": "import",
+          "label": {
+            "en": "Instrument import",
+            "ar": "استيراد الأجهزة"
+          },
+          "path": "/import"
+        },
+        {
+          "id": "setup",
+          "label": {
+            "en": "Laboratory setup",
+            "ar": "إعداد المختبر"
+          },
+          "path": "/bika_setup"
+        }
+      ]
+    },
+    {
+      "id": "superset",
+      "lifecycle": "active",
+      "owner": "Superset security roles",
+      "publicClient": "analytics",
+      "keycloakClientId": "sekmet-analytics",
+      "inventory": "inventory/superset.lock.json",
+      "projection": "Keycloak analytics client roles resolved by SRX security manager",
+      "launcher": {
+        "title": "SEKMET Analytics",
+        "hostEnv": "SUPERSET_HOSTNAME",
+        "path": "/login/keycloak",
+        "order": 4,
+        "description": {
+          "en": "Operational and clinical dashboards and analysis.",
+          "ar": "لوحات المعلومات والتحليلات التشغيلية والسريرية."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "welcome",
+          "label": {
+            "en": "Analytics home",
+            "ar": "الصفحة التحليلية"
+          },
+          "path": "/superset/welcome/",
+          "requires": [
+            "Hospital Administrator",
+            "Admin"
+          ]
+        },
+        {
+          "id": "dashboards",
+          "label": {
+            "en": "Dashboards",
+            "ar": "لوحات المعلومات"
+          },
+          "path": "/dashboard/list/",
+          "requires": [
+            "Hospital Analytics Viewer",
+            "Hospital Analytics Author"
+          ]
+        },
+        {
+          "id": "charts",
+          "label": {
+            "en": "Charts",
+            "ar": "الرسوم البيانية"
+          },
+          "path": "/chart/list/",
+          "requires": [
+            "Hospital Analytics Author"
+          ]
+        },
+        {
+          "id": "datasets",
+          "label": {
+            "en": "Datasets",
+            "ar": "مجموعات البيانات"
+          },
+          "path": "/tablemodelview/list/"
+        },
+        {
+          "id": "sqllab",
+          "label": {
+            "en": "SQL Lab",
+            "ar": "مختبر SQL"
+          },
+          "path": "/sqllab/"
+        }
+      ]
+    },
+    {
+      "id": "orthanc",
+      "lifecycle": "active",
+      "owner": "Orthanc native authorization roles",
+      "publicClient": "pacs",
+      "keycloakClientId": "sekmet-pacs",
+      "inventory": "inventory/orthanc.lock.json",
+      "projection": "Keycloak pacs client roles resolved by the Orthanc authorization service",
+      "launcher": {
+        "title": "SEKMET Radiology",
+        "hostEnv": "ORTHANC_HOSTNAME",
+        "path": "/",
+        "order": 5,
+        "enabledFlag": "ENABLE_ORTHANC",
+        "acceptedPortalHost": "sekmet-his.example.org",
+        "acceptedHostEnv": "ORTHANC_ACCEPTED_HOSTNAME",
+        "description": {
+          "en": "Secure imaging studies, diagnostic viewers and PACS workflows.",
+          "ar": "دراسات التصوير الآمنة وعارضات التشخيص ومسارات عمل نظام الصور."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "explorer",
+          "label": {
+            "en": "Imaging explorer",
+            "ar": "مستكشف الصور"
+          },
+          "path": "/ui/app/",
+          "requires": [
+            "Radiology Technician",
+            "PACS Administrator"
+          ]
+        },
+        {
+          "id": "viewer",
+          "label": {
+            "en": "Image viewer",
+            "ar": "عارض الصور"
+          },
+          "path": "/ohif/",
+          "requires": [
+            "Clinical Image Viewer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "launcher",
+      "lifecycle": "active",
+      "owner": "SEKMET launcher navigation",
+      "publicClient": "launcher",
+      "keycloakClientId": null,
+      "inventory": "inventory/launcher.lock.json",
+      "projection": "navigation only; never authorization",
+      "workspaces": [
+        {
+          "id": "staff-home",
+          "label": {
+            "en": "Staff home",
+            "ar": "الصفحة الرئيسية للموظف"
+          },
+          "path": "/apps"
+        }
+      ]
+    },
+    {
+      "id": "internal-services",
+      "lifecycle": "internal-only",
+      "owner": "service-specific machine identities",
+      "publicClient": null,
+      "keycloakClientId": null,
+      "inventory": "inventory/internal-services.lock.json",
+      "projection": "service accounts only"
+    },
+    {
+      "id": "openbao",
+      "lifecycle": "internal-only",
+      "owner": "OpenBao policies and secret paths",
+      "publicClient": null,
+      "keycloakClientId": null,
+      "inventory": "inventory/openbao.lock.json",
+      "projection": "never a staff-access projection"
+    },
+    {
+      "id": "sekmet-authority",
+      "lifecycle": "active",
+      "owner": "thin organizational portal",
+      "publicClient": "sekmet-authority",
+      "keycloakClientId": "sekmet-authority",
+      "inventory": "inventory/sekmet-authority.lock.json",
+      "projection": "Keycloak users, credentials and group membership only",
+      "launcher": {
+        "title": "SEKMET IAM",
+        "path": "/authority/",
+        "order": 0,
+        "description": {
+          "en": "Create staff accounts, assign roles and save role combinations.",
+          "ar": "إنشاء حسابات الموظفين وتعيين الأدوار وحفظ مجموعات الأدوار."
+        }
+      },
+      "workspaces": [
+        {
+          "id": "portal",
+          "label": {
+            "en": "Staff logins",
+            "ar": "حسابات الموظفين"
+          },
+          "path": "/authority/",
+          "requires": [
+            "Authority Administrator",
+            "Authority Clerk"
+          ]
+        },
+        {
+          "id": "access-models",
+          "label": {
+            "en": "Role templates",
+            "ar": "قوالب الأدوار"
+          },
+          "path": "/authority/models"
+        }
+      ]
+    }
+  ],
+  "ownership": "Application registry only: where an application lives, what it is called, whether it is enabled here. It never declares who works in it or where they land. Staff, functionality, workplaces, admission and workplace cards are owned by access-models.json; a destination declared here would be a second owner of a fact that contract already holds."
+}

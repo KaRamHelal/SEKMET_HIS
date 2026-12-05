@@ -1,0 +1,5 @@
+[mysqld]
+server-id=2
+binlog_format=row
+log_bin=bin-log
+character_set_server=utf8mb4

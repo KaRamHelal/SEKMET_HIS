@@ -1,0 +1,364 @@
+# D20 Ozone Analytics activation. Application images are built from the pinned
+# source in this repository; PostgreSQL and Redis are the shared stack services.
+
+x-superset-env: &superset-env
+  DATABASE_DIALECT: postgresql
+  DATABASE_HOST: postgresql
+  DATABASE_PORT: "5432"
+  DATABASE_DB: ${SUPERSET_DB}
+  DATABASE_USER: ${SUPERSET_DB_USER}
+  DATABASE_PASSWORD: ${SUPERSET_DB_PASSWORD}
+  SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+  ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME}
+  ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+  SUPERSET_LOAD_EXAMPLES: ${SUPERSET_LOAD_EXAMPLES:-no}
+  ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME}
+  ANALYTICS_DB_USER: ${ANALYTICS_DB_USER}
+  ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+  ANALYTICS_DB_HOST: postgresql
+  ANALYTICS_DB_PORT: "5432"
+  ANALYTICS_DATASOURCE_NAME: ${ANALYTICS_DATASOURCE_NAME}
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_PASSWORD: ${REDIS_PASSWORD}
+  REDIS_CELERY_DB: "2"
+  REDIS_RESULTS_DB: "3"
+  ENABLE_OAUTH: "true"
+  SUPERSET_CLIENT_ID: sekmet-analytics
+  SUPERSET_CLIENT_SECRET: ${SUPERSET_CLIENT_SECRET}
+  SUPERSET_PUBLIC_URL: https://${SUPERSET_HOSTNAME}
+  KEYCLOAK_PUBLIC_URL: https://${KEYCLOAK_HOSTNAME}
+  KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+
+services:
+  analytics-db-reconcile:
+    image: postgres@sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068
+    restart: "no"
+    environment:
+      POSTGRES_HOST: postgresql
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      SUPERSET_DB: ${SUPERSET_DB}
+      SUPERSET_DB_USER: ${SUPERSET_DB_USER}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD}
+      ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+      ODOO_DATABASE: ${ODOO_DATABASE}
+      ODOO_ANALYTICS_TABLES_PATH: /analytics/odoo-source-tables
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/deploy/analytics-postgres-reconcile.sh:/usr/local/bin/analytics-postgres-reconcile:ro
+      - ${DISTRO_PATH}/configs/analytics/dsl/flattening/tables/odoo:/analytics/odoo-source-tables:ro
+    entrypoint: ["bash", "/usr/local/bin/analytics-postgres-reconcile"]
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  analytics-migration:
+    image: liquibase/liquibase@sha256:94a12706196c6e5072659df12d1c780c4993fd982134e410f387a5c2179c2f46
+    restart: "no"
+    entrypoint: ["/bin/bash", "/usr/local/bin/analytics-one-shot-reconcile", "analytics-migration", "/liquibase/docker-entrypoint.sh"]
+    command:
+      - update
+      - --username=${ANALYTICS_DB_USER}
+      - --password=${ANALYTICS_DB_PASSWORD}
+      - --changeLogFile=db.changelog-master.xml
+      - --url=jdbc:postgresql://postgresql:5432/${ANALYTICS_DB_NAME}
+    environment:
+      SRX_ANALYTICS_RECONCILE_DIGEST: ${SRX_ANALYTICS_MIGRATION_DIGEST:-unprepared}
+      SRX_ANALYTICS_RECONCILE_SKIP: ${SRX_ANALYTICS_MIGRATION_SKIP:-0}
+      SRX_ANALYTICS_RECONCILE_RUN_TOKEN: ${SRX_ANALYTICS_MIGRATION_RUN_TOKEN:-unprepared}
+    volumes:
+      - ${DISTRO_PATH}/configs/analytics/liquibase/analytics:/liquibase/changelog:ro
+      - ${DISTRO_PATH}/srx-runtime/deploy/analytics-one-shot-reconcile.sh:/usr/local/bin/analytics-one-shot-reconcile:ro
+    depends_on:
+      analytics-db-reconcile:
+        condition: service_completed_successfully
+    networks:
+      - ozone
+
+  zookeeper:
+    image: debezium/zookeeper@sha256:7b1677ffbe316bf2216ccca9fdeff7c20218705a1a859746e9eb0a15e0afdea2
+    restart: unless-stopped
+    volumes:
+      - zookeeper-data:/zookeeper/data
+      - zookeeper-txns:/zookeeper/txns
+    networks:
+      - ozone
+
+  kafka:
+    image: debezium/kafka@sha256:8e6b776f99030d1c880a04900aad7121f19c63928a46c5571d0cbe04d8d628e9
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CONNECT: zookeeper:2181
+      BROKER_ID: "1"
+      KAFKA_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LOG_RETENTION_MS: "31556736000"
+    volumes:
+      - kafka-data:/kafka/data
+      # Debezium declares /kafka/config as an image volume. Give it one
+      # Compose-owned copy so the broker and its setup job cannot retain
+      # different anonymous-volume generations of the image's tool config.
+      - kafka-config:/kafka/config
+    depends_on:
+      zookeeper:
+        condition: service_started
+    healthcheck:
+      # KAFKA_LISTENERS above binds the broker to the container's network
+      # address, not loopback, so a 127.0.0.1 bootstrap can only ever fail and
+      # held kafka-setup, analytics and analytics-connect in Created. Use the
+      # same kafka:9092 address the setup job below already uses.
+      test: ["CMD-SHELL", "/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+      start_period: 30s
+    networks:
+      - ozone
+
+  kafka-setup:
+    image: debezium/kafka@sha256:8e6b776f99030d1c880a04900aad7121f19c63928a46c5571d0cbe04d8d628e9
+    restart: "no"
+    entrypoint: ["/bin/bash", "/usr/local/bin/analytics-one-shot-reconcile"]
+    command: ["kafka-setup", "/bin/bash", "/usr/local/bin/kafka-topic-reconcile"]
+    environment:
+      ANALYTICS_CREATE_TOPICS: ${ANALYTICS_CREATE_TOPICS}
+      SRX_ANALYTICS_RECONCILE_DIGEST: ${SRX_KAFKA_SETUP_DIGEST:-unprepared}
+      SRX_ANALYTICS_RECONCILE_SKIP: ${SRX_KAFKA_SETUP_SKIP:-0}
+      SRX_ANALYTICS_RECONCILE_RUN_TOKEN: ${SRX_KAFKA_SETUP_RUN_TOKEN:-unprepared}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/deploy/analytics-one-shot-reconcile.sh:/usr/local/bin/analytics-one-shot-reconcile:ro
+      - ${DISTRO_PATH}/srx-runtime/deploy/kafka-topic-reconcile.sh:/usr/local/bin/kafka-topic-reconcile:ro
+      - kafka-config:/kafka/config:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  analytics-connect:
+    image: srx-his/analytics-connect:${SRX_RELEASE_TAG:-development}
+    restart: unless-stopped
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: "1"
+      CONFIG_STORAGE_TOPIC: srx_connect_configs
+      OFFSET_STORAGE_TOPIC: srx_connect_offsets
+      STATUS_STORAGE_TOPIC: srx_connect_statuses
+      CONFIG_STORAGE_REPLICATION_FACTOR: "1"
+      OFFSET_STORAGE_REPLICATION_FACTOR: "1"
+      STATUS_STORAGE_REPLICATION_FACTOR: "1"
+      REST_ADVERTISED_HOST_NAME: analytics-connect
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_CONFIG_PROVIDERS: file
+      CONNECT_CONFIG_PROVIDERS_FILE_CLASS: org.apache.kafka.common.config.provider.FileConfigProvider
+      CONNECT_MYSQL_HOSTNAME: mysql
+      CONNECT_MYSQL_USERNAME: root
+      CONNECT_MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      CONNECT_MYSQL_PORT: "3306"
+      CONNECT_MYSQL_SERVER_ID: "37991"
+      CONNECT_MYSQL_SERVER_NAME: emr
+      CONNECT_MYSQL_INCLUDE_LIST: openmrs
+      CONNECT_TABLE_EXCLUDE_LIST: openmrs.audit_log
+      CONNECT_MYSQL_HISTROY_TOPIC: dbhistory.openmrs
+      CONNECT_MYSQL_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CONNECT_ODOO_DB_HOSTNAME: postgresql
+      CONNECT_ODOO_DB_USERNAME: ${POSTGRES_USER}
+      CONNECT_ODOO_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      CONNECT_ODOO_DB_PORT: "5432"
+      CONNECT_ODOO_DB_SERVER_NAME: erp
+      CONNECT_ODOO_DB_INCLUDE_LIST: ${ODOO_DATABASE}
+    depends_on:
+      analytics-db-reconcile:
+        condition: service_completed_successfully
+      kafka:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      postgresql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8083/connectors >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    networks:
+      - ozone
+
+  analytics:
+    image: srx-his/analytics:${SRX_RELEASE_TAG:-development}
+    restart: unless-stopped
+    environment:
+      ANALYTICS_SOURCE_TABLES_PATH: /analytics/source-tables
+      ANALYTICS_QUERIES_PATH: /analytics/queries
+      ANALYTICS_CONFIG_FILE_PATH: /analytics/config.yaml
+      ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+      ANALYTICS_DB_HOST: postgresql
+      ANALYTICS_DB_PORT: "5432"
+      ANALYTICS_KAFKA_URL: kafka:9092
+      OPENMRS_DB_NAME: ${OPENMRS_DB_NAME}
+      OPENMRS_DB_USER: ${OPENMRS_DB_USER}
+      OPENMRS_DB_PASSWORD: ${OPENMRS_DB_PASSWORD}
+      OPENMRS_DB_HOST: mysql
+      OPENMRS_DB_PORT: "3306"
+      ODOO_DB_NAME: ${ODOO_DATABASE}
+      ODOO_DB_USER: ${ODOO_DB_USER}
+      ODOO_DB_PASSWORD: ${ODOO_DB_PASSWORD}
+      ODOO_DB_HOST: postgresql
+      ODOO_DB_PORT: "5432"
+      ZOOKEEPER_URL: zookeeper:2181
+      FLINK_STATE_BUCKET: file:///tmp/flink
+      NETWORK_MEMORY_MIN: ${ANALYTICS_NETWORK_MEMORY_MIN:-500m}
+      NETWORK_MEMORY_MAX: ${ANALYTICS_NETWORK_MEMORY_MAX:-500m}
+      TOTAL_PROCESS_MEMORY: ${ANALYTICS_TOTAL_PROCESS_MEMORY:-4g}
+      MANAGED_MEMORY_FRACTION: ${ANALYTICS_MANAGED_MEMORY_FRACTION:-0.5}
+      MANAGED_MEMORY_SIZE: ${ANALYTICS_MANAGED_MEMORY_SIZE:-1g}
+      TASK_HEAP_MEMORY: ${ANALYTICS_TASK_HEAP_MEMORY:-1g}
+      TASK_OFF_HEAP_MEMORY: ${ANALYTICS_TASK_OFF_HEAP_MEMORY:-256m}
+      FRAMEWORK_HEAP_MEMORY: ${ANALYTICS_FRAMEWORK_HEAP_MEMORY:-256m}
+      FRAMEWORK_OFF_HEAP_MEMORY: ${ANALYTICS_FRAMEWORK_OFF_HEAP_MEMORY:-128m}
+      # Thirteen single-parallelism jobs share this one TaskManager. Slots are
+      # logical scheduling capacity, not separate JVM or 4 GiB allocations.
+      TASK_MANAGER_SLOTS: ${ANALYTICS_TASK_MANAGER_SLOTS:-20}
+      TASK_PARALLELISM: ${ANALYTICS_TASK_PARALLELISM:-1}
+      ANALYTICS_EXPECTED_JOB_COUNT: ${ANALYTICS_EXPECTED_JOB_COUNT:-15}
+    volumes:
+      - flink-state:/tmp/flink
+    depends_on:
+      analytics-migration:
+        condition: service_completed_successfully
+      kafka-setup:
+        condition: service_completed_successfully
+      zookeeper:
+        condition: service_started
+    networks:
+      - ozone
+
+  analytics-connect-setup:
+    image: srx-his/analytics-connect-setup:${SRX_RELEASE_TAG:-development}
+    restart: "no"
+    entrypoint: ["/bin/bash", "/usr/local/bin/analytics-one-shot-reconcile"]
+    command: ["analytics-connect-setup", "/bin/bash", "/opt/setup-connect.sh"]
+    environment:
+      CONNECT_HOST: analytics-connect
+      SOURCE_DB_HOST: mysql
+      SOURCE_DB_PORT: "3306"
+      ODOO_DB_HOST: postgresql
+      ODOO_DB_PORT: "5432"
+      CONNECT_OPENMRS: "1"
+      CONNECT_ODOO: "1"
+      SRX_ANALYTICS_RECONCILE_DIGEST: ${SRX_ANALYTICS_CONNECT_SETUP_DIGEST:-unprepared}
+      SRX_ANALYTICS_RECONCILE_SKIP: ${SRX_ANALYTICS_CONNECT_SETUP_SKIP:-0}
+      SRX_ANALYTICS_RECONCILE_RUN_TOKEN: ${SRX_ANALYTICS_CONNECT_SETUP_RUN_TOKEN:-unprepared}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/deploy/analytics-one-shot-reconcile.sh:/usr/local/bin/analytics-one-shot-reconcile:ro
+    depends_on:
+      analytics-connect:
+        condition: service_healthy
+      analytics:
+        condition: service_healthy
+      # HIS-0020 D213: the first Odoo snapshot must not overlap Odoo's
+      # startup module update (15 s schema lock timeout).
+      odoo:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  superset-init:
+    image: srx-his/superset:${SRX_RELEASE_TAG:-development}
+    restart: "no"
+    entrypoint: ["/bin/bash", "/usr/local/bin/analytics-one-shot-reconcile"]
+    command: ["superset-init", "/app/superset-init.sh"]
+    environment:
+      <<: *superset-env
+      SRX_ANALYTICS_RECONCILE_DIGEST: ${SRX_SUPERSET_INIT_DIGEST:-unprepared}
+      SRX_ANALYTICS_RECONCILE_SKIP: ${SRX_SUPERSET_INIT_SKIP:-0}
+      SRX_ANALYTICS_RECONCILE_RUN_TOKEN: ${SRX_SUPERSET_INIT_RUN_TOKEN:-unprepared}
+    volumes:
+      - ${DISTRO_PATH}/configs/superset/assets:/dashboards:ro
+      - ${DISTRO_PATH}/srx-runtime/deploy/analytics-one-shot-reconcile.sh:/usr/local/bin/analytics-one-shot-reconcile:ro
+    depends_on:
+      analytics-db-reconcile:
+        condition: service_completed_successfully
+      analytics-migration:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks:
+      - ozone
+
+  superset:
+    image: srx-his/superset:${SRX_RELEASE_TAG:-development}
+    restart: unless-stopped
+    environment: *superset-env
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    networks:
+      - ozone
+
+  superset-worker:
+    image: srx-his/superset:${SRX_RELEASE_TAG:-development}
+    restart: unless-stopped
+    command: ["celery", "--app=superset.tasks.celery_app:app", "worker", "-O", "fair", "-n", "worker1@%h", "--loglevel=INFO"]
+    environment: *superset-env
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      superset:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "celery --app=superset.tasks.celery_app:app inspect ping -d worker1@$$HOSTNAME | grep -q pong"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    networks:
+      - ozone
+
+  postgresql:
+    environment:
+      SUPERSET_DB: ${SUPERSET_DB}
+      SUPERSET_DB_USER: ${SUPERSET_DB_USER}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD}
+      ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD}
+
+volumes:
+  zookeeper-data:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: analytics
+  zookeeper-txns:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: analytics
+  kafka-data:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: analytics
+  kafka-config:
+    labels:
+      org.srx-his.data-role: analytics-config
+  flink-state:
+    labels:
+      org.srx-his.prune.protect: "true"
+      org.srx-his.data-role: analytics

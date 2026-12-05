@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<registry
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    i18n:domain="senaite.monkeypatches">
+
+  <record name="senaite.toolbar_logo">
+    <value>/++plone++senaite.monkeypatches/senaite.svg</value>
+  </record>
+
+  <record name="senaite.toolbar_logo_styles">
+    <value>
+      <element key="height">15px</element>
+    </value>
+  </record>
+
+</registry>

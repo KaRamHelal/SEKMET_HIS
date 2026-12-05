@@ -1,0 +1,12 @@
+{
+  "uuid": "7c1284a1-5f21-49b2-8c11-9a45e0fa8003",
+  "form": "Daily Nursing Progress Note",
+  "form_name_translation": "Daily Nursing Progress Note",
+  "description": "English translations for Daily Nursing Progress Note",
+  "language": "en",
+  "translations": {
+    "Shift Progress": "Shift Progress",
+    "Shift Assessment & Notes": "Shift Assessment & Notes",
+    "Daily Shift Progress Note": "Daily Shift Progress Note"
+  }
+}

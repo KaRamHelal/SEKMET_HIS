@@ -1,0 +1,933 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* srx_hospital_finance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 19:21+0000\n"
+"PO-Revision-Date: 2026-08-29 19:30+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5;\n"
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_sale_order_line_srx_source_event_unique
+msgid "A clinical event may be applied only once."
+msgstr "لا يجوز احتساب الحدث السريري إلا مرة واحدة."
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_sale_order_line_srx_order_resource_unique
+msgid "A clinical resource may produce only one charge line in a visit."
+msgstr "لا يجوز أن ينتج السجل السريري أكثر من بند تكلفة واحد في الزيارة."
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_sale_order_line_srx_fulfillment_resource_unique
+msgid "A fulfillment resource may be applied to only one charge line."
+msgstr "لا يجوز احتساب سجل التنفيذ في أكثر من بند تكلفة واحد."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__aggregate_id
+msgid "Aggregate"
+msgstr "الإجمالي "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__aggregate_type
+msgid "Aggregate Type"
+msgstr "نوع التجميع"
+
+#. module: srx_hospital_finance
+#: model_terms:ir.ui.view,arch_db:srx_hospital_finance.view_srx_patient_deposit_tree
+msgid "Allocated"
+msgstr "مخصص"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__allocated_amount
+msgid "Allocated Amount"
+msgstr "المبلغ المخصص"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__allocation_ids
+msgid "Allocation"
+msgstr "التخصيص "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__amount
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__amount
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_res_partner_srx_openmrs_patient_uuid_unique
+msgid "An OpenMRS patient UUID may be linked to only one Odoo partner."
+msgstr "لا يجوز ربط معرّف UUID لمريض OpenMRS بأكثر من جهة اتصال واحدة في Odoo."
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_sale_order_srx_openmrs_visit_uuid_unique
+msgid "An OpenMRS visit may have only one hospital sale order."
+msgstr "لا يجوز أن تحتوي زيارة OpenMRS على أكثر من طلب مبيعات مستشفى واحد."
+
+#. module: srx_hospital_finance
+#: model:ir.model.constraint,message:srx_hospital_finance.constraint_srx_integration_outbox_srx_outbox_idempotency_unique
+msgid "An integration event idempotency key may be queued only once."
+msgstr "لا يجوز إدراج مفتاح منع تكرار حدث التكامل في قائمة الإرسال أكثر من مرة."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_payment__srx_tender_type__credit
+msgid "Approved Credit"
+msgstr "الائتمان المعتمد"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__attempts
+msgid "Attempts"
+msgstr "المحاولات"
+
+#. module: srx_hospital_finance
+#: model_terms:ir.ui.view,arch_db:srx_hospital_finance.view_srx_patient_deposit_tree
+msgid "Available"
+msgstr "متاح"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__available_amount
+msgid "Available Amount"
+msgstr "المبلغ المتاح"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_payment__srx_tender_type__bank
+msgid "Bank Transfer"
+msgstr "تحويل بنكي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_charge_state__billable
+msgid "Billable"
+msgstr "قابل للفوترة "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order__srx_charge_state__billed
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_charge_state__billed
+msgid "Billed"
+msgstr "مفوتر "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order__srx_charge_state__cancelled
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_charge_state__cancelled
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit__state__cancelled
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit_allocation__state__cancelled
+msgid "Cancelled"
+msgstr "تم الإلغاء "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_payment__srx_tender_type__card_wallet_reference
+msgid "Card / Wallet Reference"
+msgstr "مرجع البطاقة / المحفظة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_payment__srx_tender_type__cash
+msgid "Cash"
+msgstr "نقدي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_payment__srx_tender_type__cheque
+msgid "Cheque"
+msgstr "شيك"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_move__srx_payer_responsibility__commercial
+msgid "Commercial / Private"
+msgstr "تجاري / خاص"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__create_uid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__create_date
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__create_date
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__currency_id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__dead
+msgid "Dead Letter"
+msgstr "رسالة فشلت نهائياً"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__deposit_id
+msgid "Deposit"
+msgstr "إيداع "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__display_name
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__display_name
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__display_name
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit__state__draft
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit_allocation__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_move__srx_payer_responsibility__employer
+msgid "Employer / Corporate"
+msgstr "جهة عمل / شركة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__event_type
+msgid "Event Type"
+msgstr "نوع الفعالية"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء) "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثال: fa-tasks "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة "
+
+#. module: srx_hospital_finance
+#: model:ir.ui.menu,name:srx_hospital_finance.menu_srx_hospital_finance_root
+msgid "Hospital Finance"
+msgstr "الشؤون المالية للمستشفى"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_partner__srx_patient_identifier
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_users__srx_patient_identifier
+msgid "Hospital Patient Identifier"
+msgstr "معرّف مريض المستشفى"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى. "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__idempotency_key
+msgid "Idempotency Key"
+msgstr "مفتاح منع التكرار"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها. "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__message_has_error
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_res_partner__srx_openmrs_patient_uuid
+#: model:ir.model.fields,help:srx_hospital_finance.field_res_users__srx_openmrs_patient_uuid
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__openmrs_patient_uuid
+msgid ""
+"Immutable clinical identity. It must never be reused for another patient."
+msgstr "هوية سريرية ثابتة. يجب عدم إعادة استخدامها لمريض آخر."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_partner__srx_is_payer
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_users__srx_is_payer
+msgid "Is a Payer"
+msgstr "جهة سداد؟"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_account_move_line
+msgid "Journal Item"
+msgstr "عنصر اليومية"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__last_error
+msgid "Last Error"
+msgstr "آخر خطأ"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__write_uid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__write_date
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__write_date
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__medicationdispense
+msgid "Medication Dispense"
+msgstr "Medication Dispense"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__medicationrequest
+msgid "Medication Request"
+msgstr "Medication Request"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_move__srx_payer_responsibility__mixed
+msgid "Mixed Split"
+msgstr "تقسيم مختلط"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__move_id
+msgid "Move"
+msgstr "حركة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الفعالية التالية في تقويم الأنشطة "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__next_attempt_at
+msgid "Next Attempt At"
+msgstr "موعد المحاولة التالية"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__manual
+msgid "Odoo Manual Charge"
+msgstr "تكلفة يدوية من Odoo"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order__srx_charge_state__open
+msgid "Open"
+msgstr "فتح"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_partner__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_res_users__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__openmrs_patient_uuid
+msgid "OpenMRS Patient UUID"
+msgstr "معرّف UUID لمريض OpenMRS"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__openmrs_visit_uuid
+msgid "Openmrs Visit Uuid"
+msgstr "معرّف UUID لزيارة OpenMRS"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__patient_id
+msgid "Patient"
+msgstr "المريض"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_srx_patient_deposit
+msgid "Patient Deposit / Prepayment"
+msgstr "رصيد مقدم للمريض / دفعة مقدمة"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_srx_patient_deposit_allocation
+msgid "Patient Deposit Allocation"
+msgstr "تخصيص الرصيد المقدم للمريض"
+
+#. module: srx_hospital_finance
+#: model:ir.actions.act_window,name:srx_hospital_finance.action_srx_patient_deposit
+#: model:ir.ui.menu,name:srx_hospital_finance.menu_srx_patient_deposit
+msgid "Patient Deposits"
+msgstr "الأرصدة المقدمة للمرضى"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__payload
+msgid "Payload"
+msgstr "البيانات المرسلة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__payment_id
+msgid "Payment"
+msgstr "الدفع "
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_account_payment
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__pending
+msgid "Pending"
+msgstr "قيد الانتظار "
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "طلبات نقطة البيع "
+
+#. module: srx_hospital_finance
+#: model_terms:ir.ui.view,arch_db:srx_hospital_finance.view_srx_patient_deposit_form
+msgid "Post"
+msgstr "منشور "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit__state__posted
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_patient_deposit_allocation__state__posted
+msgid "Posted"
+msgstr "مُرحّل "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__procedure
+msgid "Procedure"
+msgstr "Procedure"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__processing
+msgid "Processing"
+msgstr "معالجة "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_charge_state__provisional
+msgid "Provisional"
+msgstr "مبدئي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order__srx_charge_state__ready
+msgid "Ready for Billing"
+msgstr "جاهز لإصدار الفاتورة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__retry
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة "
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_srx_integration_outbox
+msgid "SRX Transactional Integration Outbox"
+msgstr "قائمة إرسال معاملات تكامل SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: srx_hospital_finance
+#: model:ir.model,name:srx_hospital_finance.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر المبيعات"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_move__srx_payer_responsibility__self
+msgid "Self Pay"
+msgstr "دفع ذاتي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__sent
+msgid "Sent"
+msgstr "تم الإرسال"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__sent_at
+msgid "Sent At"
+msgstr "وقت الإرسال"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__servicerequest
+msgid "Service Request"
+msgstr "Service Request"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order__srx_charge_state
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_charge_state
+msgid "Srx Charge State"
+msgstr "حالة التكلفة في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_external_reference
+msgid "Srx External Reference"
+msgstr "المرجع الخارجي في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_fulfillment_resource_type
+msgid "Srx Fulfillment Resource Type"
+msgstr "نوع سجل التنفيذ في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_fulfillment_resource_uuid
+msgid "Srx Fulfillment Resource Uuid"
+msgstr "معرّف UUID لسجل التنفيذ في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order__srx_openmrs_encounter_uuid
+msgid "Srx Openmrs Encounter Uuid"
+msgstr "معرّف UUID للمقابلة في OpenMRS ضمن SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_bank_statement_line__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_pos_order__srx_openmrs_patient_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order__srx_openmrs_patient_uuid
+msgid "Srx Openmrs Patient Uuid"
+msgstr "معرّف UUID للمريض في OpenMRS ضمن SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_bank_statement_line__srx_openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move__srx_openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_pos_order__srx_openmrs_visit_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order__srx_openmrs_visit_uuid
+msgid "Srx Openmrs Visit Uuid"
+msgstr "معرّف UUID للزيارة في OpenMRS ضمن SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_bank_statement_line__srx_payer_id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move__srx_payer_id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_payer_id
+msgid "Srx Payer"
+msgstr "جهة السداد في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_bank_statement_line__srx_payer_responsibility
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move__srx_payer_responsibility
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_payer_responsibility
+msgid "Srx Payer Responsibility"
+msgstr "مسؤولية جهة السداد في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move_line__srx_source_event_id
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_source_event_id
+msgid "Srx Source Event"
+msgstr "الحدث المصدر في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move_line__srx_source_resource_type
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_source_resource_type
+msgid "Srx Source Resource Type"
+msgstr "نوع السجل المصدر في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move_line__srx_source_resource_uuid
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_source_resource_uuid
+msgid "Srx Source Resource Uuid"
+msgstr "معرّف UUID للسجل المصدر في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_move_line__srx_source_resource_version
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_source_resource_version
+msgid "Srx Source Resource Version"
+msgstr "إصدار السجل المصدر في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_account_payment__srx_tender_type
+msgid "Srx Tender Type"
+msgstr "طريقة الدفع في SRX"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_integration_outbox__state
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__state
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit_allocation__state
+msgid "State"
+msgstr "الولاية "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "الأنشطة المعتمدة على الحالة\nالمتأخرة: تاريخ الاستحقاق مر\nاليوم: تاريخ النشاط هو اليوم\nالمخطط: الأنشطة المستقبلية."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__sale_order_line__srx_source_resource_type__supplyrequest
+msgid "Supply Request"
+msgstr "Supply Request"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_account_payment__srx_external_reference
+msgid "Terminal-neutral reference only. Never store cardholder or card data."
+msgstr "مرجع مستقل عن جهاز الدفع. يُمنع تخزين بيانات حامل البطاقة أو البطاقة."
+
+#. module: srx_hospital_finance
+#: model_terms:ir.ui.view,arch_db:srx_hospital_finance.view_srx_patient_deposit_tree
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__srx_integration_outbox__state__disabled
+msgid "Transport Disabled"
+msgstr "النقل متوقف"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل. "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields.selection,name:srx_hospital_finance.selection__account_move__srx_payer_responsibility__uhia
+msgid "UHIA"
+msgstr "UHIA"
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_srx_patient_deposit__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني "
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_srx_patient_deposit__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني "
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package may contain only active clinical charge lines."
+msgstr "لا يجوز أن تحتوي باقة الرعاية إلا على بنود تكلفة سريرية نشطة."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package may contain only its clinical service lines."
+msgstr "لا يجوز أن تحتوي باقة الرعاية إلا على بنود خدماتها السريرية."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package must be one active saleable service product."
+msgstr "يجب أن تكون باقة الرعاية منتج خدمة واحدًا نشطًا وقابلاً للبيع."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package price anchor cannot also be billed."
+msgstr "لا يجوز فوترة المنتج المرجعي لسعر باقة الرعاية كبند مستقل."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package requires a priced visit quotation."
+msgstr "تتطلب باقة الرعاية عرض سعر محددًا للزيارة."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "A care package total cannot be written independently."
+msgstr "لا يجوز إدخال إجمالي باقة الرعاية أو تعديله بصورة مستقلة."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_package_product_id
+#: model_terms:ir.ui.view,arch_db:srx_hospital_finance.view_srx_sale_order_package_allocation
+msgid "Care Package"
+msgstr "باقة الرعاية"
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "Care package allocations must equal the frozen package total."
+msgstr "يجب أن يساوي مجموع توزيعات باقة الرعاية إجمالي الباقة المثبت."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "Every allocation must retain the same care package total."
+msgstr "يجب أن يحتفظ كل توزيع بإجمالي باقة الرعاية نفسه."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "Every care package service allocation must be positive."
+msgstr "يجب أن تكون قيمة توزيع كل خدمة في باقة الرعاية موجبة."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_sale_order_line__srx_package_total
+msgid "Frozen one-unit native package price selected for this allocation."
+msgstr "إجمالي سعر وحدة واحدة من الباقة الأصلية، مثبت عند اختيار هذا التوزيع."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,help:srx_hospital_finance.field_sale_order_line__srx_package_product_id
+msgid "Native service product whose selected price is allocated across these clinical lines."
+msgstr "منتج الخدمة الأصلي الذي يُوزع سعره المحدد على هذه البنود السريرية."
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "Only Billing Cashier or Finance Officer may allocate care packages."
+msgstr "لا يجوز توزيع باقات الرعاية إلا لأمين صندوق الفوترة أو مسؤول المالية."
+
+#. module: srx_hospital_finance
+#: model:ir.model.fields,field_description:srx_hospital_finance.field_sale_order_line__srx_package_total
+msgid "Package Total"
+msgstr "إجمالي الباقة"
+
+#. module: srx_hospital_finance
+#: code:addons/srx_hospital_finance/models/sale.py:0
+msgid "The care package total must be positive."
+msgstr "يجب أن يكون إجمالي باقة الرعاية موجبًا."
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee"
+msgstr "أتعاب الطبيب"
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee Accounting"
+msgstr "محاسبة أتعاب الأطباء"
+
+#. module: srx_hospital_finance
+msgid "Retry Doctor Fee"
+msgstr "إعادة محاولة احتساب أتعاب الطبيب"
+
+#. module: srx_hospital_finance
+msgid "OpenMRS Provider UUID"
+msgstr "المعرّف الفريد لمقدم الخدمة في OpenMRS"
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee Rule"
+msgstr "قاعدة أتعاب الطبيب"
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee Value"
+msgstr "قيمة أتعاب الطبيب"
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee Expense Account"
+msgstr "حساب مصروف أتعاب الأطباء"
+
+#. module: srx_hospital_finance
+msgid "Doctor Fee Journal"
+msgstr "دفتر يومية أتعاب الأطباء"
+
+#. module: srx_hospital_finance
+msgid "No Fee"
+msgstr "بلا أتعاب"
+
+#. module: srx_hospital_finance
+msgid "Fixed"
+msgstr "ثابتة"
+
+#. module: srx_hospital_finance
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+#. module: srx_hospital_finance
+msgid "Not Applicable"
+msgstr "غير منطبق"
+
+#. module: srx_hospital_finance
+msgid "Accrued"
+msgstr "مستحقة"
+
+#. module: srx_hospital_finance
+msgid "Reversed"
+msgstr "معكوسة"
+
+#. module: srx_hospital_finance
+msgid "Poisoned"
+msgstr "معلّقة لمراجعة التعارض"
+
+#. module: srx_hospital_finance
+msgid "Only Finance Officer may retry a pending doctor fee."
+msgstr "لا يجوز إعادة محاولة احتساب أتعاب معلّقة إلا لمسؤول المالية."
+
+#. module: srx_hospital_finance
+msgid "Only a pending doctor fee may be retried."
+msgstr "لا يجوز إعادة المحاولة إلا لأتعاب طبيب معلّقة."
+
+#. module: srx_hospital_finance
+msgid "Doctor fees are restricted to the integration service identity."
+msgstr "احتساب أتعاب الأطباء مقصور على هوية خدمة التكامل."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee for Procedure %(procedure)s"
+msgstr "أتعاب الطبيب للإجراء %(procedure)s"
+
+#. module: srx_hospital_finance
+msgid "Provider identity must be a canonical UUID."
+msgstr "يجب أن تكون هوية مقدم الخدمة معرّف UUID قياسيًا."
+
+#. module: srx_hospital_finance
+msgid "A doctor fee value requires an explicit rule."
+msgstr "تتطلب قيمة أتعاب الطبيب قاعدة صريحة."
+
+#. module: srx_hospital_finance
+msgid "A no-fee doctor rule cannot carry a value."
+msgstr "لا يجوز أن تحمل قاعدة الطبيب بلا أتعاب قيمة."
+
+#. module: srx_hospital_finance
+msgid "A doctor fee value must be positive."
+msgstr "يجب أن تكون قيمة أتعاب الطبيب موجبة."
+
+#. module: srx_hospital_finance
+msgid "A doctor fee percentage cannot exceed 100."
+msgstr "لا يجوز أن تتجاوز نسبة أتعاب الطبيب 100."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee requires one canonical payload."
+msgstr "تتطلب أتعاب الطبيب حمولة قياسية واحدة."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee requires the exact canonical payload fields."
+msgstr "تتطلب أتعاب الطبيب حقول الحمولة القياسية المطابقة."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee digest must be a lowercase SHA-256 value."
+msgstr "يجب أن تكون بصمة أتعاب الطبيب قيمة SHA-256 بأحرف صغيرة."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee source version must be a non-negative integer."
+msgstr "يجب أن يكون إصدار مصدر أتعاب الطبيب عددًا صحيحًا غير سالب."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee requires one ServiceRequest."
+msgstr "تتطلب أتعاب الطبيب طلب خدمة واحدًا."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee requires a positive company."
+msgstr "تتطلب أتعاب الطبيب شركة صحيحة موجبة المعرّف."
+
+#. module: srx_hospital_finance
+msgid "Doctor fee completion time must be UTC."
+msgstr "يجب أن يكون وقت اكتمال أتعاب الطبيب بتوقيت UTC."
+
+#. module: srx_hospital_finance
+msgid "%(label)s must be a canonical UUID."
+msgstr "يجب أن تكون %(label)s معرّف UUID قياسيًا."

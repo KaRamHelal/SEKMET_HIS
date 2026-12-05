@@ -1,0 +1,578 @@
+diff --git a/Common/Core/vtkAOSDataArrayTemplate.h b/Common/Core/vtkAOSDataArrayTemplate.h
+--- a/Common/Core/vtkAOSDataArrayTemplate.h
++++ b/Common/Core/vtkAOSDataArrayTemplate.h
+@@ -50,8 +50,9 @@ public:
+ 
+   enum DeleteMethod
+   {
+-    VTK_DATA_ARRAY_FREE=vtkBuffer<ValueType>::VTK_DATA_ARRAY_FREE,
+-    VTK_DATA_ARRAY_DELETE=vtkBuffer<ValueType>::VTK_DATA_ARRAY_DELETE
++    VTK_DATA_ARRAY_FREE=vtkAbstractArray::VTK_DATA_ARRAY_FREE,
++    VTK_DATA_ARRAY_DELETE=vtkAbstractArray::VTK_DATA_ARRAY_DELETE,
++    VTK_DATA_ARRAY_ALIGNED_FREE=vtkAbstractArray::VTK_DATA_ARRAY_ALIGNED_FREE
+   };
+ 
+   static vtkAOSDataArrayTemplate* New();
+@@ -148,7 +149,9 @@ public:
+    * suppled array. If specified, the delete method determines how the data
+    * array will be deallocated. If the delete method is
+    * VTK_DATA_ARRAY_FREE, free() will be used. If the delete method is
+-   * DELETE, delete[] will be used. The default is FREE.
++   * VTK_DATA_ARRAY_DELETE, delete[] will be used. If the delete method is
++   * VTK_DATA_ARRAY_ALIGNED_FREE _aligned_free() will be used on windows, while
++   * free() will be used everywhere else. The default is FREE.
+    */
+   void SetArray(ValueType* array, vtkIdType size, int save, int deleteMethod);
+   void SetArray(ValueType* array, vtkIdType size, int save);
+diff --git a/Common/Core/vtkAOSDataArrayTemplate.txx b/Common/Core/vtkAOSDataArrayTemplate.txx
+--- a/Common/Core/vtkAOSDataArrayTemplate.txx
++++ b/Common/Core/vtkAOSDataArrayTemplate.txx
+@@ -47,7 +47,23 @@ template <class ValueTypeT>
+ void vtkAOSDataArrayTemplate<ValueTypeT>
+ ::SetArray(ValueType* array, vtkIdType size, int save, int deleteMethod)
+ {
+-  this->Buffer->SetBuffer(array, size, save != 0, deleteMethod);
++  if(deleteMethod == VTK_DATA_ARRAY_DELETE)
++  {
++    this->Buffer->SetBuffer(array, size, save != 0, ::operator delete[] );
++  }
++  else if(deleteMethod == VTK_DATA_ARRAY_ALIGNED_FREE)
++  {
++#ifdef _WIN32
++    this->Buffer->SetBuffer(array, size, save != 0, _aligned_free);
++#else
++    this->Buffer->SetBuffer(array, size, save != 0, free);
++#endif
++  }
++  else
++  {
++    this->Buffer->SetBuffer(array, size, save != 0, free);
++  }
++
+   this->Size = size;
+   this->MaxId = this->Size - 1;
+   this->DataChanged();
+diff --git a/Common/Core/vtkAbstractArray.h b/Common/Core/vtkAbstractArray.h
+--- a/Common/Core/vtkAbstractArray.h
++++ b/Common/Core/vtkAbstractArray.h
+@@ -330,7 +330,8 @@ public:
+   enum DeleteMethod
+   {
+     VTK_DATA_ARRAY_FREE,
+-    VTK_DATA_ARRAY_DELETE
++    VTK_DATA_ARRAY_DELETE,
++    VTK_DATA_ARRAY_ALIGNED_FREE
+   };
+ 
+   //@{
+@@ -342,8 +343,11 @@ public:
+    * actual array provided; it does not copy the data from the supplied
+    * array. If specified, the delete method determines how the data array
+    * will be deallocated. If the delete method is VTK_DATA_ARRAY_FREE, free()
+-   * will be used. If the delete method is DELETE, delete[] will be used. The
+-   * default is FREE. (Note not all subclasses can support deleteMethod.)
++   * will be used. If the delete method is VTK_DATA_ARRAY_DELETE, delete[]
++   * will be used. If the delete method is VTK_DATA_ARRAY_ALIGNED_FREE
++   * _aligned_free() will be used on windows, while free() will be used
++   * everywhere else.The default is FREE.
++   * (Note not all subclasses can support deleteMethod.)
+    */
+   virtual void SetVoidArray(void *vtkNotUsed(array),
+                             vtkIdType vtkNotUsed(size),
+diff --git a/Common/Core/vtkBuffer.h b/Common/Core/vtkBuffer.h
+--- a/Common/Core/vtkBuffer.h
++++ b/Common/Core/vtkBuffer.h
+@@ -34,11 +34,6 @@ class vtkBuffer : public vtkObject
+ public:
+   vtkTemplateTypeMacro(vtkBuffer<ScalarTypeT>, vtkObject)
+   typedef ScalarTypeT ScalarType;
+-  enum
+-  {
+-    VTK_DATA_ARRAY_FREE,
+-    VTK_DATA_ARRAY_DELETE
+-  };
+ 
+   static vtkBuffer<ScalarTypeT>* New();
+ 
+@@ -53,10 +48,10 @@ public:
+    * is a pointer to the buffer data and @a size is the size of the bufffer (in
+    * number of elements). If @a save is true, the buffer will not be freed when
+    * this vtkBuffer object is deleted or resize -- otherwise, @a deleteMethod
+-   * specifies how the buffer will be freed.
++   * is a function that will be called to free the buffer
+    */
+   void SetBuffer(ScalarType* array, vtkIdType size, bool save=false,
+-                 int deleteMethod=VTK_DATA_ARRAY_FREE);
++                 void (*deleteFunction)(void*)=free);
+ 
+   /**
+    * Return the number of elements the current buffer can hold.
+@@ -79,7 +74,7 @@ protected:
+     : Pointer(NULL),
+       Size(0),
+       Save(false),
+-      DeleteMethod(VTK_DATA_ARRAY_FREE)
++      DeleteFunction(free)
+   {
+   }
+ 
+@@ -91,7 +86,7 @@ protected:
+   ScalarType *Pointer;
+   vtkIdType Size;
+   bool Save;
+-  int DeleteMethod;
++  void (*DeleteFunction)(void*);
+ 
+ private:
+   vtkBuffer(const vtkBuffer&) VTK_DELETE_FUNCTION;
+@@ -108,26 +103,19 @@ inline vtkBuffer<ScalarT> *vtkBuffer<ScalarT>::New()
+ template <typename ScalarT>
+ void vtkBuffer<ScalarT>::SetBuffer(
+     typename vtkBuffer<ScalarT>::ScalarType *array,
+-    vtkIdType size, bool save, int deleteMethod)
++    vtkIdType size, bool save, void (*deleteFunction)(void*))
+ {
+   if (this->Pointer != array)
+   {
+     if (!this->Save)
+     {
+-      if (this->DeleteMethod == VTK_DATA_ARRAY_FREE)
+-      {
+-        free(this->Pointer);
+-      }
+-      else
+-      {
+-        delete [] this->Pointer;
+-      }
++      this->DeleteFunction(this->Pointer);
+     }
+     this->Pointer = array;
+   }
+   this->Size = size;
+   this->Save = save;
+-  this->DeleteMethod = deleteMethod;
++  this->DeleteFunction = deleteFunction;
+ }
+ 
+ //------------------------------------------------------------------------------
+@@ -142,7 +130,7 @@ bool vtkBuffer<ScalarT>::Allocate(vtkIdType size)
+         static_cast<ScalarType*>(malloc(size * sizeof(ScalarType)));
+     if (newArray)
+     {
+-      this->SetBuffer(newArray, size, false, VTK_DATA_ARRAY_FREE);
++      this->SetBuffer(newArray, size, false, free);
+       return true;
+     }
+     return false;
+@@ -157,7 +145,7 @@ bool vtkBuffer<ScalarT>::Reallocate(vtkIdType newsize)
+   if (newsize == 0) { return this->Allocate(0); }
+ 
+   if (this->Pointer &&
+-      (this->Save || this->DeleteMethod == VTK_DATA_ARRAY_DELETE))
++      (this->Save || this->DeleteFunction != free))
+   {
+     ScalarType* newArray =
+         static_cast<ScalarType*>(malloc(newsize * sizeof(ScalarType)));
+@@ -168,7 +156,7 @@ bool vtkBuffer<ScalarT>::Reallocate(vtkIdType newsize)
+     std::copy(this->Pointer, this->Pointer + std::min(this->Size, newsize),
+               newArray);
+     // now save the new array and release the old one too.
+-    this->SetBuffer(newArray, newsize, false, VTK_DATA_ARRAY_FREE);
++    this->SetBuffer(newArray, newsize, false, free);
+   }
+   else
+   {
+diff --git a/Common/Core/vtkDataArrayPrivate.txx b/Common/Core/vtkDataArrayPrivate.txx
+--- a/Common/Core/vtkDataArrayPrivate.txx
++++ b/Common/Core/vtkDataArrayPrivate.txx
+@@ -123,7 +123,7 @@ bool DoComputeScalarRange(ArrayT *array, double *ranges)
+   }
+ 
+   //do this after we make sure range is max to min
+-  if (numTuples == 0)
++  if (numTuples == 0 || numComp <= 0)
+   {
+     return false;
+   }
+diff --git a/Common/Core/vtkInformationIntegerVectorKey.cxx b/Common/Core/vtkInformationIntegerVectorKey.cxx
+--- a/Common/Core/vtkInformationIntegerVectorKey.cxx
++++ b/Common/Core/vtkInformationIntegerVectorKey.cxx
+@@ -67,7 +67,7 @@ void vtkInformationIntegerVectorKey::Append(vtkInformation* info, int value)
+ //----------------------------------------------------------------------------
+ void vtkInformationIntegerVectorKey::Set(vtkInformation* info)
+ {
+-  int someVal;
++  int someVal = 0;
+   this->Set(info, &someVal, 0);
+ }
+ 
+diff --git a/Common/Core/vtkObjectFactory.cxx b/Common/Core/vtkObjectFactory.cxx
+--- a/Common/Core/vtkObjectFactory.cxx
++++ b/Common/Core/vtkObjectFactory.cxx
+@@ -144,7 +144,7 @@ void vtkObjectFactory::LoadDynamicFactories()
+       PathLength = static_cast<size_t>(SeparatorPosition - LoadPath);
+     }
+     // copy the path out of LoadPath into CurrentPath
+-    strncpy(CurrentPath, LoadPath, PathLength);
++    memcpy(CurrentPath, LoadPath, PathLength);
+     // add a null terminator
+     CurrentPath[PathLength] = 0;
+     // Get ready for the next path
+diff --git a/Common/Core/vtkSOADataArrayTemplate.h b/Common/Core/vtkSOADataArrayTemplate.h
+--- a/Common/Core/vtkSOADataArrayTemplate.h
++++ b/Common/Core/vtkSOADataArrayTemplate.h
+@@ -47,8 +47,9 @@ public:
+ 
+   enum DeleteMethod
+   {
+-    VTK_DATA_ARRAY_FREE=vtkBuffer<ValueType>::VTK_DATA_ARRAY_FREE,
+-    VTK_DATA_ARRAY_DELETE=vtkBuffer<ValueType>::VTK_DATA_ARRAY_DELETE
++    VTK_DATA_ARRAY_FREE=vtkAbstractArray::VTK_DATA_ARRAY_FREE,
++    VTK_DATA_ARRAY_DELETE=vtkAbstractArray::VTK_DATA_ARRAY_DELETE,
++    VTK_DATA_ARRAY_ALIGNED_FREE=vtkAbstractArray::VTK_DATA_ARRAY_ALIGNED_FREE
+   };
+ 
+   static vtkSOADataArrayTemplate* New();
+diff --git a/Common/Core/vtkSOADataArrayTemplate.txx b/Common/Core/vtkSOADataArrayTemplate.txx
+--- a/Common/Core/vtkSOADataArrayTemplate.txx
++++ b/Common/Core/vtkSOADataArrayTemplate.txx
+@@ -193,7 +193,23 @@ void vtkSOADataArrayTemplate<ValueType>::SetArray(int comp, ValueType* array,
+     return;
+   }
+ 
+-  this->Data[comp]->SetBuffer(array, size, save, deleteMethod);
++  if(deleteMethod == VTK_DATA_ARRAY_DELETE)
++  {
++    this->Data[comp]->SetBuffer(array, size, save, ::operator delete[] );
++  }
++  else if(deleteMethod == VTK_DATA_ARRAY_ALIGNED_FREE)
++  {
++#ifdef _WIN32
++    this->Data[comp]->SetBuffer(array, size, save, _aligned_free);
++#else
++    this->Data[comp]->SetBuffer(array, size, save, free);
++#endif
++  }
++  else
++  {
++    this->Data[comp]->SetBuffer(array, size, save, free);
++  }
++
+   if (updateMaxId)
+   {
+     this->Size = numComps * size;
+diff --git a/Common/Core/vtkScalarsToColors.cxx b/Common/Core/vtkScalarsToColors.cxx
+--- a/Common/Core/vtkScalarsToColors.cxx
++++ b/Common/Core/vtkScalarsToColors.cxx
+@@ -22,6 +22,7 @@
+ #include "vtkVariantArray.h"
+ #include "vtkObjectFactory.h"
+ 
++#include <algorithm>
+ #include <map>
+ 
+ #include <cmath>
+@@ -1051,15 +1052,14 @@ void vtkScalarsToColorsRGBAToRGBA(
+ //----------------------------------------------------------------------------
+ unsigned char *vtkScalarsToColorsUnpackBits(void *inPtr, vtkIdType numValues)
+ {
+-  vtkIdType n = (numValues + 7) % 8;
+-  unsigned char *newPtr = new unsigned char [n];
++  unsigned char *newPtr = new unsigned char [numValues];
+ 
+   unsigned char *tmpPtr = newPtr;
+   unsigned char *bitdata = static_cast<unsigned char *>(inPtr);
+-  for (vtkIdType i = 0; i < n; i += 8)
++  for (vtkIdType i = 0; i < numValues; i += 8)
+   {
+     unsigned char b = *bitdata++;
+-    int j = 8;
++    int j = std::min(static_cast<vtkIdType>(8), numValues - i);
+     do
+     {
+       *tmpPtr++ = ((b >> (--j)) & 0x01);
+diff --git a/Common/DataModel/vtkGenericEdgeTable.cxx b/Common/DataModel/vtkGenericEdgeTable.cxx
+--- a/Common/DataModel/vtkGenericEdgeTable.cxx
++++ b/Common/DataModel/vtkGenericEdgeTable.cxx
+@@ -347,8 +347,6 @@ int vtkGenericEdgeTable::RemoveEdge(vtkIdType e1, vtkIdType e2)
+ //-----------------------------------------------------------------------------
+ int vtkGenericEdgeTable::CheckEdge(vtkIdType e1, vtkIdType e2, vtkIdType &ptId)
+ {
+-  //int index;
+-  EdgeEntry ent;
+   //reorder so that e1 < e2;
+   OrderEdge(e1, e2);
+ 
+@@ -365,50 +363,19 @@ int vtkGenericEdgeTable::CheckEdge(vtkIdType e1, vtkIdType e2, vtkIdType &ptId)
+   assert("check: valid range pos" &&
+          static_cast<unsigned>(pos)<this->EdgeTable->Vector.size() );
+   //Need to check size first
+-  vtkEdgeTableEdge::VectorEdgeTableType &vect = this->EdgeTable->Vector[pos];
+-
+-#if defined(USE_CONST_ITERATOR)
+-  vtkEdgeTableEdge::VectorEdgeTableType::const_iterator it;
+-  for(it = vect.begin(); it != vect.end(); ++it)
++  const vtkEdgeTableEdge::VectorEdgeTableType &vect = this->EdgeTable->Vector[pos];
++  for (auto it = vect.begin(); it != vect.end(); ++it)
+   {
+     if( (it->E1 == e1) && (it->E2 == e2))
+     {
+       ptId = it->PtId;
+-      break;
+-    }
+-  }
+-
+-  if( it == vect.end())
+-  {
+-    //We did not find any corresponding entry, warn user
+-    vtkDebugMacro( << "No entry were found in the hash table" );
+-    return -1;
+-  }
+-
+-  return it->ToSplit;
+-#else
+-  int vectsize = static_cast<int>(vect.size());
+-  int index;
+-  for (index=0; index<vectsize; index++)
+-  {
+-    ent = vect[index];
+-    if( ent.E1 == e1 && ent.E2 == e2 )
+-    {
+-      ptId = ent.PtId;
+-      break;
++      return it->ToSplit;
+     }
+   }
+ 
+-  if( index == vectsize )
+-  {
+-    //We did not find any corresponding entry, warn user
+-    vtkDebugMacro( << "No entry were found in the hash table" );
+-    return -1;
+-  }
+-
+-  return ent.ToSplit;
+-#endif
+-
++  //We did not find any corresponding entry, warn user
++  vtkDebugMacro( << "No entry were found in the hash table" );
++  return -1;
+ }
+ 
+ //-----------------------------------------------------------------------------
+diff --git a/Common/Misc/vtkFunctionParser.cxx b/Common/Misc/vtkFunctionParser.cxx
+--- a/Common/Misc/vtkFunctionParser.cxx
++++ b/Common/Misc/vtkFunctionParser.cxx
+@@ -2466,9 +2466,9 @@ bool vtkFunctionParser::GetScalarVariableNeeded(const char* inVariableName)
+   std::vector<std::string>::const_iterator iter = std::find(
+     this->ScalarVariableNames.begin(), this->ScalarVariableNames.end(),
+     std::string(variableName));
+-  delete [] variableName;
+   if (iter != this->ScalarVariableNames.end())
+   {
++    delete [] variableName;
+     return this->GetScalarVariableNeeded(
+       static_cast<int>(iter - this->ScalarVariableNames.begin()));
+   }
+@@ -2476,6 +2476,7 @@ bool vtkFunctionParser::GetScalarVariableNeeded(const char* inVariableName)
+   {
+     vtkErrorMacro("GetScalarVariableNeeded: scalar variable name " << variableName
+                    << " does not exist");
++    delete [] variableName;
+     return false;
+   }
+ }
+@@ -2497,9 +2498,9 @@ bool vtkFunctionParser::GetVectorVariableNeeded(const char* inVariableName)
+   std::vector<std::string>::const_iterator iter = std::find(
+     this->VectorVariableNames.begin(), this->VectorVariableNames.end(),
+     std::string(variableName));
+-  delete [] variableName;
+   if (iter != this->VectorVariableNames.end())
+   {
++    delete [] variableName;
+     return this->GetVectorVariableNeeded(
+       static_cast<int>(iter - this->VectorVariableNames.begin()));
+   }
+@@ -2507,6 +2508,7 @@ bool vtkFunctionParser::GetVectorVariableNeeded(const char* inVariableName)
+   {
+     vtkErrorMacro("GetVectorVariableNeeded: scalar variable name " << variableName
+                    << " does not exist");
++    delete [] variableName;
+     return false;
+   }
+ }
+diff --git a/Filters/Core/vtkCellDataToPointData.cxx b/Filters/Core/vtkCellDataToPointData.cxx
+--- a/Filters/Core/vtkCellDataToPointData.cxx
++++ b/Filters/Core/vtkCellDataToPointData.cxx
+@@ -152,7 +152,7 @@ namespace
+         // divide point data by the number of cells using it <==>
+         // point_data /= denum
+         std::transform(dstbeg, dstbeg+ncomps, dstbeg,
+-          std::bind2nd(std::divides<T>(), denum));
++          std::bind(std::divides<T>(), std::placeholders::_1, denum));
+       }
+     }
+   }
+diff --git a/Utilities/KWSys/vtksys/ProcessUNIX.c b/Utilities/KWSys/vtksys/ProcessUNIX.c
+--- a/Utilities/KWSys/vtksys/ProcessUNIX.c
++++ b/Utilities/KWSys/vtksys/ProcessUNIX.c
+@@ -2403,6 +2403,7 @@ static void kwsysProcessChildErrorExit(int errorPipe)
+   char buffer[KWSYSPE_PIPE_BUFFER_SIZE];
+   kwsysProcess_ssize_t result;
+   strncpy(buffer, strerror(errno), KWSYSPE_PIPE_BUFFER_SIZE);
++  buffer[KWSYSPE_PIPE_BUFFER_SIZE - 1] = '\0';
+ 
+   /* Report the error to the parent through the special pipe.  */
+   result=write(errorPipe, buffer, strlen(buffer));
+diff --git a/Utilities/KWSys/vtksys/hash_map.hxx.in b/Utilities/KWSys/vtksys/hash_map.hxx.in
+--- a/Utilities/KWSys/vtksys/hash_map.hxx.in
++++ b/Utilities/KWSys/vtksys/hash_map.hxx.in
+@@ -58,7 +58,6 @@ namespace @KWSYS_NAMESPACE@
+ // select1st is an extension: it is not part of the standard.
+ template <class T1, class T2>
+-struct hash_select1st:
+-    public std::unary_function<std::pair<T1, T2>, T1>
++struct hash_select1st
+ {
+   const T1& operator()(const std::pair<T1, T2>& __x) const
+     { return __x.first; }
+diff --git a/Utilities/KWSys/vtksys/hash_set.hxx.in b/Utilities/KWSys/vtksys/hash_set.hxx.in
+--- a/Utilities/KWSys/vtksys/hash_set.hxx.in
++++ b/Utilities/KWSys/vtksys/hash_set.hxx.in
+@@ -58,6 +58,6 @@ namespace @KWSYS_NAMESPACE@
+ // identity is an extension: it is not part of the standard.
+ template <class _Tp>
+-struct _Identity : public std::unary_function<_Tp,_Tp>
++struct _Identity
+ {
+   const _Tp& operator()(const _Tp& __x) const { return __x; }
+ };
+diff --git a/ThirdParty/utf8/source/utf8/checked.h b/ThirdParty/utf8/source/utf8/checked.h
+--- a/ThirdParty/utf8/source/utf8/checked.h
++++ b/ThirdParty/utf8/source/utf8/checked.h
+@@ -269,8 +269,13 @@ namespace vtk_utf8
+     // The iterator class
+     template <typename octet_iterator>
+-    class iterator : public std::iterator <std::bidirectional_iterator_tag, uint32_t> { 
++    class iterator {
+       octet_iterator it;
+       octet_iterator range_start;
+       octet_iterator range_end;
+       public:
++      typedef uint32_t value_type;
++      typedef uint32_t* pointer;
++      typedef uint32_t& reference;
++      typedef std::ptrdiff_t difference_type;
++      typedef std::bidirectional_iterator_tag iterator_category;
+       iterator () {}
+diff --git a/ThirdParty/utf8/source/utf8/unchecked.h b/ThirdParty/utf8/source/utf8/unchecked.h
+--- a/ThirdParty/utf8/source/utf8/unchecked.h
++++ b/ThirdParty/utf8/source/utf8/unchecked.h
+@@ -178,6 +178,11 @@ namespace vtk_utf8
+         // The iterator class
+         template <typename octet_iterator>
+-          class iterator : public std::iterator <std::bidirectional_iterator_tag, uint32_t> { 
++          class iterator {
+             octet_iterator it;
+             public:
++            typedef uint32_t value_type;
++            typedef uint32_t* pointer;
++            typedef uint32_t& reference;
++            typedef std::ptrdiff_t difference_type;
++            typedef std::bidirectional_iterator_tag iterator_category;
+             iterator () {}
+diff --git a/Common/Core/vtkSMPTools.h b/Common/Core/vtkSMPTools.h
+--- a/Common/Core/vtkSMPTools.h
++++ b/Common/Core/vtkSMPTools.h
+@@ -83,7 +83,7 @@
+   }
+   vtkSMPTools_FunctorInternal<Functor, false>& operator=(
+     const vtkSMPTools_FunctorInternal<Functor, false>&);
+-  vtkSMPTools_FunctorInternal<Functor, false>(
++  vtkSMPTools_FunctorInternal(
+     const vtkSMPTools_FunctorInternal<Functor, false>&);
+ };
+ 
+@@ -110,7 +110,7 @@
+   }
+   vtkSMPTools_FunctorInternal<Functor, true>& operator=(
+     const vtkSMPTools_FunctorInternal<Functor, true>&);
+-  vtkSMPTools_FunctorInternal<Functor, true>(
++  vtkSMPTools_FunctorInternal(
+     const vtkSMPTools_FunctorInternal<Functor, true>&);
+ };
+ 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8befc05..9c0fd94 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 2.8.8 FATAL_ERROR)
++cmake_minimum_required(VERSION 2.8.8...3.10 FATAL_ERROR)
+ 
+ option(VTK_ENABLE_KITS "Build VTK using kits instead of modules." OFF)
+ mark_as_advanced(VTK_ENABLE_KITS)
+diff --git a/ThirdParty/tiff/vtktiff/CMakeLists.txt b/ThirdParty/tiff/vtktiff/CMakeLists.txt
+index 7b6bc41..fcc8471 100644
+--- a/ThirdParty/tiff/vtktiff/CMakeLists.txt
++++ b/ThirdParty/tiff/vtktiff/CMakeLists.txt
+@@ -23,10 +23,10 @@
+ # LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
+ # OF THIS SOFTWARE.
+ 
+-cmake_minimum_required(VERSION 2.8.9)
++cmake_minimum_required(VERSION 2.8.9...3.10)
+ 
+ # Default policy is from 2.8.9
+-cmake_policy(VERSION 2.8.9)
++cmake_policy(VERSION 2.8.9...3.10)
+ # Set MacOSX @rpath usage globally.
+ if (POLICY CMP0020)
+   cmake_policy(SET CMP0020 NEW)
+diff --git a/ThirdParty/verdict/vtkverdict/CMakeLists.txt b/ThirdParty/verdict/vtkverdict/CMakeLists.txt
+index dde6d07..62c99b1 100644
+--- a/ThirdParty/verdict/vtkverdict/CMakeLists.txt
++++ b/ThirdParty/verdict/vtkverdict/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ # Copyright (c) 2003,2006 Sandia National Laboratories <cubit@sandia.gov>
+-cmake_minimum_required(VERSION 2.8.2)
++cmake_minimum_required(VERSION 2.8.2...3.10)
+ if(POLICY CMP0025)
+   cmake_policy(SET CMP0025 NEW) # CMake 3.0
+ endif()
+diff --git a/ThirdParty/zlib/vtkzlib/CMakeLists.txt b/ThirdParty/zlib/vtkzlib/CMakeLists.txt
+index dc6adf2..b63a1ec 100644
+--- a/ThirdParty/zlib/vtkzlib/CMakeLists.txt
++++ b/ThirdParty/zlib/vtkzlib/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 2.4.4)
++cmake_minimum_required(VERSION 2.4.4...3.10)
+ set(CMAKE_ALLOW_LOOSE_LOOP_CONSTRUCTS ON)
+ 
+ project(zlib C)
+diff --git a/Utilities/KWIML/vtkkwiml/CMakeLists.txt b/Utilities/KWIML/vtkkwiml/CMakeLists.txt
+index 15e65e5..6bd5de2 100644
+--- a/Utilities/KWIML/vtkkwiml/CMakeLists.txt
++++ b/Utilities/KWIML/vtkkwiml/CMakeLists.txt
+@@ -17,7 +17,7 @@ if("${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_CURRENT_SOURCE_DIR}")
+   endif()
+   set(KWIML_INCLUDE_PREFIX kwiml)
+ else()
+-  cmake_minimum_required(VERSION 2.8.2 FATAL_ERROR)
++  cmake_minimum_required(VERSION 2.8.2...3.10 FATAL_ERROR)
+   set(kwiml_standalone 0)
+   if(KWIML_INSTALL_INCLUDE_DIR AND NOT DEFINED KWIML_INCLUDE_PREFIX)
+     message(FATAL_ERROR "Host project must set KWIML_INCLUDE_PREFIX")
+diff --git a/Utilities/KWSys/vtksys/CMakeLists.txt b/Utilities/KWSys/vtksys/CMakeLists.txt
+index 39b03b3..a3dac4a 100644
+--- a/Utilities/KWSys/vtksys/CMakeLists.txt
++++ b/Utilities/KWSys/vtksys/CMakeLists.txt
+@@ -75,7 +75,7 @@
+ # any outside mailing list and no documentation of the change will be
+ # written.
+ 
+-CMAKE_MINIMUM_REQUIRED(VERSION 2.6.3 FATAL_ERROR)
++CMAKE_MINIMUM_REQUIRED(VERSION 2.6.3...3.10 FATAL_ERROR)
+ IF(POLICY CMP0025)
+   CMAKE_POLICY(SET CMP0025 NEW)
+ ENDIF()

@@ -1,0 +1,16 @@
+:root {
+  --bs-primary: #071f45;
+  --bs-primary-rgb: 7, 31, 69;
+  --bs-link-color: #071f45;
+  --bs-link-hover-color: #c99018;
+}
+
+body {
+  font-family: "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif;
+}
+
+[dir="rtl"] body,
+html[lang="ar"] body {
+  direction: rtl;
+  text-align: right;
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<module configVersion="1.2">
+
+	<!-- Base Module Properties -->
+	<id>${project.parent.artifactId}</id>
+	<name>${project.parent.name}</name>
+	<version>${project.parent.version}</version>
+	<package>org.openmrs.module.erp</package>
+	<author>Mekom Solutions</author>
+	<description>
+			${project.parent.description}
+	</description>
+
+	<activator>org.openmrs.module.erp.ErpActivator</activator>
+
+	<!-- <updateURL>https://modules.openmrs.org/modules/download/@MODULE_ID@/update.rdf</updateURL> -->
+	<!-- /Base Module Properties -->
+
+	<require_version>${openmrsPlatformVersion}</require_version>
+	<!-- / Module Properties -->
+	<require_modules>
+		<require_module version="${webservices.restVersion}">
+			org.openmrs.module.webservices.rest
+		</require_module>
+		<require_module version="${orderexpansionVersion}">org.openmrs.module.orderexpansion</require_module>
+	</require_modules>
+
+	<!-- Privileges -->
+	<privilege>
+		<name>Get ERP objects</name>
+		<description>Allow to retrieve ERP objects from ERP API endpoints</description>
+	</privilege>
+	<privilege>
+		<name>View ERP Suppliers</name>
+		<description>Read the bounded active-company supplier directory used by clinical order forms</description>
+	</privilege>
+	<privilege>
+		<name>View Patient Financial Status</name>
+		<description>Read the narrow patient and visit financial projection used by O3</description>
+	</privilege>
+	<privilege>
+		<name>Collect Outpatient Cash</name>
+		<description>Invoke the bounded cash-only outpatient payment command</description>
+	</privilege>
+
+	<!-- Internationalization -->
+	<!-- All message codes should start with @MODULE_ID@.* -->
+	<messages>
+		<lang>en</lang>
+		<file>messages.properties</file>
+	</messages>
+	<!-- /Internationalization -->
+
+</module>

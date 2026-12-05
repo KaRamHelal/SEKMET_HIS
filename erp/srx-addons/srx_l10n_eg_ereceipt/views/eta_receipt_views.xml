@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_srx_eta_receipt_tree" model="ir.ui.view">
+        <field name="name">srx.eta.receipt.tree</field>
+        <field name="model">srx.eta.receipt</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0">
+                <field name="receipt_uuid"/>
+                <field name="pos_order_id"/>
+                <field name="payload_hash" optional="hide"/>
+                <field name="submission_id" optional="hide"/>
+                <field name="attempts" optional="hide"/>
+                <field name="state"/>
+                <field name="last_error" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_srx_eta_receipt_form" model="ir.ui.view">
+        <field name="name">srx.eta.receipt.form</field>
+        <field name="model">srx.eta.receipt</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_export_payload" type="object" string="Download JSON" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="receipt_uuid" readonly="1"/>
+                            <field name="pos_order_id" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="payload_hash" readonly="1"/>
+                        </group>
+                        <group invisible="not submission_id and not attempts and not last_error">
+                            <field name="submission_id" readonly="1"/>
+                            <field name="attempts" readonly="1"/>
+                            <field name="next_attempt_at" readonly="1"/>
+                            <field name="last_error" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Prepared payload"><field name="payload" widget="json" readonly="1"/></page>
+                        <page string="Historical ETA response" invisible="not eta_response">
+                            <field name="eta_response" widget="json" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_srx_eta_receipt" model="ir.actions.act_window">
+        <field name="name">ETA eReceipt Drafts</field>
+        <field name="res_model">srx.eta.receipt</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_srx_eta_receipt" name="ETA eReceipt Drafts" parent="srx_hospital_finance.menu_srx_hospital_finance_root" action="action_srx_eta_receipt" sequence="90"/>
+</odoo>

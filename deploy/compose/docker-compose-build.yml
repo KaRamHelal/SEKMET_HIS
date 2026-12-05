@@ -1,0 +1,199 @@
+# Local build contexts (phase A5).
+#
+# This is an OVERLAY, not a fork. Ozone's own compose files stay exactly as
+# imported and remain the definition of the topology; this file adds a `build:`
+# stanza to the services whose images we now build from our own source. Compose
+# merges the two, and a service with both `image:` and `build:` builds the image
+# and tags it with that name - so every reference elsewhere keeps working.
+#
+# Editing 14 files to change one line each would have made every future
+# comparison against upstream unreadable. One overlay file keeps the diff
+# visible in one place.
+#
+# Infrastructure images and D20 application images whose source-build chain is
+# not yet ready stay deliberately absent here. `tools/check-provenance.sh`
+# reports that boundary from the rendered configuration; adding a service to the
+# topology does not silently claim that its source build has been completed.
+#
+# Paths are relative to this file; compose resolves build contexts against the
+# directory of the file that declares them.
+
+x-srx-build-labels: &srx-build-labels
+  org.opencontainers.image.revision: ${SRX_SOURCE_REVISION:-unknown}
+
+services:
+
+  # Quarkus augmentation is a build concern. Running `kc.sh build` in the
+  # container entrypoint made every recreation exceed the readiness window and
+  # left healthy dependants in Created until a second `up -d`.
+  keycloak:
+    image: srx-his/keycloak:${SRX_RELEASE_TAG:-development}
+    build:
+      context: ../..
+      dockerfile: deploy/build/keycloak.Dockerfile
+      labels: *srx-build-labels
+      args:
+        SRX_SOURCE_REVISION: ${SRX_SOURCE_REVISION:-unknown}
+    command: >
+      "/opt/keycloak/bin/kc.sh start --optimized --import-realm"
+
+  # --- OpenMRS O3 ---------------------------------------------------------
+  # Replaces openmrs/openmrs-reference-application-3-backend:${O3_DOCKER_IMAGE_TAG}
+  # The OpenMRS SDK's `mvn install -P distro` step runs in an isolated Docker
+  # build stage with its own throwaway ~/.m2 - distro.properties's ~29 core
+  # OMODs (fhir2, legacyui, webservices.rest, appointments, ...) resolve from
+  # the public internet every build, even though every one has pinned source
+  # under platform in our own reactor. hostm2 (tools/build-m2-distro-repo.sh)
+  # seeds that build stage's local repo so Maven finds our own builds first.
+  openmrs:
+    image: srx-his/openmrs:${SRX_RELEASE_TAG:-development}
+    environment:
+      # Native OpenMRS first-start owner. This is consumed only by the
+      # source-built startup initializer on an empty database; it does not
+      # authorize retained-state password mutation.
+      OMRS_ADMIN_USER_PASSWORD: ${OPENMRS_PASSWORD}
+    volumes: !override
+      - "openmrs-data:/openmrs/data"
+      - "${OPENMRS_OWAS_PATH:-openmrs-owas}:/openmrs/distribution/openmrs_owas/"
+      - "${OPENMRS_CONFIG_PATH:-openmrs-config}:/openmrs/distribution/openmrs_config/"
+      - "${OPENMRS_CONFIG_CHECKSUMS_PATH:-openmrs-config-checksums}:/openmrs/data/configuration_checksums"
+      - "${OPENMRS_PROPERTIES_PATH}/erp.properties:/openmrs/data/erp.properties:ro"
+      - "${OPENMRS_PROPERTIES_PATH}/fhirproxy.properties:/openmrs/data/fhirproxy/config.properties"
+      - "${OPENMRS_PROPERTIES_PATH}/oauth2.properties:/openmrs/data/oauth2.properties"
+      - "${OPENMRS_PERSON_IMAGES_PATH:-openmrs-person-images}:/openmrs/data/person_images"
+      - "${OPENMRS_COMPLEX_OBS_PATH:-openmrs-complex-obs}:/openmrs/data/complex_obs"
+      - "${DISTRO_PATH}/srx-runtime/openmrs/log4j2.xml:/openmrs/data/log4j2.xml:ro"
+      - "${DISTRO_PATH}/srx-runtime/openmrs/server.xml:/usr/local/tomcat/conf/server.xml:ro"
+
+  # Replaces openmrs/openmrs-reference-application-3-frontend:${O3_DOCKER_IMAGE_TAG}
+  # Built from the same repo's frontend/ context, which assembles the Yarn
+  # workspace output (see A3).
+  #
+  # Ozone's own compose file bind-mounts deploy/distro/binaries/openmrs/frontend
+  # onto /usr/share/nginx/html - that path is populated by ozone/ozone/distro's
+  # Maven assembly in Ozone's prebuilt-image deployment path, which we don't run.
+  # Our Dockerfile already assembles and bakes the SPA into the image at build
+  # time (npx openmrs assemble/build), so an unpopulated bind mount would shadow
+  # it with an empty directory. `!reset` drops both inherited mounts so we can
+  # re-add only the configs one, whose source (deploy/distro/configs/openmrs/
+  # frontend_config) is static content copied straight from ozone/ozone/distro,
+  # not something the Maven assembly generates.
+  frontend:
+    image: srx-his/frontend:${SRX_RELEASE_TAG:-development}
+    environment:
+      # O3 owns the whole clinical hostname. Its shared router then gives every
+      # loaded module a clean public route (/home, /patient/..., /appointments,
+      # etc.) without enumerating module pages at the edge. OpenMRS remains the
+      # separate backend/API boundary at /openmrs.
+      SPA_PATH: /
+      API_URL: /openmrs
+      SEKMET_PORTAL_URL: ${SERVER_SCHEME}://${SEKMET_PORTAL_HOSTNAME}
+      ODOO_PUBLIC_URL: ${SERVER_SCHEME}://${ODOO_HOSTNAME}
+      SENAITE_PUBLIC_URL: ${SERVER_SCHEME}://${SENAITE_HOSTNAME}
+      ORTHANC_PUBLIC_URL: ${SERVER_SCHEME}://${ORTHANC_HOSTNAME}
+      SUPERSET_PUBLIC_URL: ${SERVER_SCHEME}://${SUPERSET_HOSTNAME}
+      KEYCLOAK_URL: ${SERVER_SCHEME}://${KEYCLOAK_HOSTNAME}
+      SPA_CONFIG_URLS: ${SRX_SPA_CONFIG_URLS}
+    build:
+      context: ../../platform/openmrs-distro-referenceapplication/frontend
+      labels: *srx-build-labels
+      args:
+        # `stable` permits whole-image reuse. Operators can supply a unique
+        # value to invalidate only the post-overlay step and audit Turbo's
+        # content-addressed task cache without changing source or lock inputs.
+        SRX_FRONTEND_TASK_CACHE_PROBE: ${SRX_FRONTEND_TASK_CACHE_PROBE:-stable}
+        # Empty is the mandatory complete five-worker graph. A package name is
+        # accepted only for an isolated diagnostic build and runs at one worker.
+        SRX_FRONTEND_TEST_FILTER: ${SRX_FRONTEND_TEST_FILTER:-}
+        # Production builds compile and assemble the frontend without rerunning
+        # its independent test lane. Explicit false is diagnostic only.
+        SRX_FRONTEND_SKIP_TESTS: ${SRX_FRONTEND_SKIP_TESTS:-true}
+      # The narrow context above only holds spa-assemble-config.json etc -
+      # the Dockerfile's assemble/build steps used to resolve all ~44 O3
+      # sub-apps from npm by published version, never touching frontend-o3/.
+      # This exposes the whole repo so the Dockerfile can pull in
+      # frontend-o3/, build it, and pack it into local tarballs instead.
+      additional_contexts:
+        frontendsource: ${REPO_ROOT}/frontend-o3
+        frontenddeps: ${SRX_FRONTEND_DEPS_CONTEXT}
+        frontendbuild: ${SRX_FRONTEND_BUILD_CONTEXT}
+    volumes: !override
+      # Absolute, via DISTRO_PATH (exported by srx-compose.sh) rather than a
+      # relative path: compose's !override merge resolves relative bind-mount
+      # sources against an unpredictable file in the merge chain, not
+      # necessarily this one.
+      - type: bind
+        source: ${DISTRO_PATH}/configs/openmrs/frontend_config
+        target: /usr/share/nginx/html/configs
+        # The frontend startup owner applies deployment URL substitution with
+        # sponge. DISTRO_PATH is the disposable, release-scoped activation copy,
+        # so this consumer must be writable and never point at the worktree or
+        # immutable manifest distro.
+        read_only: false
+
+  # --- EIP ----------------------------------------------------------------
+  # One image, four containers. Each mounts a different route JAR into
+  # /eip-client/routes; the image itself is identical. Do not split it.
+  eip-odoo-openmrs:
+    image: srx-his/eip-client:${SRX_RELEASE_TAG:-development}
+
+  eip-openmrs-senaite:
+    image: srx-his/eip-client:${SRX_RELEASE_TAG:-development}
+
+  eip-openmrs-orthanc:
+    image: srx-his/eip-client:${SRX_RELEASE_TAG:-development}
+
+  # --- ERP ----------------------------------------------------------------
+  # Ozone's Maven-built addons arrive through ODOO_EXTRA_ADDONS. OCA and SRX
+  # addons are baked into /opt/srx-erp/addons; activatable releases never mount
+  # the moving primary worktree over those image-owned bytes.
+  odoo:
+    image: srx-his/odoo:${SRX_RELEASE_TAG:-development}
+    environment:
+      - SRX_ETA_TRANSPORT_ENABLED=${SRX_ETA_TRANSPORT_ENABLED:-false}
+    build:
+      context: ../../erp/odoo-docker
+      labels: *srx-build-labels
+      # Keep core and runtime addons as separate, narrowly filtered contexts.
+      # This avoids copying Odoo core into the image twice and keeps addon-only
+      # changes from invalidating the core Python dependency layer.
+      additional_contexts:
+        odoocore: ${REPO_ROOT}/erp/odoo-core
+        srxerp: ${REPO_ROOT}/erp
+
+  fhir-odoo:
+    image: srx-his/fhir-odoo:${SRX_RELEASE_TAG:-development}
+
+  # --- LIMS ---------------------------------------------------------------
+  # senaite-docker holds two contexts, senaite/ and senaite-sso/, producing
+  # mekomsolutions/senaite and mekomsolutions/senaite-sso. utils.sh selects
+  # which compose file is used via ENABLE_SSO, so only one is ever active.
+  senaite:
+    image: srx-his/senaite:${SRX_RELEASE_TAG:-development}
+
+  # --- D20 testing and imaging -------------------------------------------
+  # The demo image and PACS are source-built. Orthanc's upstream builder is
+  # retained, but all application inputs are supplied as pinned named contexts;
+  # PREFER_DOWNLOADS=0 prevents its public precompiled-artifact cache from
+  # masking a missing owner.
+  demo-data:
+    image: srx-his/demo-data:${SRX_RELEASE_TAG:-development}
+
+  orthanc:
+    profiles: [orthanc]
+    image: srx-his/orthanc:${SRX_RELEASE_TAG:-development}
+
+  # --- Plumbing -----------------------------------------------------------
+  # env-substitution is a run-once service that six other files depend on with
+  # `condition: service_completed_successfully`. If it is not built, nothing starts.
+  env-substitution:
+    image: srx-his/env-substitution:${SRX_RELEASE_TAG:-development}
+    build:
+      context: ../../deploy/env-substitution
+      labels: *srx-build-labels
+
+  backup:
+    image: srx-his/backup:${SRX_RELEASE_TAG:-development}
+    build:
+      context: ../../deploy/restic-compose-backup/src
+      labels: *srx-build-labels

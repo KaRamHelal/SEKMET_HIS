@@ -1,0 +1,225 @@
+table_name: dialysis_station_utilization
+main_dttm_col: start_date_time
+description: Hemodialysis station hours and treatment session utilization
+default_endpoint: null
+offset: 0
+cache_timeout: null
+schema: public
+sql: |-
+  SELECT
+      a.patient_appointment_id,
+      a.appointment_number,
+      a.start_date_time,
+      a.end_date_time,
+      ROUND(EXTRACT(EPOCH FROM (a.end_date_time - a.start_date_time)) / 3600.0, 2) AS scheduled_duration_hours,
+      a.status AS appointment_status,
+      a.appointment_service_name,
+      a.appointment_service_uuid,
+      l.name AS station_location_name,
+      l.uuid AS station_location_uuid,
+      a.patient_id,
+      a.voided
+  FROM appointments a
+  LEFT JOIN locations l ON a.location_id = l.location_id
+  WHERE a.appointment_service_uuid = '9bc57ef2-7e04-4c8d-8a6a-d43615e45a01'
+params: null
+template_params: null
+filter_select_enabled: true
+fetch_values_predicate: null
+extra: null
+normalize_columns: false
+always_filter_main_dttm: false
+uuid: d8f763a1-124e-48a5-8c77-49d6b2341901
+version: 1.0.0
+database_uuid: 4e5f4045-a62d-4964-b719-58229a60e7fe
+metrics:
+- metric_name: count
+  verbose_name: Total Appointments
+  metric_type: count
+  expression: COUNT(*)
+  description: Total dialysis station appointments
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: total_scheduled_hours
+  verbose_name: Total Station Hours
+  metric_type: sum
+  expression: SUM(CASE WHEN NOT voided THEN ROUND(EXTRACT(EPOCH FROM (end_date_time - start_date_time)) / 3600.0, 2) ELSE 0 END)
+  description: Total scheduled dialysis chair hours
+  d3format: '.1f'
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: completed_sessions
+  verbose_name: Completed Sessions
+  metric_type: count
+  expression: COUNT(CASE WHEN status = 'Completed' AND NOT voided THEN 1 END)
+  description: Successfully completed hemodialysis treatments
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: checked_in_sessions
+  verbose_name: Checked-In Sessions
+  metric_type: count
+  expression: COUNT(CASE WHEN status = 'CheckedIn' AND NOT voided THEN 1 END)
+  description: Active intradialytic sessions
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+- metric_name: missed_or_cancelled_sessions
+  verbose_name: Missed / Cancelled Sessions
+  metric_type: count
+  expression: COUNT(CASE WHEN status IN ('Missed', 'Cancelled') AND NOT voided THEN 1 END)
+  description: Cancelled or missed dialysis appointments
+  d3format: null
+  currency: null
+  extra: null
+  warning_text: null
+columns:
+- column_name: patient_appointment_id
+  verbose_name: Appointment ID
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: appointment_number
+  verbose_name: Appointment Number
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: start_date_time
+  verbose_name: Start Timestamp
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: end_date_time
+  verbose_name: End Timestamp
+  is_dttm: true
+  is_active: true
+  type: DATETIME
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: scheduled_duration_hours
+  verbose_name: Duration (Hours)
+  is_dttm: false
+  is_active: true
+  type: FLOAT
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: appointment_status
+  verbose_name: Appointment Status
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: appointment_service_name
+  verbose_name: Service Name
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: appointment_service_uuid
+  verbose_name: Service UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: station_location_name
+  verbose_name: Station Location
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: station_location_uuid
+  verbose_name: Station UUID
+  is_dttm: false
+  is_active: true
+  type: STRING
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: patient_id
+  verbose_name: Patient ID
+  is_dttm: false
+  is_active: true
+  type: LONGINTEGER
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null
+- column_name: voided
+  verbose_name: Voided
+  is_dttm: false
+  is_active: true
+  type: BOOLEAN
+  advanced_data_type: null
+  groupby: true
+  filterable: true
+  expression: null
+  description: null
+  python_date_format: null
+  extra: null

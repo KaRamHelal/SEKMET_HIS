@@ -1,0 +1,17 @@
+<routes xmlns="http://camel.apache.org/schema/spring">
+    <route id="receiver-complex-obs-sync" errorHandlerRef="receiverShutdownErrorHandler">
+        <from uri="direct:receiver-complex-obs-sync"/>
+
+        <log message="Processing inbound complex obs data file: ${headers.CamelFileNameOnly}" />
+
+        <transform>
+            <method ref="removeFileTagsExpression" />
+        </transform>
+        <unmarshal>
+            <base64/>
+        </unmarshal>
+
+        <process ref="complexObsProcessor" />
+
+    </route>
+</routes>

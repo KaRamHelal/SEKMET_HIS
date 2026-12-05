@@ -1,0 +1,11 @@
+UUID,Name,Service,Location,Status Concept Set,Priority Concept Set
+bc89610b-70b8-41a2-a9f6-77bda72b7ec3,Internal Medicine Consultation,d98a900a-c9a8-46bc-b74d-fced1b8ab7fd,3e5a9d64-adf4-4bd7-87ba-75a78a855c09,,
+27319579-7b59-450f-999d-2da3c7ce4d5f,General Surgery Consultation,e11714ae-a3b0-408d-a460-de6460688b92,47320ed7-a824-473e-8ee5-f6f8e76b6b99,,
+3ea82ab4-728f-4b0c-904b-15164e090b03,Pediatrics Consultation,738921c4-c474-4073-bb80-c3737a12fe1b,4748e470-9bb1-41cc-8968-143ab8f3c219,,
+818e4f4c-bbea-4af9-9177-a83ef286f01a,Obstetrics and Gynecology Consultation,a46a3f6d-15d7-4815-86b7-4dbdbd2d1a4a,93065319-2c6c-47aa-8dfe-6647c4a86ee6,,
+eaba1c79-a3e4-4e15-b2b5-8d0c5d9752ac,Orthopedics Consultation,d01a6a74-44c2-43bd-b1d8-eeb9f0100cea,929355ba-3cb5-4f5a-90d3-6808ec8b72c5,,
+91edea3c-d39c-42e8-b563-d5b187abef5c,Cardiology Consultation,f4ab1b6b-9f18-41fc-8696-7a80b319fd7b,1fdd5d1e-f175-4663-a446-0003e4de6b14,,
+d2fce2de-72ec-4fec-b857-62eac4ace823,ENT Consultation,aaf4c128-196e-460d-9d99-14467592ea27,6d64b86d-0ba8-4355-927f-43b766ce42fa,,
+a25edac0-a93a-4d6a-b015-557d1a54305f,Ophthalmology Consultation,476cd17a-9029-4027-b05f-942b364bc01b,45897c32-f2db-4410-a806-8b296f010f55,,
+ce11cd75-317a-4372-8d64-2535b17163a1,Dermatology Consultation,1702a308-6330-419c-b724-0b2b94938632,ed9a25fd-7a69-41c9-ba9c-9831607ab6a2,,
+6b26640a-eaa9-4db4-851a-e7076b5b3d68,Dental Consultation,ea3d77e5-e58c-4c3d-9d3d-b234266bf591,d57bcdec-8260-41ec-b157-e71c949e2b2e,,

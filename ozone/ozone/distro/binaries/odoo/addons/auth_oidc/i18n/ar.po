@@ -1,0 +1,126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * auth_oidc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: auth_oidc
+msgid "Auth Flow"
+msgstr "مسار المصادقة"
+
+#. module: auth_oidc
+msgid "Client Secret"
+msgstr "سر العميل"
+
+#. module: auth_oidc
+msgid "Code Verifier"
+msgstr "رمز التحقق"
+
+#. module: auth_oidc
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: auth_oidc
+msgid "End Session URL"
+msgstr "رابط إنهاء الجلسة"
+
+#. module: auth_oidc
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: auth_oidc
+msgid ""
+"If set, the user is logged out in the authorization provider upon logout in the "
+"client, should be the value of end_session_endpoint specified by the authorization "
+"provider."
+msgstr ""
+"عند ضبطه، يُسجّل خروج المستخدم من مزوّد التفويض عند تسجيل الخروج من التطبيق. يجب أن "
+"تكون قيمته هي end_session_endpoint المحددة لدى مزوّد التفويض."
+
+#. module: auth_oidc
+msgid "JWKS URL"
+msgstr "رابط JWKS"
+
+#. module: auth_oidc
+msgid "Last Modified on"
+msgstr "آخر تعديل في"
+
+#. module: auth_oidc
+msgid "OAuth2"
+msgstr "OAuth2"
+
+#. module: auth_oidc
+msgid "OAuth2 provider"
+msgstr "مزود OAuth2"
+
+#. module: auth_oidc
+msgid "OpenID Connect (authorization code flow)"
+msgstr "OpenID Connect (مسار رمز التفويض)"
+
+#. module: auth_oidc
+msgid "OpenID Connect (implicit flow, not recommended)"
+msgstr "OpenID Connect (المسار الضمني، غير موصى به)"
+
+#. module: auth_oidc
+msgid "Required for OpenID Connect authorization code flow."
+msgstr "مطلوب لمسار رمز التفويض في OpenID Connect."
+
+#. module: auth_oidc
+msgid "Required for OpenID Connect."
+msgstr "مطلوب لاستخدام OpenID Connect."
+
+#. module: auth_oidc
+msgid ""
+"Some Oauth providers don't map keys in their responses exactly as required.  It is "
+"important to ensure user_id and email at least are mapped. For OpenID Connect user_id"
+" is the sub key in the standard."
+msgstr ""
+"لا تربط بعض مزوّدات OAuth حقول الاستجابة بالشكل المطلوب. تأكد على الأقل من ربط "
+"user_id وemail. في OpenID Connect يكون user_id هو الحقل القياسي sub."
+
+#. module: auth_oidc
+msgid "Token Map"
+msgstr "ربط حقول الرمز"
+
+#. module: auth_oidc
+msgid "Token URL"
+msgstr "رابط الرمز"
+
+#. module: auth_oidc
+msgid "Used for PKCE."
+msgstr "يُستخدم مع PKCE."
+
+#. module: auth_oidc
+msgid "Used in OpenID Connect authorization code flow for confidential clients."
+msgstr "يُستخدم في مسار رمز التفويض في OpenID Connect للتطبيقات السرية."
+
+#. module: auth_oidc
+msgid "UserInfo URL"
+msgstr "رابط URL لمعلومات المستخدم "
+
+#. module: auth_oidc
+msgid "Users"
+msgstr "المستخدمون"
+
+#. module: auth_oidc
+msgid "e.g from:to upn:email sub:user_id"
+msgstr "مثال: from:to upn:email sub:user_id"
+
+#. module: auth_oidc
+msgid "keycloak:8080 on localhost"
+msgstr "keycloak:8080 على localhost"
+

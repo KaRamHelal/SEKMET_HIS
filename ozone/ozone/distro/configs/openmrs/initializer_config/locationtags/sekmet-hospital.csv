@@ -1,0 +1,7 @@
+Uuid,Void/Retire,Name,Description,_order:1100
+234f4e83-195e-4302-82b7-2eb4111dd2fb,,Inpatient Room,Physical room or care place containing one or more inpatient beds,
+167cf8d0-12d8-4d2c-b390-9c4dde037e10,,Inpatient Suite,Suite designation within the fixed inpatient room total,
+aa7093c9-99a9-4964-8db0-1c00f118fbdb,,Nursery,Routine newborn nursery location,
+9505e547-242c-4e43-a9ab-b4c1bdbacfd3,,Dialysis Unit,Hemodialysis service location,
+4cd2be90-d14b-42df-9c12-33894754a018,,Dialysis Station,Individually schedulable hemodialysis station,
+3f9c7b2e-8d4a-4c1f-b6e5-2a7d9c4e1f80,,Service Location,Department that fulfils clinical orders,

@@ -1,0 +1,168 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * partner_aging
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: partner_aging
+msgid "Aging Date"
+msgstr "تاريخ تقادم المستحقات"
+
+#. module: partner_aging
+msgid "Avg Days Overdue"
+msgstr "متوسط أيام التأخر"
+
+#. module: partner_aging
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: partner_aging
+msgid "Choose date for Supplier Aging"
+msgstr "اختر تاريخ تقادم مستحقات الموردين"
+
+#. module: partner_aging
+msgid "Choose date for partner Aging"
+msgstr "اختر تاريخ تقادم مستحقات جهة الاتصال"
+
+#. module: partner_aging
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: partner_aging
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: partner_aging
+msgid "Current"
+msgstr "الحالي "
+
+#. module: partner_aging
+msgid "Customer"
+msgstr "العميل"
+
+#. module: partner_aging
+msgid "Customer Aging"
+msgstr "تقادم مستحقات العملاء"
+
+#. module: partner_aging
+msgid "Customer Aging Date wise"
+msgstr "تقادم مستحقات العملاء حسب التاريخ"
+
+#. module: partner_aging
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: partner_aging
+msgid "Days Outstanding"
+msgstr "أيام الاستحقاق القائمة"
+
+#. module: partner_aging
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: partner_aging
+msgid "Due Date"
+msgstr "موعد إجراء المكالمة "
+
+#. module: partner_aging
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: partner_aging
+msgid "Group By..."
+msgstr "تجميع حسب.."
+
+#. module: partner_aging
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: partner_aging
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: partner_aging
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: partner_aging
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: partner_aging
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: partner_aging
+msgid "Not Due Yet"
+msgstr "لم يحن موعد الاستحقاق"
+
+#. module: partner_aging
+msgid "Open Document"
+msgstr "فتح المستند "
+
+#. module: partner_aging
+msgid "Our Invoice"
+msgstr "فاتورتنا"
+
+#. module: partner_aging
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: partner_aging
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: partner_aging
+msgid "Res Partner Aging Customer"
+msgstr "تقادم مستحقات العملاء"
+
+#. module: partner_aging
+msgid "Res Partner Aging Date"
+msgstr "تاريخ تقادم المستحقات"
+
+#. module: partner_aging
+msgid "Res Partner Aging Supplier"
+msgstr "تقادم مستحقات الموردين"
+
+#. module: partner_aging
+msgid "Sales Rep"
+msgstr "مندوب المبيعات"
+
+#. module: partner_aging
+msgid "Supplier"
+msgstr "المورّد"
+
+#. module: partner_aging
+msgid "Supplier Aging"
+msgstr "تقادم مستحقات الموردين"
+
+#. module: partner_aging
+msgid "Supplier Aging Date wise"
+msgstr "تقادم مستحقات الموردين حسب التاريخ"
+
+#. module: partner_aging
+msgid "Their Invoice"
+msgstr "فاتورتهم"
+
+#. module: partner_aging
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: partner_aging
+msgid "or"
+msgstr "أو"
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module configVersion="1.6">
+  <id>${project.parent.artifactId}</id>
+  <name>${project.parent.name}</name>
+  <version>${project.parent.version}</version>
+  <package>${project.parent.groupId}.sekmetauthority</package>
+  <author>${project.parent.organization.name}</author>
+  <description>${project.parent.description}</description>
+  <require_version>${openmrsPlatformVersion}</require_version>
+
+  <require_modules>
+    <require_module version="${initializerVersion}">org.openmrs.module.initializer</require_module>
+    <require_module version="${emrApiVersion}">org.openmrs.module.emrapi</require_module>
+  </require_modules>
+
+  <activator>org.openmrs.module.sekmetauthority.SekmetAuthorityActivator</activator>
+</module>

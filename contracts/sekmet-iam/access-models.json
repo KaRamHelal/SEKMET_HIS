@@ -1,0 +1,1618 @@
+{
+  "schemaVersion": 2,
+  "semantics": {
+    "composition": "union",
+    "denyRules": false,
+    "nativeAuthorizationRemainsAuthoritative": true,
+    "convergence": "next-login",
+    "nativeGap": "omit unavailable capability; never broaden or invent a primitive",
+    "localModels": "may compose only active supplied collections; no raw native-role picker"
+  },
+  "collections": [
+    {
+      "id": "doctor",
+      "label": {
+        "en": "Doctor",
+        "ar": "طبيب"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.doctor",
+        "openmrs.role.prescribing-clinician",
+        "orthanc.role.clinical-image-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP06"
+      ],
+      "description": {
+        "en": "Outpatient and inpatient clinical records, orders and attachments; read-only patient lists, Ward census and schedule, with prescribing provider linkage. Front desk books appointments; no bed movement or system administration.",
+        "ar": "السجلات والطلبات والمرفقات السريرية للمرضى الخارجيين والمنومين، مع الاطلاع فقط على قوائم المرضى وجناح التنويم والمواعيد وربط مقدم الخدمة للوصف. يحجز مكتب الاستقبال المواعيد، ولا يشمل الدور نقل المرضى بين الأسرة أو إدارة النظام."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/appointments",
+          "alsoRequires": [
+            "View Appointment Services"
+          ]
+        },
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/ward"
+        },
+        {
+          "application": "orthanc",
+          "path": "/ohif/"
+        }
+      ],
+      "departments": [
+        "outpatient",
+        "inpatient",
+        "emergency",
+        "operating-room",
+        "delivery-room",
+        "dental"
+      ]
+    },
+    {
+      "id": "nurse",
+      "label": {
+        "en": "Nurse",
+        "ar": "ممرض"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.nurse"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP06"
+      ],
+      "description": {
+        "en": "Clinical records, encounters, observations, attachments, read-only patient lists and care documentation. Native Nurse does not originate orders or manage system settings.",
+        "ar": "السجلات السريرية والزيارات والملاحظات والمرفقات وقوائم المرضى للقراءة فقط وتوثيق الرعاية. لا يتيح دور التمريض إنشاء الطلبات أو إدارة إعدادات النظام."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/service-queues"
+        },
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/ward",
+          "alsoRequires": [
+            "app:adt",
+            "Assign Beds"
+          ]
+        }
+      ],
+      "departments": [
+        "outpatient",
+        "inpatient",
+        "emergency",
+        "operating-room",
+        "recovery-room",
+        "delivery-room"
+      ]
+    },
+    {
+      "id": "pharmacist",
+      "label": {
+        "en": "Hospital Pharmacist",
+        "ar": "صيدلي المستشفى"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.pharmacist",
+        "odoo.group.pharmacist"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Dispenses medication against clinical prescriptions, including substitution and correction of a dispense record, and runs the pharmacy in ERP: medication stock by location and lot, prices and counter sales. Does not originate prescriptions.",
+        "ar": "صرف الأدوية مقابل الوصفات السريرية، بما في ذلك الاستبدال وتصحيح سجل الصرف، وإدارة الصيدلية في نظام الموارد: مخزون الأدوية حسب الموقع والتشغيلة والأسعار ومبيعات الصيدلية. لا ينشئ الوصفات."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/dispensing"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=point_of_sale.action_pos_config_kanban"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=stock.action_picking_tree_all"
+        }
+      ],
+      "departments": [
+        "pharmacy"
+      ]
+    },
+    {
+      "id": "lab-manager",
+      "label": {
+        "en": "Lab Manager",
+        "ar": "مدير المختبر"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "senaite.role.lab-manager"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP10",
+        "TP11"
+      ],
+      "description": {
+        "en": "Laboratory workflow supervision and native LabManager operations. Does not receive Plone Manager, user administration or FTP authority.",
+        "ar": "الإشراف على سير عمل المختبر وصلاحيات مدير المختبر الأصلية، دون إدارة مستخدمي النظام أو صلاحيات Plone Manager أو FTP."
+      },
+      "workplaces": [
+        {
+          "application": "senaite",
+          "path": "/senaite-dashboard"
+        }
+      ],
+      "departments": [
+        "laboratory"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "lab-technician",
+      "label": {
+        "en": "Lab Technician",
+        "ar": "فني مختبر"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "senaite.role.analyst"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP10",
+        "TP11"
+      ],
+      "description": {
+        "en": "Laboratory analysis work and result entry through native Analyst workflows. No laboratory system or user administration.",
+        "ar": "تنفيذ التحاليل وإدخال النتائج وفق سير العمل الخاص بالمحلل، دون إدارة النظام أو المستخدمين."
+      },
+      "workplaces": [
+        {
+          "application": "senaite",
+          "path": "/worksheets"
+        }
+      ],
+      "departments": [
+        "laboratory"
+      ]
+    },
+    {
+      "id": "lab-reception-clerk",
+      "label": {
+        "en": "Lab Reception Clerk",
+        "ar": "موظف استقبال المختبر"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "senaite.role.lab-clerk",
+        "odoo.group.billing-cashier"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP10",
+        "TP11"
+      ],
+      "description": {
+        "en": "Laboratory reception and sample-request handling through native LabClerk workflows. No laboratory system administration.",
+        "ar": "استقبال المختبر والتعامل مع طلبات العينات وفق صلاحيات موظف المختبر، دون إدارة النظام."
+      },
+      "workplaces": [
+        {
+          "application": "senaite",
+          "path": "/samples"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=srx_hospital_finance.action_srx_patient_deposit"
+        }
+      ],
+      "departments": [
+        "laboratory"
+      ]
+    },
+    {
+      "id": "registration-clerk",
+      "label": {
+        "en": "Registration Clerk",
+        "ar": "موظف تسجيل"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.registration-clerk"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05"
+      ],
+      "description": {
+        "en": "Register patients, maintain identifiers and demographics, and open visits/registration encounters. No clinical order origination or security administration.",
+        "ar": "تسجيل المرضى وتحديث المعرفات والبيانات الأساسية وفتح الزيارات، دون إنشاء الطلبات السريرية أو إدارة الأمن."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/appointments",
+          "alsoRequires": [
+            "Manage Appointments",
+            "View Appointment Services",
+            "Add Visits",
+            "Collect Outpatient Cash"
+          ]
+        },
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/cashier-desk"
+        }
+      ],
+      "departments": [
+        "outpatient",
+        "admitting",
+        "radiology"
+      ]
+    },
+    {
+      "id": "finance-officer",
+      "label": {
+        "en": "Finance Officer",
+        "ar": "مسؤول مالي"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.finance-officer",
+        "odoo.group.credit-control-manager",
+        "odoo.group.financial-risk-manager"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Hospital finance work, credit-control management and financial-risk management in ERP. No technical Settings administration.",
+        "ar": "الأعمال المالية للمستشفى وإدارة الائتمان والمخاطر المالية في النظام المالي، دون إدارة الإعدادات التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=account.open_account_journal_dashboard_kanban"
+        }
+      ],
+      "departments": [
+        "finance"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "billing-cashier",
+      "label": {
+        "en": "Billing Cashier",
+        "ar": "أمين صندوق الفواتير"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.billing-cashier"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Hospital billing and cashier operations in ERP under native cashier ACLs and record rules. No technical Settings administration.",
+        "ar": "الفوترة وأعمال الصندوق وفق صلاحيات وقواعد وصول أمين الصندوق، دون إدارة الإعدادات التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=srx_hospital_finance.action_srx_patient_deposit"
+        }
+      ],
+      "departments": [
+        "finance",
+        "outpatient",
+        "laboratory"
+      ]
+    },
+    {
+      "id": "cashier-desk",
+      "label": {
+        "en": "Cashier Desk",
+        "ar": "مكتب الصندوق"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.billing-cashier",
+        "odoo.group.billing-cashier"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Complete cashier: the O3 cashier desk (patient bills, cash collection, the own cash session on a free cash desk, receipts, discount and refund requests, deposits) and the Odoo cashier group it acts through. The first cashier-desk visit activates the ERP account through SSO (HIS-0020 D218, D222).",
+        "ar": "أمين صندوق كامل: مكتب الصندوق في الواجهة السريرية (فواتير المريض وتحصيل النقد وجلسة الصندوق على مكتب صندوق متاح والإيصالات وطلبات الخصم والاسترداد والودائع) ومجموعة أمين الصندوق في نظام الموارد التي يعمل من خلالها. تُفعّل أول زيارة لمكتب الصندوق حساب نظام الموارد عبر تسجيل الدخول الموحد."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/cashier-desk"
+        },
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/service-queues"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=srx_hospital_finance.action_srx_patient_deposit"
+        }
+      ],
+      "departments": [
+        "finance",
+        "outpatient"
+      ]
+    },
+    {
+      "id": "storekeeper",
+      "label": {
+        "en": "Storekeeper",
+        "ar": "أمين المخزن"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.storekeeper"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Warehouse receiving and stock handling in ERP under native storekeeper permissions. No technical Settings administration.",
+        "ar": "استلام المخزون وأعمال المخزن وفق صلاحيات أمين المخزن، دون إدارة الإعدادات التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=stock.action_picking_tree_all"
+        }
+      ],
+      "departments": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "inventory-manager",
+      "label": {
+        "en": "Inventory Manager",
+        "ar": "مدير المخزون"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.inventory-manager"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Manage hospital inventory and warehouse operations in ERP. No technical Settings administration.",
+        "ar": "إدارة مخزون المستشفى وعمليات المخازن في النظام المالي، دون إدارة الإعدادات التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=stock.stock_picking_type_action"
+        }
+      ],
+      "departments": [
+        "procurement"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "procurement-officer",
+      "label": {
+        "en": "Procurement Officer",
+        "ar": "مسؤول المشتريات"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.procurement-officer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Hospital purchasing and procurement operations in ERP. No technical Settings administration.",
+        "ar": "المشتريات وأعمال التوريد للمستشفى في النظام المالي، دون إدارة الإعدادات التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=purchase.purchase_rfq"
+        }
+      ],
+      "departments": [
+        "procurement"
+      ]
+    },
+    {
+      "id": "analytics-viewer",
+      "label": {
+        "en": "Analytics Viewer",
+        "ar": "مشاهد التحليلات"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "superset.role.hospital-analytics-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP12",
+        "TP13"
+      ],
+      "description": {
+        "en": "Read authorized hospital dashboards and datasets. Cannot create or edit charts, dashboards, datasets or security settings.",
+        "ar": "عرض لوحات المعلومات ومجموعات البيانات المصرح بها. لا يمكن إنشاء أو تعديل الرسوم أو اللوحات أو مجموعات البيانات أو إعدادات الأمن."
+      },
+      "workplaces": [
+        {
+          "application": "superset",
+          "path": "/dashboard/list/"
+        }
+      ],
+      "departments": [
+        "analytics",
+        "management"
+      ]
+    },
+    {
+      "id": "clinical-administrator",
+      "label": {
+        "en": "Clinical Administrator",
+        "ar": "مسؤول الإدارة السريرية"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.hospital-administrator",
+        "authority.role.clerk"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP15",
+        "TP16"
+      ],
+      "description": {
+        "en": "Broad ordinary clinical administration through native Hospital Administrator with SEKMET IAM clerk access for staff account administration. Excludes native System Developer and technical deployment/security administration.",
+        "ar": "الإدارة السريرية الواسعة بصلاحيات مدير المستشفى الأصلية مع صلاحية كاتب بوابة الحسابات لإدارة حسابات الموظفين، دون دور مطور النظام أو إدارة النشر والأمن التقني."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/appointments",
+          "alsoRequires": [
+            "app:appointments:manageServices",
+            "app:appointments:manageServiceAvailability"
+          ]
+        },
+        {
+          "application": "sekmet-authority",
+          "path": "/authority/",
+          "admission": "authority-clerk-with-clinical"
+        }
+      ],
+      "departments": [
+        "management",
+        "outpatient",
+        "inpatient"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "radiology-technician",
+      "label": {
+        "en": "Radiology Technician",
+        "ar": "فني أشعة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "orthanc.role.radiology-technician"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP14"
+      ],
+      "description": {
+        "en": "View and handle imaging studies through the native PACS technician permissions. This does not grant clinical radiology report authoring in OpenMRS.",
+        "ar": "عرض دراسات الأشعة والتعامل معها وفق صلاحيات فني الأشعة في PACS. لا يمنح ذلك صلاحية كتابة تقارير الأشعة السريرية في OpenMRS."
+      },
+      "workplaces": [
+        {
+          "application": "orthanc",
+          "path": "/ui/app/"
+        }
+      ],
+      "departments": [
+        "radiology"
+      ]
+    },
+    {
+      "id": "hospital-it-clerk",
+      "label": {
+        "en": "Hospital IT Clerk",
+        "ar": "موظف تقنية معلومات المستشفى"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "authority.role.clerk"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP02",
+        "TP03",
+        "TP15",
+        "TP16"
+      ],
+      "description": {
+        "en": "Create and manage ordinary staff accounts, reset passwords and assign approved ordinary collections. Cannot grant management or administrator collections, edit protected accounts or administer Keycloak.",
+        "ar": "إنشاء حسابات الموظفين العادية وإدارتها وإعادة تعيين كلمات المرور وإسناد الأدوار العادية المعتمدة. لا يحق له منح أدوار الإدارة أو تعديل الحسابات المحمية أو إدارة Keycloak."
+      },
+      "workplaces": [
+        {
+          "application": "sekmet-authority",
+          "path": "/authority/",
+          "admission": "authority-clerk"
+        }
+      ],
+      "departments": [
+        "it"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "hospital-it-administrator",
+      "label": {
+        "en": "Hospital IT Administrator",
+        "ar": "مسؤول تقنية معلومات المستشفى"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "authority.role.administrator"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP02",
+        "TP03",
+        "TP15",
+        "TP16"
+      ],
+      "description": {
+        "en": "Staff account management and saved combinations of approved roles. Directly admitted to SEKMET IAM without requiring clinical patient-chart access. No technical Keycloak administration.",
+        "ar": "إدارة حسابات الموظفين وحفظ مجموعات من الأدوار المعتمدة. دخول مباشر إلى بوابة حسابات SEKMET دون اشتراط صلاحيات الملف السريري للمرضى. لا يشمل الإدارة التقنية لـ Keycloak."
+      },
+      "workplaces": [
+        {
+          "application": "sekmet-authority",
+          "path": "/authority/",
+          "admission": "authority-administrator"
+        }
+      ],
+      "departments": [
+        "it"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "general-manager",
+      "label": {
+        "en": "General Manager",
+        "ar": "المدير العام"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.general-manager-approver",
+        "superset.role.hospital-analytics-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP12"
+      ],
+      "description": {
+        "en": "Read operational dashboards and approve or reject existing discount and refund requests. No clinical chart editing, accounting posting, IAM or technical administration.",
+        "ar": "الاطلاع على لوحات المتابعة التشغيلية والموافقة على طلبات الخصم والاسترداد القائمة أو رفضها. دون تعديل السجل السريري أو ترحيل القيود المحاسبية أو إدارة الحسابات والصلاحيات أو الإدارة التقنية."
+      },
+      "workplaces": [
+        {
+          "application": "superset",
+          "path": "/dashboard/list/"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=srx_hospital_finance.action_srx_discount_request"
+        },
+        {
+          "application": "odoo",
+          "path": "/web#action=srx_hospital_finance.action_srx_refund_request"
+        }
+      ],
+      "departments": [
+        "management"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "medical-manager",
+      "label": {
+        "en": "Medical Manager",
+        "ar": "المدير الطبي"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.hospital-administrator",
+        "openmrs.role.doctor",
+        "openmrs.role.prescribing-clinician",
+        "superset.role.hospital-analytics-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP12"
+      ],
+      "description": {
+        "en": "Clinical administration and treating authority through native OpenMRS roles, plus read-only analytics. No SEKMET IAM clerk role.",
+        "ar": "الإدارة السريرية وصلاحية تقديم العلاج عبر أدوار OpenMRS الأصلية، مع الاطلاع فقط على التحليلات. دون صلاحية موظف إدارة الحسابات في سيكمت."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/appointments"
+        },
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/ward",
+          "alsoRequires": [
+            "app:adt",
+            "Assign Beds"
+          ]
+        },
+        {
+          "application": "superset",
+          "path": "/dashboard/list/"
+        }
+      ],
+      "departments": [
+        "management",
+        "outpatient",
+        "inpatient"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "financial-manager",
+      "label": {
+        "en": "Financial Manager",
+        "ar": "المدير المالي"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.finance-officer",
+        "odoo.group.credit-control-manager",
+        "odoo.group.financial-risk-manager"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08"
+      ],
+      "description": {
+        "en": "Finance Officer native finance, credit control and risk powers under a distinct staff collection.",
+        "ar": "صلاحيات مسؤول المالية الأصلية في الشؤون المالية وضبط الائتمان وإدارة المخاطر ضمن دور وظيفي مستقل."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=account.open_account_journal_dashboard_kanban"
+        }
+      ],
+      "departments": [
+        "finance",
+        "management"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "analytics-author",
+      "label": {
+        "en": "Analytics Author",
+        "ar": "مؤلف التحليلات"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "superset.role.hospital-analytics-author"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP12",
+        "TP13"
+      ],
+      "description": {
+        "en": "Create and edit authorized charts and dashboards without security administration or SQL Lab.",
+        "ar": "إنشاء المخططات ولوحات المتابعة المصرح بها وتعديلها، دون إدارة الأمان أو الوصول إلى SQL Lab."
+      },
+      "workplaces": [
+        {
+          "application": "superset",
+          "path": "/chart/list/"
+        },
+        {
+          "application": "superset",
+          "path": "/dashboard/list/"
+        }
+      ],
+      "departments": [
+        "analytics",
+        "management"
+      ],
+      "assignmentTier": "administrator"
+    },
+    {
+      "id": "ward-admitting-clerk",
+      "label": {
+        "en": "Ward and Admitting Clerk",
+        "ar": "موظف القبول والعنابر"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.ward-admitting-clerk"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05"
+      ],
+      "description": {
+        "en": "Manage admission, transfer, discharge and bed assignments, and read patient attachments, within native ward privileges. No clinical note authoring, attachment upload or bed configuration.",
+        "ar": "إدارة دخول المرضى ونقلهم وخروجهم وتخصيص الأسرة وقراءة مرفقاتهم ضمن صلاحيات الجناح الأصلية، دون كتابة الملاحظات السريرية أو رفع المرفقات أو ضبط إعدادات الأسرة."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/ward",
+          "alsoRequires": [
+            "app:adt",
+            "Assign Beds"
+          ]
+        }
+      ],
+      "departments": [
+        "admitting",
+        "inpatient"
+      ]
+    },
+    {
+      "id": "medical-records-clerk",
+      "label": {
+        "en": "Medical Records Clerk",
+        "ar": "موظف السجلات الطبية"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "medical-records"
+      ]
+    },
+    {
+      "id": "emergency-support",
+      "label": {
+        "en": "Emergency Support",
+        "ar": "دعم الطوارئ"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "emergency"
+      ]
+    },
+    {
+      "id": "operating-room-support",
+      "label": {
+        "en": "Operating Room Support",
+        "ar": "دعم غرفة العمليات"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "operating-room"
+      ]
+    },
+    {
+      "id": "recovery-room-support",
+      "label": {
+        "en": "Recovery Room Support",
+        "ar": "دعم غرفة الإفاقة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "recovery-room"
+      ]
+    },
+    {
+      "id": "delivery-room-support",
+      "label": {
+        "en": "Delivery Room Support",
+        "ar": "دعم غرفة الولادة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "delivery-room"
+      ]
+    },
+    {
+      "id": "blood-station-support",
+      "label": {
+        "en": "Blood Station Support",
+        "ar": "دعم بنك الدم"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "blood-station"
+      ]
+    },
+    {
+      "id": "dental-support",
+      "label": {
+        "en": "Dental Support",
+        "ar": "دعم طب الأسنان"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "dental"
+      ]
+    },
+    {
+      "id": "dietetics-support",
+      "label": {
+        "en": "Dietetics Support",
+        "ar": "دعم التغذية"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "dietetics"
+      ]
+    },
+    {
+      "id": "social-work-support",
+      "label": {
+        "en": "Medical Social Work Support",
+        "ar": "دعم الخدمة الاجتماعية الطبية"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "social-work"
+      ]
+    },
+    {
+      "id": "human-resources-support",
+      "label": {
+        "en": "Human Resources Support",
+        "ar": "دعم الموارد البشرية"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "odoo.group.employees-admin",
+        "odoo.group.attendances-admin",
+        "odoo.group.expenses-admin",
+        "odoo.group.recruitment-admin",
+        "odoo.group.time-off-admin"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP07",
+        "TP08",
+        "TP09"
+      ],
+      "description": {
+        "en": "Native Odoo Employees, Attendances, Expenses, Recruitment and Time Off administration for the HR team. No technical Settings administration or clinical access.",
+        "ar": "إدارة الموظفين والحضور والمصروفات والتوظيف والإجازات في أودو لفريق الموارد البشرية، دون إدارة الإعدادات التقنية أو صلاحيات سريرية."
+      },
+      "workplaces": [
+        {
+          "application": "odoo",
+          "path": "/web#action=hr.open_view_employee_list_my"
+        }
+      ],
+      "departments": [
+        "human-resources"
+      ]
+    },
+    {
+      "id": "facilities-support",
+      "label": {
+        "en": "Facilities Support",
+        "ar": "دعم المرافق"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "facilities"
+      ]
+    },
+    {
+      "id": "housekeeping-support",
+      "label": {
+        "en": "Housekeeping Support",
+        "ar": "دعم النظافة والمغسلة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "housekeeping"
+      ]
+    },
+    {
+      "id": "security-support",
+      "label": {
+        "en": "Security Support",
+        "ar": "دعم الأمن"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [],
+      "touchpoints": [
+        "TP01",
+        "TP03"
+      ],
+      "description": {
+        "en": "Staff identity and department only. This job has no supported application workflow or native application grant.",
+        "ar": "هوية موظف وقسم فقط. لا تتوفر لهذه الوظيفة حالياً دورة عمل مدعومة في التطبيقات أو صلاحية أصلية داخل أي تطبيق."
+      },
+      "workplaces": [
+        {
+          "application": "launcher",
+          "path": "/apps"
+        }
+      ],
+      "departments": [
+        "security"
+      ]
+    },
+    {
+      "id": "radiologist",
+      "label": {
+        "en": "Radiologist",
+        "ar": "طبيب الأشعة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.radiologist",
+        "orthanc.role.clinical-image-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04",
+        "TP05",
+        "TP14"
+      ],
+      "description": {
+        "en": "Review the clinical chart and imaging orders, author and finalize the existing OpenMRS imaging report, and view/download acquired PACS studies. No PACS upload, worklist mutation or administration.",
+        "ar": "مراجعة السجل السريري وطلبات التصوير، وكتابة تقرير التصوير الطبي القائم في OpenMRS واعتماده، والاطلاع على الصور المكتسبة من PACS وتنزيلها. دون رفع الصور أو تعديل قوائم العمل أو إدارة PACS."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/search"
+        },
+        {
+          "application": "orthanc",
+          "path": "/ohif/"
+        }
+      ],
+      "departments": [
+        "radiology"
+      ]
+    },
+    {
+      "id": "radiology-scheduler",
+      "label": {
+        "en": "Radiology Scheduler",
+        "ar": "منسق مواعيد الأشعة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "openmrs.role.radiology-scheduler"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP04"
+      ],
+      "description": {
+        "en": "Schedule and coordinate imaging appointments in the existing O3 appointments workflow. No clinical report authoring or PACS access.",
+        "ar": "جدولة مواعيد التصوير وتنسيقها في نظام المواعيد القائم في O3. دون كتابة التقارير السريرية أو الوصول إلى PACS."
+      },
+      "workplaces": [
+        {
+          "application": "openmrs",
+          "path": "/openmrs/spa/home/appointments"
+        }
+      ],
+      "departments": [
+        "radiology"
+      ]
+    },
+    {
+      "id": "radiology-manager",
+      "label": {
+        "en": "Radiology Manager",
+        "ar": "مدير قسم الأشعة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "orthanc.role.clinical-image-viewer",
+        "superset.role.hospital-analytics-viewer"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP12",
+        "TP14"
+      ],
+      "description": {
+        "en": "Read operational dashboards and acquired imaging studies. No PACS administration, study upload or chart/report editing.",
+        "ar": "الاطلاع على لوحات المتابعة التشغيلية والصور الطبية المكتسبة. دون إدارة PACS أو رفع الصور أو تعديل السجل السريري أو التقارير."
+      },
+      "workplaces": [
+        {
+          "application": "superset",
+          "path": "/dashboard/list/"
+        },
+        {
+          "application": "orthanc",
+          "path": "/ohif/"
+        }
+      ],
+      "departments": [
+        "radiology"
+      ]
+    },
+    {
+      "id": "pacs-administrator",
+      "label": {
+        "en": "PACS Administrator",
+        "ar": "مسؤول نظام صور الأشعة"
+      },
+      "status": "active",
+      "assignable": true,
+      "grants": [
+        "orthanc.role.pacs-administrator"
+      ],
+      "touchpoints": [
+        "TP01",
+        "TP03",
+        "TP14"
+      ],
+      "description": {
+        "en": "Administer configured PACS settings and permissions through the restricted native role. No technical Admin role, clinical report authoring or study deletion.",
+        "ar": "إدارة إعدادات PACS وصلاحياته المهيأة عبر الدور الأصلي المقيد. دون دور المسؤول التقني العام أو كتابة التقارير السريرية أو حذف الصور الطبية."
+      },
+      "workplaces": [
+        {
+          "application": "orthanc",
+          "path": "/ui/app/"
+        }
+      ],
+      "departments": [
+        "radiology"
+      ],
+      "assignmentTier": "administrator"
+    }
+  ],
+  "protectedProfiles": [
+    {
+      "id": "hospital-admin",
+      "status": "active",
+      "assignableInPortal": false,
+      "source": "tools/sekmet-access-profiles.sh",
+      "finding": "Immutable complete hospital administrator profile (sekmet-50) receiving the exact union of all active admitted hospital collections; developer/deployer functions remain excluded."
+    },
+    {
+      "id": "golden-test",
+      "status": "active",
+      "assignableInPortal": false,
+      "source": "tools/sekmet-access-profiles.sh",
+      "finding": "Immutable maximum diagnostic profile (sekmettest) containing everything in hospital-admin plus every assembled application administrator, System Developer and technical diagnostic capability."
+    }
+  ],
+  "ownership": "The single authoritative staff model. Each collection identifies a job, its allowed departments, native grants and declared workplaces. Application locations and availability come from applications.json; native authorization stays in each application. A zero-grant support collection opens only launcher staff home. Exact primary desk keys combine collection ID, application ID and workspace ID. No other source declares a staff workplace card.",
+  "workspaceOwnership": {
+    "odoo.sales": {
+      "within": "billing-cashier"
+    },
+    "senaite.clients": {
+      "within": "lab-manager"
+    },
+    "senaite.batches": {
+      "within": "lab-manager"
+    },
+    "senaite.import": {
+      "within": "lab-reception-clerk"
+    },
+    "senaite.setup": {
+      "within": "lab-manager"
+    },
+    "superset.dashboards": {
+      "within": "analytics-viewer"
+    },
+    "superset.charts": {
+      "within": "analytics-viewer"
+    },
+    "superset.datasets": {
+      "within": "analytics-viewer"
+    },
+    "orthanc.viewer": {
+      "within": "radiologist",
+      "note": "Acquired-image viewer is also available to ordering Doctors and Radiology Managers through the same native Clinical Image Viewer grant."
+    },
+    "sekmet-authority.access-models": {
+      "within": "hospital-it-administrator"
+    },
+    "openmrs.bed-management": {
+      "within": "clinical-administrator"
+    },
+    "superset.sqllab": {
+      "unstaffed": "Technical diagnostic surface. Hospital administration (hospital-admin) must not hold SQL Lab; it belongs exclusively to technical diagnostics (golden-test) and is never a hospital workplace."
+    },
+    "odoo.discuss": {
+      "unstaffed": "Internal chat, not a workplace. It is the wrong default landing all six ERP staff receive today, recorded as FE-03 in reference/frontend-audit.md."
+    },
+    "odoo.maintenance": {
+      "unstaffed": "Engineering and facilities have no SEKMET workplace by design."
+    },
+    "openmrs.reports": {
+      "within": "clinical-administrator"
+    },
+    "odoo.clinical-requests": {
+      "within": "pharmacist"
+    },
+    "superset.welcome": {
+      "within": "analytics-viewer",
+      "note": "The landing page Superset shows on sign-in. Nobody starts their day here - a person who reads the hospital's numbers opens the dashboards - but it remains reachable from them."
+    },
+    "openmrs.home": {
+      "unstaffed": true,
+      "note": "Not a screen. O3's home route redirects to whichever dashboard defaultDashboardPerRole matches first over the session's role array, so its destination is arbitrary for anyone holding more than one role. Every collection declares the screen it actually works in instead, which is what makes a workplace card land somewhere predictable."
+    }
+  },
+  "departments": [
+    {
+      "id": "management",
+      "label": {
+        "en": "Hospital management",
+        "ar": "إدارة المستشفى"
+      }
+    },
+    {
+      "id": "outpatient",
+      "label": {
+        "en": "Outpatient clinics",
+        "ar": "العيادات الخارجية"
+      }
+    },
+    {
+      "id": "emergency",
+      "label": {
+        "en": "Emergency department",
+        "ar": "قسم الطوارئ"
+      }
+    },
+    {
+      "id": "inpatient",
+      "label": {
+        "en": "Inpatient wards",
+        "ar": "أقسام التنويم"
+      }
+    },
+    {
+      "id": "laboratory",
+      "label": {
+        "en": "Clinical laboratory",
+        "ar": "المختبر السريري"
+      }
+    },
+    {
+      "id": "blood-station",
+      "label": {
+        "en": "Blood station",
+        "ar": "بنك الدم"
+      }
+    },
+    {
+      "id": "radiology",
+      "label": {
+        "en": "Radiology",
+        "ar": "الأشعة"
+      }
+    },
+    {
+      "id": "dental",
+      "label": {
+        "en": "Dental",
+        "ar": "طب الأسنان"
+      }
+    },
+    {
+      "id": "medical-records",
+      "label": {
+        "en": "Health information management",
+        "ar": "إدارة المعلومات الصحية"
+      }
+    },
+    {
+      "id": "admitting",
+      "label": {
+        "en": "Admitting and information",
+        "ar": "القبول والاستعلامات"
+      }
+    },
+    {
+      "id": "pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "ar": "الصيدلية"
+      }
+    },
+    {
+      "id": "finance",
+      "label": {
+        "en": "Finance and billing",
+        "ar": "المالية والفوترة"
+      }
+    },
+    {
+      "id": "analytics",
+      "label": {
+        "en": "Analytics",
+        "ar": "التحليلات"
+      }
+    },
+    {
+      "id": "it",
+      "label": {
+        "en": "Hospital IT",
+        "ar": "تقنية معلومات المستشفى"
+      }
+    },
+    {
+      "id": "operating-room",
+      "label": {
+        "en": "Operating room",
+        "ar": "غرفة العمليات"
+      }
+    },
+    {
+      "id": "recovery-room",
+      "label": {
+        "en": "Recovery room",
+        "ar": "غرفة الإفاقة"
+      }
+    },
+    {
+      "id": "delivery-room",
+      "label": {
+        "en": "Delivery room",
+        "ar": "غرفة الولادة"
+      }
+    },
+    {
+      "id": "dietetics",
+      "label": {
+        "en": "Nutrition and dietetics",
+        "ar": "التغذية العلاجية"
+      }
+    },
+    {
+      "id": "social-work",
+      "label": {
+        "en": "Medical social work",
+        "ar": "الخدمة الاجتماعية الطبية"
+      }
+    },
+    {
+      "id": "human-resources",
+      "label": {
+        "en": "Human resources",
+        "ar": "الموارد البشرية"
+      }
+    },
+    {
+      "id": "facilities",
+      "label": {
+        "en": "Engineering and facilities",
+        "ar": "الهندسة والمرافق"
+      }
+    },
+    {
+      "id": "housekeeping",
+      "label": {
+        "en": "Housekeeping and laundry",
+        "ar": "النظافة والمغسلة"
+      }
+    },
+    {
+      "id": "security",
+      "label": {
+        "en": "Security",
+        "ar": "الأمن"
+      }
+    },
+    {
+      "id": "procurement",
+      "label": {
+        "en": "Procurement and supply",
+        "ar": "المشتريات والإمداد"
+      }
+    }
+  ]
+}

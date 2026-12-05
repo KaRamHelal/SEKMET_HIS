@@ -1,0 +1,16 @@
+<config>
+    <globalProperties>
+        <globalProperty>
+            <property>oauth2login.redirectUriAfterLogin</property>
+            <value>${SEKMET_PORTAL_URL}/apps</value>
+        </globalProperty>
+        <globalProperty>
+            <property>oauth2login.returnUriBase</property>
+            <value>${OPENMRS_PUBLIC_URL}</value>
+        </globalProperty>
+        <globalProperty>
+            <property>oauth2login.started</property>
+            <value>true</value>
+        </globalProperty>
+    </globalProperties>
+</config>

@@ -1,0 +1,31 @@
+server {
+  listen 443 ssl;
+  server_name ${ORTHANC_HOSTNAME} ${ORTHANC_ACCEPTED_HOSTNAME};
+  ssl_certificate ${SSL_CERT_PATH};
+  ssl_certificate_key ${SSL_KEY_PATH};
+  include /usr/share/nginx/html/sekmet/nginx-locations.conf;
+  add_header X-Content-Type-Options nosniff always;
+  gzip on;
+  gzip_vary on;
+  gzip_min_length 1024;
+  gzip_comp_level 6;
+  gzip_proxied any;
+  gzip_types text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml;
+  client_max_body_size 2g;
+  proxy_request_buffering off;
+  proxy_read_timeout 900s;
+  proxy_send_timeout 900s;
+
+  location / {
+    set $orthanc orthanc:8042;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $client_ip;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Accept-Language $sekmet_accept_language;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_pass http://$orthanc;
+  }
+}

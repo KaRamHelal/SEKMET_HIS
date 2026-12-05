@@ -1,0 +1,4 @@
+# Angular's persistent compiler cache accelerates a Turbo cache miss but is
+# never application content. npm pack is invoked with this workspace as its
+# package root, so it does not inherit the parent repository's .gitignore.
+.angular/

@@ -1,0 +1,20 @@
+*/.DS_Store
+sqls/**/*.sql*
+.DS_Store
+senaite/senaite-data/*
+!senaite/senaite-data/importdata/
+!senaite/senaite-data/oidc/
+__pycache__
+# Ignore the docker-compose.override.yml file
+docker-compose.override.*
+
+build
+
+# Maven target directory
+target/
+
+# IDE
+.vscode
+
+## IntelliJ IDEA
+.idea/

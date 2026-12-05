@@ -1,0 +1,21 @@
+{
+  "backToPatientLists": "العودة إلى قوائم المرضى",
+  "checkFilters": "تحقق من الفلاتر أعلاه",
+  "createdOn": "أُنشئ في",
+  "identifier": "معرف",
+  "listName": "اسم القائمة",
+  "listType": "نوع القائمة",
+  "name": "الاسم",
+  "noMatchingListsFound": "لم يتم العثور على قوائم متطابقة للعرض",
+  "noMatchingPatients": "لم يتم العثور على مرضى متطابقين للعرض",
+  "noPatientListsToDisplay": "لا توجد قوائم مرضى للعرض",
+  "noPatientsInList": "لا يوجد مرضى في هذه القائمة",
+  "numberOfPatients": "عدد المرضى",
+  "patientListDetailWorkspaceTitle": "تفاصيل قائمة المرضى",
+  "patientLists": "قوائم المرضى",
+  "patientListsWorkspaceTitle": "قوائم المرضى",
+  "patients": "المرضى",
+  "searchThisList": "ابحث في هذه القائمة",
+  "sex": "الجنس",
+  "startDate": "تاريخ البدء"
+}

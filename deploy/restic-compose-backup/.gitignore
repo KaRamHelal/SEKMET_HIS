@@ -1,0 +1,31 @@
+
+# Project specific
+backup.log
+
+# IDEs
+.vscode
+.idea
+
+# python
+__pycache__
+*.egg-info/
+
+# Virtualenvs
+env
+.venv
+venv
+
+# misc
+/private/
+restic_data/
+restic_cache/
+live_two_filestores
+alerts.env
+
+# build
+build/
+docs/_build
+dist
+
+# tests
+.tox

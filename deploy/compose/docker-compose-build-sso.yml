@@ -1,0 +1,10 @@
+# SSO variant of the local build contexts (phase A5).
+#
+# Named *-sso.yml on purpose: the same filter that drops Ozone's own -sso.yml
+# files when ENABLE_SSO != true drops this one too, so the SSO topology needs no
+# extra switch. Preserving that mechanism is the point.
+#
+# Under SSO the senaite service runs mekomsolutions/senaite-sso, a different
+# image from a different context in the same repo.
+
+services: {}

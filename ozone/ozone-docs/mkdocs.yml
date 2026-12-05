@@ -1,0 +1,120 @@
+site_name: Docs
+site_url: https://docs.ozone-his.com
+repo_url: https://github.com/ozone-his/ozone-distro
+repo_name: ozone-his/ozone
+nav:
+  - Getting Started:
+    - Access Online Demo: getting-started/online-demo.md
+    - Run Locally: getting-started/run-locally.md
+    - Run In Gitpod: getting-started/run-in-gitpod.md
+  - System Implementers:
+    - Introduction: 'implementers/intro.md'
+    - <span style='color:#141324;font-weight:bold;'>Evaluate</span>:
+      - <span style='color:36464e'>The Ozone Demo: 'implementers/ozone-demo.md'
+
+    - <span style='color:#141324;font-weight:bold;'>Adopt</span>:
+      - <span style='color:36464e'>Create Your Own Distribution: 'implementers/create-distro.md'
+      - <span style='color:36464e'>Configure Apps: 'implementers/configure-apps.md'
+      - <span style='color:36464e'>Configuring Environment Variables: 'implementers/configuring-env-variables.md'
+      - <span style='color:36464e'>Branding & White-labelling: 'implementers/branding-apps.md'
+      - <span style='color:36464e'>Configure Integrations: 'auto-eip-config-points.md'
+      - <span style='color:36464e'>Enable & Disable Apps and Integrations: 'implementers/enabling-apps.md'
+      - <span style='color:36464e'/>Enable & Disable Single Sign-On: 'implementers/enable-sso.md'
+      - <span style='color:36464e'/>Enable 2FA: 'implementers/enable-2fa.md'
+      - <span style='color:#b0b0b0;font-style:italic'/>Enable & Disable Central Authorization: 'implementers/enable-central-auth.md'
+      
+    - <span style='color:#141324;font-weight:bold;'>Deploy and Manage</span>:
+      - Start & Stop: 'implementers/start-stop.md'
+      - <span style='color:36464e'/>Backup & Restore: 'implementers/backup-restore.md'
+      - <span style='color:#b0b0b0;font-style:italic'/>Monitor: 'implementers/monitor.md'
+      - Logging: 'implementers/logging.md'
+      - <span style='color:#b0b0b0;font-style:italic'/>Troubleshoot: 'implementers/troubleshoot.md'
+      - <span style='color:#b0b0b0;font-style:italic'/>Software & Hardware Requirements: 'implementers/specs.md'
+
+  - Functional Users:
+    - Overview: 'users/index.md'
+    - SSO & Auth: 'users/auth.md'
+    - Ozone Flows Guide: 'users/ozoneflows.md'
+    - Keycloak-Odoo Flows: 'users/keycloak-odoo.md'
+    - Keycloak-OpenMRS Flows: 'users/keycloak-openmrs.md'
+    - Keycloak-Superset Flows: 'users/keycloak-superset.md'
+    - Odoo–OpenMRS Flows: 'users/odoo-openmrs.md'
+    - OpenMRS-Orthanc Flows: 'users/openmrs-orthanc.md'
+    - OpenMRS-SENAITE Flows: 'users/openmrs-senaite.md'
+
+  - Software Developers:
+    - Architecture Overview: 'devs/index.md'
+    - "<span style='color:#b0b0b0;font-style:italic'>Camel Components</span>": 'devs/camel-components.md'
+    - EIP Client: 'devs/eip-client.md'
+    - "<span style='color:#b0b0b0;font-style:italic'>Conventions</span>": 'devs/conventions.md'
+    - Automated E2E Tests: 'devs/e2e-tests.md'
+
+  - "Ozone Analytics":
+    - "<span style='color:#b0b0b0;font-style:italic'>Overview</span>": 'analytics/index.md'
+
+theme:
+  name: material
+  custom_dir: overrides
+  features:
+    - navigation.tabs
+    - navigation.footer
+    - navigation.sections
+    - content.code.copy
+  font:
+    text: Poppins
+  palette:
+    primary: custom
+  logo: assets/logo.png
+  favicon: assets/images/favicon.png
+
+extra:
+  homepage: https://www.ozone-his.com
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ozone-his
+    - icon: fontawesome/brands/discourse
+      link: https://talk.openmrs.org/c/software/ozone-his/70
+    - icon: fontawesome/brands/slack
+      link: https://openmrs.slack.com/archives/C02PYQD5D0A
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/mekom-solutions
+  analytics:
+    provider: google
+    property: G-VW3Z3FMSMP
+extra_css:
+  - stylesheets/extra.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      options:
+        custom_icons:
+          - overrides/.icons
+  - pymdownx.details
+  - md_in_html
+  - footnotes
+  - pymdownx.critic
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+plugins:
+  - search
+  - macros
+  - mkdocs-video:
+      video_autoplay: True
+      video_loop: True
+      css_style:
+        width: "100%"
+        height: "38vw"
+  - gen-files:
+      scripts:
+        - gen_pages.py

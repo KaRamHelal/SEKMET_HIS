@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 2,
+  "contract": "srx-hospital-finance-and-inventory",
+  "status": "rc3-source-complete-runtime-proof-pending",
+  "authority": {
+    "plan": "HIS-0018--rc3-ozone-behavior-restoration",
+    "authorization": "HIS-0018-PCA-001",
+    "decisions": ["D9", "D10", "D11", "D12", "D13", "D14"],
+    "rule": "This contract fixes the target boundary. It does not claim an outcome active until exact-release evidence changes that outcome to proven."
+  },
+  "authorities": {
+    "clinicalFacts": "OpenMRS",
+    "clinicalPresentation": "O3",
+    "financialTruth": "Odoo",
+    "inventoryTruth": "Odoo",
+    "automaticCrossApplicationWrite": "eip-odoo-openmrs",
+    "synchronousO3Read": "OpenMRS FHIR Proxy to fhir-odoo",
+    "analyticsProjection": "Debezium, Kafka Connect and Flink"
+  },
+  "prohibitedParallelOwners": [
+    "OpenMRS Billing",
+    "OpenMRS Stock Management",
+    "direct browser-to-Odoo client",
+    "per-module EIP",
+    "parallel finance or inventory ledger",
+    "legacy-table fallback or compatibility alias"
+  ],
+  "deprecatedRuntime": {
+    "currentDisposition": "source-deassembled-runtime-predecessor-active",
+    "components": [
+      {"kind": "omod", "name": "OpenMRS Billing", "version": "2.3.0", "finalDisposition": "not-assembled"},
+      {"kind": "omod", "name": "OpenMRS Stock Management", "version": "3.0.0", "finalDisposition": "not-assembled"},
+      {"kind": "o3", "name": "@openmrs/esm-billing-app", "finalDisposition": "not-assembled"},
+      {"kind": "o3", "name": "@openmrs/esm-stock-management-app", "finalDisposition": "not-assembled"}
+    ],
+    "retained": ["source", "tests", "component locks", "database tables", "historical rows"],
+    "forbiddenDataActions": ["migration", "backfill", "reconciliation into Odoo", "deletion", "reset", "reseed"],
+    "cutover": "Start automatic propagation at one recorded forward watermark with Odoo as opening truth."
+  },
+  "releaseTransition": {
+    "correctedPredecessor": {"omods": 37, "o3Modules": 48, "legacyAccess": "no routes, writers or grants"},
+    "finalCandidate": {"omods": 35, "o3Modules": 46},
+    "allowedDifference": "Only the four deprecated assembly removals and consequent lock and provenance bytes.",
+    "rollbackTarget": "the exact compatible corrected 37-OMOD/48-O3 predecessor",
+    "rollbackFence": "Fence clinical fulfillment writes for the switch, preserve state, then reactivate the identical 35/46 candidate without rebuilding.",
+    "excludedRollbackTargets": ["Golden v2", "every pre-amendment or otherwise incompatible 37/48 release"]
+  },
+  "capabilityEquivalence": {
+    "requiredCount": 32,
+    "stateCounts": {"reprove": 2, "configure-and-prove": 22, "implement-and-prove": 8},
+    "outcomes": [
+      {"id": "B01", "name": "billable catalogue, mappings and patient price", "owner": "Odoo Product, Pricelist and Sales", "state": "configure-and-prove"},
+      {"id": "B02", "name": "automatic clinical order charge create and update", "owner": "Odoo Sales through eip-odoo-openmrs", "state": "reprove"},
+      {"id": "B03", "name": "draft, post, cancel and adjust invoice lifecycle", "owner": "Odoo Sales and Accounting", "state": "configure-and-prove"},
+      {"id": "B04", "name": "full and partial payments and payment history", "owner": "Odoo Accounting", "state": "configure-and-prove"},
+      {"id": "B05", "name": "cash point assignment and session opening and closing", "owner": "Odoo Point of Sale", "state": "configure-and-prove"},
+      {"id": "B06", "name": "sequential receipt and stable reprint", "owner": "Odoo Accounting and Point of Sale", "state": "configure-and-prove"},
+      {"id": "B07", "name": "discount request and separate approval", "owner": "srx_hospital_finance over native sale records", "state": "implement-and-prove"},
+      {"id": "B08", "name": "refund request, separate approval and linked credit note", "owner": "srx_hospital_finance over native accounting records", "state": "implement-and-prove"},
+      {"id": "B09", "name": "payer and exemption policy", "owner": "srx_hospital_claims and native fiscal positions, taxes and pricelists", "state": "configure-and-prove"},
+      {"id": "B10", "name": "patient and visit financial status", "owner": "Odoo read through the ERP OMOD and owning O3 status surface", "state": "reprove"},
+      {"id": "B10B", "name": "invoice history, search, visit review and cashier metrics", "owner": "Odoo Accounting analysis", "state": "configure-and-prove"},
+      {"id": "B11", "name": "payer category, coverage, eligibility and authorization", "owner": "srx_hospital_claims", "state": "configure-and-prove"},
+      {"id": "B12", "name": "FHIR R4 Invoice read and search", "owner": "fhir-odoo over Odoo account.move", "state": "implement-and-prove"},
+      {"id": "S01", "name": "stock product catalogue, references, UOM, packaging and vendor", "owner": "Odoo Product, Inventory and Purchase", "state": "configure-and-prove"},
+      {"id": "S02", "name": "warehouse location tree and operation types", "owner": "Odoo Inventory", "state": "configure-and-prove"},
+      {"id": "S03", "name": "per-role location and operation scope", "owner": "srx_hospital_finance record rules over native stock records", "state": "implement-and-prove"},
+      {"id": "S04", "name": "on-hand, reservations, moves and valuation by lot and location", "owner": "Odoo Inventory and Valuation", "state": "configure-and-prove"},
+      {"id": "S05", "name": "lots, expiry, removal date and expiry activity", "owner": "Odoo Inventory", "state": "configure-and-prove"},
+      {"id": "S06", "name": "opening stock, stocktake and audited adjustment", "owner": "Odoo Inventory", "state": "configure-and-prove"},
+      {"id": "S07", "name": "purchase receipt, lot, cost and goods-received document", "owner": "Odoo Purchase and Inventory", "state": "configure-and-prove"},
+      {"id": "S08", "name": "internal requisition approval and fulfillment", "owner": "srx_hospital_finance over native pickings and moves", "state": "implement-and-prove"},
+      {"id": "S09", "name": "issue, transfer, dispatch, receipt, cancellation and return", "owner": "Odoo Inventory", "state": "configure-and-prove"},
+      {"id": "S10", "name": "damaged and expired stock disposal", "owner": "Odoo Inventory scrap", "state": "configure-and-prove"},
+      {"id": "S11", "name": "MedicationDispense warehouse effect", "owner": "OpenMRS clinical fact to Odoo stock through eip-odoo-openmrs", "state": "implement-and-prove"},
+      {"id": "S12", "name": "MedicalSupplyDispense warehouse effect", "owner": "OpenMRS clinical fact to Odoo stock through eip-odoo-openmrs", "state": "implement-and-prove"},
+      {"id": "S13", "name": "replenishment, low-stock and expiry notifications", "owner": "Odoo Inventory and Purchase", "state": "configure-and-prove"},
+      {"id": "S14", "name": "procurement and landed cost", "owner": "Odoo Purchase, Inventory and Accounting", "state": "configure-and-prove"},
+      {"id": "S15", "name": "bounded product, lot and opening-inventory import", "owner": "native Odoo import", "state": "configure-and-prove"},
+      {"id": "S16", "name": "warehouse reports", "owner": "Odoo Inventory reporting", "state": "configure-and-prove"},
+      {"id": "S17", "name": "clinical dispensing, prescription and fulfillment reports", "owner": "srx_hospital_finance read projections over correlated Odoo moves", "state": "implement-and-prove"},
+      {"id": "S18", "name": "inventory overview, operation documents, bin card and stock card", "owner": "Odoo Inventory overview, picking reports and Moves History", "state": "configure-and-prove"},
+      {"id": "S19", "name": "native search, settings and scheduled health", "owner": "Odoo ORM, configuration and scheduled actions", "state": "configure-and-prove"}
+    ]
+  },
+  "ordinaryRoles": {
+    "roles": ["Billing Cashier", "Finance Officer", "Pharmacist", "Storekeeper", "Inventory Manager", "Procurement Officer"],
+    "rules": [
+      "No role name is an alias for another role.",
+      "Stock mutation is limited to assigned locations and operation types.",
+      "Stock-location reads include assigned descendants, required hierarchy ancestors and existing mapped clinical locations; ancestor visibility grants no mutation.",
+      "Managed Pharmacist and Storekeeper operators may read patient-identifiable clinical fulfillment reports across configured hospital locations.",
+      "A discount or refund requester cannot approve their own request."
+    ]
+  },
+  "locationMap": [
+    {"openmrsName": "Main Pharmacy", "openmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986", "odooCompleteName": "PHARM/Stock"},
+    {"openmrsName": "Main Store", "openmrsUuid": "19dbe2c0-289d-11ed-bdcb-507b9dea1806", "odooCompleteName": "WAREH/Stock"},
+    {"openmrsName": "Inpatient Ward", "openmrsUuid": "ba685651-ed3b-4e63-9b35-78893060758a", "odooCompleteName": "WH/Stock/Wards/Inpatient Ward"},
+    {"openmrsName": "Ward 1", "openmrsUuid": "184ac7d9-225a-41f8-bac7-c87b1327e1b0", "odooCompleteName": "WH/Stock/Wards/Ward 1"},
+    {"openmrsName": "Ward 2", "openmrsUuid": "5a7f3c53-6bb4-448b-a966-5e65b397b9f3", "odooCompleteName": "WH/Stock/Wards/Ward 2"},
+    {"openmrsName": "Ward 3", "openmrsUuid": "2272b8cd-b690-4878-a50c-40d22235b3f3", "odooCompleteName": "WH/Stock/Wards/Ward 3"}
+  ],
+  "orderingLocationRule": "An ordering location is where prescribers place orders; order price and availability read from the stock location that serves it. Clinical dispense consumption resolves stock locations only (HIS-0025-D-35).",
+  "orderingLocationMap": [
+    {"openmrsName": "Adult ICU", "openmrsUuid": "ff91c17c-9371-4019-ba77-0e1f7c1f956d", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Community Outreach", "openmrsUuid": "1ce1b7d4-c865-4178-82b0-5932e51503d6", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Emergency Department", "openmrsUuid": "777f4cee-5f9f-4c03-be6a-024cfb62c716", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Hemodialysis Unit", "openmrsUuid": "9ef82f51-4f01-4788-a1d4-8fc0dec31c25", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Medicine Ward", "openmrsUuid": "bb3fb87e-9059-4f92-b8cd-f0ddb33c5cac", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Newborn Nursery", "openmrsUuid": "6ac0b415-8241-41e3-9c1e-bbd82f053174", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Obstetrics and Gynecology Ward", "openmrsUuid": "5e6433f6-f75e-41cc-96a7-70f5e431c46b", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Outpatient Clinic", "openmrsUuid": "44c3efb0-2583-4c80-a79e-1f756a03c0a1", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Internal Medicine Clinic", "openmrsUuid": "3e5a9d64-adf4-4bd7-87ba-75a78a855c09", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "General Surgery Clinic", "openmrsUuid": "47320ed7-a824-473e-8ee5-f6f8e76b6b99", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Pediatrics Clinic", "openmrsUuid": "4748e470-9bb1-41cc-8968-143ab8f3c219", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Obstetrics and Gynecology Clinic", "openmrsUuid": "93065319-2c6c-47aa-8dfe-6647c4a86ee6", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Orthopedics Clinic", "openmrsUuid": "929355ba-3cb5-4f5a-90d3-6808ec8b72c5", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Cardiology Clinic", "openmrsUuid": "1fdd5d1e-f175-4663-a446-0003e4de6b14", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "ENT Clinic", "openmrsUuid": "6d64b86d-0ba8-4355-927f-43b766ce42fa", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Ophthalmology Clinic", "openmrsUuid": "45897c32-f2db-4410-a806-8b296f010f55", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Dermatology Clinic", "openmrsUuid": "ed9a25fd-7a69-41c9-ba9c-9831607ab6a2", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Dental Clinic", "openmrsUuid": "d57bcdec-8260-41ec-b157-e71c949e2b2e", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Pediatrics Ward", "openmrsUuid": "2edb38e5-0572-48bc-a9d8-8dfc9a8447cc", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"},
+    {"openmrsName": "Surgery and Orthopedics Ward", "openmrsUuid": "b962c31a-a961-480f-a476-ceff228fa17d", "servedByOpenmrsUuid": "7f65d926-57d6-4402-ae10-a5b3bcbf7986"}
+  ],
+  "financeWorkflow": {
+    "immediateSelfPay": "Odoo Point of Sale",
+    "deferredOrInsured": "Odoo Accounting customer invoice",
+    "discount": "separately requested and approved",
+    "refund": "separately requested and approved through a linked native credit note and payment record",
+    "postInvoicePhysicalReturn": "Create a manual credit-note activity; never silently mutate accounting."
+  },
+  "clinicalFulfillment": {
+    "status": "source-complete-runtime-proof-pending",
+    "clinicalResources": ["MedicationDispense", "MedicalSupplyDispense"],
+    "supplyMeaning": "MedicalSupplyDispense is patient consumption with explicit partial cumulative fulfillment; ward replenishment is an Odoo requisition and internal transfer.",
+    "direction": "asynchronous OpenMRS CDC event to Odoo XML-RPC",
+    "eventId": "<resource-type>:<uuid>:<numeric-source-version>",
+    "idempotency": {
+      "sameVersionSameDigest": "no-op",
+      "olderVersion": "no-op",
+      "sameVersionDifferentDigest": "terminal-poison",
+      "immutableMappingNotFound": "terminal-poison",
+      "immutableLocationMismatch": "terminal-poison",
+      "correctableCondition": "visible-blocked-retried"
+    },
+    "blockedReasons": ["insufficient-stock", "unit-not-product-unit", "item-not-mapped", "mixed-product-dispense", "exceeds-prescribed-quantity"],
+    "blockedPolicy": "Odoo records the version's fulfillment event as blocked with a non-PHI reason and no stock or charge effect, returns blocked, and the EIP keeps the committed event in its existing retry, which rehydrates the current dispense version; receipt of stock or a corrected dispense applies it (HIS-0020-D-229).",
+    "dispensedItem": "orderable_uuid",
+    "dispensedItemPolicy": "orderable_uuid is the dispensed OpenMRS drug or supply concept, mapped to one storable Odoo product as init.<uuid>. The request's one charge line takes the dispensed product while the line has no stock move; afterwards native Odoo fixes the line's product and a different dispensed product is blocked. The dispense unit must be that product's own unit (HIS-0020-D-229).",
+    "invoicePolicy": "Storable drug and medical-supply products invoice native delivered quantity, the net of clinical issues and linked to-refund returns; services invoice ordered quantity (HIS-0020-D-229).",
+    "odooMethod": "stock.picking.srx_apply_clinical_fulfillment(payload)",
+    "stockWriter": "native validated Odoo pickings and moves",
+    "lotPolicy": "Odoo-native FEFO; no OpenMRS or legacy lot guess",
+    "correctionPolicy": "Apply auditable quantity deltas and linked native returns.",
+    "postInvoicePolicy": "A stock return creates a manual credit-note activity, not an automatic accounting mutation.",
+    "failurePolicy": "Unresolved product, UOM, location, tracked lot, version or correlation fails closed without a partial stock or accounting effect; a correctable condition is a visible blocked event, never a silent rollback.",
+    "historyPolicy": "No historical replay; begin at the recorded forward watermark.",
+    "transportTopology": {
+      "service": "eip-odoo-openmrs",
+      "host": "source-built eip-client",
+      "routeJar": "eip-odoo-openmrs",
+      "watcherSource": "integration/openmrs-eip at 403fd1baa3015e69643496f81aef758a7f47a150, built in the same Maven reactor as the route JAR",
+      "consumerIdentity": "Debezium server 27001 with eip-home-odoo and the Odoo management database",
+      "clinicalDestination": "direct:clinical-fulfillment-db-event",
+      "failureOwner": "The clinical child route propagates failures without a local handler; the OpenMRS watcher error handler alone persists the original event in sender_retry_queue before ingress acknowledgement.",
+      "watchedTables": ["medication_dispense", "medical_supply_dispense", "bed_patient_assignment_map"],
+      "hydration": {
+        "MedicationDispense": "canonical OpenMRS FHIR R4 read after committed core-table CDC",
+        "MedicalSupplyDispense": "canonical order-expansion REST read after committed extension-table CDC",
+        "BedPatientAssignment": "canonical Bed Management REST read plus native Encounter hydration after committed assignment-table CDC"
+      },
+      "sourceVersions": {
+        "MedicationDispense": "numeric FHIR meta.versionId from release-migrated datetime(3) audit columns; retry rehydrates by persistent event identity and never depends on transient CDC row state",
+        "MedicalSupplyDispense": "Hibernate bigint revision rehydrated from the canonical REST representation; retry never depends on transient CDC row state",
+        "BedPatientAssignment": "Hibernate optimistic revision rehydrated from the canonical REST representation; retry never depends on transient CDC row state"
+      },
+      "offsetFile": "/eip-home/.offsets.txt",
+      "historyFile": "/eip-home/.history.txt",
+      "managementQueues": ["debezium_event_queue", "sender_retry_queue"],
+      "debeziumMaxBatchSize": 2048,
+      "primaryQueueReadMaximum": 1000,
+      "primaryQueuePollMilliseconds": 1000,
+      "retryInitialDelayMilliseconds": 30000,
+      "retryPollMilliseconds": 30000,
+      "processing": "single-consumer-sequential",
+      "callTimeouts": {
+        "connectMilliseconds": 10000,
+        "requestMilliseconds": 30000,
+        "scope": ["OpenMRS FHIR hydration", "OpenMRS REST hydration", "Odoo XML-RPC"]
+      },
+      "backpressure": "Persist committed CDC events and retry rows; never drop, parallelize, reset offsets or bypass per-entity ordering.",
+      "terminalPoison": "Odoo persists the event and non-PHI reason for same-version digest conflict, changed immutable correlation or an unmapped immutable location/UOM, refuses later versions for that resource and returns poisoned; EIP acknowledges terminal disposition and logs it as an error rather than creating an endless retry.",
+      "capacityStatus": "configured-bounds-recorded-saturation-unproven"
+    }
+  },
+  "clinicalRequests": {
+    "status": "r2-source-in-progress-runtime-proof-pending",
+    "clinicalResources": ["ServiceRequest", "MedicationRequest"],
+    "direction": "admitted OpenMRS FHIR request through the existing eip-odoo-openmrs pair to one Odoo ORM transaction",
+    "odooMethod": "srx.clinical.request.srx_apply_clinical_request(payload)",
+    "stateOwner": "one srx.clinical.request row per canonical resource type and UUID",
+    "states": ["mapping_pending", "unpriced", "provisional", "cancelled", "poisoned", "reconciliation_required"],
+    "idempotency": {
+      "sameVersionSameDigest": "no-op, except unresolved mapping or tariff is reconciled",
+      "olderVersion": "no-op",
+      "sameVersionDifferentDigest": "terminal poison, except a cancel, which cancels draft provisional effects (a discontinued order keeps the original's version; HIS-0020-D-229)",
+      "replacement": "apply new and cancel only draft provisional prior effects in one transaction"
+    },
+    "unpricedPolicy": "No sale line is created for an absent product mapping or non-positive native patient tariff.",
+    "serviceProcurement": "Native sale_purchase draft RFQ linked to the sale line and exact selected supplier; no stock move.",
+    "goodsProcurement": "Native stock_dropshipping route and procurement group create a selected-supplier vendor-to-patient draft RFQ; no hospital receipt.",
+    "cancellationPolicy": "Remove only provisional sale lines and draft RFQ lines; committed purchase, stock, billable or billed facts require explicit reconciliation.",
+    "directPaidPolicy": "patient-pays-provider requests are rejected at this boundary because the EIP must filter them before every hospital effect"
+  },
+  "orderHints": {
+    "status": "source-complete-runtime-proof-pending",
+    "writer": false,
+    "transport": "authenticated OpenMRS FHIR Proxy to internal fhir-odoo to Odoo XML-RPC",
+    "price": {
+      "request": {"method": "POST", "path": "/ws/fhir2/R4/ChargeItemDefinition/_search", "formFields": ["code", "subject", "location"]},
+      "odooMethod": "product.product.srx_get_patient_order_price(orderable_uuid, patient_uuid, order_location_uuid)",
+      "semantics": "Quantity one in product UOM, tax-exclusive, from the applicable active patient pricelist."
+    },
+    "availability": {
+      "request": {"method": "POST", "path": "/ws/fhir2/R4/InventoryItem/_search", "formFields": ["code", "location"]},
+      "odooMethod": "product.product.srx_get_available_to_dispense(orderable_uuid, order_location_uuid)",
+      "semantics": "Usable on-hand minus reservations in the mapped location subtree; exclude forecast, quarantine, scrap, transit, expired, removal-due and malformed tracked stock; create no reservation."
+    },
+    "failureSemantics": "A valid numeric zero is distinct from unavailable.",
+    "prohibitedCompatibility": "Reject code-only GET; do not retain it as an alias or fallback.",
+    "responseCache": "private, no-store",
+    "o3MemoryTtlSeconds": {"price": 300, "availability": 30},
+    "limits": {"maxConcurrent": 4, "requestsPerMinute": 60, "burst": 10, "polling": false}
+  },
+  "invoiceReadFacade": {
+    "status": "source-complete-runtime-proof-pending",
+    "writer": false,
+    "resource": "FHIR R4 Invoice",
+    "sourceModel": "account.move",
+    "sourceTypes": ["out_invoice", "out_refund"],
+    "identifier": "integer Odoo account.move ID",
+    "filters": ["_id", "identifier", "patient", "subject", "status", "date"],
+    "maxPageSize": 50,
+    "excludes": ["POS receipts", "legacy Billing tables", "anonymous or public route", "write operations", "compatibility alias"]
+  },
+  "protectedReadBoundary": {
+    "publicContract": "authenticated form-encoded POST _search through OpenMRS FHIR Proxy",
+    "resources": ["ChargeItemDefinition", "InventoryItem", "Invoice"],
+    "privileges": ["Get ChargeItemDefinition", "Get InventoryItem", "Get Invoice"],
+    "connectTimeoutMilliseconds": 10000,
+    "requestTimeoutMilliseconds": 30000,
+    "maxConcurrentRequests": 4,
+    "fhirOdooMaxConcurrentRequests": 4,
+    "fhirOdooExposure": "internal-only",
+    "requestsPerMinute": 60,
+    "requestBurst": 10,
+    "maxRequestBytes": 8192,
+    "safeResponseHeaders": ["Cache-Control", "Content-Type", "Pragma", "X-Request-ID"],
+    "downstreamOdooTransport": {
+      "source": "integration/odoo-java-client",
+      "upstream": "odoo-java/odoo-java-api",
+      "version": "3.3.5",
+      "commit": "a99e107602f983ab2e6adbe5e4b7c22679f7043b",
+      "connectTimeoutMilliseconds": 10000,
+      "requestTimeoutMilliseconds": 30000
+    },
+    "failurePolicy": "Fail closed with a non-PHI FHIR OperationOutcome; never forward cookies, server disclosure, upstream exception text or an unbounded request."
+  },
+  "requiredReports": {
+    "warehouse": [
+      "Stock Status",
+      "Stock Consumption",
+      "Stock Receipt",
+      "Stock Issue",
+      "Stock Forecast",
+      "Stock Expiry and Expiry Forecast",
+      "Stock-Out",
+      "Stock Transfer Out",
+      "Stock Transfer In",
+      "Most/Least Moving Items"
+    ],
+    "clinical": ["Dispensing Logs", "Prescribed Drugs", "Fulfilled Prescriptions", "Non-Fulfilled Prescriptions"],
+    "cardRule": "Native location-filtered Moves History and export satisfy bin-card and stock-card outcomes."
+  },
+  "odooAddons": {
+    "srx_hospital_finance": {
+      "status": "active-current-finance-boundary"
+    },
+    "srx_hospital_claims": {
+      "status": "active-internal",
+      "claimLifecycle": ["draft", "validated", "ready", "accepted", "partial", "paid", "denied", "appealed", "cancelled"],
+      "manualValidation": {
+        "coverage": "active exact patient and service-date interval on an active plan in claim currency",
+        "eligibility": "latest recorded eligible or partial outcome for exact coverage and OpenMRS visit when required",
+        "authorization": "approved or partial unexpired exact coverage and visit with positive amount covering expected payer share when required",
+        "copay": "claim-currency-rounded claimed line amount multiplied by configured patient percentage",
+        "annualLimit": "zero is unlimited; positive amount reserves or consumes payer share per exact coverage and Gregorian service year under row lock",
+        "adjudication": "nonnegative approved, paid and patient amounts bounded by submitted claimed amount",
+        "fhir": "full submitted Claim with focal Coverage and selected authorization preAuthRef",
+        "transport": "none"
+      },
+      "occupancyCommerce": {
+        "status": "source-candidate-runtime-proof-pending",
+        "authority": "HIS-0020 D91",
+        "clinicalOwner": "OpenMRS BedPatientAssignment",
+        "boundaryOwner": "eip-odoo-openmrs",
+        "commercialOwner": "srx_hospital_claims over native Odoo Sales and Accounting",
+        "odooMethod": "srx.bed.occupancy.srx_apply_bed_occupancy(payload)",
+        "upsertFields": ["operation", "resource_type", "resource_uuid", "revision", "patient_uuid", "encounter_uuid", "visit_uuid", "bed_uuid", "bed_type_uuid", "ward_location_uuid", "room_location_uuid", "start_datetime", "end_datetime", "voided", "company_location_uuid", "company_id", "digest"],
+        "tombstoneFields": ["operation", "resource_type", "resource_uuid", "digest"],
+        "responseFields": ["disposition", "resource_uuid", "received_revision", "received_digest", "stored_revision", "stored_digest", "occupancy_id", "sale_line_id", "adjustment_id"],
+        "dispositions": ["applied", "noop", "noop_older", "open", "mapping_pending", "coverage_pending", "unpriced", "poisoned", "reconciliation_required", "cancelled", "reversed"],
+        "pricing": "Frozen native Day product, dated patient pricelist, rule, currency and positive daily rate; exact elapsed UTC seconds divided by 86400.",
+        "accounting": "One native sale line; positive corrections use ordinary supplemental invoices and negative corrections use the approved refund-request credit note.",
+        "reconciliation": "Finance Officer may converge and read back linked posted effects but cannot create or post an account move through the occupancy action.",
+        "access": {"rpc": "SRX Clinical Fulfillment Integration", "read": ["Billing Cashier", "Finance Officer"], "reconcile": "Finance Officer", "unlink": false},
+        "cutoverParameter": "srx.bed.occupancy.cutover_at",
+        "noParallelSurface": ["addon", "controller", "route", "wizard", "cron", "queue", "poller", "adapter", "FHIR resource", "role", "accounting ledger"]
+      },
+      "networkTransport": "none"
+    },
+    "srx_l10n_eg_ereceipt": {
+      "status": "active-preparation-only",
+      "newReceiptState": "prepared",
+      "networkTransport": "disabled",
+      "transportSwitch": "SRX_ETA_TRANSPORT_ENABLED=false"
+    }
+  },
+  "currentFinanceEip": {
+    "direction": "OpenMRS FHIR and raw CDC event through one retained consumer to Odoo XML-RPC",
+    "sourceResources": ["Patient", "Encounter", "ServiceRequest", "Procedure", "MedicationRequest", "MedicationDispense", "MedicalSupplyDispense", "SupplyRequest", "BedPatientAssignment"],
+    "odooMethods": ["search_read", "create", "write", "unlink", "action_draft", "srx_apply_clinical_request", "srx.bed.occupancy.srx_apply_bed_occupancy"],
+    "identities": ["srx_openmrs_patient_uuid", "srx_openmrs_visit_uuid", "srx_source_resource_type", "srx_source_resource_uuid", "srx_source_event_id"]
+  },
+  "productCataloguePropagation": {
+    "status": "source-corrected-runtime-rebuild-pending",
+    "direction": "Odoo Medication to OpenMRS Drug",
+    "odooReadShape": "One drug-category lookup, one product search and one batched ir.model.data search for the returned product ids.",
+    "missingIdentityWrite": "Create one Odoo external identifier only for each product proven missing from the batched result.",
+    "prohibitedReadShape": "Never issue one ir.model.data lookup per returned product.",
+    "downstreamShape": "The existing synchronizer preserves per-drug OpenMRS read/update transactions and their current failure isolation; this correction adds no route, queue, consumer or bulk-write semantic.",
+    "initializerImport": {
+      "resultShape": "execute_import must return a dictionary with a messages list; a message-free success must also contain an ids list.",
+      "messagePolicy": "Any returned import message fails the file; warnings cannot be checksum-marked as successful Golden convergence.",
+      "checksumPolicy": "Write the file checksum only after every import batch succeeds; any failed batch raises and aborts initialization.",
+      "ruleLookupShape": "Resolve every module-qualified external ID used by field rules with one parameterized composite (module, name) query per preprocessed file, then apply the rules from the in-memory result.",
+      "prohibitedRuleLookupShape": "Never issue one ir_model_data query per initializer row or match an external ID by name without its module.",
+      "releaseFailurePolicy": "Release-owned Odoo module reconciliation must fail on fatal registry or database initialization markers even when the one-shot Odoo process returns zero.",
+      "versionedConceptMappingPath": "ozone/ozone/distro/configs/odoo/initializer_config/product_variant/zz_drug_concept_mappings_v2.csv",
+      "ordering": "The versioned concept mapping sorts after drugs.csv and lab_tests.csv so referenced product external IDs exist on an empty database.",
+      "conceptMappings": [
+        {"id": "init.d63618a1-258b-40e2-b46a-50130d9a4573", "x_concept_source": "https://cielterminology.org", "x_concept_code": "71137", "x_drug_strength": "2.5mg"},
+        {"id": "init.e1a092b6-10f6-438e-aa6d-2b0d1059403e", "x_concept_source": "https://cielterminology.org", "x_concept_code": "73041", "x_drug_strength": "2g"}
+      ]
+    },
+    "runtimeEvidence": "The exact d96a94d predecessor timed out after 30 seconds with the inherited per-product lookup. Its 354 drug products had unique external identifiers but zero populated concept-source/code mappings. Corrected-image timing, versioned mapping convergence and completed synchronization remain pending."
+  },
+  "currentFinancialReadFacade": {
+    "writer": false,
+    "consumer": "openmrs-esm-patient-billing-status-app"
+  },
+  "externalTransports": {
+    "payer": "future-HIS-0010",
+    "eta": "future-HIS-0010"
+  },
+  "sourceAssertions": [
+    {
+      "path": "deploy/golden.env",
+      "contains": ["sale_purchase,stock_dropshipping", "srx_hospital_finance,srx_hospital_claims,srx_l10n_eg_ereceipt", "SRX_ETA_TRANSPORT_ENABLED=false"]
+    },
+    {
+      "path": "erp/srx-addons/srx_hospital_finance/models/clinical_request.py",
+      "contains": ["srx_apply_clinical_request", "pg_advisory_xact_lock", "mapping_pending", "stock_dropshipping.route_drop_shipping", "_purchase_service_generation"]
+    },
+    {
+      "path": "deploy/compose/docker-compose-build.yml",
+      "contains": ["SRX_ETA_TRANSPORT_ENABLED=${SRX_ETA_TRANSPORT_ENABLED:-false}"]
+    },
+    {
+      "path": "erp/srx-addons/srx_hospital_claims/models/claim.py",
+      "contains": ["def action_finalize", "(\"ready\", \"Ready\")", "request_fhir = fields.Json"],
+      "absent": ["def action_submit", ".enqueue(", "claim.submit"]
+    },
+    {
+      "path": "erp/srx-addons/srx_hospital_claims/models/occupancy.py",
+      "contains": ["class SrxBedOccupancy", "def srx_apply_bed_occupancy", "pg_advisory_xact_lock", "BedPatientAssignment", "uom.product_uom_day", "def action_reconcile", "approved_credit_note_required", "supplemental_invoice_required"],
+      "absent": ["account.move\"].create", "http.route", "requests.", "with_delay("]
+    },
+    {
+      "path": "erp/srx-addons/srx_hospital_claims/security/ir.model.access.csv",
+      "contains": ["access_srx_bed_occupancy_integration,SRX bed occupancy integration,model_srx_bed_occupancy,srx_hospital_finance.group_srx_clinical_fulfillment_integration,1,0,0,0", "access_srx_bed_occupancy_cashier,SRX bed occupancy cashier,model_srx_bed_occupancy,srx_hospital_finance.group_srx_billing_cashier,1,0,0,0", "access_srx_bed_occupancy_finance,SRX bed occupancy finance,model_srx_bed_occupancy,srx_hospital_finance.group_srx_finance_officer,1,0,0,0"]
+    },
+    {
+      "path": "erp/srx-addons/srx_hospital_claims/views/claims_views.xml",
+      "contains": ["view_sale_order_occupancy_billing", "view_srx_bed_occupancy_tree", "view_srx_bed_occupancy_form", "action_reconcile", "group_srx_finance_officer", "menu_srx_bed_occupancy"]
+    },
+    {
+      "path": "erp/srx-addons/srx_l10n_eg_ereceipt/models/eta_receipt.py",
+      "contains": ["def prepare_from_pos", "def action_export_payload", "SRX_ETA_TRANSPORT_ENABLED", "(\"prepared\", \"Prepared\")"],
+      "absent": ["eta.ereceipt.submit"]
+    },
+    {
+      "path": "erp/srx-addons/srx_l10n_eg_ereceipt/data/cron.xml",
+      "contains": ["<field name=\"active\">False</field>"]
+    },
+    {
+      "path": "integration/eip-odoo-openmrs/odoo-openmrs/src/main/java/com/ozonehis/eip/odoo/openmrs/client/OdooClient.java",
+      "contains": ["/xmlrpc/2/object", "Constants.SEARCH_READ_METHOD", "Constants.CREATE_METHOD", "Constants.WRITE_METHOD", "Constants.UNLINK_METHOD"]
+    },
+    {
+      "path": "integration/eip-odoo-openmrs/odoo-openmrs/src/main/java/com/ozonehis/eip/odoo/openmrs/handlers/odoo/PartnerHandler.java",
+      "contains": ["srx_openmrs_patient_uuid", "getPartnerByOpenmrsPatientUuid"],
+      "absent": ["asList(\"ref\"", "odoo.customer.id.field", "odoo.customer.dob.field"]
+    },
+    {
+      "path": "integration/eip-odoo-openmrs/odoo-openmrs/src/main/java/com/ozonehis/eip/odoo/openmrs/handlers/odoo/SaleOrderHandler.java",
+      "contains": ["srx_openmrs_visit_uuid", "Constants.SALE_ORDER_ACTION_DRAFT_METHOD"],
+      "absent": ["client_order_ref", "odoo.customer.weight.field", "odoo.customer.dob.field", "odoo.customer.id.field"]
+    },
+    {
+      "path": "integration/eip-odoo-openmrs/odoo-openmrs/src/main/java/com/ozonehis/eip/odoo/openmrs/handlers/odoo/SaleOrderLineHandler.java",
+      "contains": ["Clinical charge resource must have a canonical FHIR id", "srx_source_resource_uuid"],
+      "absent": ["getSaleOrderLineIfExists(int saleOrderId, int productId)"]
+    },
+    {
+      "path": "integration/eip-odoo-openmrs/odoo-openmrs/src/main/resources/config/application.properties",
+      "absent": ["ODOO_CUSTOMER_WEIGHT_FIELD", "ODOO_CUSTOMER_DOB_FIELD", "ODOO_CUSTOMER_ID_FIELD"]
+    },
+    {
+      "path": "integration/fhir-odoo/fhir-odoo/src/main/java/com/ozonehis/fhir/odoo/medication/impl/MedicationServiceImpl.java",
+      "contains": ["getByResourceIdsAndModel", "products.stream().map(Product::getId).toList()"],
+      "absent": ["getByResourceIdAndModel(product.getId()"]
+    },
+    {
+      "path": "integration/fhir-odoo/fhir-odoo/src/main/java/com/ozonehis/fhir/odoo/api/ExtIdService.java",
+      "contains": ["getByResourceIdsAndModel", "filters.add(\"res_id\", \"in\"", "Map.copyOf(results)"]
+    },
+    {
+      "path": "integration/fhir-odoo/fhir-odoo/src/test/java/com/ozonehis/fhir/odoo/medication/impl/MedicationServiceImplTest.java",
+      "contains": ["never()).getByResourceIdAndModel"]
+    },
+    {
+      "path": "integration/fhir-odoo/pom.xml",
+      "contains": ["<artifactId>maven-surefire-plugin</artifactId>", "<version>3.2.5</version>"]
+    },
+    {
+      "path": "erp/odoo-initializer/odoo_initializer/models/base_loader.py",
+      "contains": ["if not isinstance(messages, list):", "if messages:", "if not isinstance(imported_ids, list):", "Initializer import failed for model", "def _prime_rule_external_ids", "WHERE (module, name) IN", "cr.execute(query, parameters)"],
+      "absent": ["WHERE name='"]
+    },
+    {
+      "path": "erp/odoo-initializer/odoo_initializer/tests/test_unit_loader.py",
+      "contains": ["test_import_messages_fail_closed_without_checksum", "create_checksum.assert_not_called()", "test_no_update_rule_batches_external_id_lookup", "test_language_loader_batches_search_and_install", "cursor.execute.assert_called_once()"]
+    },
+    {
+      "path": "erp/odoo-initializer/odoo_initializer/models/language_loader.py",
+      "contains": ["dict.fromkeys", "(\"code\", \"in\", language_codes)", "model.create({\"lang_ids\": languages.ids}).lang_install()"]
+    },
+    {
+      "path": "deploy/srx-compose.sh",
+      "contains": ["odoo_reconcile_log=\"$(mktemp", "odoo.modules.registry: Failed to load registry", "odoo.service.server: Failed to initialize database", "SRX_ODOO_RECONCILIATION_FATAL=registry-initialization"]
+    },
+    {
+      "path": "platform/openmrs-module-erp/omod/src/main/java/org/openmrs/module/erp/web/controller/ErpFinancialStatusController.java",
+      "contains": ["/patients/{patientUuid}/financial-summary", "/visits/{visitUuid}/financial-details", "RequestMethod.GET"]
+    },
+    {
+      "path": "frontend-o3/openmrs-esm-patient-billing-status-app/src/resources/billing-status.resource.ts",
+      "contains": ["/erp/patients/${patientUuid}/financial-summary"]
+    },
+    {
+      "path": "platform/openmrs-distro-referenceapplication/distro/pom.xml",
+      "absent": ["stockmanagement-omod", "billing-omod", "stockmanagement.version", "billing.version"]
+    },
+    {
+      "path": "platform/openmrs-distro-referenceapplication/distro/distro.properties",
+      "absent": ["omod.stockmanagement=", "omod.billing="]
+    },
+    {
+      "path": "platform/openmrs-distro-referenceapplication/distro/distro-no-demo.properties",
+      "absent": ["omod.stockmanagement=", "omod.billing="]
+    },
+    {
+      "path": "platform/openmrs-distro-referenceapplication/frontend/spa-assemble-config.json",
+      "absent": ["@openmrs/esm-billing-app", "@openmrs/esm-stock-management-app"]
+    },
+    {
+      "path": "deploy/application-component-lock.json",
+      "contains": ["platform/openmrs-module-billing", "platform/openmrs-module-stockmanagement", "frontend-o3/openmrs-esm-billing-app", "frontend-o3/openmrs-esm-stock-management"],
+      "absent": ["\"billing\": {", "\"stockmanagement\": {", "\"@openmrs/esm-billing-app\":", "\"@openmrs/esm-stock-management-app\":"]
+    }
+  ]
+}

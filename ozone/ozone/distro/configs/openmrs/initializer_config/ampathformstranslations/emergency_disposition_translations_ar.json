@@ -1,0 +1,17 @@
+{
+  "uuid": "77e12c51-4737-4561-81fe-88cc1411c364",
+  "form": "Emergency Disposition",
+  "form_name_translation": "قرار خروج الطوارئ",
+  "description": "Arabic translations for Emergency Disposition",
+  "language": "ar",
+  "translations": {
+    "Disposition": "قرار الخروج",
+    "Outcome": "المآل",
+    "Emergency disposition": "قرار خروج الطوارئ",
+    "Discharged home": "خروج إلى المنزل",
+    "Transferred to another facility": "تحويل إلى منشأة أخرى",
+    "Left without being seen": "غادر قبل الكشف",
+    "Left against medical advice": "غادر على مسؤوليته ضد المشورة الطبية",
+    "Died in the department": "توفي في القسم"
+  }
+}

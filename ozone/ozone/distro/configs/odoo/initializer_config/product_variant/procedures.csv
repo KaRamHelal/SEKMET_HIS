@@ -1,0 +1,11 @@
+id,name,default_code,categ_id/id,type,purchase_ok,sale_ok,available_in_pos,invoice_policy,lst_price
+init.f29a49e8-09b5-43a7-b8c1-89c2e0cf6c00,Hemodialysis Treatment,HEMO-PACKAGE-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.7458d290-7f96-4441-b347-ab8f38f859ad,Emergency Department Consultation,ED-CONSULT-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.161665AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Suture of skin wound,PROC-SUTURE-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.163915AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Incision and drainage of abscess,PROC-ID-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.166403AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Application of Plaster of Paris (POP),PROC-POP-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.1766AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Nasogastric tube placement,PROC-NGT-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.92cf9ec3-d980-4fe9-acf0-a620c91ba41e,Catheterization of urinary bladder,PROC-CATH-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.1063AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Blood transfusion,PROC-TRANSF-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.163980AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Debridement of wound with topical agent,PROC-DEBRID-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00
+init.164973AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Removal of foreign body from skin and/or subcutaneous tissue by incision,PROC-FB-01,init.categ_services_procedure_orders,service,FALSE,TRUE,TRUE,Ordered quantities,0.00

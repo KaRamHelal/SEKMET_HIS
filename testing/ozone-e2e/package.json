@@ -1,0 +1,32 @@
+{
+  "name": "ozone-e2e",
+  "version": "next",
+  "license": "MPL-2.0",
+  "description": "These are end-to-end automated tests covering all Ozone HIS workflows",
+  "main": "index.js",
+  "files": [
+    "**/*",
+    "!**/.git*/",
+    "!*.gitignore",
+    "!node_modules/",
+    "!tests/",
+    "!test-results/",
+    "!playwright-report/"
+  ],
+  "scripts": {
+    "ozone-e2e": "npx playwright test",
+    "openmrs-distro-his": "npx playwright test odoo-openmrs openmrs-senaite"
+  },
+  "publishConfig": {
+    "registry": "https://nexus.mekomsolutions.net/repository/npm-public/"
+  },
+  "keywords": [],
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.2"
+  }
+}

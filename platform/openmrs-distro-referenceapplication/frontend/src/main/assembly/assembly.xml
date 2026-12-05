@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly
+  xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/2.1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+    http://maven.apache.org/plugins/maven-assembly-plugin/assembly/2.1.1
+      https://maven.apache.org/xsd/assembly-2.1.1.xsd"
+>
+  <id>zip-distro-dir</id>
+  <formats>
+    <format>zip</format>
+  </formats>
+  <includeBaseDirectory>false</includeBaseDirectory>
+  <fileSets>
+    <fileSet>
+      <!--
+        Upstream's release workflow copies the Docker-built assembly config to
+        src/main/resources immediately before Maven deploy. The monorepo build
+        has no such out-of-band CI workspace, so package the pinned in-tree
+        assembly input directly. This keeps the reactor artifact reproducible
+        and includes SRX's intentional module additions.
+      -->
+      <directory>${project.basedir}</directory>
+      <outputDirectory>..</outputDirectory>
+      <includes>
+        <include>spa-assemble-config.json</include>
+      </includes>
+    </fileSet>
+  </fileSets>
+</assembly>

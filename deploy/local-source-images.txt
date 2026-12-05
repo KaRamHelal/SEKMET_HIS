@@ -1,0 +1,22 @@
+# Ordered compatibility inventory mirrored from stack-contract.json. The
+# release planner fails closed if the two lists drift; stack-contract.json owns
+# dependency/input semantics while shell consumers use this line-oriented view.
+runtime-artifacts
+keycloak
+sekmet-authority
+eip-client
+senaite-base
+openmrs
+frontend
+odoo
+fhir-odoo
+senaite
+orthanc-auth-service
+orthanc
+demo-data
+env-substitution
+backup
+analytics
+analytics-connect
+analytics-connect-setup
+superset

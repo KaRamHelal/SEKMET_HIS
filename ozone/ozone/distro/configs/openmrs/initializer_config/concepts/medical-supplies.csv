@@ -1,0 +1,6 @@
+Uuid,Void/Retire,Same as mappings,Fully specified name:en,Short name:en,Description:en,Data class,Data type,Answers,Members,_version:1,_order:3000
+166451AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,,CIEL:166451,Abbott Determine(R) test kit,Determine test kit,,Medical supply,N/A,,,,
+166452AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,,CIEL:166452,Premier First Response(R) test kit,First response test kit,HIV test kit,Medical supply,N/A,,,,
+164813AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,,CIEL:164813,Male condom,Male condom,,Medical supply,N/A,,,,
+164814AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,,CIEL:164814,Female condom,Female condom,,Medical supply,N/A,,,,
+4b573f1d-beb1-401a-92c3-b40409694f98,,,Medical Supplies,Medical Supplies,Medical supplies available for clinical ordering,ConvSet,N/A,,166451AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;164814AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;164813AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;3de9db8a-32a2-4518-8887-c8f25208dade;166452AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;d13e34a7-d35d-43bc-88d2-b8ae3c6ecba1;9c4011c2-2579-49cf-ab53-93d009f03e7b,,

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run SRX HIS garbage collection daily
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+RandomizedDelaySec=45m
+Persistent=true
+Unit=srx-his-gc.service
+
+[Install]
+WantedBy=timers.target

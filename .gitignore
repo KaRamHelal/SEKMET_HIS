@@ -1,0 +1,34 @@
+.import-tmp/
+
+# Generated credentials — never commit to version control.
+deploy/.env.local
+**/.env.local
+
+# Cloudflare Origin CA cert/key for sekmet.example.org - private key material,
+# never belongs in git. Lives only on the VPS (deploy/tls/), 0600/root-owned.
+deploy/tls/
+
+# Build output
+target/
+**/dependency-reduced-pom.xml
+node_modules/
+.turbo/
+**/__pycache__/
+*.py[cod]
+.yarn/cache/
+.yarn/install-state.gz
+deploy/distro/
+ozone/ozone-docker-compose/restic_data/
+
+# Scoped Maven local repo built by tools/build-m2-distro-repo.sh and consumed by the
+# openmrs image build as the `hostm2` context. Build output, gigabytes of jars.
+# Already in .dockerignore; it was never in .gitignore, so a plain `git add -A` on
+# the VPS would have committed the whole local repository.
+.m2-distro-repo/
+
+# Local host overrides (domain names, DEMO=false, timezone) — never committed
+# so tracked deploy/golden.env stays clean for build worktree snapshots.
+deploy/site.env
+
+# Local OpenBao setup-state captures contain private seal keys and vault data.
+deploy/secrets/setup-state/

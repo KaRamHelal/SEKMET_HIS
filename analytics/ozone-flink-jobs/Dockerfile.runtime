@@ -1,0 +1,22 @@
+# syntax=docker/dockerfile:1.7
+FROM eclipse-temurin:11-jre@sha256:e9aa18936347d6496697b2b2698b7ec1e228ee3d8d0871302d6a8ccd0ce8db38
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=artifacts /analytics/streaming-etl-job.jar /app/streaming-etl-job.jar
+COPY --from=artifacts /distro/configs/analytics/config.yaml /analytics/config.yaml
+COPY --from=artifacts /distro/configs/analytics/dsl/flattening/tables /analytics/source-tables
+COPY --from=artifacts /distro/configs/analytics/dsl/flattening/queries /analytics/queries
+RUN { sha256sum /app/streaming-etl-job.jar /analytics/config.yaml; \
+      find /analytics/source-tables /analytics/queries -type f -print0 \
+        | sort -z | xargs -0 sha256sum; \
+    } | sha256sum | cut -d ' ' -f 1 > /app/ANALYTICS_STATE_REVISION
+COPY --chmod=755 streamimg-etl.sh /app/streamimg-etl.sh
+COPY --chmod=755 healthcheck.sh /app/healthcheck.sh
+
+HEALTHCHECK --interval=10s --timeout=10s --start-period=60s --retries=18 \
+  CMD ["/app/healthcheck.sh"]
+ENTRYPOINT ["/app/streamimg-etl.sh"]

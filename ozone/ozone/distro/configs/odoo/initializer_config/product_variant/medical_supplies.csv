@@ -1,0 +1,8 @@
+id,name,categ_id/id,type,uom_id/id,uom_po_id/id,invoice_policy,lst_price,standard_price
+init.166451AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Abbott Determine(R) test kit,init.categ_products_materials_orders,product,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.164814AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Female condom,init.categ_products_materials_orders,product,init.162399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.164813AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Male condom,init.categ_products_materials_orders,product,init.162399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.3de9db8a-32a2-4518-8887-c8f25208dade,One Step HIV 1/2 testing kit,init.categ_products_materials_orders,product,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.166452AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Premier First Response(R) test kit,init.categ_products_materials_orders,product,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.d13e34a7-d35d-43bc-88d2-b8ae3c6ecba1,Stat Pak(R) HIV test kit,init.categ_products_materials_orders,product,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00
+init.9c4011c2-2579-49cf-ab53-93d009f03e7b,Trinity Biotech Trinscreen HIV test kit,init.categ_products_materials_orders,product,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,init.162401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,Delivered quantities,0.00,80.00

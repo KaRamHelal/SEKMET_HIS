@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <changeSet id="create_service-account-eip_20221004" author="ruhanga" dbms="mysql,mariadb">
+        <preConditions onFail="MARK_RAN" onError="WARN">
+            <and>
+                <sqlCheck expectedResult="0">
+                    select count(1) from person where uuid = "20aef621-6060-4d95-b259-4da3bae5288a"
+                </sqlCheck>
+                <sqlCheck expectedResult="0">
+                    select count(1) from users where uuid = "7fcd946f-472e-40c8-baa1-bdfc792bfb58"
+                </sqlCheck>
+                <sqlCheck expectedResult="0">
+                    select count(1) from person_name where uuid = '45a57c97-dd4a-45b8-b46b-19ef79d97d6b'
+                </sqlCheck>
+                <sqlCheck expectedResult="0">
+                    select count(1) from provider where uuid = '9975e5eb-c31b-4ec1-b67d-69a9987a4033'
+                </sqlCheck>
+            </and>
+        </preConditions>
+        <sql><![CDATA[
+            INSERT INTO person (gender, dead, creator, date_created, voided, uuid) VALUES ("U", 0, 1, NOW(), 0, '20aef621-6060-4d95-b259-4da3bae5288a');
+            select @EIP_PERSON_ID := null;
+            select @EIP_PERSON_ID := person_id from person where uuid = "20aef621-6060-4d95-b259-4da3bae5288a";
+
+            INSERT INTO person_name (preferred, person_id, given_name, family_name, creator, date_created, voided, uuid) VALUES (1, @EIP_PERSON_ID,'eip', 'app', 1, NOW(), 0, '45a57c97-dd4a-45b8-b46b-19ef79d97d6b');
+
+            INSERT INTO users (person_id, system_id, username, creator, date_created, retired, uuid, `password`, salt) VALUES (@EIP_PERSON_ID, 'service-account-eip', 'service-account-eip', 1, NOW(), 0, '7fcd946f-472e-40c8-baa1-bdfc792bfb58', MD5(RAND()), MD5(RAND()));
+            select @EIP_USER_ID := null;
+            select @EIP_USER_ID := user_id from users where uuid = "7fcd946f-472e-40c8-baa1-bdfc792bfb58";
+
+            INSERT INTO provider(person_id, identifier, creator, date_created, uuid) values(@EIP_PERSON_ID, 'service-account-eip', 1, NOW(), '9975e5eb-c31b-4ec1-b67d-69a9987a4033');
+
+            INSERT INTO user_role VALUES (@EIP_USER_ID, "System developer");
+            INSERT INTO user_role VALUES (@EIP_USER_ID, "Provider");
+        ]]>
+        </sql>
+    </changeSet>
+
+    <changeSet id="grant_erp_billing_read_20260821" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="HALT">
+            <and>
+                <sqlCheck expectedResult="1">
+                    SELECT COUNT(*) FROM role WHERE role = 'Authenticated'
+                </sqlCheck>
+                <sqlCheck expectedResult="1">
+                    SELECT COUNT(*) FROM privilege WHERE privilege = 'Get ERP objects'
+                </sqlCheck>
+            </and>
+        </preConditions>
+        <sql>
+            INSERT IGNORE INTO role_privilege (role, privilege)
+            VALUES ('Authenticated', 'Get ERP objects');
+        </sql>
+    </changeSet>
+
+    <changeSet id="scope_patient_financial_status_20260821" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="HALT">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM privilege WHERE privilege = 'View Patient Financial Status'
+            </sqlCheck>
+        </preConditions>
+        <sql><![CDATA[
+            DELETE FROM role_privilege
+            WHERE role = 'Authenticated' AND privilege = 'Get ERP objects';
+            INSERT IGNORE INTO role (role, description, uuid)
+            VALUES ('Financial Status Viewer', 'Read-only patient and visit financial status', 'ca2d8c72-b9c0-4a2e-a6a5-b663e71dc852');
+            INSERT IGNORE INTO role_privilege (role, privilege)
+            VALUES ('Financial Status Viewer', 'View Patient Financial Status');
+            INSERT IGNORE INTO role_role (parent_role, child_role)
+            VALUES ('Provider', 'Financial Status Viewer');
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="seed_prescribing_clinician_provider_role_20260825" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="HALT">
+            <tableExists tableName="provider_role" />
+        </preConditions>
+        <sql><![CDATA[
+            INSERT INTO provider_role (name, description, creator, date_created, retired, uuid)
+            SELECT 'Prescribing Clinician',
+                   'Provider eligible for selection as the prescribing clinician in O3',
+                   1, NOW(), 0, '7d68b81d-aa2f-5fd6-a24b-d1dca6a64ac9'
+            WHERE NOT EXISTS (
+                SELECT 1 FROM provider_role
+                WHERE uuid = '7d68b81d-aa2f-5fd6-a24b-d1dca6a64ac9'
+            );
+
+            UPDATE provider_role
+            SET name = 'Prescribing Clinician',
+                description = 'Provider eligible for selection as the prescribing clinician in O3',
+                retired = 0,
+                retired_by = NULL,
+                date_retired = NULL,
+                retire_reason = NULL
+            WHERE uuid = '7d68b81d-aa2f-5fd6-a24b-d1dca6a64ac9';
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0018-stop-deprecated-stock-schedulers-20260902" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="HALT">
+            <and>
+                <tableExists tableName="scheduler_task_config" />
+                <columnExists tableName="scheduler_task_config" columnName="uuid" />
+                <columnExists tableName="scheduler_task_config" columnName="schedulable_class" />
+                <columnExists tableName="scheduler_task_config" columnName="start_on_startup" />
+                <columnExists tableName="scheduler_task_config" columnName="started" />
+            </and>
+        </preConditions>
+        <comment>Preserve Stock Management scheduler rows while preventing every deprecated stock job from running.</comment>
+        <sql><![CDATA[
+            UPDATE scheduler_task_config
+            SET start_on_startup = 0,
+                started = 0
+            WHERE uuid IN (
+                '5a0b041a-5796-11ed-a495-00155dc81c72',
+                '911fc382-5797-11ed-a495-00155dc81c72',
+                '73eb1d31-6e5e-11ed-9a5b-00155db5005a'
+            )
+            OR schedulable_class IN (
+                'org.openmrs.module.stockmanagement.api.jobs.StockRuleEvaluationJob',
+                'org.openmrs.module.stockmanagement.api.jobs.StockBatchExpiryJob',
+                'org.openmrs.module.stockmanagement.api.jobs.AsyncTasksBatchJob'
+            );
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0018-stop-deprecated-stock-schedulers-after-deassembly-20260905" author="srx" dbms="mysql,mariadb" runAlways="true">
+        <preConditions onFail="HALT">
+            <and>
+                <tableExists tableName="scheduler_task_config" />
+                <columnExists tableName="scheduler_task_config" columnName="schedulable_class" />
+                <columnExists tableName="scheduler_task_config" columnName="start_on_startup" />
+                <columnExists tableName="scheduler_task_config" columnName="started" />
+                <columnExists tableName="scheduler_task_config" columnName="changed_by" />
+                <columnExists tableName="scheduler_task_config" columnName="date_changed" />
+            </and>
+        </preConditions>
+        <comment>Disable every retained Stock Management scheduler after removing the module, including after a compatible predecessor is selected and the identical final release is reactivated.</comment>
+        <sql><![CDATA[
+            UPDATE scheduler_task_config
+            SET start_on_startup = 0,
+                started = 0,
+                changed_by = 1,
+                date_changed = NOW()
+            WHERE schedulable_class LIKE 'org.openmrs.module.stockmanagement.api.jobs.%'
+              AND (start_on_startup <> 0 OR started <> 0);
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0018-medication-dispense-millisecond-version-20260903" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="HALT">
+            <and>
+                <tableExists tableName="medication_dispense" />
+                <columnExists tableName="medication_dispense" columnName="date_created" />
+                <columnExists tableName="medication_dispense" columnName="date_changed" />
+            </and>
+        </preConditions>
+        <comment>Preserve millisecond audit precision so FHIR meta.versionId is a monotonic clinical fulfillment version.</comment>
+        <sql><![CDATA[
+            ALTER TABLE medication_dispense
+                MODIFY date_created DATETIME(3) NOT NULL,
+                MODIFY date_changed DATETIME(3) NULL;
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0020-cold-location-prerequisites-20260923" author="srx" dbms="mysql,mariadb">
+        <comment>
+            Initializer runs this Liquibase domain before its location-tag,
+            attribute-type and location domains, so on an empty database the
+            Reference Application rows the hospital inventory below requires do
+            not exist yet (HIS-0020-D-202). Insert each one bare, by the UUID its
+            content file owns, only where it is absent; the later domains then
+            fill and own them exactly as on a retained database. Nothing
+            existing is updated.
+        </comment>
+        <sql splitStatements="true" stripComments="true"><![CDATA[
+            INSERT INTO location_tag (name, description, creator, date_created, retired, uuid)
+            SELECT seed.n, seed.n, 1, NOW(), 0, seed.u FROM (
+                SELECT 'Login Location' AS n, 'b8bbf83e-645f-451f-8efe-a0db56f09676' AS u
+                UNION ALL SELECT 'Admission Location', 'f5b9737b-14d5-402b-8475-dd558808e172'
+                UNION ALL SELECT 'Transfer Location', '9783aba6-df7b-4969-be6e-1e03e7a08965'
+            ) seed
+            WHERE NOT EXISTS (SELECT 1 FROM location_tag existing WHERE existing.name = seed.n OR existing.uuid = seed.u);
+
+            INSERT INTO location_attribute_type
+                (name, description, datatype, min_occurs, max_occurs, creator, date_created, retired, uuid)
+            SELECT 'Arabic location name', 'Required Arabic display name for this location',
+                   'org.openmrs.customdatatype.datatype.FreeTextDatatype', 0, 1, 1, NOW(), 0,
+                   '1d61cab9-ebec-453f-b825-972098ab4272'
+            FROM DUAL
+            WHERE NOT EXISTS (SELECT 1 FROM location_attribute_type
+                              WHERE uuid = '1d61cab9-ebec-453f-b825-972098ab4272');
+
+            INSERT INTO location (name, description, creator, date_created, retired, uuid)
+            SELECT 'SEKMET Demo Hospital', 'SEKMET demonstration hospital', 1, NOW(), 0,
+                   'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+            FROM DUAL
+            WHERE NOT EXISTS (SELECT 1 FROM location WHERE uuid = 'f47ac10b-58cc-4372-a567-0e02b2c3d479');
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0025-retire-reference-locations-20260923" author="srx" runAlways="true">
+        <comment>
+            Sign-in offered sixty-three login locations. Fifty were Site 1 to Site 50,
+            reference rows carried in from the Ozone demonstration deployment, and six
+            locations in this hospital have beds. A nurse choosing one of the others
+            reached a ward with nothing in it, which is a correctness problem and not
+            only a cosmetic one: the session location is stamped onto dispensing
+            records and scopes the ward.
+
+            These rows are retired, never deleted. Between them they carry real
+            reference encounters, visits and observations, and deleting the locations
+            would orphan those rows; retiring removes them from every picker and
+            preserves the references. The login and visit tags are withdrawn in the
+            same step so a retired row cannot reappear in the sign-in list.
+
+            This converges on every startup rather than running once. Every
+            statement is idempotent - the inserts are guarded by NOT EXISTS, the
+            retirement by retired = 0, the rename by the name it replaces, and the
+            tag map by INSERT IGNORE - so re-running changes nothing once the
+            intended state holds. Running once would mean that any later
+            reintroduction of these rows, by a data load or a restore from a
+            backup older than this changeset, would stand permanently: Liquibase
+            records the change as executed and would never apply it again.
+
+            Unknown Location is an OpenMRS core default and is deliberately untouched.
+            Outpatient Clinic, Community Outreach, Main Pharmacy and Main Store are
+            this hospital's own locations and are declared in hospital-locations.csv
+            rather than retired.
+        </comment>
+        <sql splitStatements="true" stripComments="true"><![CDATA[
+            -- Five of this hospital's own locations were never declared by any
+            -- seed: the hospital root itself, which every top-level SEKMET
+            -- location names as its parent, and four standing facilities. Two of
+            -- them - the pharmacy and the store - are consumed across applications
+            -- by contracts/hospital-finance.yaml and the Odoo stock mapping, so
+            -- their absence from the declaration was a real gap rather than an
+            -- omission of convenience. The published seed CSV is immutable, so
+            -- they are declared here.
+            INSERT INTO location_tag (name, description, creator, date_created, retired, uuid)
+            SELECT * FROM (
+                SELECT 'Facility Location' AS n, 'Facility Location' AS d, 1 AS c, NOW() AS t, 0 AS r, 'a2327745-2970-4752-ac8a-dd0ba131f40e' AS u
+                UNION ALL SELECT 'Queue Location', 'Queue Location', 1, NOW(), 0, '677b133d-a2af-11f1-a928-2e68c10219f0'
+                UNION ALL SELECT 'Main Pharmacy', 'Main pharmacy location.', 1, NOW(), 0, '89a80c4d-2899-11ed-bdcb-507b9dea1806'
+                UNION ALL SELECT 'Main Store', 'A location which is the main facility stock holding area.', 1, NOW(), 0, 'e539ebca-2899-11ed-bdcb-507b9dea1806'
+                UNION ALL SELECT 'Visit Location', 'A location where a patient may have a visit', 1, NOW(), 0, 'e2a1b3c4-d5e6-7890-1abc-def234567890'
+            ) seed
+            -- The name is the tag's unique key: on an empty database a module
+            -- (Queue) has already created its tag under its own UUID.
+            WHERE NOT EXISTS (SELECT 1 FROM location_tag existing WHERE existing.uuid = seed.u OR existing.name = seed.n);
+
+            INSERT INTO location (name, description, creator, date_created, retired, parent_location, uuid)
+            SELECT seed.n, seed.d, 1, NOW(), 0, NULL, seed.u FROM (
+                SELECT 'SEKMET Demo Hospital' AS n, 'SEKMET demonstration hospital' AS d, 'f47ac10b-58cc-4372-a567-0e02b2c3d479' AS u
+            ) seed
+            WHERE NOT EXISTS (SELECT 1 FROM location existing WHERE existing.uuid = seed.u);
+
+            INSERT INTO location (name, description, creator, date_created, retired, parent_location, uuid)
+            SELECT seed.n, seed.d, 1, NOW(), 0, root.location_id, seed.u
+            FROM (
+                SELECT 'Outpatient Clinic' AS n, 'Outpatient clinic' AS d, '44c3efb0-2583-4c80-a79e-1f756a03c0a1' AS u
+                UNION ALL SELECT 'Main Pharmacy', 'Main pharmacy', '7f65d926-57d6-4402-ae10-a5b3bcbf7986'
+                UNION ALL SELECT 'Main Store', 'Main store', '19dbe2c0-289d-11ed-bdcb-507b9dea1806'
+                UNION ALL SELECT 'Community Outreach', 'Community outreach', '1ce1b7d4-c865-4178-82b0-5932e51503d6'
+            ) seed
+            JOIN location root ON root.uuid = 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+            WHERE NOT EXISTS (SELECT 1 FROM location existing WHERE existing.uuid = seed.u);
+
+            INSERT IGNORE INTO location_tag_map (location_id, location_tag_id)
+            SELECT l.location_id, t.location_tag_id
+            FROM (
+                SELECT 'f47ac10b-58cc-4372-a567-0e02b2c3d479' AS lu, 'Visit Location' AS tn
+                UNION ALL SELECT '44c3efb0-2583-4c80-a79e-1f756a03c0a1', 'Appointment Location'
+                UNION ALL SELECT '44c3efb0-2583-4c80-a79e-1f756a03c0a1', 'Facility Location'
+                UNION ALL SELECT '44c3efb0-2583-4c80-a79e-1f756a03c0a1', 'Login Location'
+                UNION ALL SELECT '44c3efb0-2583-4c80-a79e-1f756a03c0a1', 'Queue Location'
+                UNION ALL SELECT '7f65d926-57d6-4402-ae10-a5b3bcbf7986', 'Main Pharmacy'
+                UNION ALL SELECT '19dbe2c0-289d-11ed-bdcb-507b9dea1806', 'Main Store'
+                UNION ALL SELECT '1ce1b7d4-c865-4178-82b0-5932e51503d6', 'Login Location'
+                UNION ALL SELECT '1ce1b7d4-c865-4178-82b0-5932e51503d6', 'Visit Location'
+            ) seed
+            JOIN location l ON l.uuid = seed.lu
+            JOIN location_tag t ON t.name = seed.tn;
+
+            UPDATE location
+               SET name = 'SEKMET Demo Hospital',
+                   description = 'SEKMET demonstration hospital'
+             WHERE uuid = 'f47ac10b-58cc-4372-a567-0e02b2c3d479'
+               AND name = 'Ubuntu Hospital';
+
+            DELETE map FROM location_tag_map map
+              JOIN location l ON l.location_id = map.location_id
+             WHERE l.name REGEXP '^Site [0-9]+$'
+                OR l.name IN ('Ward 1', 'Ward 2', 'Ward 3', 'Mobile Clinic', 'Inpatient Ward');
+
+            UPDATE location
+               SET retired = 1,
+                   retired_by = 1,
+                   date_retired = NOW(),
+                   retire_reason = 'Ozone reference data; not a SEKMET location'
+             WHERE retired = 0
+               AND (name REGEXP '^Site [0-9]+$'
+                    OR name IN ('Ward 1', 'Ward 2', 'Ward 3', 'Mobile Clinic', 'Inpatient Ward'));
+        ]]></sql>
+    </changeSet>
+
+    <changeSet id="his0031-create-service-account-sekmet-partner-20260923" author="srx" dbms="mysql,mariadb">
+        <preConditions onFail="MARK_RAN" onError="HALT">
+            <and>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM person WHERE uuid = 'e0c13030-cda8-4e64-a7a9-8d8077bc0bd9'
+                </sqlCheck>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM users WHERE uuid = '6b8d57fe-a846-4a08-b81d-77edd4f211cb' OR username = 'service-account-sekmet-partner'
+                </sqlCheck>
+                <sqlCheck expectedResult="0">
+                    SELECT COUNT(*) FROM person_name WHERE uuid = '9fcdac35-d95c-4d65-a3b4-4cf3fd4a0191'
+                </sqlCheck>
+            </and>
+        </preConditions>
+        <comment>
+            The external FHIR verifier's own identity (HIS-0031 D4). OpenMRS resolves
+            every bearer token to the existing user named by preferred_username and
+            creates none for a service account, so the user the Keycloak client
+            sekmet-partner authenticates as must exist before its first token.
+
+            Initializer runs Liquibase before the roles domain, so the role row the
+            user_role foreign key needs is inserted here bare. roles.csv owns that
+            role's description and its read-only privileges by the same UUID.
+
+            Additive only: nothing existing is updated or deleted.
+        </comment>
+        <sql><![CDATA[
+            INSERT IGNORE INTO role (role, description, uuid) VALUES ('FHIR Partner Read', 'External FHIR R4 verifier identity (HIS-0031)', 'f5c1fab9-0f71-4bda-8c9a-4e2661b9b383');
+
+            INSERT INTO person (gender, dead, creator, date_created, voided, uuid) VALUES ('U', 0, 1, NOW(), 0, 'e0c13030-cda8-4e64-a7a9-8d8077bc0bd9');
+            SELECT @PARTNER_PERSON_ID := NULL;
+            SELECT @PARTNER_PERSON_ID := person_id FROM person WHERE uuid = 'e0c13030-cda8-4e64-a7a9-8d8077bc0bd9';
+
+            INSERT INTO person_name (preferred, person_id, given_name, family_name, creator, date_created, voided, uuid) VALUES (1, @PARTNER_PERSON_ID, 'FHIR', 'Partner', 1, NOW(), 0, '9fcdac35-d95c-4d65-a3b4-4cf3fd4a0191');
+
+            INSERT INTO users (person_id, system_id, username, creator, date_created, retired, uuid, `password`, salt) VALUES (@PARTNER_PERSON_ID, 'service-account-sekmet-partner', 'service-account-sekmet-partner', 1, NOW(), 0, '6b8d57fe-a846-4a08-b81d-77edd4f211cb', SHA2(UUID(), 512), SHA2(UUID(), 512));
+            SELECT @PARTNER_USER_ID := NULL;
+            SELECT @PARTNER_USER_ID := user_id FROM users WHERE uuid = '6b8d57fe-a846-4a08-b81d-77edd4f211cb';
+
+            INSERT INTO user_role (user_id, role) VALUES (@PARTNER_USER_ID, 'FHIR Partner Read');
+        ]]>
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ozone_config_settings" model="res.config.settings">
+        <field name="group_uom" eval="True"/>
+        <field name="group_product_pricelist" eval="True"/>
+        <field name="product_pricelist_setting">advanced</field>
+        <field name="default_invoice_policy">order</field>
+        <field name="group_stock_multi_locations" eval="True"/>
+        <field name="group_stock_adv_location" eval="True"/>
+    </record>
+    <function model="res.config.settings" name="execute">
+        <value model="res.config.settings"
+               search="[('id', '=', ref('ozone_config_settings'))]"/>
+    </function>
+
+    <!-- Validate and close native onboarding panels (data is already initialized via EIP and Initializer) -->
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'account.onboarding_onboarding_step_company_data'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'account.onboarding_onboarding_step_base_document_layout'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'account.onboarding_onboarding_step_bank_account'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'account.onboarding_onboarding_step_chart_of_accounts'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'account.onboarding_onboarding_step_default_taxes'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'sale.onboarding_onboarding_step_sale_order_confirmation'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'sale.onboarding_onboarding_step_sample_quotation'"/>
+    </function>
+    <function model="onboarding.onboarding.step" name="action_validate_step">
+        <value eval="'calendar.onboarding_onboarding_step_setup_calendar_integration'"/>
+    </function>
+
+    <function model="onboarding.onboarding" name="action_close_panel">
+        <value eval="'account.onboarding_onboarding_account_dashboard'"/>
+    </function>
+    <function model="onboarding.onboarding" name="action_close_panel">
+        <value eval="'account.onboarding_onboarding_account_invoice'"/>
+    </function>
+    <function model="onboarding.onboarding" name="action_close_panel">
+        <value eval="'sale.onboarding_onboarding_sale_quotation'"/>
+    </function>
+    <function model="onboarding.onboarding" name="action_close_panel">
+        <value eval="'calendar.onboarding_onboarding_calendar'"/>
+    </function>
+
+    <!-- Silence OdooBot automated chat popups -->
+    <function model="res.users" name="write">
+        <value model="res.users" search="[]"/>
+        <value eval="{'odoobot_state': 'disabled'}"/>
+    </function>
+    <record id="default_res_users_odoobot_state" model="ir.default">
+        <field name="field_id" search="[('model', '=', 'res.users'), ('name', '=', 'odoobot_state')]"/>
+        <field name="json_value">"disabled"</field>
+    </record>
+
+    <!-- Disable Odoo's phone-home publisher/update-notification cron: it sends
+         hospital usage stats and contact details to Odoo S.A. and posts
+         upsell messages into Discuss as OdooBot. -->
+    <record id="mail.ir_cron_module_update_notification" model="ir.cron">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Mark interactive web tours as consumed -->
+    <function model="web_tour.tour" name="consume">
+        <value eval="['account_tour']"/>
+    </function>
+
+    <!-- Clean hr_expense empty state by replacing mobile app download ads with neutral text -->
+    <record id="hr_expense.hr_expense_actions_my_all" model="ir.actions.act_window">
+        <field name="help"><![CDATA[<p class="o_view_nocontent_smiling_face">
+            Create a new expense
+        </p>]]></field>
+    </record>
+</odoo>

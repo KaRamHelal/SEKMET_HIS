@@ -1,0 +1,24 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+// An inline editing panel inside the Clinics & schedules workspace.
+.panel {
+  border: 1px solid $ui-03;
+  padding: layout.$spacing-05;
+}
+
+.panelTitle {
+  @include type.type-style('heading-compact-01');
+}
+
+.panelButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: layout.$spacing-03;
+
+  :global(.cds--btn) {
+    max-width: none;
+  }
+}

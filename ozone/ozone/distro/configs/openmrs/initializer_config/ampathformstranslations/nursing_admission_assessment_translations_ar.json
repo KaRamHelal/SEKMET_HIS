@@ -1,0 +1,18 @@
+{
+  "uuid": "7c1284a1-5f21-49b2-8c11-9a45e0fa8002",
+  "form": "Nursing Admission Assessment",
+  "form_name_translation": "تقييم التمريض عند الدخول",
+  "description": "Arabic translations for Nursing Admission Assessment",
+  "language": "ar",
+  "translations": {
+    "Admission Assessment": "تقييم الدخول",
+    "Admission Safety & Risks": "سلامة ومخاطر الدخول",
+    "Allergies Reconciled": "تمت مراجعة وتأكيد الحساسية",
+    "Fall Risk Score": "مقياس خطر السقوط",
+    "Pressure Ulcer Risk (Braden Score)": "مقياس خطر قرح الفراش (برادن)",
+    "Clinical Assessment Narrative": "التقرير التقييمي السريري",
+    "Nursing Admission Narrative Note": "ملاحظات التمريض السريرية عند الدخول",
+    "Yes": "نعم",
+    "No": "لا"
+  }
+}

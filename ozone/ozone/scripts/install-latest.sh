@@ -1,0 +1,1 @@
+install-stable.sh

@@ -1,0 +1,26 @@
+# Loaded by deploy/srx-compose.sh only when ENABLE_ORTHANC=true. Keeping the
+# optional server block out of the base proxy means the disabled PACS hostname
+# reaches nginx's rejecting default virtual host instead of a dead upstream.
+services:
+  # These values are consumed by the existing one-shot renderer. Keeping the
+  # complete Orthanc-only substitution surface in this enabled overlay avoids
+  # leaking PACS secrets or unresolved launcher values into Orthanc-off mode.
+  env-substitution:
+    environment:
+      ORTHANC_HOSTNAME: ${ORTHANC_HOSTNAME}
+      ORTHANC_ACCEPTED_HOSTNAME: ${ORTHANC_ACCEPTED_HOSTNAME}
+
+  # The launcher renders the Radiology card server-side, so the portal needs the
+  # same addresses. Supplying them only here is what makes the card unavailable
+  # rather than a dead link when PACS is off.
+  sekmet-authority:
+    environment:
+      ORTHANC_HOSTNAME: ${ORTHANC_HOSTNAME}
+      ORTHANC_ACCEPTED_HOSTNAME: ${ORTHANC_ACCEPTED_HOSTNAME}
+
+  proxy:
+    environment:
+      ORTHANC_HOSTNAME: ${ORTHANC_HOSTNAME}
+      ORTHANC_ACCEPTED_HOSTNAME: ${ORTHANC_ACCEPTED_HOSTNAME}
+    volumes:
+      - ${DISTRO_PATH}/srx-runtime/orthanc/zz-orthanc.conf.template:/etc/nginx/templates/zz-orthanc.conf.template:ro

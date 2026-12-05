@@ -1,0 +1,35 @@
+{
+  "authority": "HIS-0016 D1-D10, decision 0018, and HIS-0018 D11-D13",
+  "documentation": [
+    "docs/architecture/sekmet-authority.md",
+    "docs/operations/sekmet-authority.md",
+    "docs/decisions/0017-sekmet-authority-native-organization.md",
+    "docs/decisions/0018-golden-rc2-authentication-and-recovery.md",
+    "docs/architecture/srx-openmrs-module-standard.md"
+  ],
+  "files": [
+    "access-models.json",
+    "applications.json",
+    "inventory/internal-services.lock.json",
+    "inventory/keycloak.lock.json",
+    "inventory/launcher.lock.json",
+    "inventory/odoo-native.lock.json",
+    "inventory/odoo.lock.json",
+    "inventory/openbao.lock.json",
+    "inventory/openmrs-native.lock.json",
+    "inventory/openmrs.lock.json",
+    "inventory/orthanc-native.lock.json",
+    "inventory/orthanc.lock.json",
+    "inventory/sekmet-authority.lock.json",
+    "inventory/senaite-native.lock.json",
+    "inventory/senaite.lock.json",
+    "inventory/superset-native.lock.json",
+    "inventory/superset.lock.json",
+    "module-specialties.json",
+    "schema.json",
+    "touchpoints.json"
+  ],
+  "manifestId": "sekmet-iam",
+  "schemaVersion": 3,
+  "status": "active"
+}

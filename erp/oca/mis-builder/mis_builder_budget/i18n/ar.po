@@ -1,0 +1,394 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * mis_builder_budget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SEKMET HIS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-29 22:17+0300\n"
+"PO-Revision-Date: 2026-08-29 19:00+0000\n"
+"Last-Translator: SEKMET Contributors\n"
+"Language: ar\n"
+"Language-Team: Arabic\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: mis_builder_budget
+msgid "#Technical field: Budget Company"
+msgstr "#حقل تقني: شركة الموازنة"
+
+#. module: mis_builder_budget
+#. odoo-python
+#: code:addons/mis_builder_budget/models/mis_budget_item_abstract.py
+#, python-format
+msgid "%(rec_name)s is not within budget %(budget_name)s date range."
+msgstr "التاريخ في %(rec_name)s خارج النطاق الزمني للموازنة %(budget_name)s."
+
+#. module: mis_builder_budget
+#. odoo-python
+#: code:addons/mis_builder_budget/models/mis_budget_item_abstract.py
+#, python-format
+msgid "%(rec_name)s overlaps %(res_name)s in budget %(budget_name)s"
+msgstr "يتداخل %(rec_name)s مع %(res_name)s في الموازنة %(budget_name)s"
+
+#. module: mis_builder_budget
+#. odoo-python
+#: code:addons/mis_builder_budget/models/mis_budget_abstract.py
+#, python-format
+msgid "%s (copy)"
+msgstr "%s (نسخة)"
+
+#. module: mis_builder_budget
+#. odoo-python
+#: code:addons/mis_builder_budget/models/mis_budget_item_abstract.py
+#, python-format
+msgid "%s start date must not be after end date"
+msgstr "يجب ألا يكون تاريخ بدء %s بعد تاريخ الانتهاء"
+
+#. module: mis_builder_budget
+msgid "Account"
+msgstr "الحساب "
+
+#. module: mis_builder_budget
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: mis_builder_budget
+msgid "Active"
+msgstr "نشط"
+
+#. module: mis_builder_budget
+msgid ""
+"Actuals: current data, from accounting and other queries.\n"
+"Actuals (alternative): current data from an alternative source (eg a database view "
+"providing look-alike account move lines).\n"
+"Sum columns: summation (+/-) of other columns.\n"
+"Compare to column: compare to other column.\n"
+msgstr ""
+"القيم الفعلية: البيانات الحالية من المحاسبة والاستعلامات الأخرى.\n"
+"القيم الفعلية (مصدر بديل): البيانات الحالية من مصدر بديل، مثل عرض قاعدة بيانات يوفر "
+"بنوداً مماثلة لقيود الحسابات.\n"
+"أعمدة المجموع: جمع (+/-) الأعمدة الأخرى.\n"
+"المقارنة بعمود: مقارنة بعمود آخر.\n"
+
+#. module: mis_builder_budget
+msgid "Allow Items Overlap"
+msgstr "السماح بتداخل البنود"
+
+#. module: mis_builder_budget
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: mis_builder_budget
+msgid "Analytic Distribution"
+msgstr "التوزيع التحليلي"
+
+#. module: mis_builder_budget
+msgid "Analytic Distribution Search"
+msgstr "بحث التوزيع التحليلي"
+
+#. module: mis_builder_budget
+msgid "Analytic Precision"
+msgstr "الدقة التحليلية "
+
+#. module: mis_builder_budget
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: mis_builder_budget
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: mis_builder_budget
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: mis_builder_budget
+msgid "Budget"
+msgstr "الموازنة"
+
+#. module: mis_builder_budget
+msgid "Budget Date From"
+msgstr "تاريخ بدء الموازنة"
+
+#. module: mis_builder_budget
+msgid "Budget Date To"
+msgstr "تاريخ انتهاء الموازنة"
+
+#. module: mis_builder_budget
+msgid "Budget by Account"
+msgstr "الموازنة حسب الحساب"
+
+#. module: mis_builder_budget
+msgid "Budget by KPI"
+msgstr "الموازنة حسب مؤشر الأداء"
+
+#. module: mis_builder_budget
+msgid "Budget items"
+msgstr "بنود الموازنة"
+
+#. module: mis_builder_budget
+msgid "Budgetable"
+msgstr "قابل للإدراج في الموازنة"
+
+#. module: mis_builder_budget
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: mis_builder_budget
+msgid "Cancelled"
+msgstr "تم الإلغاء "
+
+#. module: mis_builder_budget
+msgid "Company"
+msgstr "الشركة "
+
+#. module: mis_builder_budget
+msgid "Company Currency"
+msgstr "عملة الشركة "
+
+#. module: mis_builder_budget
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: mis_builder_budget
+msgid "Confirmed"
+msgstr "تم التأكيد "
+
+#. module: mis_builder_budget
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: mis_builder_budget
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: mis_builder_budget
+msgid "Credit"
+msgstr "الدائن"
+
+#. module: mis_builder_budget
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mis_builder_budget
+msgid "Date range"
+msgstr "النطاق الزمني"
+
+#. module: mis_builder_budget
+msgid "Debit"
+msgstr "المدين"
+
+#. module: mis_builder_budget
+msgid "Description"
+msgstr "الوصف"
+
+#. module: mis_builder_budget
+msgid "Display Name"
+msgstr "اسم العرض "
+
+#. module: mis_builder_budget
+msgid "Distribution Analytic Account"
+msgstr "حساب التوزيع التحليلي "
+
+#. module: mis_builder_budget
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mis_builder_budget
+msgid "Dummy field that adapts searches on date to searches on date_from/date_to."
+msgstr "حقل تقني يحوّل البحث بالتاريخ إلى بحث في date_from وdate_to."
+
+#. module: mis_builder_budget
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: mis_builder_budget
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء) "
+
+#. module: mis_builder_budget
+msgid "From"
+msgstr "من"
+
+#. module: mis_builder_budget
+msgid "Has Message"
+msgstr "يحتوي على رسالة "
+
+#. module: mis_builder_budget
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: mis_builder_budget
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها. "
+
+#. module: mis_builder_budget
+msgid "If checked, overlap between budget items is allowed"
+msgstr "عند تحديده، يُسمح بالتداخل بين بنود الموازنة"
+
+#. module: mis_builder_budget
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: mis_builder_budget
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: mis_builder_budget
+msgid "Item"
+msgstr "العنصر "
+
+#. module: mis_builder_budget
+msgid "KPI"
+msgstr "المؤشرات الرئيسية للأداء "
+
+#. module: mis_builder_budget
+msgid "KPI Sequence"
+msgstr "ترتيب مؤشر الأداء"
+
+#. module: mis_builder_budget
+msgid "Label"
+msgstr "بطاقة عنوان"
+
+#. module: mis_builder_budget
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mis_builder_budget
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: mis_builder_budget
+msgid "MIS Budget (Abstract Base Class)"
+msgstr "موازنة التقارير الإدارية (فئة أساسية مجردة)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget Item (Abstract Base Class)"
+msgstr "بند موازنة التقارير الإدارية (فئة أساسية مجردة)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget Item (by Account)"
+msgstr "بند موازنة التقارير الإدارية (حسب الحساب)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget Item (by KPI)"
+msgstr "بند موازنة التقارير الإدارية (حسب مؤشر الأداء)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget Items (by KPIs)"
+msgstr "بنود موازنة التقارير الإدارية (حسب مؤشرات الأداء)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget Items (by accounts)"
+msgstr "بنود موازنة التقارير الإدارية (حسب الحسابات)"
+
+#. module: mis_builder_budget
+msgid "MIS Budget by Account"
+msgstr "موازنة التقارير الإدارية حسب الحساب"
+
+#. module: mis_builder_budget
+msgid "MIS Budget by KPI"
+msgstr "موازنة التقارير الإدارية حسب مؤشر الأداء"
+
+#. module: mis_builder_budget
+msgid "MIS Budgets (by KPIs)"
+msgstr "موازنات التقارير الإدارية (حسب مؤشرات الأداء)"
+
+#. module: mis_builder_budget
+msgid "MIS Budgets (by accounts)"
+msgstr "موازنات التقارير الإدارية (حسب الحسابات)"
+
+#. module: mis_builder_budget
+msgid "MIS Report Instance"
+msgstr "نسخة التقرير الإداري"
+
+#. module: mis_builder_budget
+msgid "MIS Report Instance Period"
+msgstr "فترة نسخة التقرير الإداري"
+
+#. module: mis_builder_budget
+msgid "MIS Report KPI"
+msgstr "مؤشر أداء التقرير الإداري"
+
+#. module: mis_builder_budget
+msgid "MIS Report KPI Expression"
+msgstr "صيغة مؤشر أداء التقرير الإداري"
+
+#. module: mis_builder_budget
+msgid "MIS Report Template"
+msgstr "قالب التقرير الإداري"
+
+#. module: mis_builder_budget
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: mis_builder_budget
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: mis_builder_budget
+msgid "Name"
+msgstr "الاسم"
+
+#. module: mis_builder_budget
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: mis_builder_budget
+msgid "Number of errors"
+msgstr "عدد الأخطاء "
+
+#. module: mis_builder_budget
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: mis_builder_budget
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: mis_builder_budget
+msgid "Set draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: mis_builder_budget
+msgid "Source"
+msgstr "المصدر"
+
+#. module: mis_builder_budget
+msgid "State"
+msgstr "الولاية "
+
+#. module: mis_builder_budget
+msgid "Sub-KPI Sequence"
+msgstr "ترتيب مؤشر الأداء الفرعي"
+
+#. module: mis_builder_budget
+msgid "To"
+msgstr "إلى"
+
+#. module: mis_builder_budget
+msgid "Utility field to express amount currency"
+msgstr "حقل مساعد للتعبير عن عملة المبلغ"
+
+#. module: mis_builder_budget
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني "
+
+#. module: mis_builder_budget
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني "
+
+#. module: mis_builder_budget
+msgid "Wrong credit or debit value in budget item! Credit and debit should be positive."
+msgstr "قيمة المدين أو الدائن في بند الموازنة غير صحيحة. يجب أن تكون القيمتان موجبتين."
+
+#. module: mis_builder_budget
+msgid "Wrong credit or debit value in budget item! Credit or debit should be zero."
+msgstr "قيمة المدين أو الدائن في بند الموازنة غير صحيحة. يجب أن تكون إحدى القيمتين صفراً."
+

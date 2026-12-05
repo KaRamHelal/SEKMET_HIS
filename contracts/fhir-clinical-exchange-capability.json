@@ -1,0 +1,1099 @@
+{
+  "schemaVersion": 1,
+  "name": "SEKMET FHIR R4 Clinical Exchange published capability surface",
+  "owner": "docs/architecture/fhir/clinical-exchange-profile.md",
+  "profile": "docs/architecture/fhir/clinical-exchange-profile.md",
+  "baseUrl": "https://sekmet-clinical.example.org/openmrs/ws/fhir2/R4",
+  "normalizer": "tools/fhir-validator/capability-surface.jq",
+  "consumer": "tools/fhir-validator/fhir-validate.sh (drift fails the run)",
+  "supportedScope": {
+    "resources": [
+      "Condition",
+      "DiagnosticReport",
+      "Encounter",
+      "Location",
+      "MedicationRequest",
+      "Observation",
+      "Patient",
+      "Practitioner",
+      "Procedure",
+      "ServiceRequest"
+    ],
+    "interactions": [
+      "read",
+      "search-type"
+    ],
+    "note": "The v1 profile supports read and search only on these resources. Everything else in 'surface' is reachable by a credential that can reach the base URL, and is published so no client is misled, but is not supported scope."
+  },
+  "surface": {
+    "fhirVersion": "4.0.1",
+    "formats": [
+      "application/fhir+json",
+      "application/fhir+xml",
+      "json",
+      "xml"
+    ],
+    "resources": [
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "AllergyIntolerance:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "category",
+            "type": "token"
+          },
+          {
+            "name": "clinical-status",
+            "type": "token"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "manifestation",
+            "type": "token"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "severity",
+            "type": "token"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "AllergyIntolerance"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "subject",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "CarePlan"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "Condition:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "category",
+            "type": "token"
+          },
+          {
+            "name": "clinical-status",
+            "type": "token"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "onset-age",
+            "type": "quantity"
+          },
+          {
+            "name": "onset-date",
+            "type": "date"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "recorded-date",
+            "type": "date"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Condition"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "DiagnosticReport:encounter",
+          "DiagnosticReport:patient",
+          "DiagnosticReport:result"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "based-on",
+            "type": "reference"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "encounter",
+            "type": "reference"
+          },
+          {
+            "name": "issued",
+            "type": "date"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "result",
+            "type": "reference"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "DiagnosticReport"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [
+          "encountersWithMedicationRequests",
+          "everything"
+        ],
+        "searchIncludes": [
+          "Encounter:location",
+          "Encounter:participant",
+          "Encounter:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_has",
+            "type": "string"
+          },
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "_tag",
+            "type": "token"
+          },
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "location",
+            "type": "reference"
+          },
+          {
+            "name": "participant",
+            "type": "reference"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          },
+          {
+            "name": "type",
+            "type": "token"
+          }
+        ],
+        "searchRevIncludes": [
+          "DiagnosticReport:encounter",
+          "MedicationDispense:prescription",
+          "MedicationRequest:encounter",
+          "Observation:encounter",
+          "ServiceRequest:encounter"
+        ],
+        "type": "Encounter"
+      },
+      {
+        "interactions": [
+          "read"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [],
+        "searchRevIncludes": [],
+        "type": "EpisodeOfCare"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*",
+          "Flag:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "category",
+            "type": "token"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Flag"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [
+          "members"
+        ],
+        "searchIncludes": [
+          "*",
+          "Group:managing-entity"
+        ],
+        "searchParams": [
+          {
+            "name": "managing-entity",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Group"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*",
+          "Immunization:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "patient",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Immunization"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "Location:partof"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "_tag",
+            "type": "token"
+          },
+          {
+            "name": "address-city",
+            "type": "string"
+          },
+          {
+            "name": "address-country",
+            "type": "string"
+          },
+          {
+            "name": "address-postalcode",
+            "type": "string"
+          },
+          {
+            "name": "address-state",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "partof",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [
+          "Encounter:location",
+          "Location:partof"
+        ],
+        "type": "Location"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "form",
+            "type": "token"
+          },
+          {
+            "name": "ingredient-code",
+            "type": "token"
+          }
+        ],
+        "searchRevIncludes": [
+          "MedicationDispense:prescription",
+          "MedicationRequest:medication"
+        ],
+        "type": "Medication"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "MedicationDispense:context",
+          "MedicationDispense:medication",
+          "MedicationDispense:patient",
+          "MedicationDispense:performer",
+          "MedicationDispense:prescription"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "context",
+            "type": "reference"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "prescription",
+            "type": "reference"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "MedicationDispense"
+      },
+      {
+        "interactions": [
+          "patch",
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "MedicationRequest:encounter",
+          "MedicationRequest:medication",
+          "MedicationRequest:patient",
+          "MedicationRequest:requester"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "encounter",
+            "type": "reference"
+          },
+          {
+            "name": "fulfillerStatus",
+            "type": "token"
+          },
+          {
+            "name": "medication",
+            "type": "reference"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "requester",
+            "type": "reference"
+          },
+          {
+            "name": "status",
+            "type": "token"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [
+          "MedicationDispense:prescription"
+        ],
+        "type": "MedicationRequest"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [
+          "lastn",
+          "lastn-encounters"
+        ],
+        "searchIncludes": [
+          "Observation:encounter",
+          "Observation:has-member",
+          "Observation:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "category",
+            "type": "token"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "encounter",
+            "type": "reference"
+          },
+          {
+            "name": "has-member",
+            "type": "reference"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          },
+          {
+            "name": "value-concept",
+            "type": "token"
+          },
+          {
+            "name": "value-date",
+            "type": "date"
+          },
+          {
+            "name": "value-quantity",
+            "type": "quantity"
+          },
+          {
+            "name": "value-string",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [
+          "DiagnosticReport:result",
+          "Observation:has-member"
+        ],
+        "type": "Observation"
+      },
+      {
+        "interactions": [
+          "read"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [],
+        "searchRevIncludes": [],
+        "type": "OperationDefinition"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [
+          "everything",
+          "openmrsPatients"
+        ],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "_has",
+            "type": "string"
+          },
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "address-city",
+            "type": "string"
+          },
+          {
+            "name": "address-country",
+            "type": "string"
+          },
+          {
+            "name": "address-postalcode",
+            "type": "string"
+          },
+          {
+            "name": "address-state",
+            "type": "string"
+          },
+          {
+            "name": "birthdate",
+            "type": "date"
+          },
+          {
+            "name": "death-date",
+            "type": "date"
+          },
+          {
+            "name": "deceased",
+            "type": "token"
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "gender",
+            "type": "token"
+          },
+          {
+            "name": "given",
+            "type": "string"
+          },
+          {
+            "name": "identifier",
+            "type": "token"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [
+          "AllergyIntolerance:patient",
+          "DiagnosticReport:patient",
+          "Encounter:patient",
+          "MedicationDispense:prescription",
+          "MedicationRequest:patient",
+          "Observation:patient",
+          "ServiceRequest:patient"
+        ],
+        "type": "Patient"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "Person:link:Patient",
+          "Person:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "address-city",
+            "type": "string"
+          },
+          {
+            "name": "address-country",
+            "type": "string"
+          },
+          {
+            "name": "address-postalcode",
+            "type": "string"
+          },
+          {
+            "name": "address-state",
+            "type": "string"
+          },
+          {
+            "name": "birthdate",
+            "type": "date"
+          },
+          {
+            "name": "gender",
+            "type": "token"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Person"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "status",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "PlanDefinition"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "address-city",
+            "type": "string"
+          },
+          {
+            "name": "address-country",
+            "type": "string"
+          },
+          {
+            "name": "address-postalcode",
+            "type": "string"
+          },
+          {
+            "name": "address-state",
+            "type": "string"
+          },
+          {
+            "name": "family",
+            "type": "string"
+          },
+          {
+            "name": "given",
+            "type": "string"
+          },
+          {
+            "name": "identifier",
+            "type": "token"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [
+          "Encounter:participant",
+          "MedicationDispense:prescription",
+          "MedicationRequest:requester",
+          "ServiceRequest:requester"
+        ],
+        "type": "Practitioner"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*",
+          "Procedure:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "patient",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Procedure"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "RelatedPerson:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "address-city",
+            "type": "string"
+          },
+          {
+            "name": "address-country",
+            "type": "string"
+          },
+          {
+            "name": "address-postalcode",
+            "type": "string"
+          },
+          {
+            "name": "address-state",
+            "type": "string"
+          },
+          {
+            "name": "birthdate",
+            "type": "date"
+          },
+          {
+            "name": "gender",
+            "type": "token"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "RelatedPerson"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "ServiceRequest:encounter",
+          "ServiceRequest:patient",
+          "ServiceRequest:requester"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "encounter",
+            "type": "reference"
+          },
+          {
+            "name": "occurrence",
+            "type": "date"
+          },
+          {
+            "name": "patient",
+            "type": "reference"
+          },
+          {
+            "name": "requester",
+            "type": "reference"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "ServiceRequest"
+      },
+      {
+        "interactions": [
+          "create",
+          "delete",
+          "patch",
+          "read",
+          "search-type",
+          "update"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "Task:based-on",
+          "Task:encounter",
+          "Task:owner",
+          "Task:patient"
+        ],
+        "searchParams": [
+          {
+            "name": "_id",
+            "type": "token"
+          },
+          {
+            "name": "_lastUpdated",
+            "type": "date"
+          },
+          {
+            "name": "based-on",
+            "type": "reference"
+          },
+          {
+            "name": "code",
+            "type": "token"
+          },
+          {
+            "name": "focus",
+            "type": "reference"
+          },
+          {
+            "name": "owner",
+            "type": "reference"
+          },
+          {
+            "name": "status",
+            "type": "token"
+          },
+          {
+            "name": "subject",
+            "type": "reference"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "Task"
+      },
+      {
+        "interactions": [
+          "read",
+          "search-type"
+        ],
+        "operations": [],
+        "searchIncludes": [
+          "*"
+        ],
+        "searchParams": [
+          {
+            "name": "title",
+            "type": "string"
+          }
+        ],
+        "searchRevIncludes": [],
+        "type": "ValueSet"
+      }
+    ],
+    "securityAdvertised": false
+  }
+}

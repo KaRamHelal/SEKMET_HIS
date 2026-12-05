@@ -1,0 +1,62 @@
+{
+  "name": "Emergency Triage",
+  "description": "Emergency department triage: presenting complaint and mode of arrival. Vitals are recorded in the vitals app and acuity is the queue-entry priority.",
+  "version": "1.0",
+  "published": true,
+  "retired": false,
+  "encounter": "Emergency Triage",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Triage",
+      "sections": [
+        {
+          "label": "Arrival",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Presenting complaint",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "CIEL:160531",
+                "rows": 3
+              },
+              "id": "presentingComplaint"
+            },
+            {
+              "label": "Mode of arrival",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "74d7904f-e775-46ec-8617-d8684f056aee",
+                "answers": [
+                  {
+                    "concept": "1def5b9b-7e66-4633-b0a6-ff34924694d6",
+                    "label": "Walk-in"
+                  },
+                  {
+                    "concept": "17194529-046c-4fb8-bbf4-59cd4eb83f34",
+                    "label": "Ambulance"
+                  },
+                  {
+                    "concept": "64613156-11a7-4b35-abb0-66976b35d277",
+                    "label": "Private vehicle"
+                  },
+                  {
+                    "concept": "c041558c-2de6-4feb-8b99-8d530c5c1fc5",
+                    "label": "Police"
+                  }
+                ]
+              },
+              "id": "modeOfArrival"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

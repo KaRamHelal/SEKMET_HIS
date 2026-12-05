@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Native physician speciality metadata that the OAuth2 login projection requires
+     (ozone/ozone/distro/configs/openmrs/initializer_config/attributetypes/clinical-specialities.csv). -->
+<dataset>
+	<provider_attribute_type provider_attribute_type_id="9001" name="primary_speciality"
+	                         description="Native Appointments Speciality UUID projected from physician account"
+	                         datatype="org.openmrs.customdatatype.datatype.RegexValidatedTextDatatype"
+	                         datatype_config="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+	                         min_occurs="0" max_occurs="1" creator="1" date_created="2005-01-01 00:00:00.0"
+	                         retired="false" uuid="0604a6de-75b4-58f9-ab99-170a740f2e4c"/>
+	<provider_attribute_type provider_attribute_type_id="9002" name="additional_specialities"
+	                         description="Native Appointments Speciality UUID projected from physician account"
+	                         datatype="org.openmrs.customdatatype.datatype.RegexValidatedTextDatatype"
+	                         datatype_config="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+	                         min_occurs="0" creator="1" date_created="2005-01-01 00:00:00.0"
+	                         retired="false" uuid="e0e01dba-3722-5f6e-b240-4505946e2116"/>
+</dataset>

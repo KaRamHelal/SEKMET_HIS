@@ -1,0 +1,36 @@
+Bind the shared login language to Flask-AppBuilder's native locale session
+
+Superset's ingress already receives only the canonical en/ar language through
+Accept-Language. Flask-AppBuilder 4.4.1 ignores that header and otherwise pins
+its own session locale to English. Use Superset's supported FLASK_APP_MUTATOR
+hook to populate the existing native locale session before every request.
+
+--- a/superset_config.py
++++ b/superset_config.py
+@@ -2,6 +2,7 @@
+ import os
+ from urllib.parse import quote_plus
+ from cachelib import RedisCache
++from flask import request, session
+ 
+ logger = logging.getLogger()
+ 
+@@ -20,6 +21,18 @@
+     "ar": {"flag": "sa", "name": "العربية"},
+ }
+ 
++def sync_shared_language():
++    language = request.accept_languages.best_match(LANGUAGES)
++    if language is not None and session.get("locale") != language:
++        session["locale"] = language
++
++
++def configure_shared_language(app):
++    app.before_request(sync_shared_language)
++
++
++FLASK_APP_MUTATOR = configure_shared_language
++
+ def password_from_env(url):
+     return os.getenv("ANALYTICS_DB_PASSWORD")
+ 

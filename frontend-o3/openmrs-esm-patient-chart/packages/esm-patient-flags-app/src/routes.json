@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json.openmrs.org/routes.schema.json",
+  "backendDependencies": {
+    "webservices.rest": ">=2.2.0"
+  },
+  "pages": [
+    {
+      "component": "flagsAdmin",
+      "route": "patient-flags-admin"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "patient-flags-risk-count",
+      "slot": "patient-info-slot",
+      "component": "flagsRiskCountExtension",
+      "order": 0,
+      "meta": {
+        "fullWidth": true
+      }
+    },
+    {
+      "name": "patient-flags-list",
+      "slot": "patient-chart-summary-dashboard-slot",
+      "component": "flagsListExtension",
+      "order": 0,
+      "meta": {
+        "fullWidth": true
+      }
+    },
+    {
+      "name": "patient-flags-admin-card-link",
+      "slot": "system-admin-page-card-link-slot",
+      "component": "flagsAdminCardLink"
+    }
+  ],
+  "modals": [
+    {
+      "name": "flag-form-modal",
+      "component": "flagFormModal"
+    },
+    {
+      "name": "flag-priority-form-modal",
+      "component": "flagPriorityFormModal"
+    },
+    {
+      "name": "flag-tag-form-modal",
+      "component": "flagTagFormModal"
+    },
+    {
+      "name": "delete-flag-item-modal",
+      "component": "deleteFlagItemModal"
+    },
+    {
+      "name": "flagged-patients-modal",
+      "component": "flaggedPatientsModal"
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "patient-flags-workspace",
+      "component": "patientFlagsWorkspace",
+      "window": "patient-flags"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "patient-flags",
+      "group": "patient-chart"
+    }
+  ]
+}

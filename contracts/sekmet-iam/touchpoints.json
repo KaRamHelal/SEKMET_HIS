@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "touchpoints": [
+    {
+      "id": "TP01",
+      "name": "Manifest validation",
+      "source": "contracts/sekmet-iam",
+      "hops": [
+        "tools/sekmet-iam.py validate"
+      ],
+      "consumer": "all projections",
+      "readback": "complete path index and semantic PASS",
+      "failure": "reject publication",
+      "rollback": "restore prior complete manifest revision"
+    },
+    {
+      "id": "TP02",
+      "name": "Portal operator authentication",
+      "source": "Keycloak sekmet-authority client",
+      "hops": [
+        "OIDC authorization code flow",
+        "server-side session"
+      ],
+      "consumer": "thin Authority portal",
+      "readback": "authenticated operator and native client role",
+      "failure": "deny portal",
+      "rollback": "disable client or portal route"
+    },
+    {
+      "id": "TP03",
+      "name": "Collection projection",
+      "source": "access-models.json",
+      "hops": [
+        "Keycloak group composites",
+        "client-role token claims"
+      ],
+      "consumer": "native application adapters",
+      "readback": "group membership plus effective client roles",
+      "failure": "leave user disabled or reject reconciliation",
+      "rollback": "restore previous group composites"
+    },
+    {
+      "id": "TP04",
+      "name": "OpenMRS login mapping",
+      "source": "clinical client roles",
+      "hops": [
+        "oauth2login role mapping",
+        "OpenMRS native roles"
+      ],
+      "consumer": "OpenMRS authorization",
+      "readback": "native user roles",
+      "failure": "reject login on unknown required role",
+      "rollback": "restore prior mapping and collection projection"
+    },
+    {
+      "id": "TP05",
+      "name": "OpenMRS effective closure",
+      "source": "OpenMRS native roles",
+      "hops": [
+        "inherited roles",
+        "native privileges"
+      ],
+      "consumer": "OpenMRS service and O3 UI",
+      "readback": "effective privilege closure",
+      "failure": "collection remains non-assignable",
+      "rollback": "restore prior Initializer role rows"
+    },
+    {
+      "id": "TP06",
+      "name": "OpenMRS native catalogue validation",
+      "source": "late Initializer roles.csv and installed native privileges",
+      "hops": [
+        "Initializer role import",
+        "dependency-ordered read-only OMOD startup validation",
+        "semantic PASS marker"
+      ],
+      "consumer": "OpenMRS module activation and release acceptance",
+      "readback": "started module, absent invented privileges and exact database closure",
+      "failure": "module activation fails without mutating roles, privileges or requests",
+      "rollback": "deploy the compatible prior exact release through deploy-release; never edit the database to satisfy validation"
+    },
+    {
+      "id": "TP07",
+      "name": "Odoo login mapping",
+      "source": "erp client roles",
+      "hops": [
+        "OIDC token",
+        "res.groups full_name resolution"
+      ],
+      "consumer": "Odoo native ACLs and screens",
+      "readback": "effective res.groups",
+      "failure": "reject login/assignment if any requested group is missing",
+      "rollback": "restore previous Keycloak group membership"
+    },
+    {
+      "id": "TP08",
+      "name": "Odoo effective closure",
+      "source": "res.groups",
+      "hops": [
+        "implied_ids",
+        "ACL and record rules",
+        "menus/actions"
+      ],
+      "consumer": "Odoo screens and operations",
+      "readback": "native effective group/menu probe",
+      "failure": "collection remains non-assignable",
+      "rollback": "restore prior collection definition"
+    },
+    {
+      "id": "TP09",
+      "name": "Odoo logout invalidation",
+      "source": "Keycloak session and role change",
+      "hops": [
+        "next login",
+        "native group replacement"
+      ],
+      "consumer": "Odoo session",
+      "readback": "new session reflects expected groups",
+      "failure": "disable login if urgent; ordinary convergence waits for next login",
+      "rollback": "restore membership"
+    },
+    {
+      "id": "TP10",
+      "name": "SENAITE login mapping",
+      "source": "lab client roles",
+      "hops": [
+        "ftw.oidcauth allowlist",
+        "Plone/SENAITE roles"
+      ],
+      "consumer": "SENAITE native permissions",
+      "readback": "native member roles",
+      "failure": "reject unknown requested role",
+      "rollback": "restore group membership"
+    },
+    {
+      "id": "TP11",
+      "name": "SENAITE workflow authority",
+      "source": "SENAITE role",
+      "hops": [
+        "native permission and workflow guards"
+      ],
+      "consumer": "lab manager, analyst and clerk workflows",
+      "readback": "role-specific workflow probes",
+      "failure": "collection remains non-assignable",
+      "rollback": "restore prior collection"
+    },
+    {
+      "id": "TP12",
+      "name": "Superset login mapping",
+      "source": "analytics client roles",
+      "hops": [
+        "SRX security manager allowlist",
+        "Superset native role"
+      ],
+      "consumer": "Superset authorization",
+      "readback": "native user roles",
+      "failure": "reject unknown requested role",
+      "rollback": "restore group membership"
+    },
+    {
+      "id": "TP13",
+      "name": "Superset viewer closure",
+      "source": "Gamma role",
+      "hops": [
+        "native permissions",
+        "dataset/dashboard access"
+      ],
+      "consumer": "analytics viewer",
+      "readback": "viewer can view approved dashboards and cannot administer",
+      "failure": "collection remains non-assignable",
+      "rollback": "remove viewer collection"
+    },
+    {
+      "id": "TP14",
+      "name": "Orthanc authorization projection",
+      "source": "active Orthanc native roles plus SEKMET human and machine IAM desired state",
+      "hops": [
+        "human collection or non-portal machine-principal assignment",
+        "Keycloak pacs client role",
+        "issuer-specific realm_access.roles claim projection",
+        "internal authorization service",
+        "Orthanc route permission"
+      ],
+      "consumer": "Orthanc Explorer 2, viewers, authenticated REST/DICOMweb ingress and the pinned eip-openmrs-orthanc poll",
+      "readback": "exact human or machine Keycloak role, exact issuer mapper and mounted native permission map",
+      "failure": "reject reconciliation or keep PACS/EIP unavailable",
+      "rollback": "restore or deproject the prior compatible role assignment without changing application roles or imaging state"
+    },
+    {
+      "id": "TP15",
+      "name": "User creation",
+      "source": "Authority clerk form",
+      "hops": [
+        "Keycloak Admin API create disabled user",
+        "temporary password",
+        "group memberships",
+        "readback",
+        "enable"
+      ],
+      "consumer": "Keycloak user store",
+      "readback": "exact user, credential-required-actions and group set",
+      "failure": "leave disabled and show one actionable error",
+      "rollback": "disable incomplete user and remove memberships"
+    },
+    {
+      "id": "TP16",
+      "name": "Local access model management",
+      "source": "approved supplied collections",
+      "hops": [
+        "portal validation",
+        "Keycloak local-access-model group composites"
+      ],
+      "consumer": "future logins",
+      "readback": "effective composite roles",
+      "failure": "reject raw or protected role references",
+      "rollback": "archive local model and restore prior composites"
+    },
+    {
+      "id": "TP17",
+      "name": "OpenBao secret materialization",
+      "source": "OpenBao",
+      "hops": [
+        "transient application.env",
+        "portal OIDC/service-account credentials"
+      ],
+      "consumer": "Authority service",
+      "readback": "secret contract without value disclosure",
+      "failure": "service stays unavailable",
+      "rollback": "restore prior secret version"
+    },
+    {
+      "id": "TP18",
+      "name": "Release and deployment serialization",
+      "source": "accepted exact main SHA",
+      "hops": [
+        "Arabic lane idle/success gate",
+        "VPS build candidate",
+        "lifecycle-owned deployment",
+        "module and retained-state convergence",
+        "proxy restart",
+        "provenance"
+      ],
+      "consumer": "development deployment",
+      "readback": "exact release manifest, service health and functional probes",
+      "failure": "do not debug Arabic failure; wait for its authorizer, or roll back only through the compatible Authority release",
+      "rollback": "use deploy-release for the compatible previous release manifest"
+    },
+    {
+      "id": "TP19",
+      "name": "Launcher navigation filtering",
+      "source": "contracts/sekmet-iam/applications.json launcher declaration and keycloakClientId",
+      "hops": [
+        "collection grants project to Keycloak client roles",
+        "portal OIDC session identifies the staff member",
+        "effective client roles resolved through the admin API",
+        "client ids joined to applications; one card per granted application"
+      ],
+      "consumer": "platform/sekmet-authority-portal/authority.py _apps",
+      "readback": "platform/sekmet-authority-portal/test_authority.py launcher derivation tests; a full-union profile must yield every declared card",
+      "failure": "omit the card; never grant or enforce application authorization from the launcher",
+      "rollback": "restore the previous application registry; the launcher holds no state of its own"
+    }
+  ]
+}

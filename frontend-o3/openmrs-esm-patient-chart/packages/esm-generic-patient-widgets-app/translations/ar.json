@@ -1,0 +1,10 @@
+{
+  "addEncounter": "إضافة مقابلة",
+  "date": "التاريخ",
+  "dateAndTime": "التاريخ والوقت",
+  "editabilityNote": "اضغط على ملاحظة لتعديلها",
+  "encounterType": "نوع اللقاء السريري",
+  "errorSavingObservation": "تعذر حفظ الملاحظة",
+  "noValue": "لا توجد قيمة",
+  "observationSaved": "تم حفظ الملاحظة بنجاح"
+}

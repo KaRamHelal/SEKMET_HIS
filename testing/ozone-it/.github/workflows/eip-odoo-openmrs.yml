@@ -1,0 +1,25 @@
+name: EIP Odoo OpenMRS Integration Tests
+
+on:
+  repository_dispatch:
+    types: [ eip-odoo-openmrs-it ]
+
+# Cancel a previous, still-running dispatch so the latest one wins (saves the long Ozone-stack run).
+# The `-dispatch-` token keeps this group distinct from the `maven-spotless-check` reusable
+# workflow's own group (`${{ github.workflow }}-<ref>`); an identical group would deadlock.
+concurrency:
+  group: ${{ github.workflow }}-dispatch-${{ github.event.client_payload.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spotless:
+    uses: mekomsolutions/shared-github-workflow/.github/workflows/maven-spotless-check.yml@main
+
+  validate:
+    needs: spotless
+    uses: mekomsolutions/shared-github-workflow/.github/workflows/maven-build-test.yml@main
+    with:
+      maven-args: '-pl eip-odoo-openmrs-it -am'
+    secrets:
+      NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+      NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}

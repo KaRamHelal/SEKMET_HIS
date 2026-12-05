@@ -1,0 +1,12 @@
+<config>
+    <globalProperties>
+        <globalProperty>
+            <property>fhir2.administeringEncounterRoleUuid</property>
+		    <value>240b26f9-dd88-4172-823d-4a8bfeb7841f</value>
+        </globalProperty>
+        <globalProperty>
+            <property>fhir2.locationArabicDisplayAttributeTypeUuid</property>
+            <value>1d61cab9-ebec-453f-b825-972098ab4272</value>
+        </globalProperty>
+    </globalProperties>
+</config>
